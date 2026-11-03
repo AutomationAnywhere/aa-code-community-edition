@@ -1,0 +1,425 @@
+{
+  "triggers": [],
+  "nodes": [
+    {
+      "uid": "2f23212c-5a19-4e43-999f-a83d45924cca",
+      "commandName": "step",
+      "packageName": "Step",
+      "children": [
+        {
+          "uid": "033fb982-93a3-4fab-8c4d-83b9cd5d15ba",
+          "commandName": "if",
+          "packageName": "If",
+          "children": [
+            {
+              "uid": "93eafb5b-705d-4fd6-807a-d38f654c54fa",
+              "commandName": "throw",
+              "packageName": "ErrorHandler",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "exceptionType",
+                  "value": {
+                    "type": "EXCEPTION",
+                    "exceptionName": "BotException",
+                    "packageName": "ErrorHandler"
+                  }
+                }
+              ]
+            }
+          ],
+          "branches": [],
+          "disabled": false,
+          "attributes": [
+            {
+              "attributes": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "NUMBER",
+                    "expression": "$sTaxID.String:length$"
+                  }
+                },
+                {
+                  "name": "operator",
+                  "value": {
+                    "type": "STRING",
+                    "string": "NEQ"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "NUMBER",
+                    "number": "9"
+                  }
+                }
+              ],
+              "name": "condition",
+              "value": {
+                "type": "CONDITIONAL",
+                "conditionalName": "numberVariable",
+                "packageName": "Number"
+              }
+            }
+          ]
+        }
+      ],
+      "disabled": false,
+      "attributes": [
+        {
+          "name": "title",
+          "value": {
+            "type": "STRING",
+            "string": "Validate Tax ID Number"
+          }
+        }
+      ]
+    },
+    {
+      "uid": "ee9900e0-9819-4d7e-a10e-d828e8f40d01",
+      "commandName": "step",
+      "packageName": "Step",
+      "children": [
+        {
+          "uid": "c0f8d2c3-0ffa-4056-8755-1148ddf9a7d9",
+          "commandName": "restPost",
+          "packageName": "Rest",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "uriOption",
+              "value": {
+                "type": "STRING",
+                "string": "text"
+              }
+            },
+            {
+              "name": "uri",
+              "value": {
+                "type": "STRING",
+                "string": "https://agentforce-kyc-simulator.vercel.app/api/token"
+              }
+            },
+            {
+              "name": "proxyType",
+              "value": {
+                "type": "STRING",
+                "string": "SYSTEM"
+              }
+            },
+            {
+              "name": "authenticationMode",
+              "value": {
+                "type": "STRING",
+                "string": "NoAuthentication"
+              }
+            },
+            {
+              "name": "headerContentType",
+              "value": {
+                "type": "STRING",
+                "string": "application/x-www-form-urlencoded"
+              }
+            },
+            {
+              "name": "urlEncodedPostParameters",
+              "value": {
+                "type": "LIST",
+                "list": [
+                  {
+                    "type": "DICTIONARY",
+                    "dictionary": [
+                      {
+                        "key": "enabled",
+                        "value": {
+                          "type": "BOOLEAN",
+                          "boolean": true
+                        }
+                      },
+                      {
+                        "key": "name",
+                        "value": {
+                          "type": "STRING",
+                          "string": "grant_type"
+                        }
+                      },
+                      {
+                        "key": "value",
+                        "value": {
+                          "type": "STRING",
+                          "string": "client_credentials"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "DICTIONARY",
+                    "dictionary": [
+                      {
+                        "key": "enabled",
+                        "value": {
+                          "type": "BOOLEAN",
+                          "boolean": true
+                        }
+                      },
+                      {
+                        "key": "name",
+                        "value": {
+                          "type": "STRING",
+                          "string": "client_id"
+                        }
+                      },
+                      {
+                        "key": "value",
+                        "value": {
+                          "type": "STRING",
+                          "string": "demo"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "DICTIONARY",
+                    "dictionary": [
+                      {
+                        "key": "enabled",
+                        "value": {
+                          "type": "BOOLEAN",
+                          "boolean": true
+                        }
+                      },
+                      {
+                        "key": "name",
+                        "value": {
+                          "type": "STRING",
+                          "string": "client_secret"
+                        }
+                      },
+                      {
+                        "key": "value",
+                        "value": {
+                          "type": "STRING",
+                          "string": "demo"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "captureFailureResponse",
+              "value": {
+                "type": "BOOLEAN",
+                "boolean": false
+              }
+            },
+            {
+              "name": "allowInsecureConnection",
+              "value": {
+                "type": "BOOLEAN",
+                "boolean": false
+              }
+            },
+            {
+              "name": "acceptCookies",
+              "value": {
+                "type": "BOOLEAN",
+                "boolean": false
+              }
+            },
+            {
+              "name": "timeOut",
+              "value": {
+                "type": "NUMBER",
+                "number": "60000"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "DICTIONARY",
+            "dictionary": [
+              {
+                "key": "Body",
+                "value": {
+                  "type": "VARIABLE",
+                  "variableName": "responseBody"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "uid": "fa4a7ec3-fd62-4709-9866-b4dca648c844",
+          "commandName": "StartSession",
+          "packageName": "Json",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "inputType",
+              "value": {
+                "type": "STRING",
+                "string": "text"
+              }
+            },
+            {
+              "name": "data",
+              "value": {
+                "type": "STRING",
+                "expression": "$responseBody$"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "SESSION",
+            "sessionName": {
+              "type": "STRING",
+              "string": "Default"
+            },
+            "sessionTarget": "LOCAL"
+          }
+        },
+        {
+          "uid": "ff74361e-876a-4985-8ef5-88f914dba5c8",
+          "commandName": "GetNodeValue",
+          "packageName": "Json",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "session",
+              "value": {
+                "type": "SESSION",
+                "sessionName": {
+                  "type": "STRING",
+                  "string": "Default"
+                }
+              }
+            },
+            {
+              "name": "nodePath",
+              "value": {
+                "type": "STRING",
+                "string": "access_token"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "accessToken"
+          }
+        }
+      ],
+      "disabled": false,
+      "attributes": [
+        {
+          "name": "title",
+          "value": {
+            "type": "STRING",
+            "string": "Lookup Tax ID"
+          }
+        }
+      ]
+    }
+  ],
+  "variables": [
+    {
+      "type": "NUMBER",
+      "subtype": "UNDEFINED",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "name": "SampleNumber"
+    },
+    {
+      "type": "STRING",
+      "subtype": "UNDEFINED",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "name": "SampleString"
+    },
+    {
+      "name": "sTaxID",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": true,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "responseBody",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "accessToken",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    }
+  ],
+  "packages": [
+    {
+      "name": "ErrorHandler",
+      "version": "2.13.0-20241115-120032",
+      "settingsAttributes": []
+    },
+    {
+      "name": "If",
+      "version": "3.8.0-20241115-115929",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Json",
+      "version": "1.11.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Number",
+      "version": "3.11.5",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Rest",
+      "version": "3.26.1",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Step",
+      "version": "2.7.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "String",
+      "version": "5.12.6",
+      "settingsAttributes": []
+    }
+  ],
+  "properties": {
+    "botCodeVersion": "7",
+    "improvedNumberSupport": true,
+    "timeout": "0s",
+    "automationPriority": "PRIORITY_MEDIUM",
+    "runInChildWindow": false,
+    "runInChildWindowMode": "DESKTOP"
+  },
+  "workItemTemplateName": null
+}

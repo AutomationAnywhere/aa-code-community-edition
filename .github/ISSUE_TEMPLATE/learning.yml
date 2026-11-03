@@ -1,0 +1,24 @@
+name: Learning from real use
+description: Something you verified by running it that the plugin's docs did not say
+labels: [learning]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [api_task, taskbot, ai_skill, ai_agent, rest, json, database, testing, platform, control_room_api, onboarding, prompting, other]
+    validations: {required: true}
+  - type: textarea
+    id: summary
+    attributes: {label: "What is true (one standalone sentence)"}
+    validations: {required: true}
+  - type: textarea
+    id: detail
+    attributes: {label: "Symptom, real cause, fix"}
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Evidence: the run or response that proved it (scrubbed)"
+      description: Remove tenant names, usernames, keys and customer data first.
+    validations: {required: true}

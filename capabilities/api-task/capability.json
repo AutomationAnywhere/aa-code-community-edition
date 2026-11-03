@@ -1,0 +1,49 @@
+{
+  "id": "api-task",
+  "name": "API Task",
+  "version": "1.0.0",
+  "min_core": "1.12.5",
+  "kind": "asset",
+  "status": "stable",
+  "summary": "Headless automations that run in the Control Room with no device: REST, JSON, strings, databases, AI skill calls.",
+  "triggers": [
+    "api task",
+    "headless",
+    "rest api",
+    "call an api",
+    "webhook",
+    "no device",
+    "json"
+  ],
+  "docs": [
+    "skills/build/references/confirmed-node-shapes.md",
+    "skills/build/references/self-testing.md",
+    "skills/build/references/control-room-api.md"
+  ],
+  "entrypoints": {
+    "module": "scripts/bot_builder.py",
+    "functions": [
+      "api_task",
+      "taskbot_win",
+      "taskbot_mac"
+    ]
+  },
+  "requires": {
+    "features": [
+      "headless runtime"
+    ]
+  },
+  "alternatives": [
+    "taskbot"
+  ],
+  "tests": [
+    "tests/test_bot_builder.py"
+  ],
+  "maintainers": [
+    "Micah Smith"
+  ],
+  "examples": [
+    "When a new support ticket is created in our ticketing system, classify its urgency with an AI skill and write the category back to the ticket.",
+    "Take the daily payments file from the SFTP drop, validate every row against the vendor master, and post the clean rows to our ERP through its REST API."
+  ]
+}

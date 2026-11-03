@@ -1,0 +1,59 @@
+{
+  "id": "process",
+  "name": "Process specialist",
+  "version": "1.1.0",
+  "min_core": "1.12.5",
+  "kind": "specialist",
+  "status": "stable",
+  "summary": "Builds, validates, runs and explains Control Room Processes natively: forms (start form and forms midway), API Task / TaskBot / AI Agent steps, If/Else if/Else, parallel Split, Go to, with the editor's own validation rules.",
+  "triggers": [
+    "process",
+    "workflow",
+    "approval",
+    "human in the loop",
+    "form",
+    "review form",
+    "go to",
+    "goto",
+    "split",
+    "parallel",
+    "ai agent step",
+    "exception handling",
+    "pdd",
+    "process design document"
+  ],
+  "docs": [
+    "capabilities/process/ROLE.md"
+  ],
+  "requires": {},
+  "alternatives": [],
+  "maintainers": [
+    "Micah Smith"
+  ],
+  "entrypoints": {
+    "module": "scripts/process_builder.py",
+    "functions": [
+      "root",
+      "api",
+      "bot",
+      "form_step",
+      "agent_step",
+      "if_",
+      "split",
+      "goto",
+      "end",
+      "build",
+      "check",
+      "save_process"
+    ]
+  },
+  "tests": [
+    "tests/test_process_builder.py",
+    "tests/test_forms.py"
+  ],
+  "examples": [
+    "An expense approval: up to 100 dollars is approved automatically, up to 1000 goes to the manager on a form, above that to a director; approved gets a payment, rejected gets a message with the comment.",
+    "A loan intake that validates the data, shows the applicant a form to correct it, then goes to the single database commit step, with the confirmation and a compliance log happening at the same time.",
+    "A support ticket triage where an AI agent with two tools proposes the category, priority and reply, and a lead reviews it on a form."
+  ]
+}

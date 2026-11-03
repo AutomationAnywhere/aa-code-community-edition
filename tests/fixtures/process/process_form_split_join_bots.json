@@ -1,0 +1,648 @@
+{
+ "triggers": [],
+ "nodes": [
+  {
+   "uid": "0450a76d-fea3-423d-932b-8671c22e24ba",
+   "layout": {
+    "x": 140,
+    "y": 140,
+    "outgoingEdgeSelfHandle": "HANDLEBOTTOM"
+   },
+   "commandName": "Root",
+   "packageName": "AutomationAnywhereWorkflowEvent",
+   "anchor": {
+    "type": "STRING",
+    "string": "ProcessRequest"
+   },
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "requestTitle",
+     "value": {
+      "type": "STRING",
+      "string": "Number Manipulation"
+     }
+    },
+    {
+     "name": "taskName",
+     "value": {
+      "type": "STRING",
+      "string": "Request Creation"
+     }
+    },
+    {
+     "name": "startWith",
+     "value": {
+      "type": "STRING",
+      "string": "FORM"
+     }
+    },
+    {
+     "name": "automation",
+     "value": {
+      "type": "AUTOMATION",
+      "automation": {
+       "variables": [
+        {
+         "name": "TextBox0",
+         "type": "STRING",
+         "description": "Input Number",
+         "elementType": "TextBox",
+         "input": true,
+         "inputRequired": false,
+         "output": true
+        }
+       ],
+       "inputVariables": [],
+       "outputAnnotations": [],
+       "inputOptions": [],
+       "inputData": [],
+       "metaData": [],
+       "previewData": [],
+       "file": {
+        "type": "FILE",
+        "string": "repository:///Automation%20Anywhere/Bots/Claude/ProcessGuidance/Startform"
+       }
+      }
+     }
+    },
+    {
+     "name": "fileStorage",
+     "value": {
+      "type": "STRING",
+      "string": "aari"
+     }
+    },
+    {
+     "name": "piiTag",
+     "value": {
+      "type": "STRING",
+      "string": ""
+     }
+    }
+   ]
+  },
+  {
+   "uid": "5151738f-ebc2-4a1b-8c72-8e1540c0b1df",
+   "layout": {
+    "x": 140,
+    "y": 546,
+    "incomingEdgeSelfHandle": "HANDLETOP",
+    "incomingEdgeSourceHandle": "HANDLEBOTTOM",
+    "outgoingEdgeSelfHandle": "HANDLEBOTTOM"
+   },
+   "commandName": "Split",
+   "packageName": "AutomationAnywhereWorkflowLogic",
+   "children": [
+    {
+     "uid": "68a47bc8-fa4b-4a4d-8bdb-c66965fc5a57",
+     "layout": {
+      "x": 137,
+      "y": 1149,
+      "incomingEdgeSelfHandle": "HANDLETOP"
+     },
+     "commandName": "SplitMerge",
+     "packageName": "AutomationAnywhereWorkflowLogic",
+     "disabled": false,
+     "attributes": []
+    },
+    {
+     "uid": "e9459833-7ac0-439c-890e-d0f0eaf8a0a8",
+     "layout": {
+      "x": 146,
+      "y": 1344,
+      "incomingEdgeSourceHandle": "HANDLEBOTTOM",
+      "incomingEdgeSelfHandle": "HANDLETOP"
+     },
+     "commandName": "Bot",
+     "packageName": "AutomationAnywhereWorkflowTask",
+     "anchor": {
+      "type": "STRING",
+      "string": "Bot"
+     },
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "taskName",
+       "value": {
+        "type": "STRING",
+        "string": ""
+       }
+      },
+      {
+       "name": "hideTask",
+       "value": {
+        "type": "BOOLEAN",
+        "boolean": false
+       }
+      },
+      {
+       "name": "automation",
+       "value": {
+        "type": "AUTOMATION",
+        "automation": {
+         "variables": [
+          {
+           "name": "nValue1",
+           "type": "NUMBER",
+           "defaultValue": {
+            "type": "NUMBER",
+            "number": "0"
+           },
+           "input": true
+          },
+          {
+           "name": "nValue2",
+           "type": "NUMBER",
+           "defaultValue": {
+            "type": "NUMBER",
+            "number": "0"
+           },
+           "input": true
+          },
+          {
+           "name": "nValue3",
+           "type": "NUMBER",
+           "defaultValue": {
+            "type": "NUMBER",
+            "number": "0"
+           },
+           "input": true
+          },
+          {
+           "name": "nFinalValue",
+           "type": "NUMBER",
+           "defaultValue": {
+            "type": "NUMBER",
+            "number": "0"
+           },
+           "output": true
+          }
+         ],
+         "inputVariables": [
+          {
+           "key": "nValue1",
+           "value": {
+            "type": "NUMBER",
+            "expression": "$&InputValue1{output}{nValueforOutput}$"
+           }
+          },
+          {
+           "key": "nValue2",
+           "value": {
+            "type": "NUMBER",
+            "expression": "$&InputValue2{output}{nValue2}$"
+           }
+          },
+          {
+           "key": "nValue3",
+           "value": {
+            "type": "NUMBER",
+            "expression": "$&InputValue3{output}{nValue3}$"
+           }
+          }
+         ],
+         "outputAnnotations": [],
+         "inputOptions": [],
+         "inputData": [],
+         "metaData": [],
+         "previewData": [],
+         "file": {
+          "type": "FILE",
+          "string": "repository:///Automation%20Anywhere/Bots/Claude/ProcessGuidance/Multiply"
+         }
+        }
+       }
+      },
+      {
+       "name": "executionMode",
+       "value": {
+        "type": "STRING",
+        "string": "REMOTE"
+       }
+      },
+      {
+       "name": "queueTimeout",
+       "value": {
+        "type": "DURATION",
+        "string": "86400s"
+       }
+      },
+      {
+       "name": "piiTag",
+       "value": {
+        "type": "STRING",
+        "string": ""
+       }
+      }
+     ]
+    },
+    {
+     "uid": "f70edac2-3181-4a7d-af52-dc34244331a2",
+     "layout": {
+      "x": 158,
+      "y": 1590,
+      "incomingEdgeSourceHandle": "HANDLEBOTTOM",
+      "incomingEdgeSelfHandle": "HANDLETOP"
+     },
+     "commandName": "End",
+     "packageName": "AutomationAnywhereWorkflowEvent",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "status",
+       "value": {
+        "type": "STRING",
+        "string": "SUCCESS"
+       }
+      }
+     ]
+    }
+   ],
+   "branches": [
+    {
+     "uid": "0034171b-c5ec-4ca4-94d9-1713d1ec43d6",
+     "layout": {
+      "x": -110,
+      "y": 746,
+      "incomingEdgeSelfHandle": "HANDLETOP"
+     },
+     "commandName": "SplitBranchStart",
+     "packageName": "AutomationAnywhereWorkflowLogic",
+     "children": [
+      {
+       "uid": "76e667a0-f8e2-4aee-b407-ab3375acdd01",
+       "layout": {
+        "x": -413,
+        "y": 893,
+        "incomingEdgeSelfHandle": "HANDLERIGHT",
+        "incomingEdgeSourceHandle": "HANDLELEFT"
+       },
+       "commandName": "Api",
+       "packageName": "AutomationAnywhereWorkflowTask",
+       "anchor": {
+        "type": "STRING",
+        "string": "InputValue1"
+       },
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "taskName",
+         "value": {
+          "type": "STRING",
+          "string": ""
+         }
+        },
+        {
+         "name": "hideTask",
+         "value": {
+          "type": "BOOLEAN",
+          "boolean": false
+         }
+        },
+        {
+         "name": "automation",
+         "value": {
+          "type": "AUTOMATION",
+          "automation": {
+           "variables": [
+            {
+             "name": "nValueforOutput",
+             "type": "NUMBER",
+             "defaultValue": {
+              "type": "NUMBER",
+              "number": "0"
+             },
+             "output": true
+            }
+           ],
+           "inputVariables": [],
+           "outputAnnotations": [],
+           "inputOptions": [],
+           "inputData": [],
+           "metaData": [],
+           "previewData": [],
+           "file": {
+            "type": "FILE",
+            "string": "repository:///Automation%20Anywhere/Bots/Claude/ProcessGuidance/InputValue1"
+           }
+          }
+         }
+        },
+        {
+         "name": "piiTag",
+         "value": {
+          "type": "STRING",
+          "string": ""
+         }
+        }
+       ]
+      },
+      {
+       "uid": "00c2b26f-0073-4f35-beeb-e094ca9fb613",
+       "layout": {
+        "x": -113,
+        "y": 988,
+        "incomingEdgeSelfHandle": "HANDLELEFT",
+        "incomingEdgeSourceHandle": "HANDLEBOTTOM",
+        "outgoingEdgeSelfHandle": "HANDLEBOTTOM"
+       },
+       "commandName": "SplitBranchEnd",
+       "packageName": "AutomationAnywhereWorkflowLogic",
+       "disabled": false,
+       "attributes": []
+      }
+     ],
+     "anchor": {
+      "type": "STRING",
+      "string": "InputBranch1"
+     },
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "type",
+       "value": {
+        "type": "STRING",
+        "string": "ALWAYS_RUN"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "08ec552f-370d-44a5-8cd8-6224da0f3a1c",
+     "layout": {
+      "x": 390,
+      "y": 746,
+      "incomingEdgeSelfHandle": "HANDLETOP"
+     },
+     "commandName": "SplitBranchStart",
+     "packageName": "AutomationAnywhereWorkflowLogic",
+     "children": [
+      {
+       "uid": "168063f4-9526-493f-9e52-04c4436f8ea4",
+       "layout": {
+        "x": 742,
+        "y": 813,
+        "incomingEdgeSelfHandle": "HANDLELEFT",
+        "incomingEdgeSourceHandle": "HANDLERIGHT"
+       },
+       "commandName": "Bot",
+       "packageName": "AutomationAnywhereWorkflowTask",
+       "anchor": {
+        "type": "STRING",
+        "string": "InputValue3"
+       },
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "taskName",
+         "value": {
+          "type": "STRING",
+          "string": ""
+         }
+        },
+        {
+         "name": "hideTask",
+         "value": {
+          "type": "BOOLEAN",
+          "boolean": false
+         }
+        },
+        {
+         "name": "automation",
+         "value": {
+          "type": "AUTOMATION",
+          "automation": {
+           "variables": [
+            {
+             "name": "nValue3",
+             "type": "NUMBER",
+             "defaultValue": {
+              "type": "NUMBER",
+              "number": "0"
+             },
+             "output": true
+            },
+            {
+             "name": "sInputValue",
+             "type": "STRING",
+             "defaultValue": {
+              "type": "STRING",
+              "string": ""
+             },
+             "input": true
+            }
+           ],
+           "inputVariables": [
+            {
+             "key": "sInputValue",
+             "value": {
+              "type": "STRING",
+              "expression": "$&ProcessRequest{input}{TextBox0}$"
+             }
+            }
+           ],
+           "outputAnnotations": [],
+           "inputOptions": [],
+           "inputData": [],
+           "metaData": [],
+           "previewData": [],
+           "file": {
+            "type": "FILE",
+            "string": "repository:///Automation%20Anywhere/Bots/Claude/ProcessGuidance/inputValue3"
+           }
+          }
+         }
+        },
+        {
+         "name": "executionMode",
+         "value": {
+          "type": "STRING",
+          "string": "REMOTE"
+         }
+        },
+        {
+         "name": "queueTimeout",
+         "value": {
+          "type": "DURATION",
+          "string": "86400s"
+         }
+        },
+        {
+         "name": "piiTag",
+         "value": {
+          "type": "STRING",
+          "string": ""
+         }
+        }
+       ]
+      },
+      {
+       "uid": "ca1f97e0-9ced-4d28-94c8-1fc85f7b4a10",
+       "layout": {
+        "x": 387,
+        "y": 988,
+        "incomingEdgeSelfHandle": "HANDLERIGHT",
+        "incomingEdgeSourceHandle": "HANDLEBOTTOM",
+        "outgoingEdgeSelfHandle": "HANDLEBOTTOM"
+       },
+       "commandName": "SplitBranchEnd",
+       "packageName": "AutomationAnywhereWorkflowLogic",
+       "disabled": false,
+       "attributes": []
+      }
+     ],
+     "anchor": {
+      "type": "STRING",
+      "string": "Branch3"
+     },
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "type",
+       "value": {
+        "type": "STRING",
+        "string": "ALWAYS_RUN"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "1c4993c1-7aee-498f-95cf-22413043e20e",
+     "layout": {
+      "x": 140,
+      "y": 746,
+      "incomingEdgeSelfHandle": "HANDLETOP",
+      "incomingEdgeSourceHandle": "HANDLEBOTTOM"
+     },
+     "commandName": "SplitBranchStart",
+     "packageName": "AutomationAnywhereWorkflowLogic",
+     "children": [
+      {
+       "uid": "7fedbf57-9dda-4202-a1d5-cd826cadeb40",
+       "layout": {
+        "x": 248,
+        "y": 869,
+        "incomingEdgeSelfHandle": "HANDLETOP",
+        "incomingEdgeSourceHandle": "HANDLEBOTTOM"
+       },
+       "commandName": "Api",
+       "packageName": "AutomationAnywhereWorkflowTask",
+       "anchor": {
+        "type": "STRING",
+        "string": "InputValue2"
+       },
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "taskName",
+         "value": {
+          "type": "STRING",
+          "string": ""
+         }
+        },
+        {
+         "name": "hideTask",
+         "value": {
+          "type": "BOOLEAN",
+          "boolean": false
+         }
+        },
+        {
+         "name": "automation",
+         "value": {
+          "type": "AUTOMATION",
+          "automation": {
+           "variables": [
+            {
+             "name": "nValue2",
+             "type": "NUMBER",
+             "defaultValue": {
+              "type": "NUMBER",
+              "number": "0"
+             },
+             "output": true
+            }
+           ],
+           "inputVariables": [],
+           "outputAnnotations": [],
+           "inputOptions": [],
+           "inputData": [],
+           "metaData": [],
+           "previewData": [],
+           "file": {
+            "type": "FILE",
+            "string": "repository:///Automation%20Anywhere/Bots/Claude/ProcessGuidance/InputValue2"
+           }
+          }
+         }
+        },
+        {
+         "name": "piiTag",
+         "value": {
+          "type": "STRING",
+          "string": ""
+         }
+        }
+       ]
+      },
+      {
+       "uid": "ce296e4b-c232-4083-8c97-c775d64d5ee6",
+       "layout": {
+        "x": 137,
+        "y": 987,
+        "incomingEdgeSelfHandle": "HANDLETOP",
+        "incomingEdgeSourceHandle": "HANDLEBOTTOM",
+        "outgoingEdgeSelfHandle": "HANDLEBOTTOM"
+       },
+       "commandName": "SplitBranchEnd",
+       "packageName": "AutomationAnywhereWorkflowLogic",
+       "disabled": false,
+       "attributes": []
+      }
+     ],
+     "anchor": {
+      "type": "STRING",
+      "string": "InputBranch2"
+     },
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "type",
+       "value": {
+        "type": "STRING",
+        "string": "ALWAYS_RUN"
+       }
+      }
+     ]
+    }
+   ],
+   "disabled": false,
+   "attributes": []
+  }
+ ],
+ "orphans": [],
+ "swimlanes": [],
+ "swimlaneStacking": "LEFT_TO_RIGHT",
+ "variables": [],
+ "packages": [
+  {
+   "name": "AutomationAnywhereWorkflowEvent",
+   "version": "1.0.6",
+   "settingsAttributes": []
+  },
+  {
+   "name": "AutomationAnywhereWorkflowLogic",
+   "version": "1.2.3",
+   "settingsAttributes": []
+  },
+  {
+   "name": "AutomationAnywhereWorkflowTask",
+   "version": "2.1.0",
+   "settingsAttributes": []
+  }
+ ],
+ "properties": {
+  "processCodeVersion": "2"
+ }
+}

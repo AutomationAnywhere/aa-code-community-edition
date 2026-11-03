@@ -1,0 +1,42 @@
+{
+  "id": "custom-connector",
+  "name": "Custom connector",
+  "version": "1.1.0",
+  "min_core": "1.20.0",
+  "kind": "integration",
+  "status": "experimental",
+  "summary": "Wrap a REST API as a Control Room custom connector: generate it from an OpenAPI 3 file (with its logo and API-key/Bearer authentication), test its actions, publish it as a package, and call it from API Tasks and TaskBots.",
+  "triggers": [
+    "custom connector",
+    "connector",
+    "openapi",
+    "swagger",
+    "wrap an api",
+    "api connector",
+    "action that doesn't exist",
+    "no action for",
+    "missing action",
+    "need a new action",
+    "no package for",
+    "connector or package"
+  ],
+  "docs": [
+    "capabilities/custom-connector/README.md",
+    "skills/build/references/custom-connectors.md"
+  ],
+  "requires": {
+    "features": [
+      "custom connector support in the Control Room"
+    ]
+  },
+  "alternatives": [
+    "custom-package"
+  ],
+  "maintainers": [
+    "Micah Smith"
+  ],
+  "examples": [
+    "Here is the OpenAPI file for our HR system. Make it a connector so automations can call 'get employee' and 'update address'.",
+    "Build a connector for our internal asset-management API, with the API key kept in the Credential Vault."
+  ]
+}

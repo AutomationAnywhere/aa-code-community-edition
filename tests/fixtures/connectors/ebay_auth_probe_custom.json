@@ -1,0 +1,159 @@
+{
+ "name": "Claude eBay Auth Probe",
+ "description": "Probe for authentication shape",
+ "version": "",
+ "icon": {
+  "name": "SYSTEM DEFAULT ICON.svg",
+  "format": "svg",
+  "data": "(default icon image stripped)",
+  "isSystemDefault": true
+ },
+ "baseUrl": {
+  "raw": "https://api.ebay.com",
+  "protocol": "",
+  "host": "",
+  "port": 0
+ },
+ "authAction": {
+  "authType": "CUSTOM",
+  "customAuth": {
+   "method": "POST",
+   "uri": "/identity/v1/oauth2/token",
+   "params": [
+    {
+     "type": "HEADERS",
+     "attribute": [
+      {
+       "name": "Authorization",
+       "label": "Basic authorization",
+       "description": "",
+       "requiredInput": true,
+       "optional": true,
+       "value": {
+        "type": "STRING",
+        "subtype": "",
+        "string": "",
+        "number": "",
+        "boolean": "",
+        "file": "",
+        "list": ""
+       },
+       "location": "UNKNOWN_LOCATION",
+       "prefix": "",
+       "secure": true,
+       "disabled": false
+      }
+     ]
+    }
+   ],
+   "request": {
+    "type": "FORM_URLENCODED",
+    "formUrlEncoded": {
+     "attributes": [
+      {
+       "name": "grant_type",
+       "label": "",
+       "description": "",
+       "requiredInput": false,
+       "optional": false,
+       "value": {
+        "type": "STRING",
+        "subtype": "",
+        "string": "client_credentials",
+        "number": "",
+        "boolean": "",
+        "file": "",
+        "list": ""
+       },
+       "location": "UNKNOWN_LOCATION",
+       "prefix": "",
+       "secure": false,
+       "disabled": false
+      }
+     ]
+    }
+   },
+   "response": {
+    "body": "{\"access_token\":\"sampletoken\",\"expires_in\":7200,\"token_type\":\"Application Access Token\"}",
+    "variables": [
+     {
+      "path": "$[\"access_token\"]",
+      "attribute": {
+       "name": "Authorization",
+       "label": "access_token",
+       "description": "",
+       "requiredInput": true,
+       "optional": true,
+       "value": {
+        "type": "STRING",
+        "subtype": "",
+        "string": "",
+        "number": "",
+        "boolean": "",
+        "file": "",
+        "list": ""
+       },
+       "location": "UNKNOWN_LOCATION",
+       "prefix": "Bearer ",
+       "secure": false,
+       "disabled": false
+      }
+     },
+     {
+      "path": "$[\"expires_in\"]",
+      "attribute": {
+       "name": "expires_in",
+       "label": "expires_in",
+       "description": "",
+       "requiredInput": true,
+       "optional": true,
+       "value": {
+        "type": "NUMBER",
+        "subtype": "",
+        "string": "",
+        "number": "",
+        "boolean": "",
+        "file": "",
+        "list": ""
+       },
+       "location": "HEADER",
+       "prefix": "",
+       "secure": false,
+       "disabled": false
+      }
+     },
+     {
+      "path": "$[\"token_type\"]",
+      "attribute": {
+       "name": "token_type",
+       "label": "token_type",
+       "description": "",
+       "requiredInput": true,
+       "optional": true,
+       "value": {
+        "type": "STRING",
+        "subtype": "",
+        "string": "",
+        "number": "",
+        "boolean": "",
+        "file": "",
+        "list": ""
+       },
+       "location": "HEADER",
+       "prefix": "",
+       "secure": false,
+       "disabled": false
+      }
+     }
+    ]
+   }
+  },
+  "error": {
+   "hasError": false,
+   "errors": []
+  }
+ },
+ "apiType": "REST",
+ "actions": [],
+ "connectorVersion": 1
+}

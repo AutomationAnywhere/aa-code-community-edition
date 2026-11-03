@@ -1,0 +1,13 @@
+#!/bin/sh
+# Blocks a commit that adds something shaped like a secret. Installed by tools/install-hooks.sh.
+# A reviewed false positive can be allowed by putting "secret-scan: allow" on the same line.
+root="$(git rev-parse --show-toplevel)"
+files="$(git diff --cached --name-only --diff-filter=ACM)"
+[ -z "$files" ] && exit 0
+# shellcheck disable=SC2086
+cd "$root" && printf '%s\n' "$files" | tr '\n' '\0' | xargs -0 python3 scripts/secret_patterns.py scan
+status=$?
+if [ $status -ne 0 ]; then
+  echo "Commit blocked: possible secret in staged files (see above). Remove it, or if it is a reviewed false positive add 'secret-scan: allow' on that line." >&2
+fi
+exit $status

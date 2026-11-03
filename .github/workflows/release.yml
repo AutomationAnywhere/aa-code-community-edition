@@ -1,0 +1,39 @@
+name: Release
+# Push a tag like v1.13.0 to publish. The zip attached to the release is the same artifact zip-only users receive.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with: {python-version: "3.12"}
+      - name: Install dependencies (hash-locked)
+        run: pip install --require-hashes -r requirements-dev.lock
+      - name: Tag must match the plugin version
+        run: |
+          VERSION=$(python -c "import json;print(json.load(open('.claude-plugin/plugin.json'))['version'])")
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then echo "tag $GITHUB_REF_NAME does not match plugin version $VERSION"; exit 1; fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+      - name: Full review gate
+        run: python scripts/review.py --tests
+      - name: Build the zip (refuses to package if the credential audit fails)
+        run: python scripts/package_release.py
+      - name: Release notes from the changelog
+        run: |
+          python - <<'PY' > notes.md
+          import os, re
+          text = open("CHANGELOG.md").read()
+          m = re.search(r"(?ms)^## \[?%s\]?[ \t]*\n(.*?)(?=^## |\Z)" % re.escape(os.environ["VERSION"]), text)
+          print(m.group(1).strip() if m else "See CHANGELOG.md")
+          PY
+      - name: Publish
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release create "$GITHUB_REF_NAME" "dist/aa-automation-builder-${VERSION}.zip" --title "v${VERSION}" --notes-file notes.md

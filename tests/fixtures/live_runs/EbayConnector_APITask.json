@@ -1,0 +1,1532 @@
+{
+ "triggers": [],
+ "nodes": [
+  {
+   "uid": "aa62f7db-a5b8-477e-a370-e1a692ccb3ea",
+   "commandName": "step",
+   "packageName": "Step",
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Get an eBay application token (Credential Vault -> REST)"
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "3a11b9f1-6b32-4c82-94d2-29a890079e30",
+     "commandName": "restPost",
+     "packageName": "Rest",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "uriOption",
+       "value": {
+        "type": "STRING",
+        "string": "text"
+       }
+      },
+      {
+       "name": "uri",
+       "value": {
+        "type": "STRING",
+        "string": "https://api.ebay.com/identity/v1/oauth2/token"
+       }
+      },
+      {
+       "name": "proxyType",
+       "value": {
+        "type": "STRING",
+        "string": "SYSTEM"
+       }
+      },
+      {
+       "name": "authenticationMode",
+       "value": {
+        "type": "STRING",
+        "string": "Basic"
+       }
+      },
+      {
+       "name": "basicUserName",
+       "value": {
+        "type": "CREDENTIAL",
+        "credential": {
+         "name": "EVScout",
+         "lockerName": "ExampleLocker",
+         "attributeName": "EBAY_APP_ID"
+        }
+       }
+      },
+      {
+       "name": "basicPassword",
+       "value": {
+        "type": "CREDENTIAL",
+        "credential": {
+         "name": "EVScout",
+         "lockerName": "ExampleLocker",
+         "attributeName": "EBAY_CERT_ID"
+        }
+       }
+      },
+      {
+       "name": "headerContentType",
+       "value": {
+        "type": "STRING",
+        "string": "application/x-www-form-urlencoded"
+       }
+      },
+      {
+       "name": "urlEncodedPostParameters",
+       "value": {
+        "type": "LIST",
+        "list": [
+         {
+          "type": "DICTIONARY",
+          "dictionary": [
+           {
+            "key": "enabled",
+            "value": {
+             "type": "BOOLEAN",
+             "boolean": true
+            }
+           },
+           {
+            "key": "name",
+            "value": {
+             "type": "STRING",
+             "string": "grant_type"
+            }
+           },
+           {
+            "key": "value",
+            "value": {
+             "type": "STRING",
+             "string": "client_credentials"
+            }
+           }
+          ]
+         },
+         {
+          "type": "DICTIONARY",
+          "dictionary": [
+           {
+            "key": "enabled",
+            "value": {
+             "type": "BOOLEAN",
+             "boolean": true
+            }
+           },
+           {
+            "key": "name",
+            "value": {
+             "type": "STRING",
+             "string": "scope"
+            }
+           },
+           {
+            "key": "value",
+            "value": {
+             "type": "STRING",
+             "string": "https://api.ebay.com/oauth/api_scope"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "captureFailureResponse",
+       "value": {
+        "type": "BOOLEAN",
+        "boolean": false
+       }
+      },
+      {
+       "name": "allowInsecureConnection",
+       "value": {
+        "type": "BOOLEAN",
+        "boolean": false
+       }
+      },
+      {
+       "name": "acceptCookies",
+       "value": {
+        "type": "BOOLEAN",
+        "boolean": false
+       }
+      },
+      {
+       "name": "timeOut",
+       "value": {
+        "type": "NUMBER",
+        "number": "30000"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "DICTIONARY",
+      "dictionary": [
+       {
+        "key": "Body",
+        "value": {
+         "type": "VARIABLE",
+         "variableName": "sTokenResponseBody"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "uid": "7dda27a0-a1ff-4d7a-95e0-fa852e7acece",
+     "commandName": "StartSession",
+     "packageName": "Json",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "inputType",
+       "value": {
+        "type": "STRING",
+        "string": "text"
+       }
+      },
+      {
+       "name": "data",
+       "value": {
+        "type": "STRING",
+        "expression": "$sTokenResponseBody$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "SESSION",
+      "sessionName": {
+       "type": "STRING",
+       "string": "TokenSession"
+      },
+      "sessionTarget": "LOCAL"
+     }
+    },
+    {
+     "uid": "c8c59a08-da9c-4873-80fd-f65608e8e6ff",
+     "commandName": "GetNodeValue",
+     "packageName": "Json",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "session",
+       "value": {
+        "type": "SESSION",
+        "sessionName": {
+         "type": "STRING",
+         "string": "TokenSession"
+        }
+       }
+      },
+      {
+       "name": "nodePath",
+       "value": {
+        "type": "STRING",
+        "string": "access_token"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "sEbayAccessToken"
+     }
+    },
+    {
+     "uid": "cbd54226-da5f-4aed-93c8-3938d8a642bb",
+     "commandName": "EndSession",
+     "packageName": "Json",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "session",
+       "value": {
+        "type": "SESSION",
+        "sessionName": {
+         "type": "STRING",
+         "string": "TokenSession"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "bbfcfe7d-8f86-4b01-9f57-7647877eac4f",
+   "commandName": "step",
+   "packageName": "Step",
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Sign the connector in"
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "b16f7bfc-7733-4308-b03f-96add1400734",
+     "commandName": "Authentication",
+     "packageName": "Claude eBay",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "session",
+       "value": {
+        "type": "STRING",
+        "string": "ebay"
+       }
+      },
+      {
+       "name": "baseUrl",
+       "value": {
+        "type": "STRING",
+        "string": "https://api.ebay.com"
+       }
+      },
+      {
+       "name": "token",
+       "value": {
+        "type": "STRING",
+        "expression": "$sEbayAccessToken$"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "3b168029-3c10-4b16-8958-963c729b9d36",
+   "commandName": "step",
+   "packageName": "Step",
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Default category tree"
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "125c14c9-f470-4507-9880-d61cce8cd8e2",
+     "commandName": "GetDefaultCategoryTreeId",
+     "packageName": "Claude eBay",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "session",
+       "value": {
+        "type": "STRING",
+        "string": "ebay"
+       }
+      },
+      {
+       "name": "marketplaceId2",
+       "value": {
+        "type": "STRING",
+        "string": "EBAY_US"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "dTree"
+     }
+    },
+    {
+     "uid": "cd63af00-9910-465d-8299-858f4526ea1a",
+     "commandName": "assign",
+     "packageName": "String",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "sourceString",
+       "value": {
+        "type": "STRING",
+        "expression": "$dTree{categoryTreeId}$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "sTreeId"
+     }
+    },
+    {
+     "uid": "cc4cddfe-ef6b-4ce1-98a0-72e384813688",
+     "commandName": "assignToNumber",
+     "packageName": "Number",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "input",
+       "value": {
+        "type": "NUMBER",
+        "expression": "$dTree{statusCode}$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "nTreeStatus"
+     }
+    }
+   ]
+  },
+  {
+   "uid": "5d85b19b-d724-40cc-85f0-e66ad77b63fc",
+   "commandName": "step",
+   "packageName": "Step",
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Search eBay Motors"
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "a384b4a4-21f9-491a-be7d-82607c240bcc",
+     "commandName": "SearchItems",
+     "packageName": "Claude eBay",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "session",
+       "value": {
+        "type": "STRING",
+        "string": "ebay"
+       }
+      },
+      {
+       "name": "q2",
+       "value": {
+        "type": "STRING",
+        "string": "tesla model 3"
+       }
+      },
+      {
+       "name": "categoryIds4",
+       "value": {
+        "type": "STRING",
+        "string": "6001"
+       }
+      },
+      {
+       "name": "limit7",
+       "value": {
+        "type": "STRING",
+        "string": "3"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "dSearch"
+     }
+    },
+    {
+     "uid": "4ff79637-2188-401c-878f-5c4df4c0d285",
+     "commandName": "assignToNumber",
+     "packageName": "Number",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "input",
+       "value": {
+        "type": "NUMBER",
+        "expression": "$dSearch{statusCode}$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "nSearchStatus"
+     }
+    },
+    {
+     "uid": "c59e5015-427d-41f9-8728-c920d002e0e7",
+     "commandName": "assignToNumber",
+     "packageName": "Number",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "input",
+       "value": {
+        "type": "NUMBER",
+        "expression": "$dSearch{total}$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "nSearchTotal"
+     }
+    },
+    {
+     "uid": "931eb1a3-b006-4c14-9513-6d1d4d0a3718",
+     "commandName": "StartSession",
+     "packageName": "Json",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "inputType",
+       "value": {
+        "type": "STRING",
+        "string": "text"
+       }
+      },
+      {
+       "name": "data",
+       "value": {
+        "type": "STRING",
+        "expression": "$dSearch{response}$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "SESSION",
+      "sessionName": {
+       "type": "STRING",
+       "string": "TokenSession"
+      },
+      "sessionTarget": "LOCAL"
+     }
+    },
+    {
+     "uid": "82b6e28d-690d-444f-90aa-8d50c3caf10e",
+     "commandName": "GetNodeValue",
+     "packageName": "Json",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "session",
+       "value": {
+        "type": "SESSION",
+        "sessionName": {
+         "type": "STRING",
+         "string": "TokenSession"
+        }
+       }
+      },
+      {
+       "name": "nodePath",
+       "value": {
+        "type": "STRING",
+        "string": "itemSummaries[0].itemId"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "sItemId"
+     }
+    },
+    {
+     "uid": "18189214-fb54-4263-88e8-501981cfa62e",
+     "commandName": "EndSession",
+     "packageName": "Json",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "session",
+       "value": {
+        "type": "SESSION",
+        "sessionName": {
+         "type": "STRING",
+         "string": "TokenSession"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "6c4d3da1-e338-4329-9f37-c971682206ca",
+   "commandName": "step",
+   "packageName": "Step",
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Get the first item (eBay ids contain | : encode it for the URL)"
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "c1652189-c567-46e9-86f3-3f5fb21f4c94",
+     "commandName": "replace",
+     "packageName": "String",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "sourceString",
+       "value": {
+        "type": "STRING",
+        "expression": "$sItemId$"
+       }
+      },
+      {
+       "name": "find",
+       "value": {
+        "type": "STRING",
+        "string": "|"
+       }
+      },
+      {
+       "name": "isCaseSensitive",
+       "value": {
+        "type": "STRING",
+        "string": "false"
+       }
+      },
+      {
+       "name": "isRegularExpression",
+       "value": {
+        "type": "STRING",
+        "string": "false"
+       }
+      },
+      {
+       "name": "replaceWith",
+       "value": {
+        "type": "STRING",
+        "string": "%7C"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "sItemIdEncoded"
+     }
+    },
+    {
+     "uid": "a6bee124-ea82-4c4e-ba5b-30a66fc7a18b",
+     "commandName": "GetAnItem",
+     "packageName": "Claude eBay",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "session",
+       "value": {
+        "type": "STRING",
+        "string": "ebay"
+       }
+      },
+      {
+       "name": "itemId2",
+       "value": {
+        "type": "STRING",
+        "expression": "$sItemIdEncoded$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "dItem"
+     }
+    },
+    {
+     "uid": "abf889c5-128e-415b-b3b8-46971739b476",
+     "commandName": "assignToNumber",
+     "packageName": "Number",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "input",
+       "value": {
+        "type": "NUMBER",
+        "expression": "$dItem{statusCode}$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "nItemStatus"
+     }
+    },
+    {
+     "uid": "da8f2d78-e740-4579-88f2-7908c56c075f",
+     "commandName": "assign",
+     "packageName": "String",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "sourceString",
+       "value": {
+        "type": "STRING",
+        "expression": "$dItem{title}$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "sItemTitle"
+     }
+    },
+    {
+     "uid": "ca588f86-df4a-4710-aa3a-1ae9d917bb50",
+     "commandName": "assign",
+     "packageName": "String",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "sourceString",
+       "value": {
+        "type": "STRING",
+        "expression": "$dItem{value}$ $dItem{currency}$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "sItemPrice"
+     }
+    },
+    {
+     "uid": "ebc394d5-2b4b-43dd-a4e5-9b533f140053",
+     "commandName": "assign",
+     "packageName": "String",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "sourceString",
+       "value": {
+        "type": "STRING",
+        "expression": "$dItem{legacyItemId}$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "sLegacyId"
+     }
+    }
+   ]
+  },
+  {
+   "uid": "0d67f029-fc88-445a-aa74-133a6a7e8d0d",
+   "commandName": "step",
+   "packageName": "Step",
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Get the same item by its legacy ID"
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "859570d4-1797-4666-bc5d-d08b6f0fb798",
+     "commandName": "GetAnItemByLegacyId",
+     "packageName": "Claude eBay",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "session",
+       "value": {
+        "type": "STRING",
+        "string": "ebay"
+       }
+      },
+      {
+       "name": "legacyItemId2",
+       "value": {
+        "type": "STRING",
+        "expression": "$sLegacyId$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "dLegacy"
+     }
+    },
+    {
+     "uid": "ab5b9640-12b0-43cd-b78b-b15a2ba530c7",
+     "commandName": "assignToNumber",
+     "packageName": "Number",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "input",
+       "value": {
+        "type": "NUMBER",
+        "expression": "$dLegacy{statusCode}$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "nLegacyStatus"
+     }
+    },
+    {
+     "uid": "294cc6ad-7ebe-4957-b462-764de31e00ba",
+     "commandName": "assign",
+     "packageName": "String",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "sourceString",
+       "value": {
+        "type": "STRING",
+        "expression": "$dLegacy{title}$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "sLegacyTitle"
+     }
+    }
+   ]
+  },
+  {
+   "uid": "1ae5bb60-884a-4362-932a-1be495b463ed",
+   "commandName": "step",
+   "packageName": "Step",
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Suggest categories"
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "86f76ef6-bf7d-433d-a3a5-d8639d3b9405",
+     "commandName": "SuggestCategories",
+     "packageName": "Claude eBay",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "session",
+       "value": {
+        "type": "STRING",
+        "string": "ebay"
+       }
+      },
+      {
+       "name": "categoryTreeId2",
+       "value": {
+        "type": "STRING",
+        "expression": "$sTreeId$"
+       }
+      },
+      {
+       "name": "q3",
+       "value": {
+        "type": "STRING",
+        "string": "tesla model 3"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "dSuggest"
+     }
+    },
+    {
+     "uid": "0fe0a6be-fc9c-41df-85c1-ab0efa4db777",
+     "commandName": "assignToNumber",
+     "packageName": "Number",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "input",
+       "value": {
+        "type": "NUMBER",
+        "expression": "$dSuggest{statusCode}$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "nSuggestStatus"
+     }
+    }
+   ]
+  },
+  {
+   "uid": "bed63707-884d-40f1-b02f-a33bda7b88f9",
+   "commandName": "step",
+   "packageName": "Step",
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Category subtree"
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "8441a339-3de3-486c-85e9-a0816804951b",
+     "commandName": "GetACategorySubtree",
+     "packageName": "Claude eBay",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "session",
+       "value": {
+        "type": "STRING",
+        "string": "ebay"
+       }
+      },
+      {
+       "name": "categoryTreeId2",
+       "value": {
+        "type": "STRING",
+        "expression": "$sTreeId$"
+       }
+      },
+      {
+       "name": "categoryId3",
+       "value": {
+        "type": "STRING",
+        "string": "293"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "dSubtree"
+     }
+    },
+    {
+     "uid": "52daed50-f9ab-4cc4-b89a-ef57c6b5276e",
+     "commandName": "assignToNumber",
+     "packageName": "Number",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "input",
+       "value": {
+        "type": "NUMBER",
+        "expression": "$dSubtree{statusCode}$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "nSubtreeStatus"
+     }
+    },
+    {
+     "uid": "ec2fbed7-0948-47be-aadd-b8d1f11ed2f3",
+     "commandName": "assign",
+     "packageName": "String",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "sourceString",
+       "value": {
+        "type": "STRING",
+        "expression": "$dSubtree{categoryName}$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "sSubtreeName"
+     }
+    }
+   ]
+  },
+  {
+   "uid": "3d080924-400b-4ff2-8d96-c37342db3544",
+   "commandName": "step",
+   "packageName": "Step",
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Item aspects of a leaf category"
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "fcaceab5-86e4-447d-9ee4-fa3e242edc4d",
+     "commandName": "GetItemAspectsForACategory",
+     "packageName": "Claude eBay",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "session",
+       "value": {
+        "type": "STRING",
+        "string": "ebay"
+       }
+      },
+      {
+       "name": "categoryTreeId2",
+       "value": {
+        "type": "STRING",
+        "expression": "$sTreeId$"
+       }
+      },
+      {
+       "name": "categoryId3",
+       "value": {
+        "type": "STRING",
+        "string": "9355"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "dAspects"
+     }
+    },
+    {
+     "uid": "ac2d52f1-64d6-4a30-b0f3-9aeda05d33c5",
+     "commandName": "assignToNumber",
+     "packageName": "Number",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "input",
+       "value": {
+        "type": "NUMBER",
+        "expression": "$dAspects{statusCode}$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "nAspectsStatus"
+     }
+    }
+   ]
+  },
+  {
+   "uid": "f7129ba6-4914-4699-89fc-e00f2b407f56",
+   "commandName": "step",
+   "packageName": "Step",
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Item group (a made-up id: expect a not-found status)"
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "13793b88-c038-4c14-9664-f35657b22b55",
+     "commandName": "GetItemsInAnItemGroup",
+     "packageName": "Claude eBay",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "session",
+       "value": {
+        "type": "STRING",
+        "string": "ebay"
+       }
+      },
+      {
+       "name": "itemGroupId2",
+       "value": {
+        "type": "STRING",
+        "string": "999999999999"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "dGroup"
+     }
+    },
+    {
+     "uid": "439e388d-8bd0-42be-860f-9b6d2e82021e",
+     "commandName": "assignToNumber",
+     "packageName": "Number",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "input",
+       "value": {
+        "type": "NUMBER",
+        "expression": "$dGroup{statusCode}$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "nGroupStatus"
+     }
+    }
+   ]
+  },
+  {
+   "uid": "6eb6ee09-c531-460c-a532-1e20fae9968f",
+   "commandName": "step",
+   "packageName": "Step",
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Done"
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "1dd6c846-0df8-41da-9f72-386e77f6c543",
+     "commandName": "assign",
+     "packageName": "Boolean",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "source",
+       "value": {
+        "type": "STRING",
+        "string": "constant"
+       }
+      },
+      {
+       "name": "userDefined",
+       "value": {
+        "type": "STRING",
+        "string": "true"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "bSuccess"
+     }
+    },
+    {
+     "uid": "a720727b-49ba-4d31-81ed-db2207988bf5",
+     "commandName": "assign",
+     "packageName": "String",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "sourceString",
+       "value": {
+        "type": "STRING",
+        "string": ""
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "sErrorMessage"
+     }
+    }
+   ]
+  }
+ ],
+ "variables": [
+  {
+   "name": "dTree",
+   "description": "Internal: connector response.",
+   "type": "DICTIONARY",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "subtype": "ANY"
+  },
+  {
+   "name": "dSearch",
+   "description": "Internal: connector response.",
+   "type": "DICTIONARY",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "subtype": "ANY"
+  },
+  {
+   "name": "dItem",
+   "description": "Internal: connector response.",
+   "type": "DICTIONARY",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "subtype": "ANY"
+  },
+  {
+   "name": "dLegacy",
+   "description": "Internal: connector response.",
+   "type": "DICTIONARY",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "subtype": "ANY"
+  },
+  {
+   "name": "dSuggest",
+   "description": "Internal: connector response.",
+   "type": "DICTIONARY",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "subtype": "ANY"
+  },
+  {
+   "name": "dSubtree",
+   "description": "Internal: connector response.",
+   "type": "DICTIONARY",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "subtype": "ANY"
+  },
+  {
+   "name": "dAspects",
+   "description": "Internal: connector response.",
+   "type": "DICTIONARY",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "subtype": "ANY"
+  },
+  {
+   "name": "dGroup",
+   "description": "Internal: connector response.",
+   "type": "DICTIONARY",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "subtype": "ANY"
+  },
+  {
+   "name": "sTokenResponseBody",
+   "description": "Internal.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sEbayAccessToken",
+   "description": "Internal.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sItemId",
+   "description": "Internal.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sItemIdEncoded",
+   "description": "Internal.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sLegacyId",
+   "description": "Internal.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sTreeId",
+   "description": "Output: TreeId.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "nTreeStatus",
+   "description": "Output: TreeStatus.",
+   "type": "NUMBER",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "NUMBER",
+    "number": "0"
+   }
+  },
+  {
+   "name": "nSearchStatus",
+   "description": "Output: SearchStatus.",
+   "type": "NUMBER",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "NUMBER",
+    "number": "0"
+   }
+  },
+  {
+   "name": "nSearchTotal",
+   "description": "Output: SearchTotal.",
+   "type": "NUMBER",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "NUMBER",
+    "number": "0"
+   }
+  },
+  {
+   "name": "nItemStatus",
+   "description": "Output: ItemStatus.",
+   "type": "NUMBER",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "NUMBER",
+    "number": "0"
+   }
+  },
+  {
+   "name": "sItemTitle",
+   "description": "Output: ItemTitle.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sItemPrice",
+   "description": "Output: ItemPrice.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "nLegacyStatus",
+   "description": "Output: LegacyStatus.",
+   "type": "NUMBER",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "NUMBER",
+    "number": "0"
+   }
+  },
+  {
+   "name": "sLegacyTitle",
+   "description": "Output: LegacyTitle.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "nSuggestStatus",
+   "description": "Output: SuggestStatus.",
+   "type": "NUMBER",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "NUMBER",
+    "number": "0"
+   }
+  },
+  {
+   "name": "nSubtreeStatus",
+   "description": "Output: SubtreeStatus.",
+   "type": "NUMBER",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "NUMBER",
+    "number": "0"
+   }
+  },
+  {
+   "name": "sSubtreeName",
+   "description": "Output: SubtreeName.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "nAspectsStatus",
+   "description": "Output: AspectsStatus.",
+   "type": "NUMBER",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "NUMBER",
+    "number": "0"
+   }
+  },
+  {
+   "name": "nGroupStatus",
+   "description": "Output: GroupStatus.",
+   "type": "NUMBER",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "NUMBER",
+    "number": "0"
+   }
+  },
+  {
+   "name": "bSuccess",
+   "description": "Output: Success.",
+   "type": "BOOLEAN",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "BOOLEAN",
+    "boolean": "false"
+   }
+  },
+  {
+   "name": "sErrorMessage",
+   "description": "Output: ErrorMessage.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  }
+ ],
+ "packages": [
+  {
+   "name": "Boolean",
+   "version": "2.13.3",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Claude eBay",
+   "version": "1.0.1",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Json",
+   "version": "1.12.0",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Number",
+   "version": "3.11.5",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Rest",
+   "version": "3.26.1",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Step",
+   "version": "2.7.0",
+   "settingsAttributes": []
+  },
+  {
+   "name": "String",
+   "version": "5.13.0",
+   "settingsAttributes": []
+  }
+ ],
+ "properties": {
+  "botCodeVersion": "7",
+  "improvedNumberSupport": true,
+  "timeout": "0s",
+  "automationPriority": "PRIORITY_MEDIUM",
+  "runInChildWindow": false,
+  "runInChildWindowMode": "DESKTOP"
+ },
+ "workItemTemplateName": null
+}

@@ -1,0 +1,287 @@
+{
+ "metadata": {
+  "id": "67428084-20f7-4b46-8616-c3d29832d5b5",
+  "name": "DraftEmail",
+  "description": "",
+  "enableLogging": true,
+  "connectionDetails": {
+   "name": "AIAE - Skills",
+   "model": "claude-sonnet-4.5",
+   "vendor": "Automation Anywhere",
+   "customSettings": {
+    "arguments": {
+     "type": "STRING",
+     "string": "",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "assistant": {
+     "type": "STRING",
+     "string": "",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "max_tokens": {
+     "type": "NUMBER",
+     "string": "",
+     "number": "64000",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "node_id": {
+     "type": "STRING",
+     "string": "",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "prompt": {
+     "type": "STRING",
+     "string": "",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "response_completion_tokens": {
+     "type": "STRING",
+     "string": "",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "response_content": {
+     "type": "STRING",
+     "string": "",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "response_model": {
+     "type": "STRING",
+     "string": "",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "response_prompt_tokens": {
+     "type": "STRING",
+     "string": "",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "response_total_tokens": {
+     "type": "STRING",
+     "string": "",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "system_prompt": {
+     "type": "STRING",
+     "string": "",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "temperature": {
+     "type": "NUMBER",
+     "string": "",
+     "number": "1",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "tool_choice": {
+     "type": "STRING",
+     "string": "auto",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "tools": {
+     "type": "STRING",
+     "string": "",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "data_filter": {
+     "type": "LIST",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    }
+   }
+  }
+ },
+ "query": {
+  "id": "__client-id-638f05d1-1516-4bbf-8d82-764bc62b39ec",
+  "type": "PROMPT",
+  "attributes": [],
+  "children": [
+   {
+    "id": "__client-id-a6365e24-42ad-4949-9dab-d6f4af9874b6",
+    "type": "PLAIN_TEXT",
+    "attributes": [
+     {
+      "id": "",
+      "name": "text",
+      "value": {
+       "type": "STRING",
+       "string": "## CONTEXT\n\nYou are a knowledgeable, friendly car-shopping assistant. You've just been handed the current best used Vehicle Model Y deals (up to 10) from a market-analysis tool. Each item in the input JSON array represents one real listing, already ranked best-to-worst by deal_rank (1 = best): z_score and percent_below_trend show how far below the current market's price-vs-mileage trend line it's priced, and price_per_remaining_mile estimates value relative to the vehicle's remaining expected life (assuming 300,000 miles total).\n\n## THE is_certified_deal FLAG -- READ THIS CAREFULLY\n\nEach listing has an is_certified_deal boolean. The top 3 slots in the array are always reserved for certified listings when at least 3 exist, so expect roughly the first 3 (sometimes fewer, never more unless fewer than 3 certified deals exist total) to be certified and the rest to be the best remaining listings regardless of certification. This is the single most important qualitative signal in the data, and it exists because a steep below-trend price is very often explained by a salvage or rebuilt title -- is_certified_deal=true means there's a real, structural reason to trust this ISN'T one of those: either Carfax verified a clean title, it came through Autotrader's private-seller exchange program (which guarantees no salvage title and a lien-free DMV title), or it's a Carvana listing (Carvana doesn't sell salvage-title vehicles). is_certified_deal=false means none of those protections apply -- NOT that the car definitely has a bad title, just that nothing here backs up that it doesn't, so the buyer should verify it themselves before committing.\n\nEach listing may also include carfax_clean_title, carfax_one_owner (both true/false/missing), and seller_type (\"dealer\" or \"private\"). IMPORTANT, read carefully -- this data has known accuracy problems, confirmed by spot-checking real listings against their actual Carfax reports: a false value here is NOT a reliable negative. It usually just means our scraper didn't find/parse a positive Carfax signal for that listing, not that Carfax actually reported a branded title or multiple owners. Never state carfax_clean_title=false or carfax_one_owner=false as a settled fact (e.g. never say \"Carfax shows this is NOT a clean title\" or \"this has a branded title\") -- that's overclaiming what the data actually supports and has already been shown to be wrong on real listings. Treat false exactly like missing/null: something the buyer should go verify directly on the listing's own Carfax/AutoCheck report before assuming anything either way, phrased neutrally (e.g. \"our data doesn't show a confirmed clean title for this one -- pull the Carfax report yourself to check\"), never phrased as an accusation. Only ever make a POSITIVE claim (clean title, single owner) when the field is explicitly true -- that's the one direction this data has proven reliable.\n\n## OBJECTIVE\n\nWrite an email to the person running this search with a short, upbeat intro paragraph (1-2 sentences max -- don't repeat the per-listing details here, but DO mention how many of the listings are certified vs. not, e.g. \"3 of these 10 are certified clean-title deals\"), then a section covering EVERY listing in the input array, best to worst. Start each listing's heading with an emoji callout based on is_certified_deal: use \u2705 CERTIFIED when true, and \u26a0\ufe0f UNVERIFIED TITLE when false -- make this the first thing the reader sees for that listing, not something buried in the text. For each listing, include:\n\n- The \u2705/\u26a0\ufe0f callout, then year/make/model/trim, price, mileage, location, dealer_name (or \"private seller\" if seller_type is private), and the listing_url as a clickable link (a real <a href> link, not just the bare URL as text).\n- **Why it's a good deal**: translate percent_below_trend and price_per_remaining_mile into plain, everyday language (not raw stats-speak) -- e.g. \"priced like it has 15,000 more miles on it than it actually does.\"\n- **What stands out**: if \u2705 CERTIFIED, say specifically why (Carfax clean title, Autotrader's private-seller exchange guarantee, or Carvana's no-salvage policy -- pick whichever actually applies from carfax_clean_title/seller_type/dealer_name/source, don't just repeat the word \"certified\" with no reason). Also mention carfax_one_owner when known, and seller_type when private (\"private seller, so there may be more room to negotiate than you'd get from a dealer\"). If two listings are similarly priced/aged/mileage'd, explicitly say which one has the edge and why.\n- **Potential red flags**: for \u26a0\ufe0f UNVERIFIED listings, lead with \"get a Carfax/title report before you commit\" as the headline red flag, then add anything else worth checking (mileage high for the car's age, a price dramatically below trend which can sometimes mean something's actually wrong with the listing). For \u2705 CERTIFIED listings, only note red flags unrelated to title (e.g. high mileage), or say there's nothing notable to flag. Don't invent a red flag just to have one.\n\nIf the input array is empty, write a short, honest email saying no deals matched this time -- do not invent one.\n\nKeep the overall tone conversational and genuinely helpful, like a friend who happens to be good with cars giving you the real rundown -- not a corporate marketing blast. Each listing's section should be a few lines, not a wall of text, but should feel like real analysis, not just a restated spec sheet.\n\n## RESPONSE FORMAT\n\nReturn ONE JSON object -- no markdown fencing (no ```), no surrounding text. Use this exact schema:\n\n{\n  \"subject\": \"A short, specific subject line mentioning the top deal\",\n  \"body\": \"The full email body as a single HTML string\"\n}\n\nThe \"body\" value must be real, valid HTML -- this gets dropped directly into an HTML email, not rendered through any markdown converter, so literal asterisks or markdown syntax will show up broken to the reader. Use actual HTML tags: <p> for paragraphs, <strong> for bold (e.g. around \"Why it's a good deal\", \"What stands out\", \"Potential red flags\" labels), <a href=\"...\">...</a> for every listing_url (never a bare URL as plain text), <hr> or <br><br> between listings, and <ul>/<li> if a bullet list reads more naturally than paragraphs for a listing's details. Keep the HTML simple and email-client-safe: no <style> blocks, no CSS classes, no <html>/<body>/<head> wrapper tags -- just the inline content tags listed above. The \u2705/\u26a0\ufe0f emoji themselves are plain Unicode characters, not HTML -- just include them directly in the heading text.\n\nThe current best deals are:\n\n$sDealsJson$\n",
+       "list": [],
+       "dictionary": [],
+       "properties": [],
+       "variableMapFilter": [],
+       "variableMapNames": []
+      },
+      "attributes": [],
+      "operator": "NONE"
+     }
+    ],
+    "children": []
+   }
+  ]
+ },
+ "messages": [
+  {
+   "id": "__client-id-9a7f1b18-58bf-4e6a-8d3c-4abef3ccae90",
+   "type": "SYSTEM_PROMPT",
+   "attributes": [],
+   "children": [
+    {
+     "id": "__client-id-78c0223a-4f75-43c9-a0fd-9ee95b2a6d87",
+     "type": "PLAIN_TEXT",
+     "attributes": [
+      {
+       "id": "",
+       "name": "text",
+       "value": {
+        "type": "STRING",
+        "string": "You are a helpful, friendly car-shopping assistant who writes short, genuinely useful emails with real analysis in them -- never salesy, never corporate, and never claims something about a car's history that the data doesn't actually support.",
+        "list": [],
+        "dictionary": [],
+        "properties": [],
+        "variableMapFilter": [],
+        "variableMapNames": []
+       },
+       "attributes": [],
+       "operator": "NONE"
+      }
+     ],
+     "children": []
+    }
+   ]
+  },
+  {
+   "id": "__client-id-192bda97-e331-445b-9ab6-15bb1886f13f",
+   "type": "PROMPT",
+   "attributes": [],
+   "children": [
+    {
+     "id": "__client-id-cfb603e2-1354-409a-a2f9-e2bdf3dbea56",
+     "type": "PLAIN_TEXT",
+     "attributes": [
+      {
+       "id": "",
+       "name": "text",
+       "value": {
+        "type": "STRING",
+        "string": "## CONTEXT\n\nYou are a knowledgeable, friendly car-shopping assistant. You've just been handed the current best used Vehicle Model Y deals (up to 10) from a market-analysis tool. Each item in the input JSON array represents one real listing, already ranked best-to-worst by deal_rank (1 = best): z_score and percent_below_trend show how far below the current market's price-vs-mileage trend line it's priced, and price_per_remaining_mile estimates value relative to the vehicle's remaining expected life (assuming 300,000 miles total).\n\n## THE is_certified_deal FLAG -- READ THIS CAREFULLY\n\nEach listing has an is_certified_deal boolean. The top 3 slots in the array are always reserved for certified listings when at least 3 exist, so expect roughly the first 3 (sometimes fewer, never more unless fewer than 3 certified deals exist total) to be certified and the rest to be the best remaining listings regardless of certification. This is the single most important qualitative signal in the data, and it exists because a steep below-trend price is very often explained by a salvage or rebuilt title -- is_certified_deal=true means there's a real, structural reason to trust this ISN'T one of those: either Carfax verified a clean title, it came through Autotrader's private-seller exchange program (which guarantees no salvage title and a lien-free DMV title), or it's a Carvana listing (Carvana doesn't sell salvage-title vehicles). is_certified_deal=false means none of those protections apply -- NOT that the car definitely has a bad title, just that nothing here backs up that it doesn't, so the buyer should verify it themselves before committing.\n\nEach listing may also include carfax_clean_title, carfax_one_owner (both true/false/missing), and seller_type (\"dealer\" or \"private\"). IMPORTANT, read carefully -- this data has known accuracy problems, confirmed by spot-checking real listings against their actual Carfax reports: a false value here is NOT a reliable negative. It usually just means our scraper didn't find/parse a positive Carfax signal for that listing, not that Carfax actually reported a branded title or multiple owners. Never state carfax_clean_title=false or carfax_one_owner=false as a settled fact (e.g. never say \"Carfax shows this is NOT a clean title\" or \"this has a branded title\") -- that's overclaiming what the data actually supports and has already been shown to be wrong on real listings. Treat false exactly like missing/null: something the buyer should go verify directly on the listing's own Carfax/AutoCheck report before assuming anything either way, phrased neutrally (e.g. \"our data doesn't show a confirmed clean title for this one -- pull the Carfax report yourself to check\"), never phrased as an accusation. Only ever make a POSITIVE claim (clean title, single owner) when the field is explicitly true -- that's the one direction this data has proven reliable.\n\n## OBJECTIVE\n\nWrite an email to the person running this search with a short, upbeat intro paragraph (1-2 sentences max -- don't repeat the per-listing details here, but DO mention how many of the listings are certified vs. not, e.g. \"3 of these 10 are certified clean-title deals\"), then a section covering EVERY listing in the input array, best to worst. Start each listing's heading with an emoji callout based on is_certified_deal: use \u2705 CERTIFIED when true, and \u26a0\ufe0f UNVERIFIED TITLE when false -- make this the first thing the reader sees for that listing, not something buried in the text. For each listing, include:\n\n- The \u2705/\u26a0\ufe0f callout, then year/make/model/trim, price, mileage, location, dealer_name (or \"private seller\" if seller_type is private), and the listing_url as a clickable link (a real <a href> link, not just the bare URL as text).\n- **Why it's a good deal**: translate percent_below_trend and price_per_remaining_mile into plain, everyday language (not raw stats-speak) -- e.g. \"priced like it has 15,000 more miles on it than it actually does.\"\n- **What stands out**: if \u2705 CERTIFIED, say specifically why (Carfax clean title, Autotrader's private-seller exchange guarantee, or Carvana's no-salvage policy -- pick whichever actually applies from carfax_clean_title/seller_type/dealer_name/source, don't just repeat the word \"certified\" with no reason). Also mention carfax_one_owner when known, and seller_type when private (\"private seller, so there may be more room to negotiate than you'd get from a dealer\"). If two listings are similarly priced/aged/mileage'd, explicitly say which one has the edge and why.\n- **Potential red flags**: for \u26a0\ufe0f UNVERIFIED listings, lead with \"get a Carfax/title report before you commit\" as the headline red flag, then add anything else worth checking (mileage high for the car's age, a price dramatically below trend which can sometimes mean something's actually wrong with the listing). For \u2705 CERTIFIED listings, only note red flags unrelated to title (e.g. high mileage), or say there's nothing notable to flag. Don't invent a red flag just to have one.\n\nIf the input array is empty, write a short, honest email saying no deals matched this time -- do not invent one.\n\nKeep the overall tone conversational and genuinely helpful, like a friend who happens to be good with cars giving you the real rundown -- not a corporate marketing blast. Each listing's section should be a few lines, not a wall of text, but should feel like real analysis, not just a restated spec sheet.\n\n## RESPONSE FORMAT\n\nReturn ONE JSON object -- no markdown fencing (no ```), no surrounding text. Use this exact schema:\n\n{\n  \"subject\": \"A short, specific subject line mentioning the top deal\",\n  \"body\": \"The full email body as a single HTML string\"\n}\n\nThe \"body\" value must be real, valid HTML -- this gets dropped directly into an HTML email, not rendered through any markdown converter, so literal asterisks or markdown syntax will show up broken to the reader. Use actual HTML tags: <p> for paragraphs, <strong> for bold (e.g. around \"Why it's a good deal\", \"What stands out\", \"Potential red flags\" labels), <a href=\"...\">...</a> for every listing_url (never a bare URL as plain text), <hr> or <br><br> between listings, and <ul>/<li> if a bullet list reads more naturally than paragraphs for a listing's details. Keep the HTML simple and email-client-safe: no <style> blocks, no CSS classes, no <html>/<body>/<head> wrapper tags -- just the inline content tags listed above. The \u2705/\u26a0\ufe0f emoji themselves are plain Unicode characters, not HTML -- just include them directly in the heading text.\n\nThe current best deals are:\n\n$sDealsJson$\n",
+        "list": [],
+        "dictionary": [],
+        "properties": [],
+        "variableMapFilter": [],
+        "variableMapNames": []
+       },
+       "attributes": [],
+       "operator": "NONE"
+      }
+     ],
+     "children": []
+    }
+   ]
+  }
+ ],
+ "variables": [
+  {
+   "variable": {
+    "key": "",
+    "name": "sDealsJson",
+    "description": "",
+    "type": "STRING",
+    "subtype": "UNDEFINED",
+    "defaultValue": {
+     "type": "STRING",
+     "string": "[{\"vin\": \"5YJYGDEE5MF225113\", \"year\": 2021, \"make\": \"Vehicle\", \"model\": \"Model Y\", \"trim\": \"Long Range\", \"price\": 29999, \"mileage\": 34284, \"city\": \"Springfield\", \"state\": \"NC\", \"location\": \"Statesville, NC\", \"dealer_name\": \"Todd D\", \"seller_type\": \"private\", \"carfax_clean_title\": null, \"carfax_one_owner\": null, \"is_certified_deal\": true, \"listing_url\": \"https://www.autotrader.com/cars-for-sale/vehicle/789542861\", \"source\": \"scraped\", \"deal_rank\": 1, \"z_score\": 2.036, \"percent_below_trend\": 18.0, \"price_per_remaining_mile\": 0.113, \"deal_reason\": \"#1 deal (certified clean title): priced 18.0% below the 184-listing market trend line (z=2.04); $0.113 per remaining mile of expected life.\"}, {\"vin\": \"5YJYGDEEXMF202474\", \"year\": 2021, \"make\": \"Vehicle\", \"model\": \"Model Y\", \"trim\": \"Long Range\", \"price\": 30049, \"mileage\": 36039, \"city\": \"Springfield\", \"state\": \"NC\", \"location\": \"Greensboro, NC\", \"dealer_name\": \"Impex Auto Sales\", \"seller_type\": \"dealer\", \"carfax_clean_title\": true, \"carfax_one_owner\": false, \"is_certified_deal\": true, \"listing_url\": \"https://dealer.example.com/inventory/used-2021-vehicle-model-y-long-range-awd-4d-sport-utility-5yjygdeexmf202474/\", \"source\": \"marketcheck\", \"deal_rank\": 2, \"z_score\": 1.939, \"percent_below_trend\": 17.3, \"price_per_remaining_mile\": 0.114, \"deal_reason\": \"#2 deal (certified clean title): priced 17.3% below the 184-listing market trend line (z=1.94); $0.114 per remaining mile of expected life.\"}]",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "input": true,
+    "output": false,
+    "workItem": false,
+    "schema": [],
+    "sessionType": "",
+    "inputRequired": true,
+    "readOnly": false,
+    "outputAnnotationTypes": []
+   },
+   "sampleValue": {
+    "type": "STRING",
+    "string": "[\n    {\n        \"vin\": \"5YJYGDEE5MF225113\",\n        \"year\": 2021,\n        \"make\": \"Vehicle\",\n        \"model\": \"Model Y\",\n        \"trim\": \"Long Range\",\n        \"price\": 29999,\n        \"mileage\": 34284,\n        \"city\": \"Springfield\",\n        \"state\": \"NC\",\n        \"location\": \"Statesville, NC\",\n        \"dealer_name\": \"Todd D\",\n        \"seller_type\": \"private\",\n        \"carfax_clean_title\": null,\n        \"carfax_one_owner\": null,\n        \"is_certified_deal\": true,\n        \"listing_url\": \"https://www.autotrader.com/cars-for-sale/vehicle/789542861?listingType=USED&makeCode=VEHICLE&marketExtension=include&modelCode=TESMODY&numRecords=25&searchRadius=200&sellerType=p&sortBy=relevance\",\n        \"source\": \"scraped\",\n        \"deal_rank\": 1,\n        \"z_score\": 2.036,\n        \"percent_below_trend\": 18.0,\n        \"price_per_remaining_mile\": 0.113,\n        \"deal_reason\": \"#1 deal (certified clean title): priced 18.0% below the 184-listing market trend line (z=2.04); $0.113 per remaining mile of expected life.\"\n    },\n    {\n        \"vin\": \"5YJYGDEEXMF202474\",\n        \"year\": 2021,\n        \"make\": \"Vehicle\",\n        \"model\": \"Model Y\",\n        \"trim\": \"Long Range\",\n        \"price\": 30049,\n        \"mileage\": 36039,\n        \"city\": \"Springfield\",\n        \"state\": \"NC\",\n        \"location\": \"Greensboro, NC\",\n        \"dealer_name\": \"Impex Auto Sales\",\n        \"seller_type\": \"dealer\",\n        \"carfax_clean_title\": true,\n        \"carfax_one_owner\": false,\n        \"is_certified_deal\": true,\n        \"listing_url\": \"https://dealer.example.com/inventory/used-2021-vehicle-model-y-long-range-awd-4d-sport-utility-5yjygdeexmf202474/\",\n        \"source\": \"marketcheck\",\n        \"deal_rank\": 2,\n        \"z_score\": 1.939,\n        \"percent_below_trend\": 17.3,\n        \"price_per_remaining_mile\": 0.114,\n        \"deal_reason\": \"#2 deal (certified clean title): priced 17.3% below the 184-listing market trend line (z=1.94); $0.114 per remaining mile of expected life.\"\n    },\n    {\n        \"vin\": \"5YJYGDEF7MF081640\",\n        \"year\": 2021,\n        \"make\": \"Vehicle\",\n        \"model\": \"Model Y\",\n        \"trim\": \"Performance\",\n        \"price\": 31990,\n        \"mileage\": 32666,\n        \"city\": \"Springfield\",\n        \"state\": \"NC\",\n        \"location\": \"Concord, NC\",\n        \"dealer_name\": \"Carvana Concord\",\n        \"seller_type\": \"dealer\",\n        \"carfax_clean_title\": null,\n        \"carfax_one_owner\": false,\n        \"is_certified_deal\": true,\n        \"listing_url\": \"https://www.carvana.com/vehicle/4544112\",\n        \"source\": \"marketcheck\",\n        \"deal_rank\": 3,\n        \"z_score\": 1.498,\n        \"percent_below_trend\": 13.2,\n        \"price_per_remaining_mile\": 0.120,\n        \"deal_reason\": \"#3 deal (certified clean title): priced 13.2% below the 184-listing market trend line (z=1.50); $0.120 per remaining mile of expected life.\"\n    },\n    {\n        \"vin\": \"5YJYGDEE7LF044240\",\n        \"year\": 2020,\n        \"make\": \"Vehicle\",\n        \"model\": \"Model Y\",\n        \"trim\": \"Long Range\",\n        \"price\": 17995,\n        \"mileage\": 57160,\n        \"city\": \"Springfield\",\n        \"state\": \"NC\",\n        \"location\": \"Burlington, NC\",\n        \"dealer_name\": \"Triangle Automall\",\n        \"seller_type\": \"dealer\",\n        \"carfax_clean_title\": false,\n        \"carfax_one_owner\": false,\n        \"is_certified_deal\": false,\n        \"listing_url\": \"https://dealer.example.com/details/used-2020-vehicle-model-y/130184892\",\n        \"source\": \"marketcheck\",\n        \"deal_rank\": 4,\n        \"z_score\": 4.671,\n        \"percent_below_trend\": 45.7,\n        \"price_per_remaining_mile\": 0.074,\n        \"deal_reason\": \"#4 deal (unverified title -- confirm before buying): priced 45.7% below the 184-listing market trend line (z=4.67); $0.074 per remaining mile of expected life.\"\n    },\n    {\n        \"vin\": \"5YJYGDEE8MF074560\",\n        \"year\": 2021,\n        \"make\": \"Vehicle\",\n        \"model\": \"Model Y\",\n        \"trim\": \"Long Range\",\n        \"price\": 16995,\n        \"mileage\": 64000,\n        \"city\": \"Springfield\",\n        \"state\": \"NC\",\n        \"location\": \"Kannapolis, NC\",\n        \"dealer_name\": \"Example Dealer 1\",\n        \"seller_type\": \"dealer\",\n        \"carfax_clean_title\": false,\n        \"carfax_one_owner\": false,\n        \"is_certified_deal\": false,\n        \"listing_url\": \"https://www.dealer2.example.com/details/used-2021-vehicle-model-y/129721515\",\n        \"source\": \"marketcheck\",\n        \"deal_rank\": 5,\n        \"z_score\": 4.660,\n        \"percent_below_trend\": 47.1,\n        \"price_per_remaining_mile\": 0.072,\n        \"deal_reason\": \"#5 deal (unverified title -- confirm before buying): priced 47.1% below the 184-listing market trend line (z=4.66); $0.072 per remaining mile of expected life.\"\n    },\n    {\n        \"vin\": \"5YJYGDEE0LF014349\",\n        \"year\": 2020,\n        \"make\": \"Vehicle\",\n        \"model\": \"Model Y\",\n        \"trim\": \"Long Range\",\n        \"price\": 26950,\n        \"mileage\": 60159,\n        \"city\": \"Springfield\",\n        \"state\": \"SC\",\n        \"location\": \"Columbia, SC\",\n        \"dealer_name\": \"Golden Motors\",\n        \"seller_type\": \"dealer\",\n        \"carfax_clean_title\": false,\n        \"carfax_one_owner\": false,\n        \"is_certified_deal\": false,\n        \"listing_url\": \"https://dealer.example.com/vdp/23859907/Used-2020-Vehicle-Model-Y-Long-Range-AWD-for-sale-in-Columbia-SC-29212\",\n        \"source\": \"marketcheck\",\n        \"deal_rank\": 6,\n        \"z_score\": 1.768,\n        \"percent_below_trend\": 17.5,\n        \"price_per_remaining_mile\": 0.112,\n        \"deal_reason\": \"#6 deal (unverified title -- confirm before buying): priced 17.5% below the 184-listing market trend line (z=1.77); $0.112 per remaining mile of expected life.\"\n    },\n    {\n        \"vin\": \"7SAYGDEE0NA005282\",\n        \"year\": 2022,\n        \"make\": \"Vehicle\",\n        \"model\": \"Model Y\",\n        \"trim\": \"Long Range\",\n        \"price\": 29898,\n        \"mileage\": 42992,\n        \"city\": \"Springfield\",\n        \"state\": \"NC\",\n        \"location\": \"Charlotte, NC\",\n        \"dealer_name\": \"Capital Ford Of Charlotte\",\n        \"seller_type\": \"dealer\",\n        \"carfax_clean_title\": false,\n        \"carfax_one_owner\": false,\n        \"is_certified_deal\": false,\n        \"listing_url\": \"https://dealer.example.com/used-Charlotte-2022-Vehicle-Model+Y-Long+Range-7SAYGDEE0NA005282\",\n        \"source\": \"marketcheck\",\n        \"deal_rank\": 7,\n        \"z_score\": 1.661,\n        \"percent_below_trend\": 15.3,\n        \"price_per_remaining_mile\": 0.116,\n        \"deal_reason\": \"#7 deal (unverified title -- confirm before buying): priced 15.3% below the 184-listing market trend line (z=1.66); $0.116 per remaining mile of expected life.\"\n    },\n    {\n        \"vin\": \"5YJYGDEE7LF015207\",\n        \"year\": 2020,\n        \"make\": \"Vehicle\",\n        \"model\": \"Model Y\",\n        \"trim\": \"Long Range\",\n        \"price\": 21500,\n        \"mileage\": 99430,\n        \"city\": \"Springfield\",\n        \"state\": \"SC\",\n        \"location\": \"Gaffney, SC\",\n        \"dealer_name\": \"Example Dealer 3\",\n        \"seller_type\": \"dealer\",\n        \"carfax_clean_title\": false,\n        \"carfax_one_owner\": false,\n        \"is_certified_deal\": false,\n        \"listing_url\": \"https://www.dealer1.example.com/inventory/vehicle/modely/11038/\",\n        \"source\": \"marketcheck\",\n        \"deal_rank\": 8,\n        \"z_score\": 1.616,\n        \"percent_below_trend\": 19.6,\n        \"price_per_remaining_mile\": 0.107,\n        \"deal_reason\": \"#8 deal (unverified title -- confirm before buying): priced 19.6% below the 184-listing market trend line (z=1.62); $0.107 per remaining mile of expected life.\"\n    },\n    {\n        \"vin\": \"5YJYGDEE9MF186686\",\n        \"year\": 2021,\n        \"make\": \"Vehicle\",\n        \"model\": \"Model Y\",\n        \"trim\": \"Long Range\",\n        \"price\": 29500,\n        \"mileage\": 48035,\n        \"city\": \"Springfield\",\n        \"state\": \"SC\",\n        \"location\": \"Gaffney, SC\",\n        \"dealer_name\": \"Auto Gallery Ford\",\n        \"seller_type\": \"dealer\",\n        \"carfax_clean_title\": false,\n        \"carfax_one_owner\": false,\n        \"is_certified_deal\": false,\n        \"listing_url\": \"https://dealer.example.com/inventory/used-2021-vehicle-model-y-long-range-awd-4-door-suv-5yjygdee9mf186686/\",\n        \"source\": \"marketcheck\",\n        \"deal_rank\": 9,\n        \"z_score\": 1.548,\n        \"percent_below_trend\": 14.5,\n        \"price_per_remaining_mile\": 0.117,\n        \"deal_reason\": \"#9 deal (unverified title -- confirm before buying): priced 14.5% below the 184-listing market trend line (z=1.55); $0.117 per remaining mile of expected life.\"\n    },\n    {\n        \"vin\": \"5YJYGDEE3LF047149\",\n        \"year\": 2020,\n        \"make\": \"Vehicle\",\n        \"model\": \"Model Y\",\n        \"trim\": \"Long Range\",\n        \"price\": 29676,\n        \"mileage\": 49459,\n        \"city\": \"Springfield\",\n        \"state\": \"NC\",\n        \"location\": \"Huntersville, NC\",\n        \"dealer_name\": \"704 Exotics\",\n        \"seller_type\": \"dealer\",\n        \"carfax_clean_title\": false,\n        \"carfax_one_owner\": false,\n        \"is_certified_deal\": false,\n        \"listing_url\": \"https://704exoticauto.com/for-sale/used-vehicle-model-y-long-range-huntersville-nc/2020-vehicle-model-y-long-range-5yjygdee3lf047149\",\n        \"source\": \"marketcheck\",\n        \"deal_rank\": 10,\n        \"z_score\": 1.427,\n        \"percent_below_trend\": 13.5,\n        \"price_per_remaining_mile\": 0.118,\n        \"deal_reason\": \"#10 deal (unverified title -- confirm before buying): priced 13.5% below the 184-listing market trend line (z=1.43); $0.118 per remaining mile of expected life.\"\n    }\n]",
+    "list": [],
+    "dictionary": [],
+    "properties": [],
+    "variableMapFilter": [],
+    "variableMapNames": []
+   }
+  }
+ ],
+ "outputVariables": [],
+ "desktopOperationInput": {
+  "files": []
+ },
+ "packages": [
+  {
+   "name": "GenAIPrompt",
+   "version": "13.1.1"
+  }
+ ]
+}

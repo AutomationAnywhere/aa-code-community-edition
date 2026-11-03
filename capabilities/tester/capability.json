@@ -1,0 +1,26 @@
+{
+  "id": "tester",
+  "name": "Independent tester",
+  "version": "1.0.0",
+  "min_core": "1.12.5",
+  "kind": "specialist",
+  "status": "experimental",
+  "summary": "Verifies a finished build against the requirements brief by running it for real, separate from whoever built it.",
+  "triggers": [
+    "verify",
+    "test it",
+    "does it work",
+    "acceptance"
+  ],
+  "docs": [
+    "capabilities/tester/ROLE.md"
+  ],
+  "requires": {},
+  "alternatives": [],
+  "maintainers": [
+    "Micah Smith"
+  ],
+  "examples": [
+    "Run the invoice automation against last week's real invoices and tell me whether it meets the brief."
+  ]
+}

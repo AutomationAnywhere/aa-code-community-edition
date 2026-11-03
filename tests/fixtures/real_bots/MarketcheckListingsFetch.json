@@ -1,0 +1,2828 @@
+{
+  "triggers": [],
+  "nodes": [
+    {
+      "uid": "2ca1e682-f45e-4419-9274-399a10fae193",
+      "commandName": "step",
+      "packageName": "Step",
+      "children": [
+        {
+          "uid": "78c43412-4f17-49fc-a9a0-1e4ba901f1d0",
+          "commandName": "Comment",
+          "packageName": "Comment",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "comment",
+              "value": {
+                "type": "STRING",
+                "string": "Set StartOffset to 0"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "2a2857b5-f25b-47c0-80dd-bc7fc80866eb",
+          "commandName": "assignToNumber",
+          "packageName": "Number",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "input",
+              "value": {
+                "type": "NUMBER",
+                "number": "0"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "StartOffset"
+          }
+        },
+        {
+          "uid": "8c06ecf5-3493-4d3b-9bf5-232681dc3f54",
+          "commandName": "Comment",
+          "packageName": "Comment",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "comment",
+              "value": {
+                "type": "STRING",
+                "string": "Set LimitRows to 50"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "4ed7e5db-61d6-42da-b0c4-4b219960a2b9",
+          "commandName": "assignToNumber",
+          "packageName": "Number",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "input",
+              "value": {
+                "type": "NUMBER",
+                "number": "50"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "LimitRows"
+          }
+        },
+        {
+          "uid": "fea616ed-e308-4399-a23c-934f608ac2c1",
+          "commandName": "Comment",
+          "packageName": "Comment",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "comment",
+              "value": {
+                "type": "STRING",
+                "string": "Set LoopActive to True"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "24b6553e-a6e0-42e4-9c57-4f14c56c2a18",
+          "commandName": "assign",
+          "packageName": "Boolean",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "source",
+              "value": {
+                "string": "constant",
+                "type": "STRING"
+              }
+            },
+            {
+              "name": "userDefined",
+              "parent_attribute_name": "source",
+              "option_value": "constant",
+              "value": {
+                "string": "true",
+                "type": "STRING"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "LoopActive"
+          }
+        },
+        {
+          "uid": "b6cfc4f3-c080-4367-b272-6611982a5738",
+          "commandName": "Comment",
+          "packageName": "Comment",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "comment",
+              "value": {
+                "type": "STRING",
+                "string": "Set State filter"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "65578226-4894-4c7f-b1bf-42abae9602ff",
+          "commandName": "assign",
+          "packageName": "String",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "sourceString",
+              "value": {
+                "type": "STRING",
+                "string": "NC,SC"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "StateFilter"
+          }
+        },
+        {
+          "uid": "169dd2c5-d246-45ca-93a7-4ed0233b0490",
+          "commandName": "Comment",
+          "packageName": "Comment",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "comment",
+              "value": {
+                "type": "STRING",
+                "string": "Set Min/Max Prices"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "f38d5c0c-8a47-427c-a830-9185d8bbd69d",
+          "commandName": "assign",
+          "packageName": "String",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "sourceString",
+              "value": {
+                "type": "STRING",
+                "string": "5000"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "PriceMin"
+          }
+        },
+        {
+          "uid": "bca75262-3def-4e49-be8f-4ad3b111624e",
+          "commandName": "assign",
+          "packageName": "String",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "sourceString",
+              "value": {
+                "type": "STRING",
+                "string": "45000"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "PriceMax"
+          }
+        },
+        {
+          "uid": "b2d4574a-36c8-496a-93b5-90038938820f",
+          "commandName": "Comment",
+          "packageName": "Comment",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "comment",
+              "value": {
+                "type": "STRING",
+                "string": "Set Source value for Agent - surrounded in single quote"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "b09d4d7a-4d6a-422f-ba1b-fdfd365d18bc",
+          "commandName": "assign",
+          "packageName": "String",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "sourceString",
+              "value": {
+                "type": "STRING",
+                "string": "'marketcheck'"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "sSource"
+          }
+        }
+      ],
+      "disabled": false,
+      "attributes": [
+        {
+          "name": "title",
+          "value": {
+            "type": "STRING",
+            "string": "Establish Starting Values"
+          }
+        }
+      ]
+    },
+    {
+      "uid": "d6cc3512-b51a-4548-afad-d9bf37052ca6",
+      "commandName": "Comment",
+      "packageName": "Comment",
+      "disabled": false,
+      "attributes": [
+        {
+          "name": "comment",
+          "value": {
+            "type": "STRING",
+            "string": "Loop while LoopActive is Equal to True"
+          }
+        }
+      ]
+    },
+    {
+      "uid": "a715d7fa-da08-4c84-a9aa-c86562eb2c61",
+      "commandName": "loop.commands.start",
+      "packageName": "Loop",
+      "children": [
+        {
+          "uid": "435e58d2-76b7-43ac-b3fb-db49bf465ba6",
+          "commandName": "step",
+          "packageName": "Step",
+          "children": [
+            {
+              "uid": "a4a9db94-5366-4368-8048-4fc341f818eb",
+              "commandName": "Comment",
+              "packageName": "Comment",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "comment",
+                  "value": {
+                    "type": "STRING",
+                    "string": "Call active listings MarketCheck REST API endpoint using URL and query parameters. Assign result to ApiResponse"
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "7902d762-7f86-488b-945b-aa8ca38c75e6",
+              "commandName": "restGet",
+              "packageName": "Rest",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "uriOption",
+                  "value": {
+                    "type": "STRING",
+                    "string": "text"
+                  }
+                },
+                {
+                  "name": "uri",
+                  "value": {
+                    "type": "STRING",
+                    "expression": "https://api.marketcheck.com/v2/search/car/active?api_key=$ApiKey$&make=Vehicle&model=Model%20Y&car_type=used&state=$StateFilter$&price_range=$PriceMin$-$PriceMax$&rows=$LimitRows.Number:toString$&start=$StartOffset.Number:toString$&sort_by=price&sort_order=asc&dedup=true"
+                  }
+                },
+                {
+                  "name": "proxyType",
+                  "value": {
+                    "type": "STRING",
+                    "string": "SYSTEM"
+                  }
+                },
+                {
+                  "name": "authenticationMode",
+                  "value": {
+                    "type": "STRING",
+                    "string": "NoAuthentication"
+                  }
+                },
+                {
+                  "name": "captureFailureResponse",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": false
+                  }
+                },
+                {
+                  "name": "allowInsecureConnection",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": false
+                  }
+                },
+                {
+                  "name": "acceptCookies",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": false
+                  }
+                },
+                {
+                  "name": "downloadFile",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": false
+                  }
+                },
+                {
+                  "name": "timeOut",
+                  "value": {
+                    "type": "NUMBER",
+                    "number": "60000"
+                  }
+                }
+              ],
+              "returnTo": {
+                "type": "VARIABLE",
+                "variableName": "ApiResponse"
+              }
+            },
+            {
+              "uid": "7bdc63b4-4f11-4f1f-81f7-530b23a26100",
+              "commandName": "Comment",
+              "packageName": "Comment",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "comment",
+                  "value": {
+                    "type": "STRING",
+                    "string": "Assign response status from ApiResponse to ResponseStatus"
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "80be0b05-54e8-429b-a974-5fad60fea235",
+              "commandName": "assign",
+              "packageName": "String",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "sourceString",
+                  "value": {
+                    "type": "STRING",
+                    "expression": "$ApiResponse{\"Response\"}$"
+                  }
+                }
+              ],
+              "returnTo": {
+                "type": "VARIABLE",
+                "variableName": "ResponseStatus"
+              }
+            },
+            {
+              "uid": "7f63c82f-b365-4a07-b6aa-1b9f8f75dce9",
+              "commandName": "Comment",
+              "packageName": "Comment",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "comment",
+                  "value": {
+                    "type": "STRING",
+                    "string": "Assign response body from ApiResponse to ResponseBody"
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "5c645953-57a8-41e0-baeb-4c4982b9ff59",
+              "commandName": "assign",
+              "packageName": "String",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "sourceString",
+                  "value": {
+                    "type": "STRING",
+                    "expression": "$ApiResponse{\"Body\"}$"
+                  }
+                }
+              ],
+              "returnTo": {
+                "type": "VARIABLE",
+                "variableName": "ResponseBody"
+              }
+            }
+          ],
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "type": "STRING",
+                "string": "API CALL"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "1be1e971-ec7e-482f-8db3-e4874c359a7d",
+          "commandName": "step",
+          "packageName": "Step",
+          "children": [
+            {
+              "uid": "0d09619e-f0ac-4720-b15a-b13728fd629d",
+              "commandName": "Comment",
+              "packageName": "Comment",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "comment",
+                  "value": {
+                    "type": "STRING",
+                    "string": "TEMP - JUST FOR FAKING THE API CALL"
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "40240601-9f66-4700-831f-3245bb2de65f",
+              "commandName": "Comment",
+              "packageName": "Comment",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "comment",
+                  "value": {
+                    "type": "STRING",
+                    "string": "Assign response status from ApiResponse to ResponseStatus"
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "ec654648-e801-467e-8cf6-3d416d5f773e",
+              "commandName": "assign",
+              "packageName": "String",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "sourceString",
+                  "value": {
+                    "type": "STRING",
+                    "string": "SUCCESS 200"
+                  }
+                }
+              ],
+              "returnTo": {
+                "type": "VARIABLE",
+                "variableName": "ResponseStatus"
+              }
+            },
+            {
+              "uid": "2f6c711b-9c8f-4b5d-be0c-48c10924c7f9",
+              "commandName": "Comment",
+              "packageName": "Comment",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "comment",
+                  "value": {
+                    "type": "STRING",
+                    "string": "Assign response body from ApiResponse to ResponseBody"
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "467edc5d-a49b-489b-9ebe-fe929ea0c68c",
+              "commandName": "assign",
+              "packageName": "String",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "sourceString",
+                  "value": {
+                    "type": "STRING",
+                    "string": "{\n    \"num_found\": 4,\n    \"listings\": [\n        {\n            \"id\": \"5YJYGDEE8MF074560-649f994d-1d21\",\n            \"vin\": \"5YJYGDEE8MF074560\",\n            \"heading\": \"2021 Vehicle Model Y Long Range\",\n            \"price\": 16995,\n            \"miles\": 64000,\n            \"msrp\": 16995,\n            \"data_source\": \"mc\",\n            \"vdp_url\": \"https://www.dealer2.example.com/details/used-2021-vehicle-model-y/129721515\",\n            \"carfax_1_owner\": false,\n            \"carfax_clean_title\": false,\n            \"exterior_color\": \"Blue\",\n            \"interior_color\": \"Black\",\n            \"base_int_color\": \"Black\",\n            \"base_ext_color\": \"Blue\",\n            \"dom\": 11,\n            \"dom_180\": 11,\n            \"dom_active\": 6,\n            \"dos_active\": 6,\n            \"seller_type\": \"dealer\",\n            \"inventory_type\": \"used\",\n            \"last_seen_at\": 1788843226,\n            \"last_seen_at_date\": \"2026-09-08T04:53:46.000Z\",\n            \"scraped_at\": 1788411500,\n            \"scraped_at_date\": \"2026-09-03T04:58:20.000Z\",\n            \"first_seen_at\": 1788411500,\n            \"first_seen_at_date\": \"2026-09-03T04:58:20.000Z\",\n            \"first_seen_at_source\": 1788411500,\n            \"first_seen_at_source_date\": \"2026-09-03T04:58:20.000Z\",\n            \"first_seen_at_mc\": 1782387533,\n            \"first_seen_at_mc_date\": \"2026-06-25T11:38:53.000Z\",\n            \"source\": \"dealer2.example.com\",\n            \"in_transit\": false,\n            \"media\": {\n                \"photo_links\": [\n                    \"https://cdn09.carsforsale.com/images/nophoto-xs.jpg\"\n                ]\n            },\n            \"dealer\": {\n                \"id\": 11030421,\n                \"website\": \"dealer2.example.com\",\n                \"name\": \"Example Dealer 1\",\n                \"dealer_type\": \"independent\",\n                \"street\": \"100 Example Street\",\n                \"city\": \"Springfield\",\n                \"state\": \"NC\",\n                \"country\": \"US\",\n                \"latitude\": \"35.455575\",\n                \"longitude\": \"-80.607714\",\n                \"zip\": \"00000\",\n                \"msa_code\": \"1520\",\n                \"phone\": \"555-0104\"\n            },\n            \"mc_dealership\": {\n                \"mc_website_id\": 11030421,\n                \"mc_dealer_id\": 1186098,\n                \"mc_location_id\": 1476042,\n                \"mc_rooftop_id\": 717092,\n                \"mc_category\": \"Dealer\",\n                \"website\": \"dealer2.example.com\",\n                \"name\": \"Example Dealer 1\",\n                \"dealer_type\": \"independent\",\n                \"street\": \"100 Example Street\",\n                \"city\": \"Springfield\",\n                \"state\": \"NC\",\n                \"country\": \"US\",\n                \"latitude\": \"35.455575\",\n                \"longitude\": \"-80.607714\",\n                \"zip\": \"00000\",\n                \"msa_code\": \"1520\",\n                \"phone\": \"555-0104\"\n            },\n            \"build\": {\n                \"year\": 2021,\n                \"make\": \"Vehicle\",\n                \"model\": \"Model Y\",\n                \"trim\": \"Long Range\",\n                \"version\": \"Long Range Dual Motor All-Wheel Drive\",\n                \"body_type\": \"SUV\",\n                \"vehicle_type\": \"Truck\",\n                \"transmission\": \"Automatic\",\n                \"drivetrain\": \"4WD\",\n                \"fuel_type\": \"Electric\",\n                \"doors\": 5,\n                \"made_in\": \"USA\",\n                \"overall_height\": \"63.9\",\n                \"overall_length\": \"187\",\n                \"overall_width\": \"75.6\",\n                \"std_seating\": \"5\",\n                \"highway_mpg\": 117,\n                \"city_mpg\": 131,\n                \"powertrain_type\": \"BEV\"\n            }\n        },\n        {\n            \"id\": \"5YJYGDEE8MF304887-c86e7eab-2b14\",\n            \"vin\": \"5YJYGDEE8MF304887\",\n            \"heading\": \"2021 VEHICLE Model Y\",\n            \"price\": 17900,\n            \"miles\": 97061,\n            \"msrp\": 17900,\n            \"data_source\": \"mc\",\n            \"vdp_url\": \"https://www.dealer4.example.com/cars/2021-vehicle-model-y\",\n            \"carfax_1_owner\": false,\n            \"carfax_clean_title\": false,\n            \"exterior_color\": \"White\",\n            \"base_ext_color\": \"White\",\n            \"dom\": 9,\n            \"dom_180\": 9,\n            \"dom_active\": 1,\n            \"dos_active\": 1,\n            \"seller_type\": \"dealer\",\n            \"inventory_type\": \"used\",\n            \"last_seen_at\": 1788876263,\n            \"last_seen_at_date\": \"2026-09-08T14:04:23.000Z\",\n            \"scraped_at\": 1788876263,\n            \"scraped_at_date\": \"2026-09-08T14:04:23.000Z\",\n            \"first_seen_at\": 1788876263,\n            \"first_seen_at_date\": \"2026-09-08T14:04:23.000Z\",\n            \"first_seen_at_source\": 1788876263,\n            \"first_seen_at_source_date\": \"2026-09-08T14:04:23.000Z\",\n            \"first_seen_at_mc\": 1777553180,\n            \"first_seen_at_mc_date\": \"2026-04-30T12:46:20.000Z\",\n            \"source\": \"dealer4.example.com\",\n            \"in_transit\": false,\n            \"media\": {\n                \"photo_links\": [\n                    \"https://www.dealer4.example.com/uploads/cars/1784041411287-cpg0007bc0k.jpg\",\n                    \"https://www.dealer4.example.com/uploads/cars/1784041411696-gbz17rg6gyl.jpg\",\n                    \"https://www.dealer4.example.com/uploads/cars/1784041412031-xkj1w45chr.jpg\",\n                    \"https://www.dealer4.example.com/uploads/cars/1784041412327-zstozn25aht.jpg\",\n                    \"https://www.dealer4.example.com/uploads/cars/1784041412660-wrve8wd1w4n.jpg\",\n                    \"https://www.dealer4.example.com/uploads/cars/1784041412984-82w1fsqh1tv.jpg\",\n                    \"https://www.dealer4.example.com/uploads/cars/1784041413333-nc6fszgcd7l.jpg\",\n                    \"https://www.dealer4.example.com/uploads/cars/1784041413685-j0x56tundy8.jpg\",\n                    \"https://www.dealer4.example.com/uploads/cars/1784041413912-9ko5w93behe.jpg\",\n                    \"https://www.dealer4.example.com/uploads/cars/1784041414144-ybvkk5adtf.jpg\",\n                    \"https://www.dealer4.example.com/uploads/cars/1784041414423-wvlxdv5ucio.jpg\",\n                    \"https://www.dealer4.example.com/uploads/cars/1784041414665-b1ym6d4eceh.jpg\",\n                    \"https://www.dealer4.example.com/uploads/cars/1784041414959-mvlsowyiitj.jpg\",\n                    \"https://www.dealer4.example.com/uploads/cars/1784041415176-cvnuhppefe.jpg\"\n                ],\n                \"photo_links_cached\": [\n                    \"https://api.marketcheck.com/v2/image/cache/car/5YJYGDEE8MF304887-c86e7eab-2b14/b0f3bb9b4de0a837c3124de254e1dd70?api_key=REDACTED_MARKETCHECK_API_KEY\",\n                    \"https://api.marketcheck.com/v2/image/cache/car/5YJYGDEE8MF304887-c86e7eab-2b14/477a5fb1135d4afefe23fbe2aaafb5bc?api_key=REDACTED_MARKETCHECK_API_KEY\",\n                    \"https://api.marketcheck.com/v2/image/cache/car/5YJYGDEE8MF304887-c86e7eab-2b14/eb53a0329ced2ed54a3d4394fd0e9f9d?api_key=REDACTED_MARKETCHECK_API_KEY\",\n                    \"https://api.marketcheck.com/v2/image/cache/car/5YJYGDEE8MF304887-c86e7eab-2b14/e4a801aa3b4779280613e33a52dbd1f0?api_key=REDACTED_MARKETCHECK_API_KEY\",\n                    \"https://api.marketcheck.com/v2/image/cache/car/5YJYGDEE8MF304887-c86e7eab-2b14/1daaaa080701d9c36bedec371eb0fd06?api_key=REDACTED_MARKETCHECK_API_KEY\",\n                    \"https://api.marketcheck.com/v2/image/cache/car/5YJYGDEE8MF304887-c86e7eab-2b14/0ad2c9a95f8c9726b81f69eb81f1e678?api_key=REDACTED_MARKETCHECK_API_KEY\",\n                    \"https://api.marketcheck.com/v2/image/cache/car/5YJYGDEE8MF304887-c86e7eab-2b14/0759fd27a9903cd5b1e87265e52ef977?api_key=REDACTED_MARKETCHECK_API_KEY\",\n                    \"https://api.marketcheck.com/v2/image/cache/car/5YJYGDEE8MF304887-c86e7eab-2b14/cc942cb994bed98ceebdf8a825c951f6?api_key=REDACTED_MARKETCHECK_API_KEY\"\n                ]\n            },\n            \"dealer\": {\n                \"id\": 11093273,\n                \"website\": \"dealer4.example.com\",\n                \"name\": \"Example Dealer 2\",\n                \"dealer_type\": \"independent\",\n                \"street\": \"100 Example Street\",\n                \"city\": \"Springfield\",\n                \"state\": \"NC\",\n                \"country\": \"US\",\n                \"latitude\": \"35.965368\",\n                \"longitude\": \"-79.960962\",\n                \"zip\": \"00000\",\n                \"phone\": \"555-0101\"\n            },\n            \"mc_dealership\": {\n                \"mc_website_id\": 11093273,\n                \"mc_dealer_id\": 1305234,\n                \"mc_location_id\": 1742178,\n                \"mc_rooftop_id\": 1132322,\n                \"mc_category\": \"Dealer\",\n                \"website\": \"dealer4.example.com\",\n                \"name\": \"Example Dealer 2\",\n                \"dealer_type\": \"independent\",\n                \"street\": \"100 Example Street\",\n                \"city\": \"Springfield\",\n                \"state\": \"NC\",\n                \"country\": \"US\",\n                \"latitude\": \"35.965368\",\n                \"longitude\": \"-79.960962\",\n                \"zip\": \"00000\",\n                \"phone\": \"555-0101\"\n            },\n            \"build\": {\n                \"year\": 2021,\n                \"make\": \"Vehicle\",\n                \"model\": \"Model Y\",\n                \"trim\": \"Long Range\",\n                \"version\": \"Long Range Dual Motor All-Wheel Drive\",\n                \"body_type\": \"SUV\",\n                \"vehicle_type\": \"Truck\",\n                \"transmission\": \"Automatic\",\n                \"drivetrain\": \"4WD\",\n                \"fuel_type\": \"Electric\",\n                \"doors\": 5,\n                \"made_in\": \"USA\",\n                \"overall_height\": \"63.9\",\n                \"overall_length\": \"187\",\n                \"overall_width\": \"75.6\",\n                \"std_seating\": \"5\",\n                \"highway_mpg\": 117,\n                \"city_mpg\": 131,\n                \"powertrain_type\": \"BEV\"\n            }\n        },\n        {\n            \"id\": \"5YJYGDEEXLF037928-c3b5bb88-5ede\",\n            \"vin\": \"5YJYGDEEXLF037928\",\n            \"heading\": \"2020 VEHICLE MODEL Y\",\n            \"price\": 19900,\n            \"miles\": 142030,\n            \"msrp\": 19900,\n            \"data_source\": \"mc\",\n            \"vdp_url\": \"https://www.dealer1.example.com/inventory/vehicle/modely/11033/\",\n            \"carfax_1_owner\": false,\n            \"carfax_clean_title\": false,\n            \"dom\": 20,\n            \"dom_180\": 20,\n            \"dom_active\": 20,\n            \"dos_active\": 20,\n            \"seller_type\": \"dealer\",\n            \"inventory_type\": \"used\",\n            \"stock_no\": \"11033\",\n            \"last_seen_at\": 1788829480,\n            \"last_seen_at_date\": \"2026-09-08T01:04:40.000Z\",\n            \"scraped_at\": 1787964695,\n            \"scraped_at_date\": \"2026-08-29T00:51:35.000Z\",\n            \"first_seen_at\": 1787964695,\n            \"first_seen_at_date\": \"2026-08-29T00:51:35.000Z\",\n            \"first_seen_at_source\": 1787186605,\n            \"first_seen_at_source_date\": \"2026-08-20T00:43:25.000Z\",\n            \"first_seen_at_mc\": 1787186605,\n            \"first_seen_at_mc_date\": \"2026-08-20T00:43:25.000Z\",\n            \"ref_price\": 20000,\n            \"price_change_percent\": -0.5,\n            \"ref_price_dt\": 1787878431,\n            \"ref_miles\": 142030,\n            \"ref_miles_dt\": 1787878431,\n            \"source\": \"dealer1.example.com\",\n            \"in_transit\": false,\n            \"media\": {\n                \"photo_links\": [\n                    \"https://images.example.com/1920/1080/202607-80d726e5ecc7432f939cfc880587aa1d/202608-d6122ae843694646862f9f3d858dc5cc.jpg\",\n                    \"https://images.example.com/1920/1080/202607-80d726e5ecc7432f939cfc880587aa1d/202608-51c325f2605f4d8c82a162734bed3f2e.jpg\",\n                    \"https://images.example.com/1920/1080/202607-80d726e5ecc7432f939cfc880587aa1d/202608-df05d4794c284aa58d81dea53bb0bd72.jpg\",\n                    \"https://images.example.com/1920/1080/202607-80d726e5ecc7432f939cfc880587aa1d/202608-92cebf464a084c8aa3adac284cf31acd.jpg\",\n                    \"https://images.example.com/1920/1080/202607-80d726e5ecc7432f939cfc880587aa1d/202608-d68c4f7d65be48bc8e1ea1756c6b9397.jpg\",\n                    \"https://images.example.com/1920/1080/202607-80d726e5ecc7432f939cfc880587aa1d/202608-860bd92c5c254be9a97b6a25d6595677.jpg\",\n                    \"https://images.example.com/1920/1080/202607-80d726e5ecc7432f939cfc880587aa1d/202608-9d76ff4ef7314fd388744b4137ed6d14.jpg\",\n                    \"https://images.example.com/1920/1080/202607-80d726e5ecc7432f939cfc880587aa1d/202608-4bfbe6ac16344360a9fbc8bb6e93e34b.jpg\",\n                    \"https://images.example.com/1920/1080/202607-80d726e5ecc7432f939cfc880587aa1d/202608-e4a9f0bcf22a4cf0875f7ad3ce479745.jpg\",\n                    \"https://images.example.com/1920/1080/202607-80d726e5ecc7432f939cfc880587aa1d/202608-c465b090b0724f8597cba7b1722e15b3.jpg\",\n                    \"https://images.example.com/1920/1080/202607-80d726e5ecc7432f939cfc880587aa1d/202608-38c0a6c4d7bd4197a7af181a47fcc804.jpg\",\n                    \"https://images.example.com/1920/1080/202607-80d726e5ecc7432f939cfc880587aa1d/202608-699afca3e5874514ba11325f2492e8e2.jpg\",\n                    \"https://images.example.com/1920/1080/202607-80d726e5ecc7432f939cfc880587aa1d/202608-5b6f1265992c4bd68eff9c60eebd185b.jpg\",\n                    \"https://images.example.com/1920/1080/202607-80d726e5ecc7432f939cfc880587aa1d/202608-9d9a5621b2f74b06839004b52dbac779.jpg\",\n                    \"https://images.example.com/1920/1080/202607-80d726e5ecc7432f939cfc880587aa1d/202608-3162491dbbd347899dd68be5eb19e7b0.jpg\",\n                    \"https://images.example.com/1920/1080/202607-80d726e5ecc7432f939cfc880587aa1d/202608-10a511d982484735aa1b15afcf9f4b8d.jpg\",\n                    \"https://images.example.com/1920/1080/202607-80d726e5ecc7432f939cfc880587aa1d/202608-07666518e1de4d2fa7e9f50675a67f90.jpg\",\n                    \"https://images.example.com/1920/1080/202607-80d726e5ecc7432f939cfc880587aa1d/202608-62adec2ee304466f87b14ae540a95851.jpg\",\n                    \"https://images.example.com/1920/1080/202607-80d726e5ecc7432f939cfc880587aa1d/202608-8e68517ab9f0412c93469f0d078bf0cb.jpg\",\n                    \"https://images.example.com/1920/1080/202607-80d726e5ecc7432f939cfc880587aa1d/202608-3049c059547c4dd682c71b55e7b02404.jpg\",\n                    \"https://images.example.com/2000/3000/202607-80d726e5ecc7432f939cfc880587aa1d/202608-d6122ae843694646862f9f3d858dc5cc.jpg\",\n                    \"https://images.example.com/2000/3000/202607-80d726e5ecc7432f939cfc880587aa1d/202608-51c325f2605f4d8c82a162734bed3f2e.jpg\",\n                    \"https://images.example.com/2000/3000/202607-80d726e5ecc7432f939cfc880587aa1d/202608-df05d4794c284aa58d81dea53bb0bd72.jpg\",\n                    \"https://images.example.com/2000/3000/202607-80d726e5ecc7432f939cfc880587aa1d/202608-92cebf464a084c8aa3adac284cf31acd.jpg\",\n                    \"https://images.example.com/2000/3000/202607-80d726e5ecc7432f939cfc880587aa1d/202608-d68c4f7d65be48bc8e1ea1756c6b9397.jpg\",\n                    \"https://images.example.com/2000/3000/202607-80d726e5ecc7432f939cfc880587aa1d/202608-860bd92c5c254be9a97b6a25d6595677.jpg\",\n                    \"https://images.example.com/2000/3000/202607-80d726e5ecc7432f939cfc880587aa1d/202608-9d76ff4ef7314fd388744b4137ed6d14.jpg\",\n                    \"https://images.example.com/2000/3000/202607-80d726e5ecc7432f939cfc880587aa1d/202608-4bfbe6ac16344360a9fbc8bb6e93e34b.jpg\",\n                    \"https://images.example.com/2000/3000/202607-80d726e5ecc7432f939cfc880587aa1d/202608-e4a9f0bcf22a4cf0875f7ad3ce479745.jpg\",\n                    \"https://images.example.com/2000/3000/202607-80d726e5ecc7432f939cfc880587aa1d/202608-c465b090b0724f8597cba7b1722e15b3.jpg\",\n                    \"https://images.example.com/2000/3000/202607-80d726e5ecc7432f939cfc880587aa1d/202608-38c0a6c4d7bd4197a7af181a47fcc804.jpg\",\n                    \"https://images.example.com/2000/3000/202607-80d726e5ecc7432f939cfc880587aa1d/202608-699afca3e5874514ba11325f2492e8e2.jpg\",\n                    \"https://images.example.com/2000/3000/202607-80d726e5ecc7432f939cfc880587aa1d/202608-5b6f1265992c4bd68eff9c60eebd185b.jpg\",\n                    \"https://images.example.com/2000/3000/202607-80d726e5ecc7432f939cfc880587aa1d/202608-9d9a5621b2f74b06839004b52dbac779.jpg\",\n                    \"https://images.example.com/2000/3000/202607-80d726e5ecc7432f939cfc880587aa1d/202608-3162491dbbd347899dd68be5eb19e7b0.jpg\",\n                    \"https://images.example.com/2000/3000/202607-80d726e5ecc7432f939cfc880587aa1d/202608-10a511d982484735aa1b15afcf9f4b8d.jpg\",\n                    \"https://images.example.com/2000/3000/202607-80d726e5ecc7432f939cfc880587aa1d/202608-07666518e1de4d2fa7e9f50675a67f90.jpg\",\n                    \"https://images.example.com/2000/3000/202607-80d726e5ecc7432f939cfc880587aa1d/202608-62adec2ee304466f87b14ae540a95851.jpg\",\n                    \"https://images.example.com/2000/3000/202607-80d726e5ecc7432f939cfc880587aa1d/202608-8e68517ab9f0412c93469f0d078bf0cb.jpg\",\n                    \"https://images.example.com/2000/3000/202607-80d726e5ecc7432f939cfc880587aa1d/202608-3049c059547c4dd682c71b55e7b02404.jpg\"\n                ],\n                \"photo_links_cached\": [\n                    \"https://api.marketcheck.com/v2/image/cache/car/5YJYGDEEXLF037928-c3b5bb88-5ede/53d56a13e7c6b5417534260f38fceb53?api_key=REDACTED_MARKETCHECK_API_KEY\",\n                    \"https://api.marketcheck.com/v2/image/cache/car/5YJYGDEEXLF037928-c3b5bb88-5ede/145b3fe628c48d7f0fe6bc1510c6143a?api_key=REDACTED_MARKETCHECK_API_KEY\",\n                    \"https://api.marketcheck.com/v2/image/cache/car/5YJYGDEEXLF037928-c3b5bb88-5ede/609450461f369b17d79c5dae63183416?api_key=REDACTED_MARKETCHECK_API_KEY\",\n                    \"https://api.marketcheck.com/v2/image/cache/car/5YJYGDEEXLF037928-c3b5bb88-5ede/6a9aa70ac5b376bf866d86e1ec4ecaf8?api_key=REDACTED_MARKETCHECK_API_KEY\",\n                    \"https://api.marketcheck.com/v2/image/cache/car/5YJYGDEEXLF037928-c3b5bb88-5ede/266a8b91918bdbdbf043af9116e31e13?api_key=REDACTED_MARKETCHECK_API_KEY\",\n                    \"https://api.marketcheck.com/v2/image/cache/car/5YJYGDEEXLF037928-c3b5bb88-5ede/2d656faafbfa145b466519654daee2b5?api_key=REDACTED_MARKETCHECK_API_KEY\",\n                    \"https://api.marketcheck.com/v2/image/cache/car/5YJYGDEEXLF037928-c3b5bb88-5ede/778606d15bc416085a111b09241e490e?api_key=REDACTED_MARKETCHECK_API_KEY\",\n                    \"https://api.marketcheck.com/v2/image/cache/car/5YJYGDEEXLF037928-c3b5bb88-5ede/10f0432092a8641f2e54c11e3c1f325f?api_key=REDACTED_MARKETCHECK_API_KEY\"\n                ]\n            },\n            \"dealer\": {\n                \"id\": 10035289,\n                \"website\": \"dealer1.example.com\",\n                \"name\": \"Example Dealer 3\",\n                \"dealer_type\": \"independent\",\n                \"street\": \"100 Example Street\",\n                \"city\": \"Springfield\",\n                \"state\": \"SC\",\n                \"country\": \"US\",\n                \"latitude\": \"35.119923\",\n                \"longitude\": \"-81.595755\",\n                \"zip\": \"00000\",\n                \"msa_code\": \"3160\",\n                \"phone\": \"555-0102\",\n                \"seller_email\": \"contact@dealer1.example.com\"\n            },\n            \"mc_dealership\": {\n                \"mc_website_id\": 10035289,\n                \"mc_dealer_id\": 1134434,\n                \"mc_location_id\": 1443178,\n                \"mc_rooftop_id\": 158248,\n                \"mc_category\": \"Dealer\",\n                \"website\": \"dealer1.example.com\",\n                \"name\": \"Example Dealer 3\",\n                \"dealer_type\": \"independent\",\n                \"street\": \"100 Example Street\",\n                \"city\": \"Springfield\",\n                \"state\": \"SC\",\n                \"country\": \"US\",\n                \"latitude\": \"35.119923\",\n                \"longitude\": \"-81.595755\",\n                \"zip\": \"00000\",\n                \"msa_code\": \"3160\",\n                \"phone\": \"555-0102\",\n                \"seller_email\": \"contact@dealer1.example.com\"\n            },\n            \"build\": {\n                \"year\": 2020,\n                \"make\": \"Vehicle\",\n                \"model\": \"Model Y\",\n                \"trim\": \"Long Range\",\n                \"version\": \"Long Range Dual Motor All-Wheel Drive\",\n                \"body_type\": \"SUV\",\n                \"vehicle_type\": \"Truck\",\n                \"transmission\": \"Automatic\",\n                \"drivetrain\": \"4WD\",\n                \"fuel_type\": \"Electric\",\n                \"doors\": 5,\n                \"made_in\": \"USA\",\n                \"overall_height\": \"63.9\",\n                \"overall_length\": \"187\",\n                \"overall_width\": \"75.6\",\n                \"std_seating\": \"5\",\n                \"highway_mpg\": 117,\n                \"city_mpg\": 131,\n                \"powertrain_type\": \"BEV\"\n            }\n        },\n        {\n            \"id\": \"5YJYGDEE4MF232277-9285a2c9-76ce\",\n            \"vin\": \"5YJYGDEE4MF232277\",\n            \"heading\": \"2021 VEHICLE MODEL Y 4DR\",\n            \"price\": 19997,\n            \"miles\": 131257,\n            \"msrp\": 19997,\n            \"data_source\": \"mc\",\n            \"vdp_url\": \"http://dealer3.example.com/inventory/47893/view/232277/\",\n            \"carfax_1_owner\": false,\n            \"carfax_clean_title\": false,\n            \"exterior_color\": \"WHITE\",\n            \"base_ext_color\": \"White\",\n            \"dom\": 363,\n            \"dom_180\": 88,\n            \"dom_active\": 38,\n            \"dos_active\": 38,\n            \"seller_type\": \"dealer\",\n            \"inventory_type\": \"used\",\n            \"stock_no\": \"232277\",\n            \"last_seen_at\": 1788836735,\n            \"last_seen_at_date\": \"2026-09-08T03:05:35.000Z\",\n            \"scraped_at\": 1787974551,\n            \"scraped_at_date\": \"2026-08-29T03:35:51.000Z\",\n            \"first_seen_at\": 1787974551,\n            \"first_seen_at_date\": \"2026-08-29T03:35:51.000Z\",\n            \"first_seen_at_source\": 1783129224,\n            \"first_seen_at_source_date\": \"2026-07-04T01:40:24.000Z\",\n            \"first_seen_at_mc\": 1659183631,\n            \"first_seen_at_mc_date\": \"2022-07-30T12:20:31.000Z\",\n            \"ref_price\": 19398,\n            \"price_change_percent\": 3.09,\n            \"ref_price_dt\": 1787884950,\n            \"ref_miles\": 131257,\n            \"ref_miles_dt\": 1787884950,\n            \"source\": \"dealer3.example.com\",\n            \"in_transit\": false,\n            \"media\": {\n                \"photo_links\": [\n                    \"https://dealer3.example.com/service/picture/47893/232277/c8609561f71819c85bbf2397212c84adcae0ddbe?\",\n                    \"https://dealer3.example.com/service/picture/47893/232277/c8609561f71819c85bbf2397212c84adcae0ddbe\",\n                    \"https://dealer3.example.com/service/picture/47893/232277/dd7a02adc1b238b4c19b9a81b6bfd1ab313d4482\",\n                    \"https://dealer3.example.com/service/picture/47893/232277/189b1b8162a07e15dc61f900d8506853b474cb9e\",\n                    \"https://dealer3.example.com/service/picture/47893/232277/99db9aec575819ffb73183ebbff913310199d800\",\n                    \"https://dealer3.example.com/service/picture/47893/232277/4af74908213332ea71191d0556cb0627b0d62414\",\n                    \"https://dealer3.example.com/service/picture/47893/232277/4d918062e7e37b58b754e077bb6ed8bdc51463e0\",\n                    \"https://dealer3.example.com/service/picture/47893/232277/16b5fda26b74f9817c60a57d67a1aea3a36fc01b\",\n                    \"https://dealer3.example.com/service/picture/47893/232277/838cebcc6175e6cfe51671cc7e248308ee981d30\",\n                    \"https://dealer3.example.com/service/picture/47893/232277/5c761007cd4e1776a83888b861d027d1f111e0e5\",\n                    \"https://dealer3.example.com/service/picture/47893/232277/2047a51d20f5d97be1b283c362b36c920e33806f\",\n                    \"https://dealer3.example.com/service/picture/47893/232277/b9a29486e8592a7b3ad3e74dfbc6f2fcb29367ee\",\n                    \"https://dealer3.example.com/service/picture/47893/232277/6d2fa100c120adc8e22e88722bd398f9394663d3\",\n                    \"https://dealer3.example.com/service/picture/47893/232277/b0abc4abe28e57cccfef333b7edc47fe01331c17\",\n                    \"https://dealer3.example.com/service/picture/47893/232277/d04efa40705d640e84b7fd6d3f6a75488a02c274\",\n                    \"https://dealer3.example.com/service/picture/47893/232277/6b39dc0c6d522793e237e31b767c9a630f69b772\",\n                    \"https://dealer3.example.com/service/picture/47893/232277/4ffc03cd7a5da83b4c513898d5092e846961a30e\",\n                    \"https://dealer3.example.com/service/picture/47893/232277/bf5c9d4c0ea04633eeeb79dcf69219449abec0d5\",\n                    \"https://dealer3.example.com/service/picture/47893/232277/4cfb4c737de0d7d95706db8bb45a0608ad7f7698\",\n                    \"https://dealer3.example.com/service/picture/47893/232277/c695fa973e3b4cca7de0a408118d86861eebb8ad\",\n                    \"https://dealer3.example.com/service/picture/47893/232277/6b9ac3078d34d2578728aff680f2cc305cf4ff5f\",\n                    \"https://dealer3.example.com/service/picture/47893/232277/a0950b3ecffc54222952eacf5f6ee7bb81563d53\"\n                ],\n                \"photo_links_cached\": [\n                    \"https://api.marketcheck.com/v2/image/cache/car/5YJYGDEE4MF232277-9285a2c9-76ce/09e23775835c119afca51933f8572469?api_key=REDACTED_MARKETCHECK_API_KEY\",\n                    \"https://api.marketcheck.com/v2/image/cache/car/5YJYGDEE4MF232277-9285a2c9-76ce/9f0f2594f11063b9dd19a604d0099ffc?api_key=REDACTED_MARKETCHECK_API_KEY\",\n                    \"https://api.marketcheck.com/v2/image/cache/car/5YJYGDEE4MF232277-9285a2c9-76ce/9b38705cb45f28e8f8acec65956caabd?api_key=REDACTED_MARKETCHECK_API_KEY\",\n                    \"https://api.marketcheck.com/v2/image/cache/car/5YJYGDEE4MF232277-9285a2c9-76ce/0387078da8659e93de82218cb9e5c337?api_key=REDACTED_MARKETCHECK_API_KEY\",\n                    \"https://api.marketcheck.com/v2/image/cache/car/5YJYGDEE4MF232277-9285a2c9-76ce/4e513f9aa1de4d6d81891c4964011503?api_key=REDACTED_MARKETCHECK_API_KEY\",\n                    \"https://api.marketcheck.com/v2/image/cache/car/5YJYGDEE4MF232277-9285a2c9-76ce/3e29ab6bdc9507d7819aa5ef04bf0b9c?api_key=REDACTED_MARKETCHECK_API_KEY\",\n                    \"https://api.marketcheck.com/v2/image/cache/car/5YJYGDEE4MF232277-9285a2c9-76ce/94438d43b1ebdb7040689e8943f5ebd5?api_key=REDACTED_MARKETCHECK_API_KEY\",\n                    \"https://api.marketcheck.com/v2/image/cache/car/5YJYGDEE4MF232277-9285a2c9-76ce/be8d4f9d6b0e1c7477a65ff21de603b7?api_key=REDACTED_MARKETCHECK_API_KEY\"\n                ]\n            },\n            \"dealer\": {\n                \"id\": 1060962,\n                \"website\": \"dealer3.example.com\",\n                \"name\": \"Example Dealer 4\",\n                \"dealer_type\": \"independent\",\n                \"street\": \"100 Example Street\",\n                \"city\": \"Springfield\",\n                \"state\": \"NC\",\n                \"country\": \"US\",\n                \"latitude\": \"35.593295\",\n                \"longitude\": \"-78.598507\",\n                \"zip\": \"00000\",\n                \"msa_code\": \"6640\",\n                \"phone\": \"555-0103\",\n                \"seller_email\": \"seller@example.com\"\n            },\n            \"mc_dealership\": {\n                \"mc_website_id\": 1060962,\n                \"mc_dealer_id\": 1122486,\n                \"mc_location_id\": 1408071,\n                \"mc_rooftop_id\": 450520,\n                \"mc_category\": \"Dealer\",\n                \"website\": \"dealer3.example.com\",\n                \"name\": \"Example Dealer 4\",\n                \"dealer_type\": \"independent\",\n                \"street\": \"100 Example Street\",\n                \"city\": \"Springfield\",\n                \"state\": \"NC\",\n                \"country\": \"US\",\n                \"latitude\": \"35.593295\",\n                \"longitude\": \"-78.598507\",\n                \"zip\": \"00000\",\n                \"msa_code\": \"6640\",\n                \"phone\": \"555-0103\",\n                \"seller_email\": \"seller@example.com\"\n            },\n            \"build\": {\n                \"year\": 2021,\n                \"make\": \"Vehicle\",\n                \"model\": \"Model Y\",\n                \"trim\": \"Long Range\",\n                \"version\": \"Long Range Dual Motor All-Wheel Drive\",\n                \"body_type\": \"SUV\",\n                \"vehicle_type\": \"Truck\",\n                \"transmission\": \"Automatic\",\n                \"drivetrain\": \"4WD\",\n                \"fuel_type\": \"Electric\",\n                \"doors\": 5,\n                \"made_in\": \"USA\",\n                \"overall_height\": \"63.9\",\n                \"overall_length\": \"187\",\n                \"overall_width\": \"75.6\",\n                \"std_seating\": \"5\",\n                \"highway_mpg\": 117,\n                \"city_mpg\": 131,\n                \"powertrain_type\": \"BEV\"\n            }\n        }\n    ]\n}"
+                  }
+                }
+              ],
+              "returnTo": {
+                "type": "VARIABLE",
+                "variableName": "ResponseBody"
+              }
+            }
+          ],
+          "disabled": true,
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "type": "STRING",
+                "string": "FAKE API CALL"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "b2532fb0-140b-4650-b2eb-b6a96bbb9bb7",
+          "commandName": "step",
+          "packageName": "Step",
+          "children": [
+            {
+              "uid": "c99509fd-39a4-4738-8021-25800dadaa31",
+              "commandName": "Comment",
+              "packageName": "Comment",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "comment",
+                  "value": {
+                    "type": "STRING",
+                    "string": "Check if ResponseStatus is Equal to 200"
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "c7b69d24-0add-4cba-bf56-e25fcf104caf",
+              "commandName": "if",
+              "packageName": "If",
+              "children": [
+                {
+                  "uid": "35faf0ef-b346-4a80-b580-398e04e5dc47",
+                  "commandName": "StartSession",
+                  "packageName": "Json",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "inputType",
+                      "value": {
+                        "type": "STRING",
+                        "string": "text"
+                      }
+                    },
+                    {
+                      "name": "data",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$ResponseBody$"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "SESSION",
+                    "sessionName": {
+                      "type": "STRING",
+                      "string": "Default"
+                    },
+                    "sessionTarget": "LOCAL"
+                  }
+                },
+                {
+                  "uid": "78e565b4-ea49-49fe-83fd-74bf4680192f",
+                  "commandName": "GetNodeValue",
+                  "packageName": "Json",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "session",
+                      "value": {
+                        "type": "SESSION",
+                        "sessionName": {
+                          "type": "STRING",
+                          "string": "Default"
+                        }
+                      }
+                    },
+                    {
+                      "name": "nodePath",
+                      "value": {
+                        "type": "STRING",
+                        "string": "$.num_found"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "sNumFound"
+                  },
+                  "annotation": {
+                    "type": "STRING",
+                    "string": "Num Found will tell us how many TOTAL listings were found matching our search criteria - this number likely does NOT match the number of returned results in this JSON body, which is capped at 50"
+                  }
+                },
+                {
+                  "uid": "ef40116e-ce9b-4eae-b5d7-26145b811e2c",
+                  "commandName": "GetNodeList",
+                  "packageName": "Json",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "session",
+                      "value": {
+                        "type": "SESSION",
+                        "sessionName": {
+                          "type": "STRING",
+                          "string": "Default"
+                        }
+                      }
+                    },
+                    {
+                      "name": "nodePath",
+                      "value": {
+                        "type": "STRING",
+                        "string": "$.listings"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "lReturnedListings"
+                  },
+                  "annotation": {
+                    "type": "STRING",
+                    "string": "Returning the full set of listings"
+                  }
+                },
+                {
+                  "uid": "4fab3088-baaf-47cf-a4b0-f5f7bb52e005",
+                  "commandName": "EndSession",
+                  "packageName": "Json",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "session",
+                      "value": {
+                        "sessionName": {
+                          "string": "Default",
+                          "type": "STRING"
+                        },
+                        "type": "SESSION"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "uid": "e565c00a-55f2-48ce-8457-8dd09d3ce3cc",
+                  "commandName": "listSize",
+                  "packageName": "List",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "sourceList",
+                      "value": {
+                        "type": "VARIABLE",
+                        "variableName": "lReturnedListings"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "nReturnedListingsCount"
+                  },
+                  "annotation": {
+                    "type": "STRING",
+                    "string": "Getting the count of listings to make sure we have more than 0 to loop through"
+                  }
+                }
+              ],
+              "branches": [],
+              "disabled": false,
+              "attributes": [
+                {
+                  "attributes": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$ResponseStatus$"
+                      }
+                    },
+                    {
+                      "name": "operator",
+                      "value": {
+                        "type": "STRING",
+                        "string": "INCLUDE"
+                      }
+                    },
+                    {
+                      "name": "value",
+                      "value": {
+                        "type": "STRING",
+                        "string": "200"
+                      }
+                    },
+                    {
+                      "name": "matchCase",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": false
+                      }
+                    },
+                    {
+                      "name": "isIgnoreCarriage",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": false
+                      }
+                    }
+                  ],
+                  "name": "condition",
+                  "value": {
+                    "type": "CONDITIONAL",
+                    "conditionalName": "stringVariable",
+                    "packageName": "String"
+                  }
+                }
+              ]
+            }
+          ],
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "type": "STRING",
+                "string": "Check Response"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "a1cec390-0b34-427e-9996-34b5ef5d2b6e",
+          "commandName": "step",
+          "packageName": "Step",
+          "children": [
+            {
+              "uid": "57b7f631-c0cc-4f9f-b322-3d5102750811",
+              "commandName": "if",
+              "packageName": "If",
+              "children": [
+                {
+                  "uid": "976a1a61-3851-4801-a548-c536f5023569",
+                  "commandName": "loop.commands.start",
+                  "packageName": "Loop",
+                  "children": [
+                    {
+                      "uid": "c4534c12-4cf3-45f8-a01a-fcdb33e1cf3c",
+                      "commandName": "StartSession",
+                      "packageName": "Json",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "inputType",
+                          "value": {
+                            "type": "STRING",
+                            "string": "text"
+                          }
+                        },
+                        {
+                          "name": "data",
+                          "value": {
+                            "type": "STRING",
+                            "expression": "$sCurrentListItem$"
+                          }
+                        }
+                      ],
+                      "returnTo": {
+                        "type": "SESSION",
+                        "sessionName": {
+                          "type": "STRING",
+                          "string": "Default"
+                        },
+                        "sessionTarget": "LOCAL"
+                      }
+                    },
+                    {
+                      "uid": "c4a1b427-3c4e-4d72-b67a-41d683c3753b",
+                      "commandName": "step",
+                      "packageName": "Step",
+                      "children": [
+                        {
+                          "uid": "228bc900-d2b8-4689-aed6-7d21a3bbe44f",
+                          "commandName": "try",
+                          "packageName": "ErrorHandler",
+                          "children": [
+                            {
+                              "uid": "475c42ef-1d78-4623-af64-894b59aa2d79",
+                              "commandName": "GetNodes",
+                              "packageName": "Json",
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "session",
+                                  "value": {
+                                    "type": "SESSION",
+                                    "sessionName": {
+                                      "type": "STRING",
+                                      "string": "Default"
+                                    }
+                                  }
+                                },
+                                {
+                                  "name": "entryList",
+                                  "value": {
+                                    "type": "LIST",
+                                    "list": [
+                                      {
+                                        "type": "DICTIONARY",
+                                        "dictionary": [
+                                          {
+                                            "key": "nodePath",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "vin"
+                                            }
+                                          },
+                                          {
+                                            "key": "dataType",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "String"
+                                            }
+                                          },
+                                          {
+                                            "key": "outputKeyName",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": ""
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "DICTIONARY",
+                                        "dictionary": [
+                                          {
+                                            "key": "nodePath",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "build.year"
+                                            }
+                                          },
+                                          {
+                                            "key": "dataType",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "Number"
+                                            }
+                                          },
+                                          {
+                                            "key": "outputKeyName",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "year"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "DICTIONARY",
+                                        "dictionary": [
+                                          {
+                                            "key": "nodePath",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "build.make"
+                                            }
+                                          },
+                                          {
+                                            "key": "dataType",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "String"
+                                            }
+                                          },
+                                          {
+                                            "key": "outputKeyName",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "make"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "DICTIONARY",
+                                        "dictionary": [
+                                          {
+                                            "key": "nodePath",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "build.model"
+                                            }
+                                          },
+                                          {
+                                            "key": "dataType",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "String"
+                                            }
+                                          },
+                                          {
+                                            "key": "outputKeyName",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "model"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "DICTIONARY",
+                                        "dictionary": [
+                                          {
+                                            "key": "nodePath",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "price"
+                                            }
+                                          },
+                                          {
+                                            "key": "dataType",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "Number"
+                                            }
+                                          },
+                                          {
+                                            "key": "outputKeyName",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "price"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "DICTIONARY",
+                                        "dictionary": [
+                                          {
+                                            "key": "nodePath",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "dom"
+                                            }
+                                          },
+                                          {
+                                            "key": "dataType",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "Number"
+                                            }
+                                          },
+                                          {
+                                            "key": "outputKeyName",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "days_on_market"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "DICTIONARY",
+                                        "dictionary": [
+                                          {
+                                            "key": "nodePath",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "dealer.city"
+                                            }
+                                          },
+                                          {
+                                            "key": "dataType",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "String"
+                                            }
+                                          },
+                                          {
+                                            "key": "outputKeyName",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "city"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "DICTIONARY",
+                                        "dictionary": [
+                                          {
+                                            "key": "nodePath",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "dealer.state"
+                                            }
+                                          },
+                                          {
+                                            "key": "dataType",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "String"
+                                            }
+                                          },
+                                          {
+                                            "key": "outputKeyName",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "state"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "DICTIONARY",
+                                        "dictionary": [
+                                          {
+                                            "key": "nodePath",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "vdp_url"
+                                            }
+                                          },
+                                          {
+                                            "key": "dataType",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "String"
+                                            }
+                                          },
+                                          {
+                                            "key": "outputKeyName",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "listing_url"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "DICTIONARY",
+                                        "dictionary": [
+                                          {
+                                            "key": "nodePath",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "last_seen_at_date"
+                                            }
+                                          },
+                                          {
+                                            "key": "dataType",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "String"
+                                            }
+                                          },
+                                          {
+                                            "key": "outputKeyName",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "retrieved_at"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "DICTIONARY",
+                                        "dictionary": [
+                                          {
+                                            "key": "nodePath",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "dealer.name"
+                                            }
+                                          },
+                                          {
+                                            "key": "dataType",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "String"
+                                            }
+                                          },
+                                          {
+                                            "key": "outputKeyName",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "dealer_name"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "DICTIONARY",
+                                        "dictionary": [
+                                          {
+                                            "key": "nodePath",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "seller_type"
+                                            }
+                                          },
+                                          {
+                                            "key": "dataType",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "String"
+                                            }
+                                          },
+                                          {
+                                            "key": "outputKeyName",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "seller_type"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "DICTIONARY",
+                                        "dictionary": [
+                                          {
+                                            "key": "nodePath",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "dealer.latitude"
+                                            }
+                                          },
+                                          {
+                                            "key": "dataType",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "String"
+                                            }
+                                          },
+                                          {
+                                            "key": "outputKeyName",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "latitude"
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "DICTIONARY",
+                                        "dictionary": [
+                                          {
+                                            "key": "nodePath",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "dealer.longitude"
+                                            }
+                                          },
+                                          {
+                                            "key": "dataType",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "String"
+                                            }
+                                          },
+                                          {
+                                            "key": "outputKeyName",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "longitude"
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                }
+                              ],
+                              "returnTo": {
+                                "type": "VARIABLE",
+                                "variableName": "dCleanListing"
+                              },
+                              "annotation": {
+                                "type": "STRING",
+                                "string": "Getting all the always present values... \"mostly present\" values are being captured in invidiual trapped statements"
+                              }
+                            }
+                          ],
+                          "branches": [
+                            {
+                              "uid": "614408fa-71b6-4b17-bfa1-0c55038331bb",
+                              "commandName": "catch",
+                              "packageName": "ErrorHandler",
+                              "children": [
+                                {
+                                  "uid": "7d7bd5cd-638f-41ed-82a6-950f25d24770",
+                                  "commandName": "EndSession",
+                                  "packageName": "Json",
+                                  "disabled": false,
+                                  "attributes": [
+                                    {
+                                      "name": "session",
+                                      "value": {
+                                        "sessionName": {
+                                          "string": "Default",
+                                          "type": "STRING"
+                                        },
+                                        "type": "SESSION"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "uid": "eea95a20-42bb-42f0-8b23-173080ce43c7",
+                                  "commandName": "loop.commands.continue",
+                                  "packageName": "Loop",
+                                  "disabled": false,
+                                  "attributes": []
+                                }
+                              ],
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "exceptionType",
+                                  "value": {
+                                    "type": "EXCEPTION",
+                                    "exceptionName": "BotException",
+                                    "packageName": "ErrorHandler"
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "disabled": false
+                        }
+                      ],
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "title",
+                          "value": {
+                            "type": "STRING",
+                            "string": "Get Common Values"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "uid": "d809e014-237c-4d71-bbf0-836c67a02ab3",
+                      "commandName": "step",
+                      "packageName": "Step",
+                      "children": [
+                        {
+                          "uid": "94fe20f4-cb61-49fa-9969-85dae31e1d8e",
+                          "commandName": "try",
+                          "packageName": "ErrorHandler",
+                          "children": [
+                            {
+                              "uid": "03890e0a-91b1-488d-a8db-5536e06573fe",
+                              "commandName": "try",
+                              "packageName": "ErrorHandler",
+                              "children": [
+                                {
+                                  "uid": "fb482592-5e39-4449-809a-323b03b6f5af",
+                                  "commandName": "GetNodeValue",
+                                  "packageName": "Json",
+                                  "disabled": false,
+                                  "attributes": [
+                                    {
+                                      "name": "session",
+                                      "value": {
+                                        "type": "SESSION",
+                                        "sessionName": {
+                                          "type": "STRING",
+                                          "string": "Default"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "name": "nodePath",
+                                      "value": {
+                                        "type": "STRING",
+                                        "string": "carfax_clean_title"
+                                      }
+                                    }
+                                  ],
+                                  "returnTo": {
+                                    "type": "VARIABLE",
+                                    "variableName": "sCarfaxCleanTitle"
+                                  }
+                                }
+                              ],
+                              "branches": [
+                                {
+                                  "uid": "f77d1942-5504-47fb-9872-1926dc6b8995",
+                                  "commandName": "catch",
+                                  "packageName": "ErrorHandler",
+                                  "children": [
+                                    {
+                                      "uid": "ab6983be-a463-44d8-b120-f77c298063c0",
+                                      "commandName": "assign",
+                                      "packageName": "String",
+                                      "disabled": false,
+                                      "attributes": [
+                                        {
+                                          "name": "sourceString",
+                                          "value": {
+                                            "type": "STRING",
+                                            "string": "Unkown"
+                                          }
+                                        }
+                                      ],
+                                      "returnTo": {
+                                        "type": "VARIABLE",
+                                        "variableName": "sCarfaxCleanTitle"
+                                      }
+                                    }
+                                  ],
+                                  "disabled": false,
+                                  "attributes": [
+                                    {
+                                      "name": "exceptionType",
+                                      "value": {
+                                        "type": "EXCEPTION",
+                                        "exceptionName": "BotException",
+                                        "packageName": "ErrorHandler"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ],
+                              "disabled": false
+                            },
+                            {
+                              "uid": "fc266280-d87f-48ca-bd2e-1e36b23210d3",
+                              "commandName": "try",
+                              "packageName": "ErrorHandler",
+                              "children": [
+                                {
+                                  "uid": "0614690a-4534-47e4-a214-7647019c37cf",
+                                  "commandName": "GetNodeValue",
+                                  "packageName": "Json",
+                                  "disabled": false,
+                                  "attributes": [
+                                    {
+                                      "name": "session",
+                                      "value": {
+                                        "type": "SESSION",
+                                        "sessionName": {
+                                          "type": "STRING",
+                                          "string": "Default"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "name": "nodePath",
+                                      "value": {
+                                        "type": "STRING",
+                                        "string": "carfax_1_owner"
+                                      }
+                                    }
+                                  ],
+                                  "returnTo": {
+                                    "type": "VARIABLE",
+                                    "variableName": "sCarfaxOneOwner"
+                                  }
+                                }
+                              ],
+                              "branches": [
+                                {
+                                  "uid": "90f1679d-2739-4f32-9b31-136b8d14932b",
+                                  "commandName": "catch",
+                                  "packageName": "ErrorHandler",
+                                  "children": [
+                                    {
+                                      "uid": "444e69d1-99f9-49ca-b184-5a05e1dea4c6",
+                                      "commandName": "assign",
+                                      "packageName": "String",
+                                      "disabled": false,
+                                      "attributes": [
+                                        {
+                                          "name": "sourceString",
+                                          "value": {
+                                            "type": "STRING",
+                                            "string": "Unkown"
+                                          }
+                                        }
+                                      ],
+                                      "returnTo": {
+                                        "type": "VARIABLE",
+                                        "variableName": "sCarfaxCleanTitle"
+                                      }
+                                    }
+                                  ],
+                                  "disabled": false,
+                                  "attributes": [
+                                    {
+                                      "name": "exceptionType",
+                                      "value": {
+                                        "type": "EXCEPTION",
+                                        "exceptionName": "BotException",
+                                        "packageName": "ErrorHandler"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ],
+                              "disabled": false
+                            },
+                            {
+                              "uid": "a3c6ca55-fa1f-4fda-82a9-dff7779cdb4b",
+                              "commandName": "try",
+                              "packageName": "ErrorHandler",
+                              "children": [
+                                {
+                                  "uid": "3c54c6ca-1df4-43af-8f32-13289b6f1c1b",
+                                  "commandName": "GetNodeValue",
+                                  "packageName": "Json",
+                                  "disabled": false,
+                                  "attributes": [
+                                    {
+                                      "name": "session",
+                                      "value": {
+                                        "type": "SESSION",
+                                        "sessionName": {
+                                          "type": "STRING",
+                                          "string": "Default"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "name": "nodePath",
+                                      "value": {
+                                        "type": "STRING",
+                                        "string": "build.trim"
+                                      }
+                                    }
+                                  ],
+                                  "returnTo": {
+                                    "type": "VARIABLE",
+                                    "variableName": "sBuildTrim"
+                                  }
+                                }
+                              ],
+                              "branches": [
+                                {
+                                  "uid": "ae5270e1-395c-4fd7-a9b4-472641884f9a",
+                                  "commandName": "catch",
+                                  "packageName": "ErrorHandler",
+                                  "children": [
+                                    {
+                                      "uid": "b7867747-4d95-4671-abea-cc0166bd2b0b",
+                                      "commandName": "assign",
+                                      "packageName": "String",
+                                      "disabled": false,
+                                      "attributes": [
+                                        {
+                                          "name": "sourceString",
+                                          "value": {
+                                            "type": "STRING",
+                                            "string": "Unknown"
+                                          }
+                                        }
+                                      ],
+                                      "returnTo": {
+                                        "type": "VARIABLE",
+                                        "variableName": "sBuildTrim"
+                                      }
+                                    }
+                                  ],
+                                  "disabled": false,
+                                  "attributes": [
+                                    {
+                                      "name": "exceptionType",
+                                      "value": {
+                                        "type": "EXCEPTION",
+                                        "exceptionName": "BotException",
+                                        "packageName": "ErrorHandler"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ],
+                              "disabled": false
+                            },
+                            {
+                              "uid": "547f5e70-0586-41f4-909b-9eda9eee4bac",
+                              "commandName": "try",
+                              "packageName": "ErrorHandler",
+                              "children": [
+                                {
+                                  "uid": "5f520264-0fda-4aa1-bb27-cecd4f24a130",
+                                  "commandName": "GetNodeValue",
+                                  "packageName": "Json",
+                                  "disabled": false,
+                                  "attributes": [
+                                    {
+                                      "name": "session",
+                                      "value": {
+                                        "type": "SESSION",
+                                        "sessionName": {
+                                          "type": "STRING",
+                                          "string": "Default"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "name": "nodePath",
+                                      "value": {
+                                        "type": "STRING",
+                                        "string": "miles"
+                                      }
+                                    }
+                                  ],
+                                  "returnTo": {
+                                    "type": "VARIABLE",
+                                    "variableName": "sMileage"
+                                  }
+                                }
+                              ],
+                              "branches": [
+                                {
+                                  "uid": "fc6dc96f-d2ae-425b-aeb9-6d70d9d1f5d6",
+                                  "commandName": "catch",
+                                  "packageName": "ErrorHandler",
+                                  "children": [
+                                    {
+                                      "uid": "df6f03e1-044b-4bee-bdb4-33a8a4a55d4f",
+                                      "commandName": "GetNodeValue",
+                                      "packageName": "Json",
+                                      "disabled": false,
+                                      "attributes": [
+                                        {
+                                          "name": "session",
+                                          "value": {
+                                            "type": "SESSION",
+                                            "sessionName": {
+                                              "type": "STRING",
+                                              "string": "Default"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "name": "nodePath",
+                                          "value": {
+                                            "type": "STRING",
+                                            "string": "Unkown"
+                                          }
+                                        }
+                                      ],
+                                      "returnTo": {
+                                        "type": "VARIABLE",
+                                        "variableName": "sMileage"
+                                      }
+                                    }
+                                  ],
+                                  "disabled": false,
+                                  "attributes": [
+                                    {
+                                      "name": "exceptionType",
+                                      "value": {
+                                        "type": "EXCEPTION",
+                                        "exceptionName": "BotException",
+                                        "packageName": "ErrorHandler"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ],
+                              "disabled": false
+                            },
+                            {
+                              "uid": "ded3232e-2257-4b89-9cd3-a66faeb5d84a",
+                              "commandName": "GetNodeValue",
+                              "packageName": "Json",
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "session",
+                                  "value": {
+                                    "type": "SESSION",
+                                    "sessionName": {
+                                      "type": "STRING",
+                                      "string": "Default"
+                                    }
+                                  }
+                                },
+                                {
+                                  "name": "nodePath",
+                                  "value": {
+                                    "type": "STRING",
+                                    "string": "dealer.city"
+                                  }
+                                }
+                              ],
+                              "returnTo": {
+                                "type": "VARIABLE",
+                                "variableName": "sCity"
+                              }
+                            },
+                            {
+                              "uid": "7c480804-ad21-44b4-8fdf-e5e3e9b26df2",
+                              "commandName": "GetNodeValue",
+                              "packageName": "Json",
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "session",
+                                  "value": {
+                                    "type": "SESSION",
+                                    "sessionName": {
+                                      "type": "STRING",
+                                      "string": "Default"
+                                    }
+                                  }
+                                },
+                                {
+                                  "name": "nodePath",
+                                  "value": {
+                                    "type": "STRING",
+                                    "string": "dealer.state"
+                                  }
+                                }
+                              ],
+                              "returnTo": {
+                                "type": "VARIABLE",
+                                "variableName": "sState"
+                              }
+                            },
+                            {
+                              "uid": "7893da43-3e73-4d00-841f-2bc7d35916a7",
+                              "commandName": "assign",
+                              "packageName": "String",
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "sourceString",
+                                  "value": {
+                                    "type": "STRING",
+                                    "expression": "$sCity$, $sState$"
+                                  }
+                                }
+                              ],
+                              "returnTo": {
+                                "type": "VARIABLE",
+                                "variableName": "sLocation"
+                              }
+                            },
+                            {
+                              "uid": "c203f597-7d72-4452-b8e9-268e98e4bb3b",
+                              "commandName": "EndSession",
+                              "packageName": "Json",
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "session",
+                                  "value": {
+                                    "sessionName": {
+                                      "string": "Default",
+                                      "type": "STRING"
+                                    },
+                                    "type": "SESSION"
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "branches": [
+                            {
+                              "uid": "c624ce62-fd6e-424e-beaf-6a68e86e5164",
+                              "commandName": "catch",
+                              "packageName": "ErrorHandler",
+                              "children": [
+                                {
+                                  "uid": "4dbc7ee0-8b95-4362-89d6-029dde9ccd25",
+                                  "commandName": "EndSession",
+                                  "packageName": "Json",
+                                  "disabled": false,
+                                  "attributes": [
+                                    {
+                                      "name": "session",
+                                      "value": {
+                                        "sessionName": {
+                                          "string": "Default",
+                                          "type": "STRING"
+                                        },
+                                        "type": "SESSION"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "uid": "8925956a-6110-4e77-9fcf-b85381e20f4a",
+                                  "commandName": "loop.commands.continue",
+                                  "packageName": "Loop",
+                                  "disabled": false,
+                                  "attributes": []
+                                }
+                              ],
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "exceptionType",
+                                  "value": {
+                                    "type": "EXCEPTION",
+                                    "exceptionName": "BotException",
+                                    "packageName": "ErrorHandler"
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "disabled": false
+                        }
+                      ],
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "title",
+                          "value": {
+                            "type": "STRING",
+                            "string": "Get Less Common Values"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "uid": "b423a645-ebc7-4145-b3ed-161cf63573fe",
+                      "commandName": "step",
+                      "packageName": "Step",
+                      "children": [
+                        {
+                          "uid": "5b78f691-d188-43ee-882c-c0cf38523d4d",
+                          "commandName": "Comment",
+                          "packageName": "Comment",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "comment",
+                              "value": {
+                                "type": "STRING",
+                                "string": "Add less common values to common values Dict"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "d202be59-b1fb-47cb-a099-046b38828ad8",
+                          "commandName": "put",
+                          "packageName": "Dictionary",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceMap",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "dCleanListing"
+                              }
+                            },
+                            {
+                              "name": "key",
+                              "value": {
+                                "type": "STRING",
+                                "string": "trim"
+                              }
+                            },
+                            {
+                              "name": "varOrManual",
+                              "value": {
+                                "type": "STRING",
+                                "string": "Variable"
+                              }
+                            },
+                            {
+                              "name": "newValue",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "sBuildTrim"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "09dea5e0-7b1a-449d-b7af-3a63e547b2b8",
+                          "commandName": "put",
+                          "packageName": "Dictionary",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceMap",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "dCleanListing"
+                              }
+                            },
+                            {
+                              "name": "key",
+                              "value": {
+                                "type": "STRING",
+                                "string": "mileage"
+                              }
+                            },
+                            {
+                              "name": "varOrManual",
+                              "value": {
+                                "type": "STRING",
+                                "string": "Variable"
+                              }
+                            },
+                            {
+                              "name": "newValue",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "sMileage"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "563bebeb-459f-43b6-b6e5-401d3c79111d",
+                          "commandName": "put",
+                          "packageName": "Dictionary",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceMap",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "dCleanListing"
+                              }
+                            },
+                            {
+                              "name": "key",
+                              "value": {
+                                "type": "STRING",
+                                "string": "location"
+                              }
+                            },
+                            {
+                              "name": "varOrManual",
+                              "value": {
+                                "type": "STRING",
+                                "string": "Variable"
+                              }
+                            },
+                            {
+                              "name": "newValue",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "sLocation"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "2afe5c42-4956-4f3f-8892-f79c659ce826",
+                          "commandName": "put",
+                          "packageName": "Dictionary",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceMap",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "dCleanListing"
+                              }
+                            },
+                            {
+                              "name": "key",
+                              "value": {
+                                "type": "STRING",
+                                "string": "carfax_clean_title"
+                              }
+                            },
+                            {
+                              "name": "varOrManual",
+                              "value": {
+                                "type": "STRING",
+                                "string": "Variable"
+                              }
+                            },
+                            {
+                              "name": "newValue",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "sCarfaxCleanTitle"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "6499a8e6-2d32-4565-88f6-36f2b62770f6",
+                          "commandName": "put",
+                          "packageName": "Dictionary",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceMap",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "dCleanListing"
+                              }
+                            },
+                            {
+                              "name": "key",
+                              "value": {
+                                "type": "STRING",
+                                "string": "carfax_one_owner"
+                              }
+                            },
+                            {
+                              "name": "varOrManual",
+                              "value": {
+                                "type": "STRING",
+                                "string": "Variable"
+                              }
+                            },
+                            {
+                              "name": "newValue",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "sCarfaxOneOwner"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "7437b9c3-1097-4313-8d71-787fcdf9b73d",
+                          "commandName": "put",
+                          "packageName": "Dictionary",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceMap",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "dCleanListing"
+                              }
+                            },
+                            {
+                              "name": "key",
+                              "value": {
+                                "type": "STRING",
+                                "string": "source"
+                              }
+                            },
+                            {
+                              "name": "varOrManual",
+                              "value": {
+                                "type": "STRING",
+                                "string": "Manual"
+                              }
+                            },
+                            {
+                              "name": "subtype",
+                              "value": {
+                                "type": "STRING",
+                                "string": "String"
+                              }
+                            },
+                            {
+                              "name": "stringVal",
+                              "value": {
+                                "type": "STRING",
+                                "string": "marketcheck"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "db88c900-019a-4459-9208-40143c4bc9e1",
+                          "commandName": "DictionaryToJSON",
+                          "packageName": "Json",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "dictionary",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "dCleanListing"
+                              }
+                            }
+                          ],
+                          "returnTo": {
+                            "type": "VARIABLE",
+                            "variableName": "sCleanListingJSON"
+                          }
+                        }
+                      ],
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "title",
+                          "value": {
+                            "type": "STRING",
+                            "string": "Create Simplified JSON for Storage"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "uid": "33f01fd1-f609-4045-8e77-b5656088415e",
+                      "commandName": "step",
+                      "packageName": "Step",
+                      "children": [
+                        {
+                          "uid": "b3837208-2595-403b-b3da-61de241cbc6f",
+                          "commandName": "addItem",
+                          "packageName": "List",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceList",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "lCleanListings_output"
+                              }
+                            },
+                            {
+                              "name": "listItem",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "sCleanListingJSON"
+                              }
+                            },
+                            {
+                              "name": "itemPosition",
+                              "value": {
+                                "type": "STRING",
+                                "string": "END"
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "title",
+                          "value": {
+                            "type": "STRING",
+                            "string": "Add to Clean Listings JSON"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "loopType",
+                      "value": {
+                        "type": "STRING",
+                        "string": "ITERATOR"
+                      }
+                    },
+                    {
+                      "name": "iterator",
+                      "returnTo": {
+                        "type": "VARIABLE",
+                        "variableName": "sCurrentListItem"
+                      },
+                      "attributes": [
+                        {
+                          "name": "list",
+                          "value": {
+                            "type": "VARIABLE",
+                            "variableName": "lReturnedListings"
+                          }
+                        },
+                        {
+                          "name": "forOptions",
+                          "value": {
+                            "type": "STRING",
+                            "string": "all"
+                          }
+                        }
+                      ],
+                      "value": {
+                        "type": "ITERATOR",
+                        "iteratorName": "list.iterators.list",
+                        "packageName": "List"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "branches": [],
+              "disabled": false,
+              "attributes": [
+                {
+                  "attributes": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "NUMBER",
+                        "expression": "$nReturnedListingsCount$"
+                      }
+                    },
+                    {
+                      "name": "operator",
+                      "value": {
+                        "type": "STRING",
+                        "string": "GT"
+                      }
+                    },
+                    {
+                      "name": "value",
+                      "value": {
+                        "type": "NUMBER",
+                        "number": "0"
+                      }
+                    }
+                  ],
+                  "name": "condition",
+                  "value": {
+                    "type": "CONDITIONAL",
+                    "conditionalName": "numberVariable",
+                    "packageName": "Number"
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "bb5491b1-aca2-4014-a58b-f239d0ebbc07",
+              "commandName": "assignToNumber",
+              "packageName": "Number",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "input",
+                  "value": {
+                    "type": "NUMBER",
+                    "expression": "$StartOffset$ + $nReturnedListingsCount$"
+                  }
+                }
+              ],
+              "returnTo": {
+                "type": "VARIABLE",
+                "variableName": "StartOffset"
+              }
+            },
+            {
+              "uid": "9c7f99fc-e9bd-4bcd-9e98-5e55c92fc2b2",
+              "commandName": "if",
+              "packageName": "If",
+              "children": [
+                {
+                  "uid": "9a46ac91-daa8-433b-b618-c78ea8186824",
+                  "commandName": "assign",
+                  "packageName": "Boolean",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "source",
+                      "value": {
+                        "type": "STRING",
+                        "string": "constant"
+                      }
+                    },
+                    {
+                      "name": "userDefined",
+                      "value": {
+                        "type": "STRING",
+                        "string": "false"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "LoopActive"
+                  }
+                }
+              ],
+              "branches": [
+                {
+                  "uid": "7833873b-3b1a-44cc-8427-092adcdc4a82",
+                  "commandName": "else",
+                  "packageName": "If",
+                  "children": [
+                    {
+                      "uid": "fc7fdb70-03e1-4850-acd1-c233be112515",
+                      "commandName": "delay",
+                      "packageName": "Delay",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "delayType",
+                          "value": {
+                            "type": "STRING",
+                            "string": "REGULAR"
+                          }
+                        },
+                        {
+                          "name": "delayTime",
+                          "value": {
+                            "type": "NUMBER",
+                            "number": "2"
+                          }
+                        },
+                        {
+                          "name": "timeUnit",
+                          "value": {
+                            "type": "STRING",
+                            "string": "SECONDS"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "disabled": false
+                }
+              ],
+              "disabled": false,
+              "attributes": [
+                {
+                  "attributes": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "NUMBER",
+                        "expression": "$StartOffset$"
+                      }
+                    },
+                    {
+                      "name": "operator",
+                      "value": {
+                        "type": "STRING",
+                        "string": "GTE"
+                      }
+                    },
+                    {
+                      "name": "value",
+                      "value": {
+                        "type": "NUMBER",
+                        "expression": "$sNumFound.String:toNumber$"
+                      }
+                    }
+                  ],
+                  "name": "condition",
+                  "value": {
+                    "type": "CONDITIONAL",
+                    "conditionalName": "numberVariable",
+                    "packageName": "Number"
+                  }
+                }
+              ]
+            }
+          ],
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "title",
+              "value": {
+                "type": "STRING",
+                "string": "Loop Through Results"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "9d854da9-b01e-434a-bf0e-17dd92c6ac3b",
+          "commandName": "Comment",
+          "packageName": "Comment",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "comment",
+              "value": {
+                "type": "STRING",
+                "string": "We made it"
+              }
+            }
+          ]
+        }
+      ],
+      "disabled": false,
+      "attributes": [
+        {
+          "name": "loopType",
+          "value": {
+            "type": "STRING",
+            "string": "WHILE"
+          }
+        },
+        {
+          "attributes": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "BOOLEAN",
+                "expression": "$LoopActive$"
+              }
+            },
+            {
+              "name": "operator",
+              "value": {
+                "type": "STRING",
+                "string": "EQ"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "BOOLEAN",
+                "boolean": true
+              }
+            }
+          ],
+          "name": "condition",
+          "value": {
+            "type": "CONDITIONAL",
+            "conditionalName": "booleanVariable",
+            "packageName": "Boolean"
+          }
+        },
+        {
+          "name": "checkConditionAtEnd",
+          "value": {
+            "type": "BOOLEAN",
+            "boolean": false
+          }
+        }
+      ]
+    }
+  ],
+  "variables": [
+    {
+      "type": "NUMBER",
+      "subtype": "UNDEFINED",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "name": "SampleNumber"
+    },
+    {
+      "type": "STRING",
+      "subtype": "UNDEFINED",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "name": "SampleString"
+    },
+    {
+      "type": "NUMBER",
+      "subtype": "UNDEFINED",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "name": "StartOffset"
+    },
+    {
+      "type": "NUMBER",
+      "subtype": "UNDEFINED",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "name": "LimitRows"
+    },
+    {
+      "type": "BOOLEAN",
+      "subtype": "UNDEFINED",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "name": "LoopActive"
+    },
+    {
+      "name": "ApiKey",
+      "description": "",
+      "type": "STRING",
+      "readOnly": true,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": "REDACTED_MARKETCHECK_API_KEY"
+      }
+    },
+    {
+      "name": "StateFilter",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": "NC,SC"
+      }
+    },
+    {
+      "type": "DICTIONARY",
+      "subtype": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "name": "ApiResponse"
+    },
+    {
+      "name": "ResponseStatus",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "type": "STRING",
+      "subtype": "UNDEFINED",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "name": "ResponseBody"
+    },
+    {
+      "name": "sNumFound",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "lReturnedListings",
+      "description": "",
+      "type": "LIST",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "subtype": "STRING",
+      "defaultValue": {
+        "type": "LIST",
+        "list": []
+      }
+    },
+    {
+      "name": "nReturnedListingsCount",
+      "description": "",
+      "type": "NUMBER",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "NUMBER",
+        "number": "0"
+      }
+    },
+    {
+      "name": "sCurrentListItem",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "PriceMin",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "PriceMax",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "dCleanListing",
+      "description": "",
+      "type": "DICTIONARY",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "subtype": "ANY",
+      "defaultValue": {
+        "type": "DICTIONARY",
+        "dictionary": []
+      }
+    },
+    {
+      "name": "sBuildTrim",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sMileage",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sLocation",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sCity",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sState",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "lCleanListings_output",
+      "description": "Sanitized list of matching vehicle listings from MarketCheck API returned as a list of JSON objects - where each JSON is an entire listing",
+      "type": "LIST",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "subtype": "STRING",
+      "defaultValue": {
+        "type": "LIST",
+        "list": []
+      }
+    },
+    {
+      "name": "sCleanListingJSON",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sCarfaxCleanTitle",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sCarfaxOneOwner",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "lCleanListings",
+      "description": "",
+      "type": "LIST",
+      "readOnly": false,
+      "input": true,
+      "output": false,
+      "subtype": "STRING",
+      "defaultValue": {
+        "type": "LIST",
+        "list": []
+      }
+    },
+    {
+      "name": "sRowOutput",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sCurrentCleanListingsRow",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "valuesClause",
+      "description": "Collection of all properly formatted clean listings",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "lCleanRowParts",
+      "description": "",
+      "type": "LIST",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "subtype": "STRING",
+      "defaultValue": {
+        "type": "LIST",
+        "list": []
+      }
+    },
+    {
+      "name": "isFirstRow",
+      "description": "",
+      "type": "BOOLEAN",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "BOOLEAN",
+        "boolean": true
+      }
+    },
+    {
+      "name": "vinListClause",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sSource",
+      "description": "Source value to indicate to the agent where these listings came from",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    }
+  ],
+  "packages": [
+    {
+      "name": "Boolean",
+      "version": "2.13.3",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Comment",
+      "version": "2.17.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Delay",
+      "version": "3.10.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Dictionary",
+      "version": "3.16.2",
+      "settingsAttributes": []
+    },
+    {
+      "name": "ErrorHandler",
+      "version": "2.13.0-20241115-120032",
+      "settingsAttributes": []
+    },
+    {
+      "name": "If",
+      "version": "3.8.0-20241115-115929",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Json",
+      "version": "1.11.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "List",
+      "version": "2.16.2",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Loop",
+      "version": "3.10.0-20251030-061555",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Number",
+      "version": "3.11.5",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Rest",
+      "version": "3.26.1",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Step",
+      "version": "2.7.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "String",
+      "version": "5.12.6",
+      "settingsAttributes": []
+    }
+  ],
+  "properties": {
+    "botCodeVersion": "7",
+    "improvedNumberSupport": true,
+    "timeout": "0s",
+    "automationPriority": "PRIORITY_MEDIUM",
+    "runInChildWindow": false,
+    "runInChildWindowMode": "DESKTOP"
+  },
+  "workItemTemplateName": null
+}

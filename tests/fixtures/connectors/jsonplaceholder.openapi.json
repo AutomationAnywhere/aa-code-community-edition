@@ -1,0 +1,257 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "JSONPlaceholder",
+  "description": "Free fake REST API for testing and prototyping (posts and users). No credentials.",
+  "version": "1.0.0"
+ },
+ "servers": [
+  {
+   "url": "https://jsonplaceholder.typicode.com"
+  }
+ ],
+ "paths": {
+  "/posts": {
+   "get": {
+    "operationId": "listPosts",
+    "summary": "List posts",
+    "description": "Returns posts, optionally only those written by one user.",
+    "parameters": [
+     {
+      "name": "userId",
+      "in": "query",
+      "required": false,
+      "description": "Only return posts written by this user (1-10).",
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "A JSON array of posts.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Post"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "operationId": "createPost",
+    "summary": "Create a post",
+    "description": "Creates a post. The service echoes it back with id 101 but does not store it.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewPost"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "The created post.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Post"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/posts/{id}": {
+   "get": {
+    "operationId": "getPost",
+    "summary": "Get a post",
+    "description": "Returns one post by id.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "The post id (1-100).",
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The post.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Post"
+        }
+       }
+      }
+     }
+    }
+   },
+   "put": {
+    "operationId": "updatePost",
+    "summary": "Update a post",
+    "description": "Replaces a post. The service echoes the update but does not store it.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "The post id (1-100).",
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewPost"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The updated post.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Post"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deletePost",
+    "summary": "Delete a post",
+    "description": "Deletes a post. The service accepts it but does not remove anything.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "The post id (1-100).",
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Deleted (empty body)."
+     }
+    }
+   }
+  },
+  "/users/{id}": {
+   "get": {
+    "operationId": "getUser",
+    "summary": "Get a user",
+    "description": "Returns one user by id.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "The user id (1-10).",
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The user.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/User"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Post": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "userId": {
+      "type": "integer"
+     },
+     "title": {
+      "type": "string"
+     },
+     "body": {
+      "type": "string"
+     }
+    }
+   },
+   "NewPost": {
+    "type": "object",
+    "required": [
+     "userId",
+     "title",
+     "body"
+    ],
+    "properties": {
+     "userId": {
+      "type": "integer"
+     },
+     "title": {
+      "type": "string"
+     },
+     "body": {
+      "type": "string"
+     }
+    }
+   },
+   "User": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "name": {
+      "type": "string"
+     },
+     "username": {
+      "type": "string"
+     },
+     "email": {
+      "type": "string"
+     },
+     "phone": {
+      "type": "string"
+     },
+     "website": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

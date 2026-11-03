@@ -1,0 +1,1320 @@
+{
+ "textbox_click": {
+  "uid": "2536024a-6d33-40d5-8070-4504310cf914",
+  "commandName": "capture",
+  "packageName": "Recorder",
+  "disabled": false,
+  "attributes": [
+   {
+    "name": "uiObject",
+    "value": {
+     "type": "UIOBJECT",
+     "uiObject": {
+      "blob": "eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjoiNWIxZjE5YWUtYzI5ZC00N2ZhLTgyNTktZDQ1ZmJmY2ZiYjM5IiwiaWQiOiIiLCJuYW1lIjoiIiwidmFsdWUiOiIiLCJjbGFzcyI6IiIsInBhcmVudCI6IiIsIndpbmRvd1RpdGxlIjoiIiwicGF0aCI6eyJvYmpQYXRoIjpbeyJpbmRleCI6MX0seyJpbmRleCI6LTF9LHsiaW5kZXgiOi0xfSx7ImluZGV4IjoxfSx7ImluZGV4IjotMX0seyJpbmRleCI6MX0seyJpbmRleCI6LTF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOi0xfV19LCJyb2xlIjo1LCJpbmRleCI6MCwibGVmdCI6NTUzLCJ0b3AiOjQ1Nywid2lkdGgiOjM5OSwiaGVpZ2h0Ijo0MCwiY2xpY2tYIjo4MCwiY2xpY2tZIjoxNSwiZGVzY3JpcHRpb24iOiIiLCJzdGF0ZXMiOiIiLCJkZWZhdWx0QWN0aW9uIjoiIiwidGVjaG5vbG9neSI6eyJ0ZWNoVHlwZSI6NiwicGxhdGZvcm1UeXBlIjoxMiwiYXBwbGljYXRpb25UeXBlIjozLCJwcm9jZXNzSUQiOiJUQS1DQlMtQ0hST01FLUFHRU5UIiwid2luSGFuZGxlIjoiIiwib2NyRW5naW5lIjpudWxsLCJpc0FkdmFuY2VkQ2FwdHVyZSI6ZmFsc2UsImlzU2lsdmVybGlnaHRUZWNobm9sb2d5IjpmYWxzZX0sImFjdGlvbnMiOm51bGwsInByb3BlcnRpZXMiOlt7Im5hbWUiOiJET01YUGF0aCIsInZhbHVlIjoiLy9pbnB1dFtAbmctcmVmbGVjdC1uYW1lPSdsYWJlbEZpcnN0TmFtZSddIn0seyJuYW1lIjoiQ1NTIFNlbGVjdG9yIiwidmFsdWUiOiJpbnB1dFtuZy1yZWZsZWN0LW5hbWU9J2xhYmVsRmlyc3ROYW1lJ10ifSx7Im5hbWUiOiJIVE1MIElEIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIE5hbWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgQWx0IiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFRhZyIsInZhbHVlIjoiSU5QVVQifSx7Im5hbWUiOiJIVE1MIENsYXNzIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIElubmVyVGV4dCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBTb3VyY2VJbmRleCIsInZhbHVlIjoiMCJ9LHsibmFtZSI6IkhUTUwgSHJlZiIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUeXBlIiwidmFsdWUiOiJ0ZXh0In0seyJuYW1lIjoiSFRNTCBWYWx1ZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBDbGFzc0lkIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFRpdGxlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIEhlaWdodCIsInZhbHVlIjoiNDAifSx7Im5hbWUiOiJIVE1MIFdpZHRoIiwidmFsdWUiOiIzOTkifSx7Im5hbWUiOiJIVE1MIFRhZ0luZGV4IiwidmFsdWUiOiIxIn0seyJuYW1lIjoiSFRNTCBUb3AiLCJ2YWx1ZSI6IjM2MiJ9LHsibmFtZSI6IkhUTUwgTGVmdCIsInZhbHVlIjoiNTQ2In0seyJuYW1lIjoiSFRNTCBIYXNGcmFtZSIsInZhbHVlIjoiZmFsc2UifSx7Im5hbWUiOiJIVE1MIEZyYW1lU3JjIiwidmFsdWUiOiJodHRwczovL3JwYWNoYWxsZW5nZS5jb20vIn0seyJuYW1lIjoiSFRNTCBGcmFtZU5hbWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgRnJhbWVQYXRoIiwidmFsdWUiOiIifSx7Im5hbWUiOiJpbm5lckhUTUwiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6Im91dGVySFRNTCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSXNWaXNpYmxlIiwidmFsdWUiOiJ0cnVlIn1dLCJhdHRyaWJ1dGVzIjpbeyJuYW1lIjoiVW5pcXVlSUQiLCJ2YWx1ZSI6IjdhMmIyYmRlLTBkODQtNDNjYS1iZTI2LTgzYTM0Y2I0ZTAwMSJ9LHsibmFtZSI6IklEIiwidmFsdWUiOiIifSx7Im5hbWUiOiJOYW1lIiwidmFsdWUiOiIifSx7Im5hbWUiOiJWYWx1ZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiQ2xhc3MiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlBhcmVudCIsInZhbHVlIjoiIn0seyJuYW1lIjoiV2luZG93VGl0bGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlJvbGUiLCJ2YWx1ZSI6IlRleHRCb3gifSx7Im5hbWUiOiJQYXRoIiwidmFsdWUiOiIxfC0xfC0xfDF8LTF8MXwtMXwxfDF8LTEifSx7Im5hbWUiOiJJbmRleCIsInZhbHVlIjoiMCJ9LHsibmFtZSI6IkxlZnQiLCJ2YWx1ZSI6IjU1MyJ9LHsibmFtZSI6IlRvcCIsInZhbHVlIjoiNDU3In0seyJuYW1lIjoiV2lkdGgiLCJ2YWx1ZSI6IjM5OSJ9LHsibmFtZSI6IkhlaWdodCIsInZhbHVlIjoiNDAifSx7Im5hbWUiOiJDbGlja1giLCJ2YWx1ZSI6IjgwIn0seyJuYW1lIjoiQ2xpY2tZIiwidmFsdWUiOiIxNSJ9LHsibmFtZSI6IkRlc2NyaXB0aW9uIiwidmFsdWUiOiIifSx7Im5hbWUiOiJTdGF0ZXMiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkRlZmF1bHRBY3Rpb24iLCJ2YWx1ZSI6IiJ9XSwiaXNMaW5rZWQiOmZhbHNlfSwib2JqUGFyZW50IjpudWxsLCJvYmpJdGVtIjpudWxsLCJjaGlsZHJlbiI6W10sIml0ZW1zIjpbXSwic2VhcmNoQ3JpdGVyaWEiOls3LDYxLDY3LDU4LDgwXSwiZXJyb3IiOm51bGwsImJyb3dzZXJGcmFtZXdvcmsiOiJ1bmRlZmluZWQiLCJjYXB0dXJlVmVyc2lvbiI6NTEwMCwiaXNDZWZXaW5Gb3Jtc0FwcGxpY2F0aW9uIjpmYWxzZSwiYWR2YW5jZVByb3BlcnRpZXMiOnsiYW5jZXN0b3JFbGVtZW50IjoiIiwiY3NzUGF0aCI6IltdIiwiYWR2YW5jZVhwYXRoIjoiW10iLCJwcmVjZWRpbmdUZXh0IjoiIiwiYW5jaG9yVGV4dCI6IiJ9fQ==",
+      "controlType": "TEXTBOX",
+      "technologyType": "HTML",
+      "browserType": "CHROME",
+      "criteria": {
+       "HTML Tag": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "INPUT"
+        }
+       },
+       "UniqueID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "5b1f19ae-c29d-47fa-8259-d45fbfcfbb39"
+        }
+       },
+       "WindowTitle": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "innerHTML": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Left": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "553"
+        }
+       },
+       "Description": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "DOMXPath": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "//input[@ng-reflect-name='labelFirstName']"
+        }
+       },
+       "HTML Top": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "362"
+        }
+       },
+       "HTML Left": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "546"
+        }
+       },
+       "Parent": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "ClickY": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "15"
+        }
+       },
+       "HTML ID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "ClickX": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "80"
+        }
+       },
+       "Index": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "outerHTML": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Class": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML FrameName": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML HasFrame": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "false"
+        }
+       },
+       "Name": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "States": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Type": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "text"
+        }
+       },
+       "HTML FramePath": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML InnerText": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Alt": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Href": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML SourceIndex": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "ItemName": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Height": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "40"
+        }
+       },
+       "ID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Width": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "399"
+        }
+       },
+       "HTML Title": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Path": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "1|-1|-1|1|-1|1|-1|1|1|-1"
+        }
+       },
+       "HTML Height": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "40"
+        }
+       },
+       "HTML Value": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML TagIndex": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "1"
+        }
+       },
+       "Role": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "TextBox"
+        }
+       },
+       "Top": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "457"
+        }
+       },
+       "DefaultAction": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "ItemValue": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML ClassId": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Width": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "399"
+        }
+       },
+       "Value": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Name": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Class": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML FrameSrc": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "https://rpachallenge.com/"
+        }
+       },
+       "IsVisible": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "true"
+        }
+       },
+       "CSS Selector": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "input[ng-reflect-name='labelFirstName']"
+        }
+       }
+      },
+      "isElevated": false,
+      "capture": {
+       "thumbnailMetadataPath": "cc6ef070-3448-409a-a4bd-0a30d6f6d3d4.png",
+       "screenshotMetadataPath": "ad19257e-e68e-4f43-a0d6-437a1ba95037.png",
+       "screenshotRectangle": {
+        "x": 553,
+        "y": 457,
+        "width": 399,
+        "height": 40
+       },
+       "thumbnailRectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 399,
+        "height": 40
+       },
+       "securelyRecorded": false
+      }
+     },
+     "uiObjectWindow": {
+      "type": "WINDOW",
+      "expression": "$Browser1$"
+     }
+    }
+   },
+   {
+    "name": "textboxAction",
+    "value": {
+     "type": "STRING",
+     "string": "CLICK"
+    }
+   },
+   {
+    "name": "runInBackground",
+    "value": {
+     "type": "BOOLEAN",
+     "boolean": false
+    }
+   },
+   {
+    "name": "advancedWait",
+    "value": {
+     "type": "STRING",
+     "string": "BASIC"
+    }
+   },
+   {
+    "name": "wait",
+    "value": {
+     "type": "NUMBER",
+     "number": "15"
+    }
+   }
+  ]
+ },
+ "button_click": {
+  "uid": "694ce930-012b-4bf2-9b1e-47f555541ca3",
+  "commandName": "capture",
+  "packageName": "Recorder",
+  "disabled": false,
+  "attributes": [
+   {
+    "name": "uiObject",
+    "value": {
+     "type": "UIOBJECT",
+     "uiObject": {
+      "blob": "eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjoiNzAwMjk0NGEtMTM2OS00ZTg2LThmNDItNmNhNzBmZTgzOWMyIiwiaWQiOiIiLCJuYW1lIjoiIiwidmFsdWUiOiIiLCJjbGFzcyI6IiIsInBhcmVudCI6IiIsIndpbmRvd1RpdGxlIjoiIiwicGF0aCI6eyJvYmpQYXRoIjpbeyJpbmRleCI6MX0seyJpbmRleCI6LTF9LHsiaW5kZXgiOi0xfSx7ImluZGV4IjoxfSx7ImluZGV4IjotMX0seyJpbmRleCI6LTN9LHsiaW5kZXgiOi0xfSx7ImluZGV4IjoxfSx7ImluZGV4IjoyfSx7ImluZGV4IjoxfV19LCJyb2xlIjoxLCJpbmRleCI6MCwibGVmdCI6ODMwLCJ0b3AiOjgwOSwid2lkdGgiOjE2LCJoZWlnaHQiOjE2LCJjbGlja1giOjgsImNsaWNrWSI6OSwiZGVzY3JpcHRpb24iOiIiLCJzdGF0ZXMiOiIiLCJkZWZhdWx0QWN0aW9uIjoiIiwidGVjaG5vbG9neSI6eyJ0ZWNoVHlwZSI6NiwicGxhdGZvcm1UeXBlIjoxMiwiYXBwbGljYXRpb25UeXBlIjozLCJwcm9jZXNzSUQiOiJUQS1DQlMtQ0hST01FLUFHRU5UIiwid2luSGFuZGxlIjoiIiwib2NyRW5naW5lIjpudWxsLCJpc0FkdmFuY2VkQ2FwdHVyZSI6ZmFsc2UsImlzU2lsdmVybGlnaHRUZWNobm9sb2d5IjpmYWxzZX0sImFjdGlvbnMiOm51bGwsInByb3BlcnRpZXMiOlt7Im5hbWUiOiJET01YUGF0aCIsInZhbHVlIjoiLy9idXR0b25bY29udGFpbnMoQGNsYXNzLCd1aUNvbG9yQnV0dG9uJyldIn0seyJuYW1lIjoiQ1NTIFNlbGVjdG9yIiwidmFsdWUiOiJidXR0b24udWlDb2xvckJ1dHRvbiJ9LHsibmFtZSI6IkhUTUwgSUQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgTmFtZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBBbHQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVGFnIiwidmFsdWUiOiJCVVRUT04ifSx7Im5hbWUiOiJIVE1MIENsYXNzIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIElubmVyVGV4dCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBTb3VyY2VJbmRleCIsInZhbHVlIjoiMCJ9LHsibmFtZSI6IkhUTUwgSHJlZiIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUeXBlIiwidmFsdWUiOiJzdWJtaXQifSx7Im5hbWUiOiJIVE1MIFZhbHVlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIENsYXNzSWQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVGl0bGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgSGVpZ2h0IiwidmFsdWUiOiIxNiJ9LHsibmFtZSI6IkhUTUwgV2lkdGgiLCJ2YWx1ZSI6IjE2In0seyJuYW1lIjoiSFRNTCBUYWdJbmRleCIsInZhbHVlIjoiMTAifSx7Im5hbWUiOiJIVE1MIFRvcCIsInZhbHVlIjoiMTExNCJ9LHsibmFtZSI6IkhUTUwgTGVmdCIsInZhbHVlIjoiODIyIn0seyJuYW1lIjoiSFRNTCBIYXNGcmFtZSIsInZhbHVlIjoiZmFsc2UifSx7Im5hbWUiOiJIVE1MIEZyYW1lU3JjIiwidmFsdWUiOiJodHRwczovL3JwYWNoYWxsZW5nZS5jb20vIn0seyJuYW1lIjoiSFRNTCBGcmFtZU5hbWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgRnJhbWVQYXRoIiwidmFsdWUiOiIifSx7Im5hbWUiOiJpbm5lckhUTUwiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6Im91dGVySFRNTCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSXNWaXNpYmxlIiwidmFsdWUiOiJ0cnVlIn1dLCJhdHRyaWJ1dGVzIjpbeyJuYW1lIjoiVW5pcXVlSUQiLCJ2YWx1ZSI6ImFiZDIxOTQ2LWQ2MWMtNGQ1Yi04Mjc3LTQ4ZWI1ZmY3ZmZkNiJ9LHsibmFtZSI6IklEIiwidmFsdWUiOiIifSx7Im5hbWUiOiJOYW1lIiwidmFsdWUiOiIifSx7Im5hbWUiOiJWYWx1ZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiQ2xhc3MiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlBhcmVudCIsInZhbHVlIjoiIn0seyJuYW1lIjoiV2luZG93VGl0bGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlJvbGUiLCJ2YWx1ZSI6IlB1c2hCdXR0b24ifSx7Im5hbWUiOiJQYXRoIiwidmFsdWUiOiIxfC0xfC0xfDF8LTF8LTN8LTF8MXwyfDEifSx7Im5hbWUiOiJJbmRleCIsInZhbHVlIjoiMCJ9LHsibmFtZSI6IkxlZnQiLCJ2YWx1ZSI6IjgzMCJ9LHsibmFtZSI6IlRvcCIsInZhbHVlIjoiODA5In0seyJuYW1lIjoiV2lkdGgiLCJ2YWx1ZSI6IjE2In0seyJuYW1lIjoiSGVpZ2h0IiwidmFsdWUiOiIxNiJ9LHsibmFtZSI6IkNsaWNrWCIsInZhbHVlIjoiOCJ9LHsibmFtZSI6IkNsaWNrWSIsInZhbHVlIjoiOSJ9LHsibmFtZSI6IkRlc2NyaXB0aW9uIiwidmFsdWUiOiIifSx7Im5hbWUiOiJTdGF0ZXMiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkRlZmF1bHRBY3Rpb24iLCJ2YWx1ZSI6IiJ9XSwiaXNMaW5rZWQiOmZhbHNlfSwib2JqUGFyZW50IjpudWxsLCJvYmpJdGVtIjpudWxsLCJjaGlsZHJlbiI6W10sIml0ZW1zIjpbXSwic2VhcmNoQ3JpdGVyaWEiOls3LDYxLDY3LDU4LDY2LDgwXSwiZXJyb3IiOm51bGwsImJyb3dzZXJGcmFtZXdvcmsiOiJ1bmRlZmluZWQiLCJjYXB0dXJlVmVyc2lvbiI6NTEwMCwiaXNDZWZXaW5Gb3Jtc0FwcGxpY2F0aW9uIjpmYWxzZSwiYWR2YW5jZVByb3BlcnRpZXMiOnsiYW5jZXN0b3JFbGVtZW50IjoiIiwiY3NzUGF0aCI6IltdIiwiYWR2YW5jZVhwYXRoIjoiW10iLCJwcmVjZWRpbmdUZXh0IjoiIiwiYW5jaG9yVGV4dCI6IiJ9fQ==",
+      "controlType": "BUTTON",
+      "technologyType": "HTML",
+      "browserType": "CHROME",
+      "criteria": {
+       "HTML Tag": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "BUTTON"
+        }
+       },
+       "UniqueID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "7002944a-1369-4e86-8f42-6ca70fe839c2"
+        }
+       },
+       "WindowTitle": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "innerHTML": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Left": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "830"
+        }
+       },
+       "Description": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "DOMXPath": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "//button[contains(@class,'uiColorButton')]"
+        }
+       },
+       "HTML Top": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "1114"
+        }
+       },
+       "HTML Left": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "822"
+        }
+       },
+       "Parent": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "ClickY": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "9"
+        }
+       },
+       "HTML ID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "ClickX": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "8"
+        }
+       },
+       "Index": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "outerHTML": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Class": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML FrameName": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML HasFrame": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "false"
+        }
+       },
+       "Name": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "States": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Type": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "submit"
+        }
+       },
+       "HTML FramePath": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML InnerText": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Alt": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Href": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML SourceIndex": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "ItemName": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Height": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "16"
+        }
+       },
+       "ID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Width": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "16"
+        }
+       },
+       "HTML Title": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Path": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "1|-1|-1|1|-1|-3|-1|1|2|1"
+        }
+       },
+       "HTML Height": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "16"
+        }
+       },
+       "HTML Value": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML TagIndex": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "10"
+        }
+       },
+       "Role": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "PushButton"
+        }
+       },
+       "Top": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "809"
+        }
+       },
+       "DefaultAction": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "ItemValue": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML ClassId": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Width": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "16"
+        }
+       },
+       "Value": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Name": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Class": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML FrameSrc": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "https://rpachallenge.com/"
+        }
+       },
+       "IsVisible": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "true"
+        }
+       },
+       "CSS Selector": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "button.uiColorButton"
+        }
+       }
+      },
+      "isElevated": false,
+      "capture": {
+       "thumbnailMetadataPath": "52f0f717-4566-4b04-8b7a-0b2f11911046.png",
+       "screenshotMetadataPath": "c251e056-a455-4ddd-8ae2-55cb2bbd64e5.png",
+       "screenshotRectangle": {
+        "x": 830,
+        "y": 809,
+        "width": 16,
+        "height": 16
+       },
+       "thumbnailRectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 16,
+        "height": 16
+       },
+       "securelyRecorded": false
+      }
+     },
+     "uiObjectWindow": {
+      "type": "WINDOW",
+      "expression": "$Browser1$"
+     }
+    }
+   },
+   {
+    "name": "buttonAction",
+    "value": {
+     "type": "STRING",
+     "string": "CLICK"
+    }
+   },
+   {
+    "name": "runInBackground",
+    "value": {
+     "type": "BOOLEAN",
+     "boolean": false
+    }
+   },
+   {
+    "name": "advancedWait",
+    "value": {
+     "type": "STRING",
+     "string": "BASIC"
+    }
+   },
+   {
+    "name": "wait",
+    "value": {
+     "type": "NUMBER",
+     "number": "15"
+    }
+   }
+  ]
+ },
+ "button_getproperty": {
+  "uid": "b0df87c5-2eb5-44da-8fbe-35b52f78b0db",
+  "commandName": "capture",
+  "packageName": "Recorder",
+  "disabled": false,
+  "attributes": [
+   {
+    "name": "buttonAction",
+    "value": {
+     "type": "STRING",
+     "string": "GETPROPERTY"
+    }
+   },
+   {
+    "name": "uiObject",
+    "value": {
+     "type": "UIOBJECT",
+     "uiObject": {
+      "blob": "eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjoiMDZkNmZkZjQtNjRkMS00ZjM3LWFmMGEtZDBmMTEyZWRlMDg2IiwiaWQiOiIiLCJuYW1lIjoiIiwidmFsdWUiOiIiLCJjbGFzcyI6IiIsInBhcmVudCI6IiIsIndpbmRvd1RpdGxlIjoiIiwicGF0aCI6eyJvYmpQYXRoIjpbeyJpbmRleCI6MX0seyJpbmRleCI6LTF9LHsiaW5kZXgiOi0xfSx7ImluZGV4IjoxfSx7ImluZGV4IjotMX0seyJpbmRleCI6LTN9LHsiaW5kZXgiOi0xfSx7ImluZGV4IjoxfSx7ImluZGV4IjoyfSx7ImluZGV4IjoxfV19LCJyb2xlIjoxLCJpbmRleCI6MCwibGVmdCI6ODMwLCJ0b3AiOjgwOSwid2lkdGgiOjE2LCJoZWlnaHQiOjE2LCJjbGlja1giOjgsImNsaWNrWSI6OSwiZGVzY3JpcHRpb24iOiIiLCJzdGF0ZXMiOiIiLCJkZWZhdWx0QWN0aW9uIjoiIiwidGVjaG5vbG9neSI6eyJ0ZWNoVHlwZSI6NiwicGxhdGZvcm1UeXBlIjoxMiwiYXBwbGljYXRpb25UeXBlIjozLCJwcm9jZXNzSUQiOiJUQS1DQlMtQ0hST01FLUFHRU5UIiwid2luSGFuZGxlIjoiIiwib2NyRW5naW5lIjpudWxsLCJpc0FkdmFuY2VkQ2FwdHVyZSI6ZmFsc2UsImlzU2lsdmVybGlnaHRUZWNobm9sb2d5IjpmYWxzZX0sImFjdGlvbnMiOm51bGwsInByb3BlcnRpZXMiOlt7Im5hbWUiOiJET01YUGF0aCIsInZhbHVlIjoiLy9kaXZbY29udGFpbnMoQGNsYXNzLCdtZXNzYWdlMicpXSJ9LHsibmFtZSI6IkNTUyBTZWxlY3RvciIsInZhbHVlIjoiZGl2Lm1lc3NhZ2UyIn0seyJuYW1lIjoiSFRNTCBJRCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBOYW1lIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIEFsdCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUYWciLCJ2YWx1ZSI6IkRJViJ9LHsibmFtZSI6IkhUTUwgQ2xhc3MiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgSW5uZXJUZXh0IiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFNvdXJjZUluZGV4IiwidmFsdWUiOiIwIn0seyJuYW1lIjoiSFRNTCBIcmVmIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFR5cGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVmFsdWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgQ2xhc3NJZCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUaXRsZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBIZWlnaHQiLCJ2YWx1ZSI6IjE2In0seyJuYW1lIjoiSFRNTCBXaWR0aCIsInZhbHVlIjoiMTYifSx7Im5hbWUiOiJIVE1MIFRhZ0luZGV4IiwidmFsdWUiOiIxMCJ9LHsibmFtZSI6IkhUTUwgVG9wIiwidmFsdWUiOiIxMTE0In0seyJuYW1lIjoiSFRNTCBMZWZ0IiwidmFsdWUiOiI4MjIifSx7Im5hbWUiOiJIVE1MIEhhc0ZyYW1lIiwidmFsdWUiOiJmYWxzZSJ9LHsibmFtZSI6IkhUTUwgRnJhbWVTcmMiLCJ2YWx1ZSI6Imh0dHBzOi8vcnBhY2hhbGxlbmdlLmNvbS8ifSx7Im5hbWUiOiJIVE1MIEZyYW1lTmFtZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBGcmFtZVBhdGgiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6ImlubmVySFRNTCIsInZhbHVlIjoiIn0seyJuYW1lIjoib3V0ZXJIVE1MIiwidmFsdWUiOiIifSx7Im5hbWUiOiJJc1Zpc2libGUiLCJ2YWx1ZSI6InRydWUifV0sImF0dHJpYnV0ZXMiOlt7Im5hbWUiOiJVbmlxdWVJRCIsInZhbHVlIjoiYWJkMjE5NDYtZDYxYy00ZDViLTgyNzctNDhlYjVmZjdmZmQ2In0seyJuYW1lIjoiSUQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6Ik5hbWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlZhbHVlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJDbGFzcyIsInZhbHVlIjoiIn0seyJuYW1lIjoiUGFyZW50IiwidmFsdWUiOiIifSx7Im5hbWUiOiJXaW5kb3dUaXRsZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiUm9sZSIsInZhbHVlIjoiUHVzaEJ1dHRvbiJ9LHsibmFtZSI6IlBhdGgiLCJ2YWx1ZSI6IjF8LTF8LTF8MXwtMXwtM3wtMXwxfDJ8MSJ9LHsibmFtZSI6IkluZGV4IiwidmFsdWUiOiIwIn0seyJuYW1lIjoiTGVmdCIsInZhbHVlIjoiODMwIn0seyJuYW1lIjoiVG9wIiwidmFsdWUiOiI4MDkifSx7Im5hbWUiOiJXaWR0aCIsInZhbHVlIjoiMTYifSx7Im5hbWUiOiJIZWlnaHQiLCJ2YWx1ZSI6IjE2In0seyJuYW1lIjoiQ2xpY2tYIiwidmFsdWUiOiI4In0seyJuYW1lIjoiQ2xpY2tZIiwidmFsdWUiOiI5In0seyJuYW1lIjoiRGVzY3JpcHRpb24iLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlN0YXRlcyIsInZhbHVlIjoiIn0seyJuYW1lIjoiRGVmYXVsdEFjdGlvbiIsInZhbHVlIjoiIn1dLCJpc0xpbmtlZCI6ZmFsc2V9LCJvYmpQYXJlbnQiOm51bGwsIm9iakl0ZW0iOm51bGwsImNoaWxkcmVuIjpbXSwiaXRlbXMiOltdLCJzZWFyY2hDcml0ZXJpYSI6WzcsNjEsNjcsNTgsNjYsODBdLCJlcnJvciI6bnVsbCwiYnJvd3NlckZyYW1ld29yayI6InVuZGVmaW5lZCIsImNhcHR1cmVWZXJzaW9uIjo1MTAwLCJpc0NlZldpbkZvcm1zQXBwbGljYXRpb24iOmZhbHNlLCJhZHZhbmNlUHJvcGVydGllcyI6eyJhbmNlc3RvckVsZW1lbnQiOiIiLCJjc3NQYXRoIjoiW10iLCJhZHZhbmNlWHBhdGgiOiJbXSIsInByZWNlZGluZ1RleHQiOiIiLCJhbmNob3JUZXh0IjoiIn19",
+      "controlType": "BUTTON",
+      "technologyType": "HTML",
+      "browserType": "CHROME",
+      "criteria": {
+       "HTML Tag": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "DIV"
+        }
+       },
+       "UniqueID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "06d6fdf4-64d1-4f37-af0a-d0f112ede086"
+        }
+       },
+       "WindowTitle": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "innerHTML": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Left": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "830"
+        }
+       },
+       "Description": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "DOMXPath": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "//div[contains(@class,'message2')]"
+        }
+       },
+       "HTML Top": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "1114"
+        }
+       },
+       "HTML Left": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "822"
+        }
+       },
+       "Parent": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "ClickY": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "9"
+        }
+       },
+       "HTML ID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "ClickX": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "8"
+        }
+       },
+       "Index": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "outerHTML": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Class": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML FrameName": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML HasFrame": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "false"
+        }
+       },
+       "Name": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "States": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Type": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML FramePath": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML InnerText": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Alt": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Href": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML SourceIndex": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "ItemName": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Height": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "16"
+        }
+       },
+       "ID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Width": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "16"
+        }
+       },
+       "HTML Title": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Path": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "1|-1|-1|1|-1|-3|-1|1|2|1"
+        }
+       },
+       "HTML Height": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "16"
+        }
+       },
+       "HTML Value": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML TagIndex": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "10"
+        }
+       },
+       "Role": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "PushButton"
+        }
+       },
+       "Top": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "809"
+        }
+       },
+       "DefaultAction": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "ItemValue": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML ClassId": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Width": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "16"
+        }
+       },
+       "Value": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Name": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Class": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML FrameSrc": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "https://rpachallenge.com/"
+        }
+       },
+       "IsVisible": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "true"
+        }
+       },
+       "CSS Selector": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "div.message2"
+        }
+       }
+      },
+      "isElevated": false,
+      "capture": {
+       "thumbnailMetadataPath": "52f0f717-4566-4b04-8b7a-0b2f11911046.png",
+       "screenshotMetadataPath": "c251e056-a455-4ddd-8ae2-55cb2bbd64e5.png",
+       "screenshotRectangle": {
+        "x": 830,
+        "y": 809,
+        "width": 16,
+        "height": 16
+       },
+       "thumbnailRectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 16,
+        "height": 16
+       },
+       "securelyRecorded": false
+      }
+     },
+     "uiObjectWindow": {
+      "type": "WINDOW",
+      "expression": "$Browser1$"
+     }
+    }
+   },
+   {
+    "name": "runInBackground",
+    "value": {
+     "type": "BOOLEAN",
+     "boolean": false
+    }
+   },
+   {
+    "name": "advancedWait",
+    "value": {
+     "type": "STRING",
+     "string": "BASIC"
+    }
+   },
+   {
+    "name": "wait",
+    "value": {
+     "type": "NUMBER",
+     "number": "15"
+    }
+   },
+   {
+    "name": "value",
+    "value": {
+     "type": "STRING",
+     "string": "HTML InnerText"
+    }
+   }
+  ],
+  "returnTo": {
+   "type": "VARIABLE",
+   "variableName": "sResultMessage"
+  }
+ },
+ "keystrokes": {
+  "uid": "d343e5ca-e15f-4ca8-8951-447621373b56",
+  "commandName": "Keystrokes",
+  "packageName": "Keystrokes",
+  "disabled": false,
+  "attributes": [
+   {
+    "name": "windowValue",
+    "value": {
+     "type": "WINDOW",
+     "expression": "$Browser1$"
+    }
+   },
+   {
+    "name": "typeOfInputStringToType",
+    "value": {
+     "type": "STRING",
+     "string": "VALUE"
+    }
+   },
+   {
+    "name": "stringToType",
+    "value": {
+     "type": "STRING",
+     "expression": "$sFirstName$"
+    }
+   },
+   {
+    "name": "delay",
+    "value": {
+     "type": "NUMBER",
+     "number": "1"
+    }
+   }
+  ]
+ },
+ "openbrowser": {
+  "uid": "b959844c-a2f9-41bc-add3-df691e355be2",
+  "commandName": "openbrowser",
+  "packageName": "Browser",
+  "disabled": false,
+  "attributes": [
+   {
+    "name": "openOption",
+    "value": {
+     "type": "STRING",
+     "string": "NEW_WIN"
+    }
+   },
+   {
+    "name": "browser",
+    "value": {
+     "type": "STRING",
+     "string": "CHROME"
+    }
+   },
+   {
+    "name": "url",
+    "value": {
+     "type": "STRING",
+     "expression": "$sSiteUrl$"
+    }
+   },
+   {
+    "name": "timeoutValue",
+    "value": {
+     "type": "NUMBER",
+     "number": "240"
+    }
+   },
+   {
+    "name": "version",
+    "value": {
+     "type": "NUMBER",
+     "number": "3810"
+    }
+   }
+  ]
+ },
+ "window_variable": {
+  "name": "Browser1",
+  "description": "",
+  "type": "WINDOW",
+  "readOnly": true,
+  "input": false,
+  "output": false,
+  "defaultValue": {
+   "type": "WINDOW",
+   "window": {
+    "name": "Rpa Challenge",
+    "path": "",
+    "class": "Chrome_WidgetWin_",
+    "handle": "0",
+    "isChild": false,
+    "presetType": "NONE",
+    "windowType": "BROWSER_CHROME",
+    "browserTabUrl": "https://rpachallenge.com/",
+    "browserTabOpenNewWindow": false,
+    "nameCaseInsensitive": false,
+    "virtualType": "VIRTUAL_TYPE_NONE",
+    "virtualPath": ""
+   }
+  }
+ }
+}

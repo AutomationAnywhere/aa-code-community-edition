@@ -1,0 +1,18 @@
+# Build
+build/
+.gradle/
+out/
+
+# AA SDK jars are proprietary: copy them into libs/ from the A360 package SDK zip (see README)
+libs/*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Secrets: Twilio credentials are only ever supplied through the environment or the Credential Vault
+.env
+.env.*
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store

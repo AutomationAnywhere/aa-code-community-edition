@@ -1,0 +1,158 @@
+"""
+session_hooks.py -- Claude Code hooks that make the plugin learn.
+
+  stop          Runs when Claude is about to finish a turn. If this session did real Control Room build/test work, hit
+                friction (or did a lot of work), and nothing was recorded yet, it asks Claude -- ONCE per session -- to
+                capture verified discoveries with scripts/learnings.py before stopping. Never loops (honors
+                stop_hook_active), never blocks twice, never fails loudly (always exits 0).
+  session-start Injects this machine's recorded learnings (and a one-line pointer to the playbook) into the new session
+                so they are applied even before the build skill is invoked.
+
+Wired up in hooks/hooks.json. Pure decision logic lives in decide_stop() so it is unit-tested.
+"""
+
+from __future__ import annotations
+import json
+import re
+import sys
+from pathlib import Path
+
+PLUGIN_ROOT = Path(__file__).resolve().parent.parent.parent
+if str(PLUGIN_ROOT) not in sys.path:
+    sys.path.insert(0, str(PLUGIN_ROOT))
+
+from scripts.config import AA_HOME  # noqa: E402
+
+STATE = AA_HOME / "hook_state.json"
+WORK_MARKERS = ("save_bot_content", "run_and_capture_output", "run_cases", "run_on_device_and_capture_output", "create_bot")
+ERROR_MARKERS = ("Traceback (most recent call last)", "SelfTestExecutionError", "RUN_FAILED", "DEPLOY_FAILED",
+                 "HTTPError", "FileCloneReadOnlyError", "UnsupportedForTargetError", "UnknownFieldError",
+                 "MissingRequiredFieldError", "repository.exception", "restricted.tags")
+RECORDED = re.compile(r"learnings\.py\"?\s+add\b")
+MIN_WORK_CALLS_WITHOUT_ERRORS = 10
+MIN_ERRORS_TO_NUDGE_DURING_ONBOARDING = 5
+MAX_ERROR_RESULT_CHARS = 3000
+
+
+def _blocks(transcript_text: str):
+    """Yield (role, block) for each content block of a Claude Code JSONL transcript."""
+    for line in transcript_text.splitlines():
+        try:
+            e = json.loads(line)
+        except Exception:
+            continue
+        msg = e.get("message") if isinstance(e, dict) else None
+        content = msg.get("content") if isinstance(msg, dict) else None
+        if isinstance(content, list):
+            for b in content:
+                if isinstance(b, dict):
+                    yield e.get("type"), b
+
+
+def _result_text(block: dict) -> str:
+    c = block.get("content")
+    if isinstance(c, str):
+        return c
+    if isinstance(c, list):
+        return " ".join(x.get("text", "") for x in c if isinstance(x, dict))
+    return ""
+
+
+def analyze(transcript_text: str) -> dict:
+    """Judge ACTIONS, not words: the skill's own instructions (which mention these function names and the learnings
+    command) appear in every transcript, so counting raw text would make 'already recorded' always true. Work and the
+    record command are counted only in tool CALLS Claude made; errors only in tool RESULTS."""
+    calls, results = [], []
+    onboarding = False
+    for role, b in _blocks(transcript_text):
+        if b.get("type") == "tool_use":
+            onboarding = onboarding or (b.get("name") == "Skill" and "onboarding" in json.dumps(b.get("input", {})))
+            calls.append(json.dumps(b.get("input", {})).replace("\\\"", '"'))
+        elif b.get("type") == "tool_result":
+            text = _result_text(b)
+            if len(text) < MAX_ERROR_RESULT_CHARS:     # long results are file reads (docs full of error keywords), not failures
+                results.append(text)
+    if not calls and not results:                      # not a parseable transcript: fall back to raw text
+        calls, results = [transcript_text], [transcript_text]
+    call_text = "\n".join(calls)
+    return {"work": sum(call_text.count(m) for m in WORK_MARKERS),
+            "errors": sum("\n".join(results).count(m) for m in ERROR_MARKERS),
+            "recorded": bool(RECORDED.search(call_text)), "onboarding": onboarding}
+
+
+def decide_stop(hook_input: dict, transcript_text: str, state: dict):
+    """Return (reason_or_None, new_state). Reason is non-None only when Claude should continue once to capture learnings."""
+    sid = hook_input.get("session_id") or "unknown"
+    if hook_input.get("stop_hook_active") or state.get(sid, {}).get("reminded"):
+        return None, state
+    a = analyze(transcript_text)
+    if a["recorded"] or a["work"] < 2:
+        return None, state
+    if a["onboarding"] and a["errors"] < MIN_ERRORS_TO_NUDGE_DURING_ONBOARDING:
+        return None, state       # onboarding's own self-test and expected permission 403s are not discoveries worth interrupting for
+    if a["errors"] < 1 and a["work"] < MIN_WORK_CALLS_WITHOUT_ERRORS:
+        return None, state
+    state = {**state, sid: {"reminded": True}}
+    reason = (
+        f"Before you finish: this session did Automation Anywhere build/test work ({a['work']} Control Room operations, "
+        f"{a['errors']} error signals) and nothing has been recorded to the plugin's learnings yet. Take a moment to capture "
+        "anything you VERIFIED by running it that the references did not already say -- an error and its real cause, an API "
+        "behavior, a node/field shape, a platform quirk, a better way to do a step. For each, run:\n"
+        f"python3 \"{PLUGIN_ROOT / 'scripts' / 'learnings.py'}\" add --area <api_task|taskbot|ai_skill|ai_agent|rest|json|database|testing|platform|control_room_api|onboarding|prompting|other> "
+        "--summary \"<one standalone sentence>\" --detail \"symptom -> cause -> fix\" --evidence \"<the run or response that proved it>\"\n"
+        "Skip anything unverified, guessed, or specific to this user's data. If there is genuinely nothing new, say so in one "
+        "line. Then tell the user in one sentence that /aa-automation-builder:improve lets them review and share these. "
+        "Do not redo any work or start anything new."
+    )
+    return reason, state
+
+
+def _load_state() -> dict:
+    try:
+        return json.loads(STATE.read_text())
+    except Exception:
+        return {}
+
+
+def _save_state(state: dict) -> None:
+    try:
+        STATE.parent.mkdir(parents=True, exist_ok=True)
+        STATE.write_text(json.dumps(dict(list(state.items())[-200:])))
+    except Exception:
+        pass
+
+
+def stop() -> None:
+    try:
+        hook_input = json.load(sys.stdin)
+    except Exception:
+        return
+    path = hook_input.get("transcript_path")
+    try:
+        text = Path(path).read_text(errors="ignore") if path else ""
+    except Exception:
+        return
+    reason, state = decide_stop(hook_input, text, _load_state())
+    if reason:
+        _save_state(state)
+        print(json.dumps({"decision": "block", "reason": reason}))
+
+
+def session_start() -> None:
+    from scripts import learnings as L
+
+    rows = L.read_log()
+    if not rows:
+        return
+    lines = [f"- [{r['area']}] {r['summary']}" + (f" ({r['detail']})" if r.get("detail") else "") for r in rows[-25:]]
+    text = ("AA Automation Builder: this machine has recorded learnings from earlier sessions -- apply them when building "
+            "Automation Anywhere assets (details: scripts/learnings.py show):\n" + "\n".join(lines))
+    print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": text[:6000]}}))
+
+
+if __name__ == "__main__":
+    try:
+        {"stop": stop, "session-start": session_start}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: None)()
+    except Exception:
+        pass  # a hook must never break the user's session
+    sys.exit(0)

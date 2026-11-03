@@ -1,0 +1,57 @@
+{
+  "id": "ui-automation",
+  "name": "UI automation (Recorder, Browser JS, UIAgent)",
+  "version": "1.1.0",
+  "min_core": "1.14.0",
+  "kind": "asset",
+  "status": "stable",
+  "summary": "Part of TaskBots: drive pages and apps with no API. Recorder first (anchor on element id, XPath and CSS; wildcard window titles; always close what you open), then Browser Automation JS, or UIAgent for unknown layouts.",
+  "triggers": [
+    "web page",
+    "scrape",
+    "screen scraping",
+    "fill a form",
+    "click",
+    "browser",
+    "recorder",
+    "ui agent",
+    "uiagent"
+  ],
+  "docs": [
+    "skills/build/references/ui-automation.md"
+  ],
+  "entrypoints": {
+    "module": "scripts/ui_nodes.py",
+    "functions": [
+      "recorder_node",
+      "keystrokes_node",
+      "open_browser_node",
+      "close_browser_node",
+      "window_variable",
+      "wildcard_title"
+    ]
+  },
+  "requires": {
+    "features": [
+      "connected device",
+      "Recorder package"
+    ]
+  },
+  "alternatives": [
+    "api-task"
+  ],
+  "tests": [
+    "tests/test_ui_nodes.py"
+  ],
+  "fixtures": [
+    "tests/fixtures/ui_bots"
+  ],
+  "maintainers": [
+    "Micah Smith"
+  ],
+  "parent": "taskbot",
+  "examples": [
+    "Sign in to the supplier portal, download last night's remittance report and save it to the finance share.",
+    "Open the legacy claims application, copy each pending claim's fields into the intake form, and stop for review on any claim over $10,000."
+  ]
+}

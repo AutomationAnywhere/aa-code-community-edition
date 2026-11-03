@@ -1,0 +1,39 @@
+{
+  "list": [
+    {
+      "id": "1",
+      "name": "Excel",
+      "label": "Excel",
+      "packageVersion": "6.23.15",
+      "status": "DEFAULT"
+    },
+    {
+      "id": "2",
+      "name": "Excel",
+      "label": "Excel",
+      "packageVersion": "7.0.0-beta",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": "3",
+      "name": "Excel",
+      "label": "Excel",
+      "packageVersion": "5.0.0",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": "4",
+      "name": "SAP",
+      "label": "SAP",
+      "packageVersion": "3.13.0",
+      "status": "DEFAULT"
+    },
+    {
+      "id": "5",
+      "name": "SAP",
+      "label": "SAP",
+      "packageVersion": "3.10.0",
+      "status": "DEFAULT"
+    }
+  ]
+}

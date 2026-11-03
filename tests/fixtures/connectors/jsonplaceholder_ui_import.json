@@ -1,0 +1,548 @@
+{
+ "name": "Claude Sample JSONPlaceholder",
+ "description": "Sample connector built by the AA Automation Builder plugin from an OpenAPI file. Public test API, no credentials.",
+ "version": "",
+ "icon": {
+  "name": "SYSTEM DEFAULT ICON.svg",
+  "format": "svg",
+  "isSystemDefault": true
+ },
+ "baseUrl": {
+  "raw": "https://jsonplaceholder.typicode.com/",
+  "protocol": "",
+  "host": "",
+  "port": 0
+ },
+ "apiType": "REST",
+ "actions": [
+  {
+   "name": "List posts",
+   "description": "Returns posts, optionally only those written by one user.",
+   "method": "GET",
+   "uri": "/posts",
+   "params": [
+    {
+     "type": "QUERY_PARAM",
+     "attribute": [
+      {
+       "name": "userId",
+       "label": "userId",
+       "description": "Only return posts written by this user (1-10).",
+       "requiredInput": true,
+       "optional": true,
+       "value": {
+        "type": "STRING",
+        "subtype": "",
+        "string": "",
+        "number": "",
+        "boolean": "",
+        "file": "",
+        "list": ""
+       },
+       "location": "UNKNOWN_LOCATION",
+       "prefix": "",
+       "secure": false,
+       "disabled": false
+      }
+     ]
+    },
+    {
+     "type": "HEADERS",
+     "attribute": [
+      {
+       "name": "Accept",
+       "label": "Accept",
+       "description": "",
+       "requiredInput": true,
+       "optional": true,
+       "value": {
+        "type": "STRING",
+        "subtype": "",
+        "string": "application/json",
+        "number": "",
+        "boolean": "",
+        "file": "",
+        "list": ""
+       },
+       "location": "UNKNOWN_LOCATION",
+       "prefix": "",
+       "secure": false,
+       "disabled": false
+      }
+     ]
+    }
+   ],
+   "error": {
+    "hasError": false,
+    "errors": []
+   },
+   "disabled": false,
+   "streamFiles": false
+  },
+  {
+   "name": "Create a post",
+   "description": "Creates a post. The service echoes it back with id 101 but does not store it.",
+   "method": "POST",
+   "uri": "/posts",
+   "params": [
+    {
+     "type": "HEADERS",
+     "attribute": [
+      {
+       "name": "Content-Type",
+       "label": "Content-Type",
+       "description": "",
+       "requiredInput": true,
+       "optional": true,
+       "value": {
+        "type": "STRING",
+        "subtype": "",
+        "string": "application/json",
+        "number": "",
+        "boolean": "",
+        "file": "",
+        "list": ""
+       },
+       "location": "UNKNOWN_LOCATION",
+       "prefix": "",
+       "secure": false,
+       "disabled": false
+      },
+      {
+       "name": "Accept",
+       "label": "Accept",
+       "description": "",
+       "requiredInput": true,
+       "optional": true,
+       "value": {
+        "type": "STRING",
+        "subtype": "",
+        "string": "application/json",
+        "number": "",
+        "boolean": "",
+        "file": "",
+        "list": ""
+       },
+       "location": "UNKNOWN_LOCATION",
+       "prefix": "",
+       "secure": false,
+       "disabled": false
+      }
+     ]
+    }
+   ],
+   "request": {
+    "type": "RAW",
+    "raw": {
+     "body": "{\"userId\":0,\"title\":\"\",\"body\":\"\"}",
+     "variables": [
+      {
+       "path": "$[\"userId\"]",
+       "attribute": {
+        "name": "userId",
+        "label": "userId",
+        "description": "",
+        "requiredInput": true,
+        "optional": true,
+        "value": {
+         "type": "NUMBER",
+         "subtype": "",
+         "string": "",
+         "number": "0",
+         "boolean": "",
+         "file": "",
+         "list": ""
+        },
+        "location": "UNKNOWN_LOCATION",
+        "prefix": "",
+        "secure": false,
+        "disabled": false
+       }
+      },
+      {
+       "path": "$[\"title\"]",
+       "attribute": {
+        "name": "title",
+        "label": "title",
+        "description": "",
+        "requiredInput": true,
+        "optional": true,
+        "value": {
+         "type": "STRING",
+         "subtype": "",
+         "string": "",
+         "number": "",
+         "boolean": "",
+         "file": "",
+         "list": ""
+        },
+        "location": "UNKNOWN_LOCATION",
+        "prefix": "",
+        "secure": false,
+        "disabled": false
+       }
+      },
+      {
+       "path": "$[\"body\"]",
+       "attribute": {
+        "name": "body",
+        "label": "body",
+        "description": "",
+        "requiredInput": true,
+        "optional": true,
+        "value": {
+         "type": "STRING",
+         "subtype": "",
+         "string": "",
+         "number": "",
+         "boolean": "",
+         "file": "",
+         "list": ""
+        },
+        "location": "UNKNOWN_LOCATION",
+        "prefix": "",
+        "secure": false,
+        "disabled": false
+       }
+      }
+     ]
+    }
+   },
+   "error": {
+    "hasError": false,
+    "errors": []
+   },
+   "disabled": false,
+   "streamFiles": false
+  },
+  {
+   "name": "Get a post",
+   "description": "Returns one post by id.",
+   "method": "GET",
+   "uri": "/posts/{id}",
+   "params": [
+    {
+     "type": "HEADERS",
+     "attribute": [
+      {
+       "name": "Accept",
+       "label": "Accept",
+       "description": "",
+       "requiredInput": true,
+       "optional": true,
+       "value": {
+        "type": "STRING",
+        "subtype": "",
+        "string": "application/json",
+        "number": "",
+        "boolean": "",
+        "file": "",
+        "list": ""
+       },
+       "location": "UNKNOWN_LOCATION",
+       "prefix": "",
+       "secure": false,
+       "disabled": false
+      }
+     ]
+    },
+    {
+     "type": "PATH_PARAM",
+     "attribute": [
+      {
+       "name": "id",
+       "label": "id",
+       "description": "The post id (1-100).",
+       "requiredInput": true,
+       "optional": false,
+       "value": {
+        "type": "STRING",
+        "subtype": "",
+        "string": "",
+        "number": "",
+        "boolean": "",
+        "file": "",
+        "list": ""
+       },
+       "location": "UNKNOWN_LOCATION",
+       "prefix": "",
+       "secure": false,
+       "disabled": false
+      }
+     ]
+    }
+   ],
+   "error": {
+    "hasError": false,
+    "errors": []
+   },
+   "disabled": false,
+   "streamFiles": false
+  },
+  {
+   "name": "Update a post",
+   "description": "Replaces a post. The service echoes the update but does not store it.",
+   "method": "PUT",
+   "uri": "/posts/{id}",
+   "params": [
+    {
+     "type": "HEADERS",
+     "attribute": [
+      {
+       "name": "Content-Type",
+       "label": "Content-Type",
+       "description": "",
+       "requiredInput": true,
+       "optional": true,
+       "value": {
+        "type": "STRING",
+        "subtype": "",
+        "string": "application/json",
+        "number": "",
+        "boolean": "",
+        "file": "",
+        "list": ""
+       },
+       "location": "UNKNOWN_LOCATION",
+       "prefix": "",
+       "secure": false,
+       "disabled": false
+      },
+      {
+       "name": "Accept",
+       "label": "Accept",
+       "description": "",
+       "requiredInput": true,
+       "optional": true,
+       "value": {
+        "type": "STRING",
+        "subtype": "",
+        "string": "application/json",
+        "number": "",
+        "boolean": "",
+        "file": "",
+        "list": ""
+       },
+       "location": "UNKNOWN_LOCATION",
+       "prefix": "",
+       "secure": false,
+       "disabled": false
+      }
+     ]
+    },
+    {
+     "type": "PATH_PARAM",
+     "attribute": [
+      {
+       "name": "id",
+       "label": "id",
+       "description": "The post id (1-100).",
+       "requiredInput": true,
+       "optional": false,
+       "value": {
+        "type": "STRING",
+        "subtype": "",
+        "string": "",
+        "number": "",
+        "boolean": "",
+        "file": "",
+        "list": ""
+       },
+       "location": "UNKNOWN_LOCATION",
+       "prefix": "",
+       "secure": false,
+       "disabled": false
+      }
+     ]
+    }
+   ],
+   "request": {
+    "type": "RAW",
+    "raw": {
+     "body": "{\"userId\":0,\"title\":\"\",\"body\":\"\"}",
+     "variables": [
+      {
+       "path": "$[\"userId\"]",
+       "attribute": {
+        "name": "userId",
+        "label": "userId",
+        "description": "",
+        "requiredInput": true,
+        "optional": true,
+        "value": {
+         "type": "NUMBER",
+         "subtype": "",
+         "string": "",
+         "number": "0",
+         "boolean": "",
+         "file": "",
+         "list": ""
+        },
+        "location": "UNKNOWN_LOCATION",
+        "prefix": "",
+        "secure": false,
+        "disabled": false
+       }
+      },
+      {
+       "path": "$[\"title\"]",
+       "attribute": {
+        "name": "title",
+        "label": "title",
+        "description": "",
+        "requiredInput": true,
+        "optional": true,
+        "value": {
+         "type": "STRING",
+         "subtype": "",
+         "string": "",
+         "number": "",
+         "boolean": "",
+         "file": "",
+         "list": ""
+        },
+        "location": "UNKNOWN_LOCATION",
+        "prefix": "",
+        "secure": false,
+        "disabled": false
+       }
+      },
+      {
+       "path": "$[\"body\"]",
+       "attribute": {
+        "name": "body",
+        "label": "body",
+        "description": "",
+        "requiredInput": true,
+        "optional": true,
+        "value": {
+         "type": "STRING",
+         "subtype": "",
+         "string": "",
+         "number": "",
+         "boolean": "",
+         "file": "",
+         "list": ""
+        },
+        "location": "UNKNOWN_LOCATION",
+        "prefix": "",
+        "secure": false,
+        "disabled": false
+       }
+      }
+     ]
+    }
+   },
+   "error": {
+    "hasError": false,
+    "errors": []
+   },
+   "disabled": false,
+   "streamFiles": false
+  },
+  {
+   "name": "Delete a post",
+   "description": "Deletes a post. The service accepts it but does not remove anything.",
+   "method": "DELETE",
+   "uri": "/posts/{id}",
+   "params": [
+    {
+     "type": "PATH_PARAM",
+     "attribute": [
+      {
+       "name": "id",
+       "label": "id",
+       "description": "The post id (1-100).",
+       "requiredInput": true,
+       "optional": false,
+       "value": {
+        "type": "STRING",
+        "subtype": "",
+        "string": "",
+        "number": "",
+        "boolean": "",
+        "file": "",
+        "list": ""
+       },
+       "location": "UNKNOWN_LOCATION",
+       "prefix": "",
+       "secure": false,
+       "disabled": false
+      }
+     ]
+    }
+   ],
+   "error": {
+    "hasError": false,
+    "errors": []
+   },
+   "disabled": false,
+   "streamFiles": false
+  },
+  {
+   "name": "Get a user",
+   "description": "Returns one user by id.",
+   "method": "GET",
+   "uri": "/users/{id}",
+   "params": [
+    {
+     "type": "HEADERS",
+     "attribute": [
+      {
+       "name": "Accept",
+       "label": "Accept",
+       "description": "",
+       "requiredInput": true,
+       "optional": true,
+       "value": {
+        "type": "STRING",
+        "subtype": "",
+        "string": "application/json",
+        "number": "",
+        "boolean": "",
+        "file": "",
+        "list": ""
+       },
+       "location": "UNKNOWN_LOCATION",
+       "prefix": "",
+       "secure": false,
+       "disabled": false
+      }
+     ]
+    },
+    {
+     "type": "PATH_PARAM",
+     "attribute": [
+      {
+       "name": "id",
+       "label": "id",
+       "description": "The user id (1-10).",
+       "requiredInput": true,
+       "optional": false,
+       "value": {
+        "type": "STRING",
+        "subtype": "",
+        "string": "",
+        "number": "",
+        "boolean": "",
+        "file": "",
+        "list": ""
+       },
+       "location": "UNKNOWN_LOCATION",
+       "prefix": "",
+       "secure": false,
+       "disabled": false
+      }
+     ]
+    }
+   ],
+   "error": {
+    "hasError": false,
+    "errors": []
+   },
+   "disabled": false,
+   "streamFiles": false
+  }
+ ],
+ "connectorVersion": 1
+}

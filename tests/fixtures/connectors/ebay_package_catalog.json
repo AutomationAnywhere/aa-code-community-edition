@@ -1,0 +1,378 @@
+{
+ "Claude eBay": {
+  "packageKey": "claude ebay",
+  "packageVersion": "1.0.0",
+  "commands": {
+   "claude ebay#authentication": {
+    "commandName": "Authentication",
+    "label": "Authentication",
+    "allowedAgentTargets": [
+     "HEADLESS",
+     "MAC_OS"
+    ],
+    "attributes": [
+     {
+      "name": "session",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "baseUrl",
+      "type": "CREDENTIAL",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "token",
+      "type": "CREDENTIAL",
+      "required": true,
+      "attributes": [],
+      "options": []
+     }
+    ]
+   },
+   "claude ebay#searchitems": {
+    "commandName": "SearchItems",
+    "label": "Search items",
+    "allowedAgentTargets": [
+     "HEADLESS",
+     "MAC_OS"
+    ],
+    "attributes": [
+     {
+      "name": "session",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "q2",
+      "type": "TEXT",
+      "required": false,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "gtin3",
+      "type": "TEXT",
+      "required": false,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "categoryIds4",
+      "type": "TEXT",
+      "required": false,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "filter5",
+      "type": "TEXT",
+      "required": false,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "sort6",
+      "type": "TEXT",
+      "required": false,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "limit7",
+      "type": "TEXT",
+      "required": false,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "offset8",
+      "type": "TEXT",
+      "required": false,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "fieldgroups9",
+      "type": "TEXT",
+      "required": false,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "aspectFilter10",
+      "type": "TEXT",
+      "required": false,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "epid11",
+      "type": "TEXT",
+      "required": false,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "autoCorrect12",
+      "type": "TEXT",
+      "required": false,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "xEbayCMarketplaceId13",
+      "type": "TEXT",
+      "required": false,
+      "attributes": [],
+      "options": []
+     }
+    ]
+   },
+   "claude ebay#getanitem": {
+    "commandName": "GetAnItem",
+    "label": "Get an item",
+    "allowedAgentTargets": [
+     "HEADLESS",
+     "MAC_OS"
+    ],
+    "attributes": [
+     {
+      "name": "session",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "itemId2",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "fieldgroups3",
+      "type": "TEXT",
+      "required": false,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "xEbayCMarketplaceId4",
+      "type": "TEXT",
+      "required": false,
+      "attributes": [],
+      "options": []
+     }
+    ]
+   },
+   "claude ebay#getanitembylegacyid": {
+    "commandName": "GetAnItemByLegacyId",
+    "label": "Get an item by legacy ID",
+    "allowedAgentTargets": [
+     "HEADLESS",
+     "MAC_OS"
+    ],
+    "attributes": [
+     {
+      "name": "session",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "legacyItemId2",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "legacyVariationId3",
+      "type": "TEXT",
+      "required": false,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "legacyVariationSku4",
+      "type": "TEXT",
+      "required": false,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "fieldgroups5",
+      "type": "TEXT",
+      "required": false,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "xEbayCMarketplaceId6",
+      "type": "TEXT",
+      "required": false,
+      "attributes": [],
+      "options": []
+     }
+    ]
+   },
+   "claude ebay#getitemsinanitemgroup": {
+    "commandName": "GetItemsInAnItemGroup",
+    "label": "Get items in an item group",
+    "allowedAgentTargets": [
+     "HEADLESS",
+     "MAC_OS"
+    ],
+    "attributes": [
+     {
+      "name": "session",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "itemGroupId2",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "xEbayCMarketplaceId3",
+      "type": "TEXT",
+      "required": false,
+      "attributes": [],
+      "options": []
+     }
+    ]
+   },
+   "claude ebay#getdefaultcategorytreeid": {
+    "commandName": "GetDefaultCategoryTreeId",
+    "label": "Get default category tree ID",
+    "allowedAgentTargets": [
+     "HEADLESS",
+     "MAC_OS"
+    ],
+    "attributes": [
+     {
+      "name": "session",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "marketplaceId2",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     }
+    ]
+   },
+   "claude ebay#suggestcategories": {
+    "commandName": "SuggestCategories",
+    "label": "Suggest categories",
+    "allowedAgentTargets": [
+     "HEADLESS",
+     "MAC_OS"
+    ],
+    "attributes": [
+     {
+      "name": "session",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "categoryTreeId2",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "q3",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     }
+    ]
+   },
+   "claude ebay#getacategorysubtree": {
+    "commandName": "GetACategorySubtree",
+    "label": "Get a category subtree",
+    "allowedAgentTargets": [
+     "HEADLESS",
+     "MAC_OS"
+    ],
+    "attributes": [
+     {
+      "name": "session",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "categoryTreeId2",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "categoryId3",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     }
+    ]
+   },
+   "claude ebay#getitemaspectsforacategory": {
+    "commandName": "GetItemAspectsForACategory",
+    "label": "Get item aspects for a category",
+    "allowedAgentTargets": [
+     "HEADLESS",
+     "MAC_OS"
+    ],
+    "attributes": [
+     {
+      "name": "session",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "categoryTreeId2",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "categoryId3",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     }
+    ]
+   }
+  }
+ }
+}

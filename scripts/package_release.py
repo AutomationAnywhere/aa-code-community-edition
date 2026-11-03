@@ -1,0 +1,86 @@
+"""
+package_release.py -- build a clean, versioned zip of the plugin that can be handed to anyone (no GitHub access needed).
+
+  python3 scripts/package_release.py            # writes dist/aa-automation-builder-<version>.zip
+
+The zip contains only what a user needs (plugin manifest, skills, scripts, tests + fixtures, README, installers) and none
+of the development material (git history, HAR captures, env files, handoff drafts, the javadoc dump, design plans). It also
+refuses to package if it finds anything that looks like a secret or this machine's tenant details.
+"""
+
+from __future__ import annotations
+import json
+import re
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+INCLUDE = [".claude-plugin", "hooks", "skills", "scripts", "tests", "requirements.txt", "requirements.lock", "pytest.ini", "README.md", "install.sh",
+           "install.ps1", "INSTALL.md", "TESTING.md", "LICENSE", "NOTICE", "SECURITY.md", "SUPPORT.md", "package-sdk", "capabilities", "CHANGELOG.md"]
+EXCLUDE_PARTS = {"__pycache__", ".pytest_cache", ".DS_Store"}
+EXCLUDE_SUFFIX = {".pyc", ".har", ".env"}
+SECRET_PATTERNS = [
+    (re.compile(r"[\w.+-]+@(?:gmail|outlook|yahoo|hotmail)\.com"), "personal email address"),
+    (re.compile(r"(?i)api[_-]?key\"?\s*[:=]\s*\"[A-Za-z0-9\[\]{}|@~^<>?`!#%&*()_+=-]{20,}\""), "api key literal"),
+    (re.compile(r"https://[\w-]+\.cloud\.automationanywhere\.digital"), "tenant URL"),
+    # An exported bot stores credentials as plain attributes: {"name": "naradaApiKey", "value": {"type": "STRING", "string": "<secret>"}}
+    (re.compile(r'"name":\s*"[^"]*(?:[Aa]pi[_-]?[Kk]ey|[Tt]oken|[Ss]ecret|[Pp]assword)[^"]*",\s*"value":\s*\{[^{}]*?"string":\s*"(?!REDACTED)[A-Za-z0-9_\-+/=.]{16,}"'),
+     "credential attribute with a literal value"),
+]
+PLACEHOLDER_HOSTS = {"example", "your-org", "yourcompany", "yourorg", "your-company", "mycompany", "acme", "customer"}
+
+
+def files():
+    for name in INCLUDE:
+        p = ROOT / name
+        if p.is_file():
+            yield p
+        elif p.is_dir():
+            for f in sorted(p.rglob("*")):
+                if f.is_file() and not (set(f.parts) & EXCLUDE_PARTS) and f.suffix not in EXCLUDE_SUFFIX:
+                    yield f
+
+
+def audit(paths) -> list:
+    problems = []
+    for f in paths:
+        if f.suffix in {".zip", ".png", ".jpg"}:
+            continue
+        try:
+            text = f.read_text(errors="ignore")
+        except Exception:
+            continue
+        for pat, label in SECRET_PATTERNS:
+            for m in pat.finditer(text):
+                if label == "tenant URL" and re.match(r"https://([\w-]+)\.", m.group(0)).group(1) in PLACEHOLDER_HOSTS:
+                    continue
+                problems.append(f"{f.relative_to(ROOT)}: {label}: {m.group(0)[:60]}")
+    return problems
+
+
+def main() -> int:
+    version = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text())["version"]
+    paths = list(files())
+    problems = audit(paths)
+    if problems:
+        print("Refusing to package -- remove these first:\n  " + "\n  ".join(problems[:30]))
+        return 1
+    out_dir = ROOT / "dist"
+    out_dir.mkdir(exist_ok=True)
+    out = out_dir / f"aa-automation-builder-{version}.zip"
+    top = "aa-automation-builder"
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in paths:
+            info = zipfile.ZipInfo.from_file(f, f"{top}/{f.relative_to(ROOT).as_posix()}")
+            info.compress_type = zipfile.ZIP_DEFLATED
+            data = f.read_bytes()
+            if f.name == "INSTALL.md":  # the commands name the zip file: always match THIS release
+                data = re.sub(rb"aa-automation-builder-\d+\.\d+\.\d+\.zip", f"aa-automation-builder-{version}.zip".encode(), data)
+            z.writestr(info, data)
+    print(f"wrote {out} ({out.stat().st_size // 1024} KB, {len(paths)} files)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

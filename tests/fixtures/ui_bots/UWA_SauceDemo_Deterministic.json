@@ -1,0 +1,3090 @@
+{
+ "triggers": [],
+ "nodes": [
+  {
+   "uid": "5fd97655-6a23-4d2f-a8ae-064f79eca34e",
+   "commandName": "step",
+   "packageName": "Step",
+   "children": [
+    {
+     "uid": "8b121f1e-32b8-4d47-9ee6-7e41a50d8516",
+     "commandName": "Comment",
+     "packageName": "Comment",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "comment",
+       "value": {
+        "type": "STRING",
+        "string": "Outputs are set first so a failed run still leaves well-defined values. Every Universal Web Automation action returns a dictionary (result, status, elapsed_ms, error_message); each reading below copies the result key into an output variable. The If blocks that wrap a Delay action are the demo pauses: they run only when the input bSlowForDemo is true."
+       }
+      }
+     ]
+    },
+    {
+     "uid": "81b8e1d1-45ac-4d8a-8a14-5c5457f9d115",
+     "commandName": "assign",
+     "packageName": "Boolean",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "source",
+       "value": {
+        "type": "STRING",
+        "string": "constant"
+       }
+      },
+      {
+       "name": "userDefined",
+       "value": {
+        "type": "STRING",
+        "string": "true"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "bSuccess"
+     }
+    },
+    {
+     "uid": "d0f2d0e4-5a56-46aa-8884-93382a559d8d",
+     "commandName": "assign",
+     "packageName": "String",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "sourceString",
+       "value": {
+        "type": "STRING",
+        "string": ""
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "sErrorMessage"
+     }
+    }
+   ],
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Initialize outputs"
+     }
+    }
+   ]
+  },
+  {
+   "uid": "d0e4381b-1b86-4678-97e8-6336b7260e27",
+   "commandName": "try",
+   "packageName": "ErrorHandler",
+   "children": [
+    {
+     "uid": "bb87d741-6018-4a1a-a9ae-cc039ca31320",
+     "commandName": "step",
+     "packageName": "Step",
+     "children": [
+      {
+       "uid": "61b980fa-1571-4045-bca7-d867bdac3c40",
+       "commandName": "Comment",
+       "packageName": "Comment",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "comment",
+         "value": {
+          "type": "STRING",
+          "string": "Launch Browser starts Chromium and opens the URL. Visible mode is on so you can watch it; set visibleMode to true for headless. The action's result is the page title. Maximize Browser makes the window full size."
+         }
+        }
+       ]
+      },
+      {
+       "uid": "b05d02df-36c4-49df-a8fb-10d9490eea27",
+       "commandName": "LaunchBrowser",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "pageURL",
+         "value": {
+          "type": "STRING",
+          "string": "https://www.saucedemo.com"
+         }
+        },
+        {
+         "name": "visibleMode",
+         "value": {
+          "type": "STRING",
+          "string": "false"
+         }
+        },
+        {
+         "name": "browserType",
+         "value": {
+          "type": "STRING",
+          "string": "firefox"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "446d8deb-0a35-4761-992f-317d0d0a0c7d",
+       "commandName": "assign",
+       "packageName": "String",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sourceString",
+         "value": {
+          "type": "STRING",
+          "expression": "$dResult{result}$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "sPageTitle"
+       }
+      },
+      {
+       "uid": "7d939046-34d3-4189-a03f-7eaa10f9ebfe",
+       "commandName": "MaximizeBrowser",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "2127660a-e5f6-49e3-b579-3f7be7da28f0",
+       "commandName": "if",
+       "packageName": "If",
+       "children": [
+        {
+         "uid": "05fc2e18-9134-4c01-b97c-52944aefbba3",
+         "commandName": "delay",
+         "packageName": "Delay",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "delayType",
+           "value": {
+            "type": "STRING",
+            "string": "REGULAR"
+           }
+          },
+          {
+           "name": "delayTime",
+           "value": {
+            "type": "NUMBER",
+            "number": "2"
+           }
+          },
+          {
+           "name": "timeUnit",
+           "value": {
+            "type": "STRING",
+            "string": "SECONDS"
+           }
+          }
+         ]
+        }
+       ],
+       "branches": [],
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "condition",
+         "attributes": [
+          {
+           "name": "variable",
+           "value": {
+            "type": "BOOLEAN",
+            "expression": "$bSlowForDemo$"
+           }
+          },
+          {
+           "name": "operator",
+           "value": {
+            "type": "STRING",
+            "string": "EQ"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": true
+           }
+          }
+         ],
+         "value": {
+          "type": "CONDITIONAL",
+          "conditionalName": "booleanVariable",
+          "packageName": "Boolean"
+         }
+        }
+       ]
+      }
+     ],
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "title",
+       "value": {
+        "type": "STRING",
+        "string": "1. Launch the browser and open SauceDemo"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "0be01ce0-5f1e-47aa-a3c0-f4cafde5b6e9",
+     "commandName": "step",
+     "packageName": "Step",
+     "children": [
+      {
+       "uid": "657fcf34-909c-4509-8564-3991be0debc7",
+       "commandName": "Comment",
+       "packageName": "Comment",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "comment",
+         "value": {
+          "type": "STRING",
+          "string": "Wait waits for the login form to render. Set Text types into the two fields and Click Object presses the button. Selectors are CSS here, but XPath and visible text are also supported."
+         }
+        }
+       ]
+      },
+      {
+       "uid": "67b1b69d-173b-4bd9-b9cd-87745dd40fce",
+       "commandName": "Wait",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "waitType",
+         "value": {
+          "type": "STRING",
+          "string": "element_visible"
+         }
+        },
+        {
+         "name": "seconds",
+         "value": {
+          "type": "NUMBER",
+          "number": "10"
+         }
+        },
+        {
+         "name": "selectorType",
+         "value": {
+          "type": "STRING",
+          "string": "css"
+         }
+        },
+        {
+         "name": "condition",
+         "value": {
+          "type": "STRING",
+          "string": "#user-name"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "2951da7f-f205-4851-adf0-1fc4e8820a0a",
+       "commandName": "SetText",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "selectorType",
+         "value": {
+          "type": "STRING",
+          "string": "css"
+         }
+        },
+        {
+         "name": "selectorValue",
+         "value": {
+          "type": "STRING",
+          "string": "#user-name"
+         }
+        },
+        {
+         "name": "textToType",
+         "value": {
+          "type": "STRING",
+          "expression": "$sUsername$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "34051c6b-b76c-48a3-8472-1eb4ee0dd503",
+       "commandName": "if",
+       "packageName": "If",
+       "children": [
+        {
+         "uid": "233dde82-e7d7-43d3-a158-5071a5f3583c",
+         "commandName": "delay",
+         "packageName": "Delay",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "delayType",
+           "value": {
+            "type": "STRING",
+            "string": "REGULAR"
+           }
+          },
+          {
+           "name": "delayTime",
+           "value": {
+            "type": "NUMBER",
+            "number": "2"
+           }
+          },
+          {
+           "name": "timeUnit",
+           "value": {
+            "type": "STRING",
+            "string": "SECONDS"
+           }
+          }
+         ]
+        }
+       ],
+       "branches": [],
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "condition",
+         "attributes": [
+          {
+           "name": "variable",
+           "value": {
+            "type": "BOOLEAN",
+            "expression": "$bSlowForDemo$"
+           }
+          },
+          {
+           "name": "operator",
+           "value": {
+            "type": "STRING",
+            "string": "EQ"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": true
+           }
+          }
+         ],
+         "value": {
+          "type": "CONDITIONAL",
+          "conditionalName": "booleanVariable",
+          "packageName": "Boolean"
+         }
+        }
+       ]
+      },
+      {
+       "uid": "3d9d32c2-b6c4-42f1-a9b4-5477b2e3b32f",
+       "commandName": "SetText",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "selectorType",
+         "value": {
+          "type": "STRING",
+          "string": "css"
+         }
+        },
+        {
+         "name": "selectorValue",
+         "value": {
+          "type": "STRING",
+          "string": "#password"
+         }
+        },
+        {
+         "name": "textToType",
+         "value": {
+          "type": "STRING",
+          "expression": "$sPassword$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "7a9dde9a-7f73-42c7-b558-72e1637713ab",
+       "commandName": "if",
+       "packageName": "If",
+       "children": [
+        {
+         "uid": "72198def-d9c4-4dd2-9ae1-fa2fbe324dcd",
+         "commandName": "delay",
+         "packageName": "Delay",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "delayType",
+           "value": {
+            "type": "STRING",
+            "string": "REGULAR"
+           }
+          },
+          {
+           "name": "delayTime",
+           "value": {
+            "type": "NUMBER",
+            "number": "2"
+           }
+          },
+          {
+           "name": "timeUnit",
+           "value": {
+            "type": "STRING",
+            "string": "SECONDS"
+           }
+          }
+         ]
+        }
+       ],
+       "branches": [],
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "condition",
+         "attributes": [
+          {
+           "name": "variable",
+           "value": {
+            "type": "BOOLEAN",
+            "expression": "$bSlowForDemo$"
+           }
+          },
+          {
+           "name": "operator",
+           "value": {
+            "type": "STRING",
+            "string": "EQ"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": true
+           }
+          }
+         ],
+         "value": {
+          "type": "CONDITIONAL",
+          "conditionalName": "booleanVariable",
+          "packageName": "Boolean"
+         }
+        }
+       ]
+      },
+      {
+       "uid": "a826312a-3245-4593-881e-b5960f10fb3b",
+       "commandName": "ClickObject",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "selectorType",
+         "value": {
+          "type": "STRING",
+          "string": "css"
+         }
+        },
+        {
+         "name": "selectorValue",
+         "value": {
+          "type": "STRING",
+          "string": "#login-button"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "0719bed3-5c3d-43e8-a4f5-61afef3d8456",
+       "commandName": "Wait",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "waitType",
+         "value": {
+          "type": "STRING",
+          "string": "element_visible"
+         }
+        },
+        {
+         "name": "seconds",
+         "value": {
+          "type": "NUMBER",
+          "number": "10"
+         }
+        },
+        {
+         "name": "selectorType",
+         "value": {
+          "type": "STRING",
+          "string": "css"
+         }
+        },
+        {
+         "name": "condition",
+         "value": {
+          "type": "STRING",
+          "string": ".inventory_list"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "0aee88c3-4c6a-4b15-8287-045e204e4020",
+       "commandName": "if",
+       "packageName": "If",
+       "children": [
+        {
+         "uid": "847331b8-04ef-4acf-a841-fdb9835661e0",
+         "commandName": "delay",
+         "packageName": "Delay",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "delayType",
+           "value": {
+            "type": "STRING",
+            "string": "REGULAR"
+           }
+          },
+          {
+           "name": "delayTime",
+           "value": {
+            "type": "NUMBER",
+            "number": "2"
+           }
+          },
+          {
+           "name": "timeUnit",
+           "value": {
+            "type": "STRING",
+            "string": "SECONDS"
+           }
+          }
+         ]
+        }
+       ],
+       "branches": [],
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "condition",
+         "attributes": [
+          {
+           "name": "variable",
+           "value": {
+            "type": "BOOLEAN",
+            "expression": "$bSlowForDemo$"
+           }
+          },
+          {
+           "name": "operator",
+           "value": {
+            "type": "STRING",
+            "string": "EQ"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": true
+           }
+          }
+         ],
+         "value": {
+          "type": "CONDITIONAL",
+          "conditionalName": "booleanVariable",
+          "packageName": "Boolean"
+         }
+        }
+       ]
+      }
+     ],
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "title",
+       "value": {
+        "type": "STRING",
+        "string": "2. Log in"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "91639b3f-83c6-4372-964b-3d285c88e2b7",
+     "commandName": "step",
+     "packageName": "Step",
+     "children": [
+      {
+       "uid": "77fcd179-f258-4135-b1d2-97a957b03e74",
+       "commandName": "Comment",
+       "packageName": "Comment",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "comment",
+         "value": {
+          "type": "STRING",
+          "string": "Get Text reads an element's text. Select Dropdown picks an option by value, visible text or index. Execute JavaScript runs any script in the page; the script returns a value, which becomes the action's result."
+         }
+        }
+       ]
+      },
+      {
+       "uid": "c88f0d8e-1f8f-4dfb-a374-015bf36bf6e3",
+       "commandName": "GetText",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "selectorType",
+         "value": {
+          "type": "STRING",
+          "string": "css"
+         }
+        },
+        {
+         "name": "selectorValue",
+         "value": {
+          "type": "STRING",
+          "string": ".title"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "bc0a0b54-76e9-4b38-aefb-3381538c058a",
+       "commandName": "assign",
+       "packageName": "String",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sourceString",
+         "value": {
+          "type": "STRING",
+          "expression": "$dResult{result}$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "sPageHeading"
+       }
+      },
+      {
+       "uid": "01362158-23db-4f1d-aeb3-696c91f31dd2",
+       "commandName": "SelectDropdown",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "selectorType",
+         "value": {
+          "type": "STRING",
+          "string": "css"
+         }
+        },
+        {
+         "name": "selectorValue",
+         "value": {
+          "type": "STRING",
+          "string": ".product_sort_container"
+         }
+        },
+        {
+         "name": "mode",
+         "value": {
+          "type": "STRING",
+          "string": "value"
+         }
+        },
+        {
+         "name": "option",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSortOption$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "fb3f70fd-00b8-4ac8-a6be-fac447bddfe6",
+       "commandName": "if",
+       "packageName": "If",
+       "children": [
+        {
+         "uid": "e714dc78-7f48-4f14-afbd-cf6a6474788e",
+         "commandName": "delay",
+         "packageName": "Delay",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "delayType",
+           "value": {
+            "type": "STRING",
+            "string": "REGULAR"
+           }
+          },
+          {
+           "name": "delayTime",
+           "value": {
+            "type": "NUMBER",
+            "number": "2"
+           }
+          },
+          {
+           "name": "timeUnit",
+           "value": {
+            "type": "STRING",
+            "string": "SECONDS"
+           }
+          }
+         ]
+        }
+       ],
+       "branches": [],
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "condition",
+         "attributes": [
+          {
+           "name": "variable",
+           "value": {
+            "type": "BOOLEAN",
+            "expression": "$bSlowForDemo$"
+           }
+          },
+          {
+           "name": "operator",
+           "value": {
+            "type": "STRING",
+            "string": "EQ"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": true
+           }
+          }
+         ],
+         "value": {
+          "type": "CONDITIONAL",
+          "conditionalName": "booleanVariable",
+          "packageName": "Boolean"
+         }
+        }
+       ]
+      },
+      {
+       "uid": "8f98f820-7629-408a-ad8e-15b8e8a7aa9b",
+       "commandName": "GetText",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "selectorType",
+         "value": {
+          "type": "STRING",
+          "string": "css"
+         }
+        },
+        {
+         "name": "selectorValue",
+         "value": {
+          "type": "STRING",
+          "string": ".inventory_item:first-child .inventory_item_name"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "4137b795-ac96-447c-b07e-fe88ff98b28b",
+       "commandName": "assign",
+       "packageName": "String",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sourceString",
+         "value": {
+          "type": "STRING",
+          "expression": "$dResult{result}$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "sFirstProductName"
+       }
+      },
+      {
+       "uid": "550ba1be-1785-4de6-91ec-66be405f038d",
+       "commandName": "GetText",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "selectorType",
+         "value": {
+          "type": "STRING",
+          "string": "css"
+         }
+        },
+        {
+         "name": "selectorValue",
+         "value": {
+          "type": "STRING",
+          "string": ".inventory_item:first-child .inventory_item_price"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "ef79e280-1462-4c92-af2b-41233f04973d",
+       "commandName": "assign",
+       "packageName": "String",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sourceString",
+         "value": {
+          "type": "STRING",
+          "expression": "$dResult{result}$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "sFirstProductPrice"
+       }
+      },
+      {
+       "uid": "b16a4fad-b9d9-4f12-87cf-1b57272e182c",
+       "commandName": "ExecuteJavaScript",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "script",
+         "value": {
+          "type": "STRING",
+          "string": "return String(document.querySelectorAll('.inventory_item').length);"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "29c4af34-b100-4966-afe9-876a42e4db78",
+       "commandName": "assign",
+       "packageName": "String",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sourceString",
+         "value": {
+          "type": "STRING",
+          "expression": "$dResult{result}$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "sProductCount"
+       }
+      },
+      {
+       "uid": "300b140e-aa19-4fae-9203-31ec773b7c6a",
+       "commandName": "ExecuteJavaScript",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "script",
+         "value": {
+          "type": "STRING",
+          "string": "return Array.from(document.querySelectorAll('.inventory_item')).map(function (item) { return item.querySelector('.inventory_item_name').innerText + ' (' + item.querySelector('.inventory_item_price').innerText + ')'; }).join('; ');"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "59c3f370-e8ba-4f68-a4f9-eecd6ee6f5ac",
+       "commandName": "assign",
+       "packageName": "String",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sourceString",
+         "value": {
+          "type": "STRING",
+          "expression": "$dResult{result}$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "sProductSummary"
+       }
+      },
+      {
+       "uid": "2c3f2192-2fa5-4eca-978d-5d1a8b99995e",
+       "commandName": "if",
+       "packageName": "If",
+       "children": [
+        {
+         "uid": "30162c0d-3473-4fc9-b147-936c4dd0ad71",
+         "commandName": "delay",
+         "packageName": "Delay",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "delayType",
+           "value": {
+            "type": "STRING",
+            "string": "REGULAR"
+           }
+          },
+          {
+           "name": "delayTime",
+           "value": {
+            "type": "NUMBER",
+            "number": "2"
+           }
+          },
+          {
+           "name": "timeUnit",
+           "value": {
+            "type": "STRING",
+            "string": "SECONDS"
+           }
+          }
+         ]
+        }
+       ],
+       "branches": [],
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "condition",
+         "attributes": [
+          {
+           "name": "variable",
+           "value": {
+            "type": "BOOLEAN",
+            "expression": "$bSlowForDemo$"
+           }
+          },
+          {
+           "name": "operator",
+           "value": {
+            "type": "STRING",
+            "string": "EQ"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": true
+           }
+          }
+         ],
+         "value": {
+          "type": "CONDITIONAL",
+          "conditionalName": "booleanVariable",
+          "packageName": "Boolean"
+         }
+        }
+       ]
+      }
+     ],
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "title",
+       "value": {
+        "type": "STRING",
+        "string": "3. Read and sort the product list"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "9c212b82-5e72-4fd1-b27b-d061a4b037ba",
+     "commandName": "step",
+     "packageName": "Step",
+     "children": [
+      {
+       "uid": "c4ea9518-b7b8-4f9c-9113-14454af903da",
+       "commandName": "Comment",
+       "packageName": "Comment",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "comment",
+         "value": {
+          "type": "STRING",
+          "string": "Click Object presses the first product's Add to cart button; Get Text then reads the cart badge to confirm it."
+         }
+        }
+       ]
+      },
+      {
+       "uid": "831cb84f-4497-45f8-80f0-f9b19b235cba",
+       "commandName": "ClickObject",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "selectorType",
+         "value": {
+          "type": "STRING",
+          "string": "css"
+         }
+        },
+        {
+         "name": "selectorValue",
+         "value": {
+          "type": "STRING",
+          "string": ".inventory_item:first-child button"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "cd770091-9898-4722-a6b9-49a93bf85d0d",
+       "commandName": "GetText",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "selectorType",
+         "value": {
+          "type": "STRING",
+          "string": "css"
+         }
+        },
+        {
+         "name": "selectorValue",
+         "value": {
+          "type": "STRING",
+          "string": ".shopping_cart_badge"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "3758ef7e-8853-4e81-932b-d48267ee92f2",
+       "commandName": "assign",
+       "packageName": "String",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sourceString",
+         "value": {
+          "type": "STRING",
+          "expression": "$dResult{result}$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "sCartCount"
+       }
+      },
+      {
+       "uid": "4dd3baf0-a753-4e3f-a90e-ff0e358416c0",
+       "commandName": "if",
+       "packageName": "If",
+       "children": [
+        {
+         "uid": "f3c02ec5-0b87-489f-863d-8e9d611e071c",
+         "commandName": "delay",
+         "packageName": "Delay",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "delayType",
+           "value": {
+            "type": "STRING",
+            "string": "REGULAR"
+           }
+          },
+          {
+           "name": "delayTime",
+           "value": {
+            "type": "NUMBER",
+            "number": "2"
+           }
+          },
+          {
+           "name": "timeUnit",
+           "value": {
+            "type": "STRING",
+            "string": "SECONDS"
+           }
+          }
+         ]
+        }
+       ],
+       "branches": [],
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "condition",
+         "attributes": [
+          {
+           "name": "variable",
+           "value": {
+            "type": "BOOLEAN",
+            "expression": "$bSlowForDemo$"
+           }
+          },
+          {
+           "name": "operator",
+           "value": {
+            "type": "STRING",
+            "string": "EQ"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": true
+           }
+          }
+         ],
+         "value": {
+          "type": "CONDITIONAL",
+          "conditionalName": "booleanVariable",
+          "packageName": "Boolean"
+         }
+        }
+       ]
+      }
+     ],
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "title",
+       "value": {
+        "type": "STRING",
+        "string": "4. Add the first product to the cart"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "da5267c8-d216-41fe-848b-4704ff0e1430",
+     "commandName": "step",
+     "packageName": "Step",
+     "children": [
+      {
+       "uid": "9464f9a8-0031-4e9a-a790-cbcbb3ccacd0",
+       "commandName": "Comment",
+       "packageName": "Comment",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "comment",
+         "value": {
+          "type": "STRING",
+          "string": "Wait before each new page's fields are used: a click returns as soon as it is sent, before the next page has rendered. The postal code is entered with Insert Keystrokes (which types into whatever has focus) after clicking the field."
+         }
+        }
+       ]
+      },
+      {
+       "uid": "f647ae4f-249e-4fb2-860d-6a300e70c4b7",
+       "commandName": "ClickObject",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "selectorType",
+         "value": {
+          "type": "STRING",
+          "string": "css"
+         }
+        },
+        {
+         "name": "selectorValue",
+         "value": {
+          "type": "STRING",
+          "string": ".shopping_cart_link"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "3d0c9df1-ba2b-497e-8766-3479c3f1502b",
+       "commandName": "Wait",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "waitType",
+         "value": {
+          "type": "STRING",
+          "string": "element_visible"
+         }
+        },
+        {
+         "name": "seconds",
+         "value": {
+          "type": "NUMBER",
+          "number": "10"
+         }
+        },
+        {
+         "name": "selectorType",
+         "value": {
+          "type": "STRING",
+          "string": "css"
+         }
+        },
+        {
+         "name": "condition",
+         "value": {
+          "type": "STRING",
+          "string": ".cart_list"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "07ba99c3-065d-45fe-968b-5e9d1e9b8493",
+       "commandName": "if",
+       "packageName": "If",
+       "children": [
+        {
+         "uid": "4b0bef12-bb8a-4d62-8c4d-2f39ceb2e044",
+         "commandName": "delay",
+         "packageName": "Delay",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "delayType",
+           "value": {
+            "type": "STRING",
+            "string": "REGULAR"
+           }
+          },
+          {
+           "name": "delayTime",
+           "value": {
+            "type": "NUMBER",
+            "number": "2"
+           }
+          },
+          {
+           "name": "timeUnit",
+           "value": {
+            "type": "STRING",
+            "string": "SECONDS"
+           }
+          }
+         ]
+        }
+       ],
+       "branches": [],
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "condition",
+         "attributes": [
+          {
+           "name": "variable",
+           "value": {
+            "type": "BOOLEAN",
+            "expression": "$bSlowForDemo$"
+           }
+          },
+          {
+           "name": "operator",
+           "value": {
+            "type": "STRING",
+            "string": "EQ"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": true
+           }
+          }
+         ],
+         "value": {
+          "type": "CONDITIONAL",
+          "conditionalName": "booleanVariable",
+          "packageName": "Boolean"
+         }
+        }
+       ]
+      },
+      {
+       "uid": "0d4ff765-2bab-4286-a978-2894d73b2fcd",
+       "commandName": "ClickObject",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "selectorType",
+         "value": {
+          "type": "STRING",
+          "string": "css"
+         }
+        },
+        {
+         "name": "selectorValue",
+         "value": {
+          "type": "STRING",
+          "string": "#checkout"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "60b8b459-af9e-4bb2-b00b-055ccd963bf4",
+       "commandName": "Wait",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "waitType",
+         "value": {
+          "type": "STRING",
+          "string": "element_visible"
+         }
+        },
+        {
+         "name": "seconds",
+         "value": {
+          "type": "NUMBER",
+          "number": "10"
+         }
+        },
+        {
+         "name": "selectorType",
+         "value": {
+          "type": "STRING",
+          "string": "css"
+         }
+        },
+        {
+         "name": "condition",
+         "value": {
+          "type": "STRING",
+          "string": "#first-name"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "6820f0b7-05a2-46eb-92d6-2e6b5f12da50",
+       "commandName": "if",
+       "packageName": "If",
+       "children": [
+        {
+         "uid": "e7bc795a-1133-4705-ac34-af8c6a32b359",
+         "commandName": "delay",
+         "packageName": "Delay",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "delayType",
+           "value": {
+            "type": "STRING",
+            "string": "REGULAR"
+           }
+          },
+          {
+           "name": "delayTime",
+           "value": {
+            "type": "NUMBER",
+            "number": "2"
+           }
+          },
+          {
+           "name": "timeUnit",
+           "value": {
+            "type": "STRING",
+            "string": "SECONDS"
+           }
+          }
+         ]
+        }
+       ],
+       "branches": [],
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "condition",
+         "attributes": [
+          {
+           "name": "variable",
+           "value": {
+            "type": "BOOLEAN",
+            "expression": "$bSlowForDemo$"
+           }
+          },
+          {
+           "name": "operator",
+           "value": {
+            "type": "STRING",
+            "string": "EQ"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": true
+           }
+          }
+         ],
+         "value": {
+          "type": "CONDITIONAL",
+          "conditionalName": "booleanVariable",
+          "packageName": "Boolean"
+         }
+        }
+       ]
+      },
+      {
+       "uid": "f07c8dda-4e55-443a-a917-3ade3e83b4c9",
+       "commandName": "SetText",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "selectorType",
+         "value": {
+          "type": "STRING",
+          "string": "css"
+         }
+        },
+        {
+         "name": "selectorValue",
+         "value": {
+          "type": "STRING",
+          "string": "#first-name"
+         }
+        },
+        {
+         "name": "textToType",
+         "value": {
+          "type": "STRING",
+          "expression": "$sShopperFirstName$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "de760d0e-85fc-4735-81c1-de7aebd7e6f9",
+       "commandName": "if",
+       "packageName": "If",
+       "children": [
+        {
+         "uid": "cb693f2b-7818-4865-98f5-9cc0ef88c264",
+         "commandName": "delay",
+         "packageName": "Delay",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "delayType",
+           "value": {
+            "type": "STRING",
+            "string": "REGULAR"
+           }
+          },
+          {
+           "name": "delayTime",
+           "value": {
+            "type": "NUMBER",
+            "number": "2"
+           }
+          },
+          {
+           "name": "timeUnit",
+           "value": {
+            "type": "STRING",
+            "string": "SECONDS"
+           }
+          }
+         ]
+        }
+       ],
+       "branches": [],
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "condition",
+         "attributes": [
+          {
+           "name": "variable",
+           "value": {
+            "type": "BOOLEAN",
+            "expression": "$bSlowForDemo$"
+           }
+          },
+          {
+           "name": "operator",
+           "value": {
+            "type": "STRING",
+            "string": "EQ"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": true
+           }
+          }
+         ],
+         "value": {
+          "type": "CONDITIONAL",
+          "conditionalName": "booleanVariable",
+          "packageName": "Boolean"
+         }
+        }
+       ]
+      },
+      {
+       "uid": "0b8532f2-1ece-497c-9be9-932cf8f38bd0",
+       "commandName": "SetText",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "selectorType",
+         "value": {
+          "type": "STRING",
+          "string": "css"
+         }
+        },
+        {
+         "name": "selectorValue",
+         "value": {
+          "type": "STRING",
+          "string": "#last-name"
+         }
+        },
+        {
+         "name": "textToType",
+         "value": {
+          "type": "STRING",
+          "expression": "$sShopperLastName$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "2a406551-bc25-4ff1-abcd-92063c41e657",
+       "commandName": "if",
+       "packageName": "If",
+       "children": [
+        {
+         "uid": "a7c8bd8c-66b4-493e-a61b-b1484fc19811",
+         "commandName": "delay",
+         "packageName": "Delay",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "delayType",
+           "value": {
+            "type": "STRING",
+            "string": "REGULAR"
+           }
+          },
+          {
+           "name": "delayTime",
+           "value": {
+            "type": "NUMBER",
+            "number": "2"
+           }
+          },
+          {
+           "name": "timeUnit",
+           "value": {
+            "type": "STRING",
+            "string": "SECONDS"
+           }
+          }
+         ]
+        }
+       ],
+       "branches": [],
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "condition",
+         "attributes": [
+          {
+           "name": "variable",
+           "value": {
+            "type": "BOOLEAN",
+            "expression": "$bSlowForDemo$"
+           }
+          },
+          {
+           "name": "operator",
+           "value": {
+            "type": "STRING",
+            "string": "EQ"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": true
+           }
+          }
+         ],
+         "value": {
+          "type": "CONDITIONAL",
+          "conditionalName": "booleanVariable",
+          "packageName": "Boolean"
+         }
+        }
+       ]
+      },
+      {
+       "uid": "3073574f-4a0d-4c04-b7cf-9d4b637018f4",
+       "commandName": "ClickObject",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "selectorType",
+         "value": {
+          "type": "STRING",
+          "string": "css"
+         }
+        },
+        {
+         "name": "selectorValue",
+         "value": {
+          "type": "STRING",
+          "string": "#postal-code"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "bc3b9a90-3f04-4445-9310-76b9aec0a1ca",
+       "commandName": "InsertKeystrokes",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "text",
+         "value": {
+          "type": "STRING",
+          "expression": "$sPostalCode$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "692f4f4e-2321-46f2-a0a3-7c532ba32e35",
+       "commandName": "if",
+       "packageName": "If",
+       "children": [
+        {
+         "uid": "961f8fad-8d70-42bd-98d4-9d807cc079ff",
+         "commandName": "delay",
+         "packageName": "Delay",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "delayType",
+           "value": {
+            "type": "STRING",
+            "string": "REGULAR"
+           }
+          },
+          {
+           "name": "delayTime",
+           "value": {
+            "type": "NUMBER",
+            "number": "2"
+           }
+          },
+          {
+           "name": "timeUnit",
+           "value": {
+            "type": "STRING",
+            "string": "SECONDS"
+           }
+          }
+         ]
+        }
+       ],
+       "branches": [],
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "condition",
+         "attributes": [
+          {
+           "name": "variable",
+           "value": {
+            "type": "BOOLEAN",
+            "expression": "$bSlowForDemo$"
+           }
+          },
+          {
+           "name": "operator",
+           "value": {
+            "type": "STRING",
+            "string": "EQ"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": true
+           }
+          }
+         ],
+         "value": {
+          "type": "CONDITIONAL",
+          "conditionalName": "booleanVariable",
+          "packageName": "Boolean"
+         }
+        }
+       ]
+      },
+      {
+       "uid": "74d34bbb-2120-45f1-9a92-e62e497a784d",
+       "commandName": "ClickObject",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "selectorType",
+         "value": {
+          "type": "STRING",
+          "string": "css"
+         }
+        },
+        {
+         "name": "selectorValue",
+         "value": {
+          "type": "STRING",
+          "string": "#continue"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "cd3e10ce-d0f8-4e79-ba7b-18a89747ebf2",
+       "commandName": "Wait",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "waitType",
+         "value": {
+          "type": "STRING",
+          "string": "element_visible"
+         }
+        },
+        {
+         "name": "seconds",
+         "value": {
+          "type": "NUMBER",
+          "number": "10"
+         }
+        },
+        {
+         "name": "selectorType",
+         "value": {
+          "type": "STRING",
+          "string": "css"
+         }
+        },
+        {
+         "name": "condition",
+         "value": {
+          "type": "STRING",
+          "string": ".summary_total_label"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "e5350b79-482b-413c-9cd1-aa4950f67509",
+       "commandName": "GetText",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "selectorType",
+         "value": {
+          "type": "STRING",
+          "string": "css"
+         }
+        },
+        {
+         "name": "selectorValue",
+         "value": {
+          "type": "STRING",
+          "string": ".summary_total_label"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "a0a5faf0-12a9-4646-be55-a69512f84dbb",
+       "commandName": "assign",
+       "packageName": "String",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sourceString",
+         "value": {
+          "type": "STRING",
+          "expression": "$dResult{result}$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "sOrderTotal"
+       }
+      },
+      {
+       "uid": "943e8f2b-4f1b-4a35-84d0-110b225a1585",
+       "commandName": "if",
+       "packageName": "If",
+       "children": [
+        {
+         "uid": "7338a83e-9436-47f2-a8ed-23d5aae48d5b",
+         "commandName": "delay",
+         "packageName": "Delay",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "delayType",
+           "value": {
+            "type": "STRING",
+            "string": "REGULAR"
+           }
+          },
+          {
+           "name": "delayTime",
+           "value": {
+            "type": "NUMBER",
+            "number": "2"
+           }
+          },
+          {
+           "name": "timeUnit",
+           "value": {
+            "type": "STRING",
+            "string": "SECONDS"
+           }
+          }
+         ]
+        }
+       ],
+       "branches": [],
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "condition",
+         "attributes": [
+          {
+           "name": "variable",
+           "value": {
+            "type": "BOOLEAN",
+            "expression": "$bSlowForDemo$"
+           }
+          },
+          {
+           "name": "operator",
+           "value": {
+            "type": "STRING",
+            "string": "EQ"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": true
+           }
+          }
+         ],
+         "value": {
+          "type": "CONDITIONAL",
+          "conditionalName": "booleanVariable",
+          "packageName": "Boolean"
+         }
+        }
+       ]
+      }
+     ],
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "title",
+       "value": {
+        "type": "STRING",
+        "string": "5. Check out"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "6f3b1bc5-0812-482f-8955-82c0a5ef6300",
+     "commandName": "step",
+     "packageName": "Step",
+     "children": [
+      {
+       "uid": "b5b82279-d84f-4df6-b472-a0b57e27d070",
+       "commandName": "Comment",
+       "packageName": "Comment",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "comment",
+         "value": {
+          "type": "STRING",
+          "string": "SauceDemo is a practice shop, so finishing the order is harmless. Navigate To URL then sends the same browser session to another page, and its result is the final URL."
+         }
+        }
+       ]
+      },
+      {
+       "uid": "3e30106c-8dcd-484c-bb60-9faa07511a5e",
+       "commandName": "ClickObject",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "selectorType",
+         "value": {
+          "type": "STRING",
+          "string": "css"
+         }
+        },
+        {
+         "name": "selectorValue",
+         "value": {
+          "type": "STRING",
+          "string": "#finish"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "423cf579-9690-441c-adeb-bf2383d34363",
+       "commandName": "Wait",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "waitType",
+         "value": {
+          "type": "STRING",
+          "string": "element_visible"
+         }
+        },
+        {
+         "name": "seconds",
+         "value": {
+          "type": "NUMBER",
+          "number": "10"
+         }
+        },
+        {
+         "name": "selectorType",
+         "value": {
+          "type": "STRING",
+          "string": "css"
+         }
+        },
+        {
+         "name": "condition",
+         "value": {
+          "type": "STRING",
+          "string": ".complete-header"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "3b7a3047-f3bc-4f59-8ea2-4999cf42a38e",
+       "commandName": "GetText",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "selectorType",
+         "value": {
+          "type": "STRING",
+          "string": "css"
+         }
+        },
+        {
+         "name": "selectorValue",
+         "value": {
+          "type": "STRING",
+          "string": ".complete-header"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "581ab399-1488-4900-95e3-d379e8d421fa",
+       "commandName": "assign",
+       "packageName": "String",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sourceString",
+         "value": {
+          "type": "STRING",
+          "expression": "$dResult{result}$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "sConfirmation"
+       }
+      },
+      {
+       "uid": "188c6fc7-ceef-4097-8dd8-54d403a7cdd4",
+       "commandName": "if",
+       "packageName": "If",
+       "children": [
+        {
+         "uid": "41da2898-a70a-4dd1-affe-fc54e4471f9f",
+         "commandName": "delay",
+         "packageName": "Delay",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "delayType",
+           "value": {
+            "type": "STRING",
+            "string": "REGULAR"
+           }
+          },
+          {
+           "name": "delayTime",
+           "value": {
+            "type": "NUMBER",
+            "number": "2"
+           }
+          },
+          {
+           "name": "timeUnit",
+           "value": {
+            "type": "STRING",
+            "string": "SECONDS"
+           }
+          }
+         ]
+        }
+       ],
+       "branches": [],
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "condition",
+         "attributes": [
+          {
+           "name": "variable",
+           "value": {
+            "type": "BOOLEAN",
+            "expression": "$bSlowForDemo$"
+           }
+          },
+          {
+           "name": "operator",
+           "value": {
+            "type": "STRING",
+            "string": "EQ"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": true
+           }
+          }
+         ],
+         "value": {
+          "type": "CONDITIONAL",
+          "conditionalName": "booleanVariable",
+          "packageName": "Boolean"
+         }
+        }
+       ]
+      },
+      {
+       "uid": "f43c975c-9810-4e4c-9c56-7a5bbdd65e66",
+       "commandName": "NavigateToUrl",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "url",
+         "value": {
+          "type": "STRING",
+          "string": "https://www.saucedemo.com/inventory.html"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "12c0bfce-f856-4dc3-add1-843cb0a1fb95",
+       "commandName": "assign",
+       "packageName": "String",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sourceString",
+         "value": {
+          "type": "STRING",
+          "expression": "$dResult{result}$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "sFinalUrl"
+       }
+      },
+      {
+       "uid": "548ee56b-6cce-4333-8112-a2e8eb8b3793",
+       "commandName": "if",
+       "packageName": "If",
+       "children": [
+        {
+         "uid": "2f08304b-63f0-45f5-897c-f011b9c4e8ac",
+         "commandName": "delay",
+         "packageName": "Delay",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "delayType",
+           "value": {
+            "type": "STRING",
+            "string": "REGULAR"
+           }
+          },
+          {
+           "name": "delayTime",
+           "value": {
+            "type": "NUMBER",
+            "number": "2"
+           }
+          },
+          {
+           "name": "timeUnit",
+           "value": {
+            "type": "STRING",
+            "string": "SECONDS"
+           }
+          }
+         ]
+        }
+       ],
+       "branches": [],
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "condition",
+         "attributes": [
+          {
+           "name": "variable",
+           "value": {
+            "type": "BOOLEAN",
+            "expression": "$bSlowForDemo$"
+           }
+          },
+          {
+           "name": "operator",
+           "value": {
+            "type": "STRING",
+            "string": "EQ"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": true
+           }
+          }
+         ],
+         "value": {
+          "type": "CONDITIONAL",
+          "conditionalName": "booleanVariable",
+          "packageName": "Boolean"
+         }
+        }
+       ]
+      }
+     ],
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "title",
+       "value": {
+        "type": "STRING",
+        "string": "6. Finish the order and read the confirmation"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "a3a8c795-9392-4632-a0ff-ad7b900a66bc",
+     "commandName": "step",
+     "packageName": "Step",
+     "children": [
+      {
+       "uid": "d975db0c-6986-43d4-9d04-c296eefd0305",
+       "commandName": "Comment",
+       "packageName": "Comment",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "comment",
+         "value": {
+          "type": "STRING",
+          "string": "Close Browser ends the session and closes Chromium. It is also called from the catch block so a failure never leaves a browser open."
+         }
+        }
+       ]
+      },
+      {
+       "uid": "1727045a-2bec-4e6f-b9b6-c148f2857b1a",
+       "commandName": "CloseBrowser",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        }
+       ]
+      }
+     ],
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "title",
+       "value": {
+        "type": "STRING",
+        "string": "7. Close the browser"
+       }
+      }
+     ]
+    }
+   ],
+   "branches": [
+    {
+     "uid": "bc811217-c3b3-4318-83c4-a83ccaad289d",
+     "commandName": "catch",
+     "packageName": "ErrorHandler",
+     "children": [
+      {
+       "uid": "86e7d681-2ef6-421a-af58-aeb22561ff82",
+       "commandName": "assign",
+       "packageName": "Boolean",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "source",
+         "value": {
+          "type": "STRING",
+          "string": "constant"
+         }
+        },
+        {
+         "name": "userDefined",
+         "value": {
+          "type": "STRING",
+          "string": "false"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "bSuccess"
+       }
+      },
+      {
+       "uid": "51b8a3fb-8a01-45f2-9ab8-06feede88692",
+       "commandName": "assign",
+       "packageName": "String",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sourceString",
+         "value": {
+          "type": "STRING",
+          "string": "The SauceDemo demo failed; see this run's log for the step and reason."
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "sErrorMessage"
+       }
+      },
+      {
+       "uid": "58b76a7d-1479-48ac-90f2-615201b6db6b",
+       "commandName": "try",
+       "packageName": "ErrorHandler",
+       "children": [
+        {
+         "uid": "8d38675c-7b22-4c23-a862-416d7142f03f",
+         "commandName": "CloseBrowser",
+         "packageName": "Universal Web Automation",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "sessionName",
+           "value": {
+            "type": "STRING",
+            "expression": "$sSessionName$"
+           }
+          }
+         ]
+        }
+       ],
+       "branches": [
+        {
+         "uid": "4cdf74d7-577a-4247-98c2-532688210dfe",
+         "commandName": "catch",
+         "packageName": "ErrorHandler",
+         "children": [
+          {
+           "uid": "9b0b8925-c0eb-4756-9ee1-7c54b1fd2ebb",
+           "commandName": "Comment",
+           "packageName": "Comment",
+           "disabled": false,
+           "attributes": [
+            {
+             "name": "comment",
+             "value": {
+              "type": "STRING",
+              "string": "No browser session was open."
+             }
+            }
+           ]
+          }
+         ],
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "exceptionType",
+           "value": {
+            "type": "EXCEPTION",
+            "exceptionName": "BotException",
+            "packageName": "ErrorHandler"
+           }
+          }
+         ]
+        }
+       ],
+       "disabled": false
+      }
+     ],
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "exceptionType",
+       "value": {
+        "type": "EXCEPTION",
+        "exceptionName": "BotException",
+        "packageName": "ErrorHandler"
+       }
+      }
+     ]
+    }
+   ],
+   "disabled": false
+  }
+ ],
+ "variables": [
+  {
+   "name": "sUsername",
+   "description": "SauceDemo login name. SauceDemo publishes this test account on its login page (e.g. standard_user).",
+   "type": "STRING",
+   "readOnly": false,
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": "standard_user"
+   }
+  },
+  {
+   "name": "sPassword",
+   "description": "Password for the SauceDemo test account, published on saucedemo.com (e.g. secret_sauce). Public demo credential, not a real secret.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": "secret_sauce"
+   }
+  },
+  {
+   "name": "sSortOption",
+   "description": "Value of the product sort dropdown to select: az, za, lohi (price low to high) or hilo (price high to low). Example: lohi.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": "lohi"
+   }
+  },
+  {
+   "name": "sShopperFirstName",
+   "description": "First name typed into the checkout form. Example: Ada.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": "Ada"
+   }
+  },
+  {
+   "name": "sShopperLastName",
+   "description": "Last name typed into the checkout form. Example: Lovelace.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": "Lovelace"
+   }
+  },
+  {
+   "name": "sPostalCode",
+   "description": "Postal code typed into the checkout form with keystrokes. Example: 94105.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": "94105"
+   }
+  },
+  {
+   "name": "bSlowForDemo",
+   "description": "True adds a 2-second pause after each visible action so a live audience can follow along (Delay action); False runs at full speed. Example: true for a demo, false for a normal run.",
+   "type": "BOOLEAN",
+   "readOnly": false,
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "BOOLEAN",
+    "boolean": "false"
+   }
+  },
+  {
+   "name": "bSuccess",
+   "description": "True if every step completed. False means sErrorMessage says what failed and the other outputs may be empty.",
+   "type": "BOOLEAN",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "BOOLEAN",
+    "boolean": "true"
+   }
+  },
+  {
+   "name": "sErrorMessage",
+   "description": "Reason the run failed, or an empty string when everything worked.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sPageTitle",
+   "description": "Title of the login page as read by Launch Browser. Example: Swag Labs.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sPageHeading",
+   "description": "Heading shown after login, read with Get Text. Example: Products.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sFirstProductName",
+   "description": "Name of the first product after sorting, read with Get Text. Example: Sauce Labs Onesie (cheapest when sorted lohi).",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sFirstProductPrice",
+   "description": "Price of the first product after sorting, read with Get Text. Example: $7.99.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sProductCount",
+   "description": "Number of products on the page, counted by Execute JavaScript. Example: 6.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sProductSummary",
+   "description": "All products and prices on the page as one line, built by Execute JavaScript. Example: Sauce Labs Onesie ($7.99); ...",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sCartCount",
+   "description": "Cart badge count after adding the first product, read with Get Text. Example: 1.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sOrderTotal",
+   "description": "Order total shown on the checkout overview page, read with Get Text. Example: Total: $8.63.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sConfirmation",
+   "description": "Order confirmation message, read with Get Text. Example: Thank you for your order!",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sFinalUrl",
+   "description": "URL of the page the browser was sent to at the end by Navigate To URL.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sSessionName",
+   "description": "Internal: name of the browser session shared by every action.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": "SauceDemo"
+   }
+  },
+  {
+   "name": "dResult",
+   "description": "Internal: every Universal Web Automation action returns a dictionary with result, status, elapsed_ms and error_message.",
+   "type": "DICTIONARY",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "subtype": "STRING"
+  }
+ ],
+ "packages": [
+  {
+   "name": "Boolean",
+   "version": "2.13.3",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Comment",
+   "version": "2.17.0",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Delay",
+   "version": "3.10.0",
+   "settingsAttributes": []
+  },
+  {
+   "name": "ErrorHandler",
+   "version": "2.13.0-20241115-120032",
+   "settingsAttributes": []
+  },
+  {
+   "name": "If",
+   "version": "3.8.0-20241115-115929",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Step",
+   "version": "2.7.0",
+   "settingsAttributes": []
+  },
+  {
+   "name": "String",
+   "version": "5.13.0",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Universal Web Automation",
+   "version": "2.11.196",
+   "settingsAttributes": []
+  }
+ ],
+ "properties": {
+  "botCodeVersion": "7",
+  "improvedNumberSupport": true,
+  "timeout": "0s",
+  "automationPriority": "PRIORITY_MEDIUM",
+  "runInChildWindow": false,
+  "runInChildWindowMode": "DESKTOP"
+ },
+ "workItemTemplateName": null
+}

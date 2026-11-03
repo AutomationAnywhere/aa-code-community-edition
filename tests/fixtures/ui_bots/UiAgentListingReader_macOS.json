@@ -1,0 +1,790 @@
+{
+ "triggers": [],
+ "nodes": [
+  {
+   "uid": "f8d221c7-3613-45c5-8aef-caa00ee1ebd4",
+   "commandName": "step",
+   "packageName": "Step",
+   "children": [
+    {
+     "uid": "858ef750-85ec-49d1-b9db-04c92351f3a3",
+     "commandName": "assign",
+     "packageName": "Boolean",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "source",
+       "value": {
+        "type": "STRING",
+        "string": "constant"
+       }
+      },
+      {
+       "name": "userDefined",
+       "value": {
+        "type": "STRING",
+        "string": "false"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "bSuccess"
+     }
+    },
+    {
+     "uid": "793fd043-59b1-4fc8-b20d-87b575e540af",
+     "commandName": "assign",
+     "packageName": "String",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "sourceString",
+       "value": {
+        "type": "STRING",
+        "string": ""
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "sErrorMessage"
+     }
+    },
+    {
+     "uid": "0dcf394c-d86f-406f-a77f-7a56f9eac9f7",
+     "commandName": "assign",
+     "packageName": "String",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "sourceString",
+       "value": {
+        "type": "STRING",
+        "string": ""
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "sPageText"
+     }
+    },
+    {
+     "uid": "3bb49b70-4e59-409b-bd2d-f56e7411579a",
+     "commandName": "assign",
+     "packageName": "String",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "sourceString",
+       "value": {
+        "type": "STRING",
+        "string": ""
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "sRawResult"
+     }
+    },
+    {
+     "uid": "b8cbcf68-788b-4427-b760-e01d685e8142",
+     "commandName": "assign",
+     "packageName": "String",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "sourceString",
+       "value": {
+        "type": "STRING",
+        "string": ""
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "sExtracted"
+     }
+    }
+   ],
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Initialize outputs"
+     }
+    }
+   ]
+  },
+  {
+   "uid": "50e9f482-a48a-4d1d-ba99-ee1a35845f7e",
+   "commandName": "step",
+   "packageName": "Step",
+   "children": [
+    {
+     "uid": "0f7e73de-e238-42d5-96d4-d128bc3d70ab",
+     "commandName": "Comment",
+     "packageName": "Comment",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "comment",
+       "value": {
+        "type": "STRING",
+        "string": "A real browser on this machine opens the listing and reads it, which gets past the bot blocking that stops plain HTTP requests. The text goes to AnswerFromPage (an AI skill) to answer the caller's question."
+       }
+      }
+     ]
+    },
+    {
+     "uid": "6b69fc1f-4d92-4890-90a2-930d7b2c1967",
+     "commandName": "try",
+     "packageName": "ErrorHandler",
+     "children": [
+      {
+       "uid": "7d786e3a-bfa8-4b1e-bad4-2bb2b86830fd",
+       "commandName": "UIWebAgentStart",
+       "packageName": "UIAgent",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "agent",
+         "value": {
+          "type": "STRING",
+          "string": "narada"
+         }
+        },
+        {
+         "name": "naradaApiKey",
+         "value": {
+          "type": "STRING",
+          "string": "REDACTED-NARADA-API-KEY"
+         }
+        },
+        {
+         "name": "browser",
+         "value": {
+          "type": "STRING",
+          "string": "chrome"
+         }
+        },
+        {
+         "name": "showMoreOptions",
+         "value": {
+          "type": "STRING",
+          "string": "No"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "SESSION",
+        "sessionName": {
+         "type": "STRING",
+         "string": "Default"
+        },
+        "sessionTarget": "LOCAL"
+       }
+      },
+      {
+       "uid": "509858e9-99e8-471f-a4c5-805e21e3b933",
+       "commandName": "UIWebAgentRun",
+       "packageName": "UIAgent",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "goalList",
+         "value": {
+          "type": "LIST",
+          "list": [
+           {
+            "type": "DICTIONARY",
+            "dictionary": [
+             {
+              "key": "session",
+              "value": {
+               "type": "SESSION",
+               "sessionName": {
+                "type": "STRING",
+                "string": "Default"
+               }
+              }
+             },
+             {
+              "key": "url",
+              "value": {
+               "type": "STRING",
+               "expression": "$sListingUrl$"
+              }
+             },
+             {
+              "key": "userGoal",
+              "value": {
+               "type": "STRING",
+               "string": "Open the web page at the address given. If a cookie banner, location prompt or pop-up appears, dismiss it. Then read this ONE vehicle listing page, scrolling as needed so you see the full description and any expandable sections such as features, specs, condition report, history, or dealer notes. Return ONLY plain text, with no JSON and no markdown, covering whatever the page states about: the vehicle title, price, mileage, trim, exterior color, interior color, drivetrain, seating, options and features, the seller or dealer description or notes, any statement about accidents, damage, title status, previous owners or service history, warranty, and added fees. Copy the page's own wording rather than summarizing, and do not invent anything that is not on the page. If the page is blocked, requires a login, shows an error, or the listing has been removed, say exactly which of those it is. Safety rules: do not click buy, reserve, finance, trade-in, contact, or chat buttons, do not submit any form, and do not enter any personal information anywhere. Keep the whole answer under 1500 words."
+              }
+             },
+             {
+              "key": "outputSchema",
+              "value": {
+               "type": "STRING",
+               "string": ""
+              }
+             },
+             {
+              "key": "timeout",
+              "value": {
+               "type": "NUMBER",
+               "number": "999"
+              }
+             },
+             {
+              "key": "outputFilePath",
+              "value": {
+               "type": "STRING",
+               "string": "/Users/example.user/Documents/Project/logging.json"
+              }
+             },
+             {
+              "key": "saveTrajectory",
+              "value": {
+               "type": "BOOLEAN",
+               "boolean": false
+              }
+             }
+            ]
+           }
+          ]
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "sRawResult"
+       }
+      },
+      {
+       "uid": "37fcc4a0-dbf0-4bcb-8fb8-f6339fa2d295",
+       "commandName": "UIWebAgentEnd",
+       "packageName": "UIAgent",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "session",
+         "value": {
+          "sessionName": {
+           "string": "Default",
+           "type": "STRING"
+          },
+          "type": "SESSION"
+         }
+        }
+       ]
+      },
+      {
+       "uid": "c4fb6331-86d6-485f-9a00-fe4f037f4aab",
+       "commandName": "assign",
+       "packageName": "String",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sourceString",
+         "value": {
+          "type": "STRING",
+          "expression": "$sRawResult$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "sPageText"
+       }
+      },
+      {
+       "uid": "7c429f65-77fb-4ed6-a257-fb048592eed3",
+       "commandName": "try",
+       "packageName": "ErrorHandler",
+       "children": [
+        {
+         "uid": "d32a1501-3445-4502-87ad-d4f6bb61ae74",
+         "commandName": "StartSession",
+         "packageName": "Json",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "inputType",
+           "value": {
+            "type": "STRING",
+            "string": "text"
+           }
+          },
+          {
+           "name": "data",
+           "value": {
+            "type": "STRING",
+            "expression": "$sRawResult$"
+           }
+          }
+         ],
+         "returnTo": {
+          "type": "SESSION",
+          "sessionName": {
+           "type": "STRING",
+           "string": "Default"
+          },
+          "sessionTarget": "LOCAL"
+         }
+        },
+        {
+         "uid": "72a7ecdb-d06f-4959-b90c-df8cd9fbc620",
+         "commandName": "GetNodeValue",
+         "packageName": "Json",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "session",
+           "value": {
+            "type": "SESSION",
+            "sessionName": {
+             "type": "STRING",
+             "string": "Default"
+            }
+           }
+          },
+          {
+           "name": "nodePath",
+           "value": {
+            "type": "STRING",
+            "string": "results[0].output"
+           }
+          }
+         ],
+         "returnTo": {
+          "type": "VARIABLE",
+          "variableName": "sExtracted"
+         }
+        },
+        {
+         "uid": "a0b231f6-19a8-4c4d-8cd3-193679b5a948",
+         "commandName": "EndSession",
+         "packageName": "Json",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "session",
+           "value": {
+            "sessionName": {
+             "string": "Default",
+             "type": "STRING"
+            },
+            "type": "SESSION"
+           }
+          }
+         ]
+        },
+        {
+         "uid": "48cc9ed4-cd9d-464b-826b-1cbe2c41f939",
+         "commandName": "assign",
+         "packageName": "String",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "sourceString",
+           "value": {
+            "type": "STRING",
+            "expression": "$sExtracted$"
+           }
+          }
+         ],
+         "returnTo": {
+          "type": "VARIABLE",
+          "variableName": "sPageText"
+         }
+        }
+       ],
+       "branches": [
+        {
+         "uid": "cfed59b1-c8d1-49ea-9858-7e7222fde7c2",
+         "commandName": "catch",
+         "packageName": "ErrorHandler",
+         "children": [
+          {
+           "uid": "a32a1ed3-98c0-4944-bfd0-74e788c7dfe6",
+           "commandName": "Comment",
+           "packageName": "Comment",
+           "disabled": false,
+           "attributes": [
+            {
+             "name": "comment",
+             "value": {
+              "type": "STRING",
+              "string": "Not the expected JSON envelope: keep the raw text."
+             }
+            }
+           ]
+          },
+          {
+           "uid": "2de0d494-8956-46b7-899f-dab837d5fe08",
+           "commandName": "try",
+           "packageName": "ErrorHandler",
+           "children": [
+            {
+             "uid": "3de753d6-0d04-492d-9c14-7ca972d54a0f",
+             "commandName": "EndSession",
+             "packageName": "Json",
+             "disabled": false,
+             "attributes": [
+              {
+               "name": "session",
+               "value": {
+                "sessionName": {
+                 "string": "Default",
+                 "type": "STRING"
+                },
+                "type": "SESSION"
+               }
+              }
+             ]
+            }
+           ],
+           "branches": [
+            {
+             "uid": "90c5521a-06c9-4c36-b708-297aa642e918",
+             "commandName": "catch",
+             "packageName": "ErrorHandler",
+             "children": [
+              {
+               "uid": "ea45008e-054f-4158-a355-b86dcd1b8f31",
+               "commandName": "Comment",
+               "packageName": "Comment",
+               "disabled": false,
+               "attributes": [
+                {
+                 "name": "comment",
+                 "value": {
+                  "type": "STRING",
+                  "string": "Best-effort cleanup."
+                 }
+                }
+               ]
+              }
+             ],
+             "disabled": false,
+             "attributes": [
+              {
+               "name": "exceptionType",
+               "value": {
+                "type": "EXCEPTION",
+                "exceptionName": "BotException",
+                "packageName": "ErrorHandler"
+               }
+              }
+             ]
+            }
+           ],
+           "disabled": false
+          }
+         ],
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "exceptionType",
+           "value": {
+            "type": "EXCEPTION",
+            "exceptionName": "BotException",
+            "packageName": "ErrorHandler"
+           }
+          }
+         ]
+        }
+       ],
+       "disabled": false
+      },
+      {
+       "uid": "8fd93468-ef3d-4b7b-8f21-ead388aa7ce2",
+       "commandName": "assign",
+       "packageName": "Boolean",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "source",
+         "value": {
+          "type": "STRING",
+          "string": "constant"
+         }
+        },
+        {
+         "name": "userDefined",
+         "value": {
+          "type": "STRING",
+          "string": "true"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "bSuccess"
+       }
+      }
+     ],
+     "branches": [
+      {
+       "uid": "bf1ec3f2-c957-4a44-86b5-23e6fdb14c8c",
+       "commandName": "catch",
+       "packageName": "ErrorHandler",
+       "children": [
+        {
+         "uid": "9a3be5b1-4735-41df-9c1e-64a5da92d0b3",
+         "commandName": "assign",
+         "packageName": "Boolean",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "source",
+           "value": {
+            "type": "STRING",
+            "string": "constant"
+           }
+          },
+          {
+           "name": "userDefined",
+           "value": {
+            "type": "STRING",
+            "string": "false"
+           }
+          }
+         ],
+         "returnTo": {
+          "type": "VARIABLE",
+          "variableName": "bSuccess"
+         }
+        },
+        {
+         "uid": "0dd38b70-e600-4e7d-8a6e-606ff026e2e8",
+         "commandName": "assign",
+         "packageName": "String",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "sourceString",
+           "value": {
+            "type": "STRING",
+            "string": "The browser agent could not open or read the listing page."
+           }
+          }
+         ],
+         "returnTo": {
+          "type": "VARIABLE",
+          "variableName": "sErrorMessage"
+         }
+        },
+        {
+         "uid": "91fea8ce-f8e2-4236-93a1-d716473ea59e",
+         "commandName": "try",
+         "packageName": "ErrorHandler",
+         "children": [
+          {
+           "uid": "3c9e8130-ed59-4685-ad9c-0dfc6c9c52b2",
+           "commandName": "UIWebAgentEnd",
+           "packageName": "UIAgent",
+           "disabled": false,
+           "attributes": [
+            {
+             "name": "session",
+             "value": {
+              "sessionName": {
+               "string": "Default",
+               "type": "STRING"
+              },
+              "type": "SESSION"
+             }
+            }
+           ]
+          }
+         ],
+         "branches": [
+          {
+           "uid": "1a77e7c7-9911-4cf4-947c-db5b0c51b7a0",
+           "commandName": "catch",
+           "packageName": "ErrorHandler",
+           "children": [
+            {
+             "uid": "13b7ee20-f830-4cd2-baa6-370bf579718f",
+             "commandName": "Comment",
+             "packageName": "Comment",
+             "disabled": false,
+             "attributes": [
+              {
+               "name": "comment",
+               "value": {
+                "type": "STRING",
+                "string": "Best-effort cleanup: the browser session may never have opened."
+               }
+              }
+             ]
+            }
+           ],
+           "disabled": false,
+           "attributes": [
+            {
+             "name": "exceptionType",
+             "value": {
+              "type": "EXCEPTION",
+              "exceptionName": "BotException",
+              "packageName": "ErrorHandler"
+             }
+            }
+           ]
+          }
+         ],
+         "disabled": false
+        }
+       ],
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "exceptionType",
+         "value": {
+          "type": "EXCEPTION",
+          "exceptionName": "BotException",
+          "packageName": "ErrorHandler"
+         }
+        }
+       ]
+      }
+     ],
+     "disabled": false
+    }
+   ],
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Read the listing page with the UI Web Agent"
+     }
+    }
+   ]
+  }
+ ],
+ "variables": [
+  {
+   "name": "sListingUrl",
+   "description": "The web address of ONE vehicle listing page to read (e.g. the listing_url from GetListingDetails).",
+   "type": "STRING",
+   "readOnly": false,
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sRawResult",
+   "description": "The browser agent's raw JSON result (diagnostic).",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sExtracted",
+   "description": "Internal: text extracted from the raw result.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sPageText",
+   "description": "Plain text the browser agent read from the listing page: details, features, description, condition and history statements, fees. If the page was blocked or removed, says so.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "bSuccess",
+   "description": "True if the page was opened and read. False if the browser agent failed; see sErrorMessage.",
+   "type": "BOOLEAN",
+   "readOnly": false,
+   "input": false,
+   "output": true
+  },
+  {
+   "name": "sErrorMessage",
+   "description": "Why reading the page failed, when bSuccess is false.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  }
+ ],
+ "packages": [
+  {
+   "name": "Boolean",
+   "version": "2.13.3",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Comment",
+   "version": "2.17.0",
+   "settingsAttributes": []
+  },
+  {
+   "name": "ErrorHandler",
+   "version": "2.13.0-20241115-120032",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Json",
+   "version": "1.11.0",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Step",
+   "version": "2.7.0",
+   "settingsAttributes": []
+  },
+  {
+   "name": "String",
+   "version": "5.12.6",
+   "settingsAttributes": []
+  },
+  {
+   "name": "UIAgent",
+   "version": "2.3.2-20260821-163615",
+   "settingsAttributes": []
+  }
+ ],
+ "properties": {
+  "botCodeVersion": "7",
+  "improvedNumberSupport": true,
+  "timeout": "0s",
+  "automationPriority": "PRIORITY_MEDIUM",
+  "runInChildWindow": false,
+  "runInChildWindowMode": "DESKTOP"
+ },
+ "workItemTemplateName": null
+}

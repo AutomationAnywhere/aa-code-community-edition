@@ -1,0 +1,27 @@
+{
+  "id": "requirements",
+  "name": "Requirements specialist",
+  "version": "1.0.0",
+  "min_core": "1.12.5",
+  "kind": "specialist",
+  "status": "experimental",
+  "summary": "Turns a vague request into a requirements brief (goal, inputs, outputs, systems, data sensitivity, who runs it, success test, build/no-build) before design starts.",
+  "triggers": [
+    "requirements",
+    "what do you need",
+    "scope this",
+    "not sure what i need",
+    "help me define"
+  ],
+  "docs": [
+    "capabilities/requirements/ROLE.md"
+  ],
+  "requires": {},
+  "alternatives": [],
+  "maintainers": [
+    "Micah Smith"
+  ],
+  "examples": [
+    "I want to cut down the time our team spends on onboarding paperwork. Help me work out what is worth automating before we build."
+  ]
+}

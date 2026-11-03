@@ -1,0 +1,18 @@
+{
+  "list": [
+    {
+      "id": "1",
+      "name": "Excel",
+      "label": "Excel",
+      "packageVersion": "6.23.15",
+      "status": "DEFAULT"
+    },
+    {
+      "id": "2",
+      "name": "Database",
+      "label": "Database",
+      "packageVersion": "9.9.9-should-not-be-used",
+      "status": "DEFAULT"
+    }
+  ]
+}

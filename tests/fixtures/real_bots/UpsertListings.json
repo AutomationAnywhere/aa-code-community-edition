@@ -1,0 +1,763 @@
+{
+  "triggers": [],
+  "nodes": [
+    {
+      "uid": "b56fa82d-31a5-473b-bbd6-0072b6f49c4a",
+      "commandName": "step",
+      "packageName": "Step",
+      "children": [
+        {
+          "uid": "756feeaa-3486-4de6-9271-0107b3d54428",
+          "commandName": "pythonapitask.commands.openScript",
+          "packageName": "PythonAPITask",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "scriptOption",
+              "value": {
+                "type": "STRING",
+                "string": "SCRIPT"
+              }
+            },
+            {
+              "name": "script",
+              "value": {
+                "type": "STRING",
+                "string": "\"\"\"\nbuild_upsert_row.py\n\nRebuilt for AA's Python Script for API Task package (Execute function\naction): takes ONE listing's JSON string per call, returns ONE row's\nSQL VALUES tuple plus its VIN, delimited.\n\n--- Using this inside Automation Anywhere ---\n1. Open action: load this script once, before your loop, with a\n   session name (e.g. \"sqlBuilder\").\n2. Inside your Loop over the listings list, per iteration:\n   - Execute function action, session \"sqlBuilder\", function name\n     `build_row`, argument = the current listing's JSON string,\n     output assigned to e.g. `rowResult`.\n   - Split `rowResult` on the delimiter \"###VIN###\":\n       rowTuple = parts[0]\n       vinLiteral = parts[1]\n   - Append to your running variables:\n       valuesClause = valuesClause + (valuesClause is empty ? \"\" : \",\\n  \") + rowTuple\n       vinListClause = vinListClause + (vinListClause is empty ? \"\" : \", \") + vinLiteral\n     (Skip the leading comma on the first non-empty append -- AA's\n     string-concat action or a simple IF on whether the variable is\n     still empty handles this.)\n   - If build_row returns the SKIP marker (listing had no VIN), skip\n     both appends for that iteration.\n3. Close action: close the session after the loop.\n4. Drop the finished valuesClause / vinListClause into the upsert and\n   retire SQL templates as before.\n\"\"\"\n\nimport json\n\nDELIMITER = \"###VIN###\"\nSKIP_MARKER = \"###SKIP###\"\n\n# Column order MUST match the INSERT statement's column list exactly.\nCOLUMN_ORDER = [\n    \"vin\", \"year\", \"make\", \"model\", \"trim\", \"price\", \"mileage\",\n    \"days_on_market\", \"carfax_clean_title\", \"carfax_one_owner\",\n    \"city\", \"state\", \"location\", \"latitude\", \"longitude\",\n    \"dealer_name\", \"seller_type\", \"listing_url\", \"source\",\n    \"retrieved_at\",\n]\n# NOTE: \"retrieved_at\" here reads the JSON field of that name (matches the\n# EVScout normalized schema). It's written into the DB's \"mc_retrieved_at\"\n# column -- the field name in your source JSON and the DB column name are\n# allowed to differ; this list just needs to match your JSON keys.\n\nNUMERIC_FIELDS = {\"year\", \"price\", \"mileage\", \"days_on_market\", \"latitude\", \"longitude\"}\nBOOLEAN_FIELDS = {\"carfax_clean_title\", \"carfax_one_owner\"}\n# Everything else in COLUMN_ORDER is treated as a quoted string.\n\n\ndef _escape_sql_string(value):\n    \"\"\"Escape single quotes for safe SQL string literal embedding.\"\"\"\n    return str(value).replace(\"'\", \"''\")\n\n\ndef _to_boolean_literal(value):\n    \"\"\"Map a listing's string boolean value to a SQL boolean literal or NULL.\"\"\"\n    if value is None:\n        return \"NULL\"\n    v = str(value).strip().lower()\n    if v in (\"true\", \"1\"):\n        return \"TRUE\"\n    if v in (\"false\", \"0\"):\n        return \"FALSE\"\n    # Covers your \"unknown\" sentinel, empty string, missing field, etc.\n    return \"NULL\"\n\n\ndef _to_numeric_literal(value):\n    \"\"\"Return a bare numeric literal, or SQL NULL if missing/unparseable.\"\"\"\n    if value is None or str(value).strip() == \"\":\n        return \"NULL\"\n    try:\n        f = float(value)\n        if f.is_integer():\n            return str(int(f))\n        return str(f)\n    except (TypeError, ValueError):\n        return \"NULL\"\n\n\ndef build_row(listing_json):\n    \"\"\"\n    Main entry point for the Execute function action.\n    Takes ONE listing's JSON string, returns:\n        \"(row, tuple, values)\" + DELIMITER + \"'vin_literal'\"\n    or SKIP_MARKER if the listing has no VIN.\n    \"\"\"\n    listing = json.loads(listing_json)\n\n    vin = listing.get(\"vin\")\n    if not vin or str(vin).strip() == \"\":\n        return SKIP_MARKER\n\n    values = []\n    for col in COLUMN_ORDER:\n        raw = listing.get(col)\n\n        if col in NUMERIC_FIELDS:\n            values.append(_to_numeric_literal(raw))\n        elif col in BOOLEAN_FIELDS:\n            values.append(_to_boolean_literal(raw))\n        else:\n            if raw is None or str(raw).strip() == \"\":\n                values.append(\"NULL\")\n            else:\n                values.append(f\"'{_escape_sql_string(raw)}'\")\n\n    # Trailing columns not present in the source JSON, appended literally:\n    # status, db_last_seen_at, updated_at\n    values.append(\"'active'\")  # status\n    values.append(\"now()\")     # db_last_seen_at\n    values.append(\"now()\")     # updated_at\n\n    row_tuple = \"(\" + \", \".join(values) + \")\"\n    vin_literal = f\"'{_escape_sql_string(vin)}'\"\n\n    return row_tuple + DELIMITER + vin_literal\n\n\nif __name__ == \"__main__\":\n    # Local smoke test -- three cases: normal, \"unknown\" carfax, missing VIN\n    good = json.dumps({\n        \"vin\": \"5YJYGDEE8MF074560\", \"year\": \"2021\", \"make\": \"Vehicle\",\n        \"model\": \"Model Y\", \"trim\": \"Long Range\", \"price\": \"16995\",\n        \"mileage\": \"64000\", \"days_on_market\": \"11\",\n        \"carfax_clean_title\": \"false\", \"carfax_one_owner\": \"false\",\n        \"city\": \"Springfield\", \"state\": \"NC\", \"location\": \"Kannapolis, NC\",\n        \"latitude\": \"35.455575\", \"longitude\": \"-80.607714\",\n        \"dealer_name\": \"O'Brien's Motors\", \"seller_type\": \"dealer\",\n        \"listing_url\": \"https://www.dealer2.example.com/details/used-2021-vehicle-model-y/129721515\",\n        \"source\": \"marketcheck\",\n        \"retrieved_at\": \"2026-09-08T04:53:46.000Z\",\n    })\n    unknown_carfax = json.dumps({\n        \"vin\": \"5YJYGDEE9MF244375\", \"year\": \"2021\", \"make\": \"Vehicle\",\n        \"model\": \"Model Y\", \"trim\": \"Long Range\", \"price\": \"26990\",\n        \"mileage\": \"80186\", \"days_on_market\": \"33\",\n        \"carfax_clean_title\": \"unknown\", \"carfax_one_owner\": \"false\",\n        \"city\": \"Springfield\", \"state\": \"NC\", \"location\": \"Concord, NC\",\n        \"latitude\": \"35.373771\", \"longitude\": \"-80.633215\",\n        \"dealer_name\": \"Carvana Concord\", \"seller_type\": \"dealer\",\n        \"listing_url\": \"https://www.carvana.com/vehicle/4646528\",\n        \"source\": \"marketcheck\",\n        \"retrieved_at\": \"2026-09-08T00:25:59.000Z\",\n    })\n    no_vin = json.dumps({\"year\": \"2021\", \"make\": \"Vehicle\"})\n\n    print(\"GOOD:      \", build_row(good))\n    print(\"UNKNOWN:   \", build_row(unknown_carfax))\n    print(\"NO VIN:    \", build_row(no_vin))"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "SESSION",
+            "sessionName": {
+              "type": "STRING",
+              "string": "Default"
+            },
+            "sessionTarget": "LOCAL"
+          }
+        },
+        {
+          "uid": "f105785d-a499-4795-a5a3-292664be01d5",
+          "commandName": "loop.commands.start",
+          "packageName": "Loop",
+          "children": [
+            {
+              "uid": "aeb6b044-50ab-4449-a03d-d0db95461be5",
+              "commandName": "try",
+              "packageName": "ErrorHandler",
+              "children": [
+                {
+                  "uid": "ac42f75c-d344-4049-9f5f-4502cc87afdc",
+                  "commandName": "Comment",
+                  "packageName": "Comment",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "comment",
+                      "value": {
+                        "type": "STRING",
+                        "string": "Properly format each clean list item for the upsert"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "uid": "131849b2-cbd1-44a9-9959-3e5de9d54ae6",
+                  "commandName": "pythonapitask.commands.executeFunction",
+                  "packageName": "PythonAPITask",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "session",
+                      "value": {
+                        "type": "SESSION",
+                        "sessionName": {
+                          "type": "STRING",
+                          "string": "Default"
+                        }
+                      }
+                    },
+                    {
+                      "name": "functionName",
+                      "value": {
+                        "type": "STRING",
+                        "string": "build_row"
+                      }
+                    },
+                    {
+                      "name": "argument",
+                      "value": {
+                        "type": "VARIABLE",
+                        "variableName": "sCurrentCleanListingsRow"
+                      }
+                    },
+                    {
+                      "name": "exactMessage",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": false
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "sRowOutput"
+                  }
+                },
+                {
+                  "uid": "d1da5d4e-ad82-4c2f-9642-3a8426935c2f",
+                  "commandName": "split",
+                  "packageName": "String",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "sourceString",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$sRowOutput$"
+                      }
+                    },
+                    {
+                      "name": "delimiter",
+                      "value": {
+                        "type": "STRING",
+                        "string": "###VIN###"
+                      }
+                    },
+                    {
+                      "name": "isCaseSensitive",
+                      "value": {
+                        "type": "STRING",
+                        "string": "false"
+                      }
+                    },
+                    {
+                      "name": "substrings",
+                      "value": {
+                        "type": "STRING",
+                        "string": "ALL"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "lCleanRowParts"
+                  }
+                },
+                {
+                  "uid": "9b9d91cb-b205-445d-8a37-2371cf66e892",
+                  "commandName": "Comment",
+                  "packageName": "Comment",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "comment",
+                      "value": {
+                        "type": "STRING",
+                        "string": "Build a list of both the cleanly formatted listings as well as clean list of VINs"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "uid": "fd9c725e-a1af-42e5-8fa2-4e0c2f834a41",
+                  "commandName": "if",
+                  "packageName": "If",
+                  "children": [
+                    {
+                      "uid": "d5cbc5b7-e24a-4cc3-838f-8f891d4b6696",
+                      "commandName": "assign",
+                      "packageName": "Boolean",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "source",
+                          "value": {
+                            "type": "STRING",
+                            "string": "constant"
+                          }
+                        },
+                        {
+                          "name": "userDefined",
+                          "value": {
+                            "type": "STRING",
+                            "string": "false"
+                          }
+                        }
+                      ],
+                      "returnTo": {
+                        "type": "VARIABLE",
+                        "variableName": "isFirstRow"
+                      }
+                    },
+                    {
+                      "uid": "dfdd8830-6792-47f8-9138-59112c0d4d52",
+                      "commandName": "assign",
+                      "packageName": "String",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "sourceString",
+                          "value": {
+                            "type": "STRING",
+                            "expression": "$lCleanRowParts[0]$"
+                          }
+                        }
+                      ],
+                      "returnTo": {
+                        "type": "VARIABLE",
+                        "variableName": "valuesClause"
+                      }
+                    },
+                    {
+                      "uid": "5efca37e-059c-4db3-a768-cbf2f405abf7",
+                      "commandName": "assign",
+                      "packageName": "String",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "sourceString",
+                          "value": {
+                            "type": "STRING",
+                            "expression": "$lCleanRowParts[1]$"
+                          }
+                        }
+                      ],
+                      "returnTo": {
+                        "type": "VARIABLE",
+                        "variableName": "vinListClause"
+                      }
+                    }
+                  ],
+                  "branches": [
+                    {
+                      "uid": "ef6ad4f6-b673-4f88-a492-6028b24b8283",
+                      "commandName": "else",
+                      "packageName": "If",
+                      "children": [
+                        {
+                          "uid": "1e308c28-2666-4412-91db-3c42208678c8",
+                          "commandName": "assign",
+                          "packageName": "String",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceString",
+                              "value": {
+                                "type": "STRING",
+                                "expression": "$valuesClause$, $lCleanRowParts[0]$"
+                              }
+                            }
+                          ],
+                          "returnTo": {
+                            "type": "VARIABLE",
+                            "variableName": "valuesClause"
+                          }
+                        },
+                        {
+                          "uid": "619d92ec-7739-4bbc-b5a1-b21d5eb19e47",
+                          "commandName": "assign",
+                          "packageName": "String",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceString",
+                              "value": {
+                                "type": "STRING",
+                                "expression": "$vinListClause$, $lCleanRowParts[1]$"
+                              }
+                            }
+                          ],
+                          "returnTo": {
+                            "type": "VARIABLE",
+                            "variableName": "vinListClause"
+                          }
+                        }
+                      ],
+                      "disabled": false
+                    }
+                  ],
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "attributes": [
+                        {
+                          "name": "variable",
+                          "value": {
+                            "type": "BOOLEAN",
+                            "expression": "$isFirstRow$"
+                          }
+                        },
+                        {
+                          "name": "operator",
+                          "value": {
+                            "type": "STRING",
+                            "string": "EQ"
+                          }
+                        },
+                        {
+                          "name": "value",
+                          "value": {
+                            "type": "BOOLEAN",
+                            "boolean": true
+                          }
+                        }
+                      ],
+                      "name": "condition",
+                      "value": {
+                        "type": "CONDITIONAL",
+                        "conditionalName": "booleanVariable",
+                        "packageName": "Boolean"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "branches": [
+                {
+                  "uid": "9a774c1f-9e0f-4eea-a199-ce1bf19f9d4c",
+                  "commandName": "catch",
+                  "packageName": "ErrorHandler",
+                  "children": [
+                    {
+                      "uid": "cdeb05bf-b9c0-44a5-9aac-6d24a68884ad",
+                      "commandName": "loop.commands.continue",
+                      "packageName": "Loop",
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "anchor",
+                          "value": {
+                            "type": "STRING",
+                            "string": "ForEachCleanListing"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "exceptionType",
+                      "value": {
+                        "type": "EXCEPTION",
+                        "exceptionName": "BotException",
+                        "packageName": "ErrorHandler"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "disabled": false
+            }
+          ],
+          "anchor": {
+            "type": "STRING",
+            "string": "ForEachCleanListing"
+          },
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "loopType",
+              "value": {
+                "type": "STRING",
+                "string": "ITERATOR"
+              }
+            },
+            {
+              "name": "iterator",
+              "returnTo": {
+                "type": "VARIABLE",
+                "variableName": "sCurrentCleanListingsRow"
+              },
+              "attributes": [
+                {
+                  "name": "list",
+                  "value": {
+                    "type": "VARIABLE",
+                    "variableName": "lCleanListings"
+                  }
+                },
+                {
+                  "name": "forOptions",
+                  "value": {
+                    "type": "STRING",
+                    "string": "all"
+                  }
+                }
+              ],
+              "value": {
+                "type": "ITERATOR",
+                "iteratorName": "list.iterators.list",
+                "packageName": "List"
+              }
+            }
+          ]
+        }
+      ],
+      "disabled": false,
+      "attributes": [
+        {
+          "name": "title",
+          "value": {
+            "type": "STRING",
+            "string": "Verify Formatting of Clean Listings"
+          }
+        }
+      ]
+    },
+    {
+      "uid": "cf55e6d9-20f2-4b73-be42-356efd08c5b8",
+      "commandName": "step",
+      "packageName": "Step",
+      "children": [
+        {
+          "uid": "37b5c13d-ea1d-4719-ac62-f9f46f2df774",
+          "commandName": "connect",
+          "packageName": "Database",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "connectionMode",
+              "value": {
+                "type": "STRING",
+                "string": "USER"
+              }
+            },
+            {
+              "name": "databaseProvider",
+              "value": {
+                "type": "STRING",
+                "string": "Postgre"
+              }
+            },
+            {
+              "name": "server",
+              "value": {
+                "type": "STRING",
+                "string": "ep-autumn-tooth-axku6qme-pooler.c-4.us-east-2.aws.neon.tech"
+              }
+            },
+            {
+              "name": "database",
+              "value": {
+                "type": "STRING",
+                "string": "neondb"
+              }
+            },
+            {
+              "name": "user",
+              "value": {
+                "type": "STRING",
+                "string": "neondb_owner"
+              }
+            },
+            {
+              "name": "auth",
+              "value": {
+                "type": "CREDENTIAL",
+                "credential": {
+                  "name": "EVScout",
+                  "lockerName": "ExampleLocker",
+                  "attributeName": "NEON_DB_API_KEY"
+                }
+              }
+            },
+            {
+              "name": "isUserDefinedDriver",
+              "value": {
+                "type": "BOOLEAN",
+                "boolean": false
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "SESSION",
+            "sessionName": {
+              "type": "STRING",
+              "string": "Default"
+            },
+            "sessionTarget": "LOCAL"
+          }
+        },
+        {
+          "uid": "db75851d-2360-4f6d-8bc0-f5e1d22f4add",
+          "commandName": "insertUpdateDelete",
+          "packageName": "Database",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "query",
+              "value": {
+                "type": "STRING",
+                "expression": "INSERT INTO listings (\n  vin, year, make, model, trim, price, mileage, days_on_market,\n  carfax_clean_title, carfax_one_owner, city, state, location,\n  latitude, longitude, dealer_name, seller_type, listing_url,\n  source, source_retrieved_at, status, db_last_seen_at, updated_at\n)\nVALUES\n  $valuesClause$\nON CONFLICT (vin) DO UPDATE SET\n  price                 = EXCLUDED.price,\n  mileage               = EXCLUDED.mileage,\n  days_on_market        = EXCLUDED.days_on_market,\n  carfax_clean_title    = EXCLUDED.carfax_clean_title,\n  carfax_one_owner      = EXCLUDED.carfax_one_owner,\n  status                = 'active',\n  db_last_seen_at       = now(),\n  source_retrieved_at   = EXCLUDED.source_retrieved_at,\n  updated_at            = now();"
+              }
+            },
+            {
+              "name": "session",
+              "value": {
+                "type": "SESSION",
+                "sessionName": {
+                  "type": "STRING",
+                  "string": "Default"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "uid": "a22aafa3-1ccd-437f-b441-d3b5c3b03eab",
+          "commandName": "insertUpdateDelete",
+          "packageName": "Database",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "query",
+              "value": {
+                "type": "STRING",
+                "expression": "UPDATE listings\nSET status = 'retired', updated_at = now()\nWHERE source = $sSource$\n  AND status = 'active'\n  AND vin NOT IN ($vinListClause$);"
+              }
+            },
+            {
+              "name": "session",
+              "value": {
+                "type": "SESSION",
+                "sessionName": {
+                  "type": "STRING",
+                  "string": "Default"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "uid": "fabe3285-13c9-4e13-97fe-ddc375fa8f38",
+          "commandName": "disconnect",
+          "packageName": "Database",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "dosaveData",
+              "value": {
+                "boolean": false,
+                "type": "BOOLEAN"
+              }
+            },
+            {
+              "name": "session",
+              "value": {
+                "sessionName": {
+                  "string": "Default",
+                  "type": "STRING"
+                },
+                "type": "SESSION"
+              }
+            }
+          ]
+        }
+      ],
+      "disabled": false,
+      "attributes": [
+        {
+          "name": "title",
+          "value": {
+            "type": "STRING",
+            "string": "Upsert to Database"
+          }
+        }
+      ]
+    },
+    {
+      "uid": "fa3872b2-12a5-47c0-ae93-bf30f6325f7b",
+      "commandName": "Comment",
+      "packageName": "Comment",
+      "disabled": false,
+      "attributes": [
+        {
+          "name": "comment",
+          "value": {
+            "type": "STRING",
+            "string": "We made it"
+          }
+        }
+      ]
+    }
+  ],
+  "variables": [
+    {
+      "type": "NUMBER",
+      "subtype": "UNDEFINED",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "name": "SampleNumber"
+    },
+    {
+      "type": "STRING",
+      "subtype": "UNDEFINED",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "name": "SampleString"
+    },
+    {
+      "name": "lCleanListings",
+      "description": "",
+      "type": "LIST",
+      "readOnly": false,
+      "input": true,
+      "output": false,
+      "subtype": "STRING",
+      "defaultValue": {
+        "type": "LIST",
+        "list": []
+      }
+    },
+    {
+      "name": "sRowOutput",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sCurrentCleanListingsRow",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "valuesClause",
+      "description": "Collection of all properly formatted clean listings",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "lCleanRowParts",
+      "description": "",
+      "type": "LIST",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "subtype": "STRING",
+      "defaultValue": {
+        "type": "LIST",
+        "list": []
+      }
+    },
+    {
+      "name": "isFirstRow",
+      "description": "",
+      "type": "BOOLEAN",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "BOOLEAN",
+        "boolean": true
+      }
+    },
+    {
+      "name": "vinListClause",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sSource",
+      "description": "Source that listings came from - marketcheck or scraped are the only options for this value",
+      "type": "STRING",
+      "readOnly": false,
+      "input": true,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    }
+  ],
+  "packages": [
+    {
+      "name": "Boolean",
+      "version": "2.13.3",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Comment",
+      "version": "2.17.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Database",
+      "version": "5.6.6",
+      "settingsAttributes": []
+    },
+    {
+      "name": "ErrorHandler",
+      "version": "2.13.0-20241115-120032",
+      "settingsAttributes": []
+    },
+    {
+      "name": "If",
+      "version": "3.8.0-20241115-115929",
+      "settingsAttributes": []
+    },
+    {
+      "name": "List",
+      "version": "2.16.2",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Loop",
+      "version": "3.10.0-20251030-061555",
+      "settingsAttributes": []
+    },
+    {
+      "name": "PythonAPITask",
+      "version": "1.1.2",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Step",
+      "version": "2.7.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "String",
+      "version": "5.12.6",
+      "settingsAttributes": []
+    }
+  ],
+  "properties": {
+    "botCodeVersion": "7",
+    "improvedNumberSupport": true,
+    "timeout": "0s",
+    "automationPriority": "PRIORITY_MEDIUM",
+    "runInChildWindow": false,
+    "runInChildWindowMode": "DESKTOP"
+  },
+  "workItemTemplateName": null
+}

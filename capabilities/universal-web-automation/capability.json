@@ -1,0 +1,59 @@
+{
+  "id": "universal-web-automation",
+  "name": "Universal Web Automation (Playwright custom package)",
+  "version": "1.0.0",
+  "min_core": "1.14.0",
+  "kind": "asset",
+  "status": "stable",
+  "summary": "Part of TaskBots: web automation through the Universal Web Automation custom package, which starts its own Playwright browser (no extension, can run headless). Optional -- only offer it when the tenant has the package, and never mix it with Recorder in one bot.",
+  "triggers": [
+    "universal web automation",
+    "playwright",
+    "headless browser",
+    "full self driving",
+    "fsd"
+  ],
+  "docs": [
+    "skills/build/references/universal-web-automation.md",
+    "skills/build/references/ui-automation.md"
+  ],
+  "entrypoints": {
+    "module": "scripts/uwa_nodes.py",
+    "functions": [
+      "launch",
+      "wait_visible",
+      "set_text",
+      "click",
+      "get_text",
+      "select_dropdown",
+      "run_js",
+      "close",
+      "fsd_type_safe",
+      "fsd_multi_turn",
+      "guarded_body",
+      "result_value"
+    ]
+  },
+  "requires": {
+    "features": [
+      "connected device",
+      "Universal Web Automation package"
+    ]
+  },
+  "alternatives": [
+    "ui-automation"
+  ],
+  "tests": [
+    "tests/test_uwa_nodes.py"
+  ],
+  "fixtures": [
+    "tests/fixtures/ui_bots"
+  ],
+  "maintainers": [
+    "Micah Smith"
+  ],
+  "parent": "taskbot",
+  "examples": [
+    "Check the status of each open purchase order on a vendor's website that has no API, headless, and write the status to a spreadsheet."
+  ]
+}

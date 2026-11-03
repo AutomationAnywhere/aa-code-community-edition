@@ -1,0 +1,759 @@
+{
+  "packageKey": "universal web automation",
+  "packageVersion": "2.11.196",
+  "commands": {
+    "universal web automation#launchbrowser": {
+      "commandName": "LaunchBrowser",
+      "label": "Launch Browser",
+      "allowedAgentTargets": [
+        "WINDOWS",
+        "MAC_OS"
+      ],
+      "attributes": [
+        {
+          "name": "sessionName",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "pageURL",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "visibleMode",
+          "type": "SELECT",
+          "required": false,
+          "attributes": [],
+          "options": [
+            {
+              "value": "false",
+              "label": "False",
+              "attributes": []
+            },
+            {
+              "value": "true",
+              "label": "True",
+              "attributes": []
+            }
+          ]
+        },
+        {
+          "name": "browserType",
+          "type": "SELECT",
+          "required": false,
+          "attributes": [],
+          "options": [
+            {
+              "value": "chromium",
+              "label": "Chromium",
+              "attributes": []
+            },
+            {
+              "value": "firefox",
+              "label": "Firefox",
+              "attributes": []
+            },
+            {
+              "value": "webkit",
+              "label": "WebKit",
+              "attributes": []
+            }
+          ]
+        }
+      ]
+    },
+    "universal web automation#setrichtext": {
+      "commandName": "SetRichText",
+      "label": "Set Rich Text",
+      "allowedAgentTargets": [
+        "WINDOWS",
+        "MAC_OS"
+      ],
+      "attributes": [
+        {
+          "name": "sessionName",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "selectorType",
+          "type": "SELECT",
+          "required": false,
+          "attributes": [],
+          "options": [
+            {
+              "value": "xpath",
+              "label": "XPath (default)",
+              "attributes": []
+            },
+            {
+              "value": "css",
+              "label": "CSS",
+              "attributes": []
+            },
+            {
+              "value": "text",
+              "label": "Text",
+              "attributes": []
+            }
+          ]
+        },
+        {
+          "name": "selectorValue",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "textToType",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        }
+      ]
+    },
+    "universal web automation#settext": {
+      "commandName": "SetText",
+      "label": "Set Text",
+      "allowedAgentTargets": [
+        "WINDOWS",
+        "MAC_OS"
+      ],
+      "attributes": [
+        {
+          "name": "sessionName",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "selectorType",
+          "type": "SELECT",
+          "required": false,
+          "attributes": [],
+          "options": [
+            {
+              "value": "xpath",
+              "label": "XPath (default)",
+              "attributes": []
+            },
+            {
+              "value": "css",
+              "label": "CSS",
+              "attributes": []
+            },
+            {
+              "value": "text",
+              "label": "Text",
+              "attributes": []
+            }
+          ]
+        },
+        {
+          "name": "selectorValue",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "textToType",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        }
+      ]
+    },
+    "universal web automation#gettext": {
+      "commandName": "GetText",
+      "label": "Get Text",
+      "allowedAgentTargets": [
+        "WINDOWS",
+        "MAC_OS"
+      ],
+      "attributes": [
+        {
+          "name": "sessionName",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "selectorType",
+          "type": "SELECT",
+          "required": false,
+          "attributes": [],
+          "options": [
+            {
+              "value": "xpath",
+              "label": "XPath (default)",
+              "attributes": []
+            },
+            {
+              "value": "css",
+              "label": "CSS",
+              "attributes": []
+            },
+            {
+              "value": "text",
+              "label": "Text",
+              "attributes": []
+            }
+          ]
+        },
+        {
+          "name": "selectorValue",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        }
+      ]
+    },
+    "universal web automation#maximizebrowser": {
+      "commandName": "MaximizeBrowser",
+      "label": "Maximize Browser",
+      "allowedAgentTargets": [
+        "WINDOWS",
+        "MAC_OS"
+      ],
+      "attributes": [
+        {
+          "name": "sessionName",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        }
+      ]
+    },
+    "universal web automation#navigatetourl": {
+      "commandName": "NavigateToUrl",
+      "label": "Navigate To URL",
+      "allowedAgentTargets": [
+        "WINDOWS",
+        "MAC_OS"
+      ],
+      "attributes": [
+        {
+          "name": "sessionName",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "url",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        }
+      ]
+    },
+    "universal web automation#executejavascript": {
+      "commandName": "ExecuteJavaScript",
+      "label": "Execute JavaScript",
+      "allowedAgentTargets": [
+        "WINDOWS",
+        "MAC_OS"
+      ],
+      "attributes": [
+        {
+          "name": "sessionName",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "script",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        }
+      ]
+    },
+    "universal web automation#fullselfdrivingtypesafe": {
+      "commandName": "FullSelfDrivingTypeSafe",
+      "label": "FSD TypeSafe (Fast, Cheap Decisions)",
+      "allowedAgentTargets": [
+        "WINDOWS",
+        "MAC_OS"
+      ],
+      "attributes": [
+        {
+          "name": "sessionName",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "typeSafeApiKeySS",
+          "type": "CREDENTIAL",
+          "required": true,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "openAiApiKeySS",
+          "type": "CREDENTIAL",
+          "required": false,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "writerModel",
+          "type": "SELECT",
+          "required": false,
+          "attributes": [],
+          "options": [
+            {
+              "value": "gpt-6-luna",
+              "label": "gpt-6-luna",
+              "attributes": []
+            },
+            {
+              "value": "gpt-6-astra",
+              "label": "gpt-6-astra",
+              "attributes": []
+            },
+            {
+              "value": "gpt-6-sol",
+              "label": "gpt-6-sol",
+              "attributes": []
+            },
+            {
+              "value": "gpt-5-mini",
+              "label": "gpt-5-mini",
+              "attributes": []
+            },
+            {
+              "value": "gpt-5",
+              "label": "gpt-5",
+              "attributes": []
+            },
+            {
+              "value": "gpt-4.1",
+              "label": "gpt-4.1",
+              "attributes": []
+            },
+            {
+              "value": "gpt-4.1-mini",
+              "label": "gpt-4.1-mini",
+              "attributes": []
+            }
+          ]
+        },
+        {
+          "name": "request",
+          "type": "TEXTAREA",
+          "required": true,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "outputFormatSchema",
+          "type": "TEXTAREA",
+          "required": false,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "maxSteps",
+          "type": "NUMBER",
+          "required": true,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "maxRunSeconds",
+          "type": "NUMBER",
+          "required": true,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "minConfidence",
+          "type": "NUMBER",
+          "required": true,
+          "attributes": [],
+          "options": []
+        }
+      ]
+    },
+    "universal web automation#closebrowser": {
+      "commandName": "CloseBrowser",
+      "label": "Close Browser",
+      "allowedAgentTargets": [
+        "WINDOWS",
+        "MAC_OS"
+      ],
+      "attributes": [
+        {
+          "name": "sessionName",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        }
+      ]
+    },
+    "universal web automation#clickobject": {
+      "commandName": "ClickObject",
+      "label": "Click Object",
+      "allowedAgentTargets": [
+        "WINDOWS",
+        "MAC_OS"
+      ],
+      "attributes": [
+        {
+          "name": "sessionName",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "selectorType",
+          "type": "SELECT",
+          "required": false,
+          "attributes": [],
+          "options": [
+            {
+              "value": "xpath",
+              "label": "XPath (default)",
+              "attributes": []
+            },
+            {
+              "value": "css",
+              "label": "CSS",
+              "attributes": []
+            },
+            {
+              "value": "text",
+              "label": "Text",
+              "attributes": []
+            }
+          ]
+        },
+        {
+          "name": "selectorValue",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        }
+      ]
+    },
+    "universal web automation#fullselfdrivingmultiturn": {
+      "commandName": "FullSelfDrivingMultiTurn",
+      "label": "FSD Multi-Turn (AI-Powered)",
+      "allowedAgentTargets": [
+        "WINDOWS",
+        "MAC_OS"
+      ],
+      "attributes": [
+        {
+          "name": "sessionName",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "openAiApiKeySS",
+          "type": "CREDENTIAL",
+          "required": true,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "model",
+          "type": "SELECT",
+          "required": false,
+          "attributes": [],
+          "options": [
+            {
+              "value": "gpt-6-luna",
+              "label": "gpt-6-luna",
+              "attributes": []
+            },
+            {
+              "value": "gpt-6-astra",
+              "label": "gpt-6-astra",
+              "attributes": []
+            },
+            {
+              "value": "gpt-6-sol",
+              "label": "gpt-6-sol",
+              "attributes": []
+            },
+            {
+              "value": "gpt-5-mini",
+              "label": "gpt-5-mini",
+              "attributes": []
+            },
+            {
+              "value": "gpt-5",
+              "label": "gpt-5",
+              "attributes": []
+            },
+            {
+              "value": "gpt-4.1",
+              "label": "gpt-4.1",
+              "attributes": []
+            },
+            {
+              "value": "gpt-4.1-mini",
+              "label": "gpt-4.1-mini",
+              "attributes": []
+            }
+          ]
+        },
+        {
+          "name": "request",
+          "type": "TEXTAREA",
+          "required": true,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "outputFormatSchema",
+          "type": "TEXTAREA",
+          "required": false,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "jsTimeoutSeconds",
+          "type": "NUMBER",
+          "required": false,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "maxTurns",
+          "type": "NUMBER",
+          "required": true,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "maxRunSeconds",
+          "type": "NUMBER",
+          "required": true,
+          "attributes": [],
+          "options": []
+        }
+      ]
+    },
+    "universal web automation#selectdropdown": {
+      "commandName": "SelectDropdown",
+      "label": "Select Dropdown",
+      "allowedAgentTargets": [
+        "WINDOWS",
+        "MAC_OS"
+      ],
+      "attributes": [
+        {
+          "name": "sessionName",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "selectorType",
+          "type": "SELECT",
+          "required": false,
+          "attributes": [],
+          "options": [
+            {
+              "value": "xpath",
+              "label": "XPath (default)",
+              "attributes": []
+            },
+            {
+              "value": "css",
+              "label": "CSS",
+              "attributes": []
+            },
+            {
+              "value": "text",
+              "label": "Text",
+              "attributes": []
+            }
+          ]
+        },
+        {
+          "name": "selectorValue",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "mode",
+          "type": "SELECT",
+          "required": false,
+          "attributes": [],
+          "options": [
+            {
+              "value": "value",
+              "label": "By Value",
+              "attributes": []
+            },
+            {
+              "value": "text",
+              "label": "By Text",
+              "attributes": []
+            },
+            {
+              "value": "index",
+              "label": "By Index",
+              "attributes": []
+            }
+          ]
+        },
+        {
+          "name": "option",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        }
+      ]
+    },
+    "universal web automation#insertkeystrokes": {
+      "commandName": "InsertKeystrokes",
+      "label": "Insert Keystrokes",
+      "allowedAgentTargets": [
+        "WINDOWS",
+        "MAC_OS"
+      ],
+      "attributes": [
+        {
+          "name": "sessionName",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "text",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        }
+      ]
+    },
+    "universal web automation#wait": {
+      "commandName": "Wait",
+      "label": "Wait",
+      "allowedAgentTargets": [
+        "WINDOWS",
+        "MAC_OS"
+      ],
+      "attributes": [
+        {
+          "name": "sessionName",
+          "type": "TEXT",
+          "required": true,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "waitType",
+          "type": "SELECT",
+          "required": false,
+          "attributes": [],
+          "options": [
+            {
+              "value": "element_visible",
+              "label": "Element Visible",
+              "attributes": []
+            },
+            {
+              "value": "element_hidden",
+              "label": "Element Hidden",
+              "attributes": []
+            },
+            {
+              "value": "time",
+              "label": "Fixed Time",
+              "attributes": []
+            },
+            {
+              "value": "network_idle",
+              "label": "Network Idle",
+              "attributes": []
+            },
+            {
+              "value": "dom_stable",
+              "label": "DOM Stable",
+              "attributes": []
+            },
+            {
+              "value": "custom",
+              "label": "Custom Condition (JS)",
+              "attributes": []
+            }
+          ]
+        },
+        {
+          "name": "seconds",
+          "type": "NUMBER",
+          "required": false,
+          "attributes": [],
+          "options": []
+        },
+        {
+          "name": "selectorType",
+          "type": "SELECT",
+          "required": false,
+          "attributes": [],
+          "options": [
+            {
+              "value": "xpath",
+              "label": "XPath",
+              "attributes": []
+            },
+            {
+              "value": "css",
+              "label": "CSS",
+              "attributes": []
+            },
+            {
+              "value": "text",
+              "label": "Text",
+              "attributes": []
+            }
+          ]
+        },
+        {
+          "name": "condition",
+          "type": "TEXT",
+          "required": false,
+          "attributes": [],
+          "options": []
+        }
+      ]
+    }
+  }
+}

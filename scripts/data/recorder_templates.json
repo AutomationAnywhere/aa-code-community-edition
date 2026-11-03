@@ -1,0 +1,2963 @@
+{
+ "textbox_click": {
+  "uid": "2536024a-6d33-40d5-8070-4504310cf914",
+  "commandName": "capture",
+  "packageName": "Recorder",
+  "disabled": false,
+  "attributes": [
+   {
+    "name": "uiObject",
+    "value": {
+     "type": "UIOBJECT",
+     "uiObject": {
+      "blob": "eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjoiNWIxZjE5YWUtYzI5ZC00N2ZhLTgyNTktZDQ1ZmJmY2ZiYjM5IiwiaWQiOiIiLCJuYW1lIjoiIiwidmFsdWUiOiIiLCJjbGFzcyI6IiIsInBhcmVudCI6IiIsIndpbmRvd1RpdGxlIjoiIiwicGF0aCI6eyJvYmpQYXRoIjpbeyJpbmRleCI6MX0seyJpbmRleCI6LTF9LHsiaW5kZXgiOi0xfSx7ImluZGV4IjoxfSx7ImluZGV4IjotMX0seyJpbmRleCI6MX0seyJpbmRleCI6LTF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOjF9LHsiaW5kZXgiOi0xfV19LCJyb2xlIjo1LCJpbmRleCI6MCwibGVmdCI6NTUzLCJ0b3AiOjQ1Nywid2lkdGgiOjM5OSwiaGVpZ2h0Ijo0MCwiY2xpY2tYIjo4MCwiY2xpY2tZIjoxNSwiZGVzY3JpcHRpb24iOiIiLCJzdGF0ZXMiOiIiLCJkZWZhdWx0QWN0aW9uIjoiIiwidGVjaG5vbG9neSI6eyJ0ZWNoVHlwZSI6NiwicGxhdGZvcm1UeXBlIjoxMiwiYXBwbGljYXRpb25UeXBlIjozLCJwcm9jZXNzSUQiOiJUQS1DQlMtQ0hST01FLUFHRU5UIiwid2luSGFuZGxlIjoiIiwib2NyRW5naW5lIjpudWxsLCJpc0FkdmFuY2VkQ2FwdHVyZSI6ZmFsc2UsImlzU2lsdmVybGlnaHRUZWNobm9sb2d5IjpmYWxzZX0sImFjdGlvbnMiOm51bGwsInByb3BlcnRpZXMiOlt7Im5hbWUiOiJET01YUGF0aCIsInZhbHVlIjoiLy9pbnB1dFtAbmctcmVmbGVjdC1uYW1lPSdsYWJlbEZpcnN0TmFtZSddIn0seyJuYW1lIjoiQ1NTIFNlbGVjdG9yIiwidmFsdWUiOiJpbnB1dFtuZy1yZWZsZWN0LW5hbWU9J2xhYmVsRmlyc3ROYW1lJ10ifSx7Im5hbWUiOiJIVE1MIElEIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIE5hbWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgQWx0IiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFRhZyIsInZhbHVlIjoiSU5QVVQifSx7Im5hbWUiOiJIVE1MIENsYXNzIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIElubmVyVGV4dCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBTb3VyY2VJbmRleCIsInZhbHVlIjoiMCJ9LHsibmFtZSI6IkhUTUwgSHJlZiIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUeXBlIiwidmFsdWUiOiJ0ZXh0In0seyJuYW1lIjoiSFRNTCBWYWx1ZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBDbGFzc0lkIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFRpdGxlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIEhlaWdodCIsInZhbHVlIjoiNDAifSx7Im5hbWUiOiJIVE1MIFdpZHRoIiwidmFsdWUiOiIzOTkifSx7Im5hbWUiOiJIVE1MIFRhZ0luZGV4IiwidmFsdWUiOiIxIn0seyJuYW1lIjoiSFRNTCBUb3AiLCJ2YWx1ZSI6IjM2MiJ9LHsibmFtZSI6IkhUTUwgTGVmdCIsInZhbHVlIjoiNTQ2In0seyJuYW1lIjoiSFRNTCBIYXNGcmFtZSIsInZhbHVlIjoiZmFsc2UifSx7Im5hbWUiOiJIVE1MIEZyYW1lU3JjIiwidmFsdWUiOiJodHRwczovL3JwYWNoYWxsZW5nZS5jb20vIn0seyJuYW1lIjoiSFRNTCBGcmFtZU5hbWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgRnJhbWVQYXRoIiwidmFsdWUiOiIifSx7Im5hbWUiOiJpbm5lckhUTUwiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6Im91dGVySFRNTCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSXNWaXNpYmxlIiwidmFsdWUiOiJ0cnVlIn1dLCJhdHRyaWJ1dGVzIjpbeyJuYW1lIjoiVW5pcXVlSUQiLCJ2YWx1ZSI6IjdhMmIyYmRlLTBkODQtNDNjYS1iZTI2LTgzYTM0Y2I0ZTAwMSJ9LHsibmFtZSI6IklEIiwidmFsdWUiOiIifSx7Im5hbWUiOiJOYW1lIiwidmFsdWUiOiIifSx7Im5hbWUiOiJWYWx1ZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiQ2xhc3MiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlBhcmVudCIsInZhbHVlIjoiIn0seyJuYW1lIjoiV2luZG93VGl0bGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlJvbGUiLCJ2YWx1ZSI6IlRleHRCb3gifSx7Im5hbWUiOiJQYXRoIiwidmFsdWUiOiIxfC0xfC0xfDF8LTF8MXwtMXwxfDF8LTEifSx7Im5hbWUiOiJJbmRleCIsInZhbHVlIjoiMCJ9LHsibmFtZSI6IkxlZnQiLCJ2YWx1ZSI6IjU1MyJ9LHsibmFtZSI6IlRvcCIsInZhbHVlIjoiNDU3In0seyJuYW1lIjoiV2lkdGgiLCJ2YWx1ZSI6IjM5OSJ9LHsibmFtZSI6IkhlaWdodCIsInZhbHVlIjoiNDAifSx7Im5hbWUiOiJDbGlja1giLCJ2YWx1ZSI6IjgwIn0seyJuYW1lIjoiQ2xpY2tZIiwidmFsdWUiOiIxNSJ9LHsibmFtZSI6IkRlc2NyaXB0aW9uIiwidmFsdWUiOiIifSx7Im5hbWUiOiJTdGF0ZXMiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkRlZmF1bHRBY3Rpb24iLCJ2YWx1ZSI6IiJ9XSwiaXNMaW5rZWQiOmZhbHNlfSwib2JqUGFyZW50IjpudWxsLCJvYmpJdGVtIjpudWxsLCJjaGlsZHJlbiI6W10sIml0ZW1zIjpbXSwic2VhcmNoQ3JpdGVyaWEiOls3LDYxLDY3LDU4LDgwXSwiZXJyb3IiOm51bGwsImJyb3dzZXJGcmFtZXdvcmsiOiJ1bmRlZmluZWQiLCJjYXB0dXJlVmVyc2lvbiI6NTEwMCwiaXNDZWZXaW5Gb3Jtc0FwcGxpY2F0aW9uIjpmYWxzZSwiYWR2YW5jZVByb3BlcnRpZXMiOnsiYW5jZXN0b3JFbGVtZW50IjoiIiwiY3NzUGF0aCI6IltdIiwiYWR2YW5jZVhwYXRoIjoiW10iLCJwcmVjZWRpbmdUZXh0IjoiIiwiYW5jaG9yVGV4dCI6IiJ9fQ==",
+      "controlType": "TEXTBOX",
+      "technologyType": "HTML",
+      "browserType": "CHROME",
+      "criteria": {
+       "HTML Tag": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "INPUT"
+        }
+       },
+       "UniqueID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "5b1f19ae-c29d-47fa-8259-d45fbfcfbb39"
+        }
+       },
+       "WindowTitle": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "innerHTML": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Left": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "553"
+        }
+       },
+       "Description": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "DOMXPath": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "//input[@ng-reflect-name='labelFirstName']"
+        }
+       },
+       "HTML Top": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "362"
+        }
+       },
+       "HTML Left": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "546"
+        }
+       },
+       "Parent": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "ClickY": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "15"
+        }
+       },
+       "HTML ID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "ClickX": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "80"
+        }
+       },
+       "Index": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "outerHTML": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Class": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML FrameName": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML HasFrame": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "false"
+        }
+       },
+       "Name": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "States": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Type": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "text"
+        }
+       },
+       "HTML FramePath": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML InnerText": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Alt": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Href": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML SourceIndex": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "ItemName": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Height": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "40"
+        }
+       },
+       "ID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Width": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "399"
+        }
+       },
+       "HTML Title": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Path": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "1|-1|-1|1|-1|1|-1|1|1|-1"
+        }
+       },
+       "HTML Height": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "40"
+        }
+       },
+       "HTML Value": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML TagIndex": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "1"
+        }
+       },
+       "Role": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "TextBox"
+        }
+       },
+       "Top": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "457"
+        }
+       },
+       "DefaultAction": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "ItemValue": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML ClassId": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Width": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "399"
+        }
+       },
+       "Value": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Name": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Class": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML FrameSrc": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "https://rpachallenge.com/"
+        }
+       },
+       "IsVisible": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "true"
+        }
+       },
+       "CSS Selector": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "input[ng-reflect-name='labelFirstName']"
+        }
+       }
+      },
+      "isElevated": false,
+      "capture": {
+       "thumbnailMetadataPath": "cc6ef070-3448-409a-a4bd-0a30d6f6d3d4.png",
+       "screenshotMetadataPath": "ad19257e-e68e-4f43-a0d6-437a1ba95037.png",
+       "screenshotRectangle": {
+        "x": 553,
+        "y": 457,
+        "width": 399,
+        "height": 40
+       },
+       "thumbnailRectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 399,
+        "height": 40
+       },
+       "securelyRecorded": false
+      }
+     },
+     "uiObjectWindow": {
+      "type": "WINDOW",
+      "expression": "$Browser1$"
+     }
+    }
+   },
+   {
+    "name": "textboxAction",
+    "value": {
+     "type": "STRING",
+     "string": "CLICK"
+    }
+   },
+   {
+    "name": "runInBackground",
+    "value": {
+     "type": "BOOLEAN",
+     "boolean": false
+    }
+   },
+   {
+    "name": "advancedWait",
+    "value": {
+     "type": "STRING",
+     "string": "BASIC"
+    }
+   },
+   {
+    "name": "wait",
+    "value": {
+     "type": "NUMBER",
+     "number": "15"
+    }
+   }
+  ]
+ },
+ "button_click": {
+  "uid": "694ce930-012b-4bf2-9b1e-47f555541ca3",
+  "commandName": "capture",
+  "packageName": "Recorder",
+  "disabled": false,
+  "attributes": [
+   {
+    "name": "uiObject",
+    "value": {
+     "type": "UIOBJECT",
+     "uiObject": {
+      "blob": "eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjoiNzAwMjk0NGEtMTM2OS00ZTg2LThmNDItNmNhNzBmZTgzOWMyIiwiaWQiOiIiLCJuYW1lIjoiIiwidmFsdWUiOiIiLCJjbGFzcyI6IiIsInBhcmVudCI6IiIsIndpbmRvd1RpdGxlIjoiIiwicGF0aCI6eyJvYmpQYXRoIjpbeyJpbmRleCI6MX0seyJpbmRleCI6LTF9LHsiaW5kZXgiOi0xfSx7ImluZGV4IjoxfSx7ImluZGV4IjotMX0seyJpbmRleCI6LTN9LHsiaW5kZXgiOi0xfSx7ImluZGV4IjoxfSx7ImluZGV4IjoyfSx7ImluZGV4IjoxfV19LCJyb2xlIjoxLCJpbmRleCI6MCwibGVmdCI6ODMwLCJ0b3AiOjgwOSwid2lkdGgiOjE2LCJoZWlnaHQiOjE2LCJjbGlja1giOjgsImNsaWNrWSI6OSwiZGVzY3JpcHRpb24iOiIiLCJzdGF0ZXMiOiIiLCJkZWZhdWx0QWN0aW9uIjoiIiwidGVjaG5vbG9neSI6eyJ0ZWNoVHlwZSI6NiwicGxhdGZvcm1UeXBlIjoxMiwiYXBwbGljYXRpb25UeXBlIjozLCJwcm9jZXNzSUQiOiJUQS1DQlMtQ0hST01FLUFHRU5UIiwid2luSGFuZGxlIjoiIiwib2NyRW5naW5lIjpudWxsLCJpc0FkdmFuY2VkQ2FwdHVyZSI6ZmFsc2UsImlzU2lsdmVybGlnaHRUZWNobm9sb2d5IjpmYWxzZX0sImFjdGlvbnMiOm51bGwsInByb3BlcnRpZXMiOlt7Im5hbWUiOiJET01YUGF0aCIsInZhbHVlIjoiLy9idXR0b25bY29udGFpbnMoQGNsYXNzLCd1aUNvbG9yQnV0dG9uJyldIn0seyJuYW1lIjoiQ1NTIFNlbGVjdG9yIiwidmFsdWUiOiJidXR0b24udWlDb2xvckJ1dHRvbiJ9LHsibmFtZSI6IkhUTUwgSUQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgTmFtZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBBbHQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVGFnIiwidmFsdWUiOiJCVVRUT04ifSx7Im5hbWUiOiJIVE1MIENsYXNzIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIElubmVyVGV4dCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBTb3VyY2VJbmRleCIsInZhbHVlIjoiMCJ9LHsibmFtZSI6IkhUTUwgSHJlZiIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUeXBlIiwidmFsdWUiOiJzdWJtaXQifSx7Im5hbWUiOiJIVE1MIFZhbHVlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIENsYXNzSWQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVGl0bGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgSGVpZ2h0IiwidmFsdWUiOiIxNiJ9LHsibmFtZSI6IkhUTUwgV2lkdGgiLCJ2YWx1ZSI6IjE2In0seyJuYW1lIjoiSFRNTCBUYWdJbmRleCIsInZhbHVlIjoiMTAifSx7Im5hbWUiOiJIVE1MIFRvcCIsInZhbHVlIjoiMTExNCJ9LHsibmFtZSI6IkhUTUwgTGVmdCIsInZhbHVlIjoiODIyIn0seyJuYW1lIjoiSFRNTCBIYXNGcmFtZSIsInZhbHVlIjoiZmFsc2UifSx7Im5hbWUiOiJIVE1MIEZyYW1lU3JjIiwidmFsdWUiOiJodHRwczovL3JwYWNoYWxsZW5nZS5jb20vIn0seyJuYW1lIjoiSFRNTCBGcmFtZU5hbWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgRnJhbWVQYXRoIiwidmFsdWUiOiIifSx7Im5hbWUiOiJpbm5lckhUTUwiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6Im91dGVySFRNTCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSXNWaXNpYmxlIiwidmFsdWUiOiJ0cnVlIn1dLCJhdHRyaWJ1dGVzIjpbeyJuYW1lIjoiVW5pcXVlSUQiLCJ2YWx1ZSI6ImFiZDIxOTQ2LWQ2MWMtNGQ1Yi04Mjc3LTQ4ZWI1ZmY3ZmZkNiJ9LHsibmFtZSI6IklEIiwidmFsdWUiOiIifSx7Im5hbWUiOiJOYW1lIiwidmFsdWUiOiIifSx7Im5hbWUiOiJWYWx1ZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiQ2xhc3MiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlBhcmVudCIsInZhbHVlIjoiIn0seyJuYW1lIjoiV2luZG93VGl0bGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlJvbGUiLCJ2YWx1ZSI6IlB1c2hCdXR0b24ifSx7Im5hbWUiOiJQYXRoIiwidmFsdWUiOiIxfC0xfC0xfDF8LTF8LTN8LTF8MXwyfDEifSx7Im5hbWUiOiJJbmRleCIsInZhbHVlIjoiMCJ9LHsibmFtZSI6IkxlZnQiLCJ2YWx1ZSI6IjgzMCJ9LHsibmFtZSI6IlRvcCIsInZhbHVlIjoiODA5In0seyJuYW1lIjoiV2lkdGgiLCJ2YWx1ZSI6IjE2In0seyJuYW1lIjoiSGVpZ2h0IiwidmFsdWUiOiIxNiJ9LHsibmFtZSI6IkNsaWNrWCIsInZhbHVlIjoiOCJ9LHsibmFtZSI6IkNsaWNrWSIsInZhbHVlIjoiOSJ9LHsibmFtZSI6IkRlc2NyaXB0aW9uIiwidmFsdWUiOiIifSx7Im5hbWUiOiJTdGF0ZXMiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkRlZmF1bHRBY3Rpb24iLCJ2YWx1ZSI6IiJ9XSwiaXNMaW5rZWQiOmZhbHNlfSwib2JqUGFyZW50IjpudWxsLCJvYmpJdGVtIjpudWxsLCJjaGlsZHJlbiI6W10sIml0ZW1zIjpbXSwic2VhcmNoQ3JpdGVyaWEiOls3LDYxLDY3LDU4LDY2LDgwXSwiZXJyb3IiOm51bGwsImJyb3dzZXJGcmFtZXdvcmsiOiJ1bmRlZmluZWQiLCJjYXB0dXJlVmVyc2lvbiI6NTEwMCwiaXNDZWZXaW5Gb3Jtc0FwcGxpY2F0aW9uIjpmYWxzZSwiYWR2YW5jZVByb3BlcnRpZXMiOnsiYW5jZXN0b3JFbGVtZW50IjoiIiwiY3NzUGF0aCI6IltdIiwiYWR2YW5jZVhwYXRoIjoiW10iLCJwcmVjZWRpbmdUZXh0IjoiIiwiYW5jaG9yVGV4dCI6IiJ9fQ==",
+      "controlType": "BUTTON",
+      "technologyType": "HTML",
+      "browserType": "CHROME",
+      "criteria": {
+       "HTML Tag": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "BUTTON"
+        }
+       },
+       "UniqueID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "7002944a-1369-4e86-8f42-6ca70fe839c2"
+        }
+       },
+       "WindowTitle": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "innerHTML": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Left": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "830"
+        }
+       },
+       "Description": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "DOMXPath": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "//button[contains(@class,'uiColorButton')]"
+        }
+       },
+       "HTML Top": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "1114"
+        }
+       },
+       "HTML Left": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "822"
+        }
+       },
+       "Parent": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "ClickY": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "9"
+        }
+       },
+       "HTML ID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "ClickX": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "8"
+        }
+       },
+       "Index": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "outerHTML": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Class": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML FrameName": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML HasFrame": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "false"
+        }
+       },
+       "Name": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "States": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Type": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "submit"
+        }
+       },
+       "HTML FramePath": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML InnerText": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Alt": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Href": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML SourceIndex": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "ItemName": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Height": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "16"
+        }
+       },
+       "ID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Width": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "16"
+        }
+       },
+       "HTML Title": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Path": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "1|-1|-1|1|-1|-3|-1|1|2|1"
+        }
+       },
+       "HTML Height": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "16"
+        }
+       },
+       "HTML Value": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML TagIndex": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "10"
+        }
+       },
+       "Role": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "PushButton"
+        }
+       },
+       "Top": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "809"
+        }
+       },
+       "DefaultAction": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "ItemValue": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML ClassId": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Width": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "16"
+        }
+       },
+       "Value": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Name": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Class": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML FrameSrc": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "https://rpachallenge.com/"
+        }
+       },
+       "IsVisible": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "true"
+        }
+       },
+       "CSS Selector": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "button.uiColorButton"
+        }
+       }
+      },
+      "isElevated": false,
+      "capture": {
+       "thumbnailMetadataPath": "52f0f717-4566-4b04-8b7a-0b2f11911046.png",
+       "screenshotMetadataPath": "c251e056-a455-4ddd-8ae2-55cb2bbd64e5.png",
+       "screenshotRectangle": {
+        "x": 830,
+        "y": 809,
+        "width": 16,
+        "height": 16
+       },
+       "thumbnailRectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 16,
+        "height": 16
+       },
+       "securelyRecorded": false
+      }
+     },
+     "uiObjectWindow": {
+      "type": "WINDOW",
+      "expression": "$Browser1$"
+     }
+    }
+   },
+   {
+    "name": "buttonAction",
+    "value": {
+     "type": "STRING",
+     "string": "CLICK"
+    }
+   },
+   {
+    "name": "runInBackground",
+    "value": {
+     "type": "BOOLEAN",
+     "boolean": false
+    }
+   },
+   {
+    "name": "advancedWait",
+    "value": {
+     "type": "STRING",
+     "string": "BASIC"
+    }
+   },
+   {
+    "name": "wait",
+    "value": {
+     "type": "NUMBER",
+     "number": "15"
+    }
+   }
+  ]
+ },
+ "button_getproperty": {
+  "uid": "b0df87c5-2eb5-44da-8fbe-35b52f78b0db",
+  "commandName": "capture",
+  "packageName": "Recorder",
+  "disabled": false,
+  "attributes": [
+   {
+    "name": "buttonAction",
+    "value": {
+     "type": "STRING",
+     "string": "GETPROPERTY"
+    }
+   },
+   {
+    "name": "uiObject",
+    "value": {
+     "type": "UIOBJECT",
+     "uiObject": {
+      "blob": "eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjoiMDZkNmZkZjQtNjRkMS00ZjM3LWFmMGEtZDBmMTEyZWRlMDg2IiwiaWQiOiIiLCJuYW1lIjoiIiwidmFsdWUiOiIiLCJjbGFzcyI6IiIsInBhcmVudCI6IiIsIndpbmRvd1RpdGxlIjoiIiwicGF0aCI6eyJvYmpQYXRoIjpbeyJpbmRleCI6MX0seyJpbmRleCI6LTF9LHsiaW5kZXgiOi0xfSx7ImluZGV4IjoxfSx7ImluZGV4IjotMX0seyJpbmRleCI6LTN9LHsiaW5kZXgiOi0xfSx7ImluZGV4IjoxfSx7ImluZGV4IjoyfSx7ImluZGV4IjoxfV19LCJyb2xlIjoxLCJpbmRleCI6MCwibGVmdCI6ODMwLCJ0b3AiOjgwOSwid2lkdGgiOjE2LCJoZWlnaHQiOjE2LCJjbGlja1giOjgsImNsaWNrWSI6OSwiZGVzY3JpcHRpb24iOiIiLCJzdGF0ZXMiOiIiLCJkZWZhdWx0QWN0aW9uIjoiIiwidGVjaG5vbG9neSI6eyJ0ZWNoVHlwZSI6NiwicGxhdGZvcm1UeXBlIjoxMiwiYXBwbGljYXRpb25UeXBlIjozLCJwcm9jZXNzSUQiOiJUQS1DQlMtQ0hST01FLUFHRU5UIiwid2luSGFuZGxlIjoiIiwib2NyRW5naW5lIjpudWxsLCJpc0FkdmFuY2VkQ2FwdHVyZSI6ZmFsc2UsImlzU2lsdmVybGlnaHRUZWNobm9sb2d5IjpmYWxzZX0sImFjdGlvbnMiOm51bGwsInByb3BlcnRpZXMiOlt7Im5hbWUiOiJET01YUGF0aCIsInZhbHVlIjoiLy9kaXZbY29udGFpbnMoQGNsYXNzLCdtZXNzYWdlMicpXSJ9LHsibmFtZSI6IkNTUyBTZWxlY3RvciIsInZhbHVlIjoiZGl2Lm1lc3NhZ2UyIn0seyJuYW1lIjoiSFRNTCBJRCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBOYW1lIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIEFsdCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUYWciLCJ2YWx1ZSI6IkRJViJ9LHsibmFtZSI6IkhUTUwgQ2xhc3MiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgSW5uZXJUZXh0IiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFNvdXJjZUluZGV4IiwidmFsdWUiOiIwIn0seyJuYW1lIjoiSFRNTCBIcmVmIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFR5cGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVmFsdWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgQ2xhc3NJZCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUaXRsZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBIZWlnaHQiLCJ2YWx1ZSI6IjE2In0seyJuYW1lIjoiSFRNTCBXaWR0aCIsInZhbHVlIjoiMTYifSx7Im5hbWUiOiJIVE1MIFRhZ0luZGV4IiwidmFsdWUiOiIxMCJ9LHsibmFtZSI6IkhUTUwgVG9wIiwidmFsdWUiOiIxMTE0In0seyJuYW1lIjoiSFRNTCBMZWZ0IiwidmFsdWUiOiI4MjIifSx7Im5hbWUiOiJIVE1MIEhhc0ZyYW1lIiwidmFsdWUiOiJmYWxzZSJ9LHsibmFtZSI6IkhUTUwgRnJhbWVTcmMiLCJ2YWx1ZSI6Imh0dHBzOi8vcnBhY2hhbGxlbmdlLmNvbS8ifSx7Im5hbWUiOiJIVE1MIEZyYW1lTmFtZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBGcmFtZVBhdGgiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6ImlubmVySFRNTCIsInZhbHVlIjoiIn0seyJuYW1lIjoib3V0ZXJIVE1MIiwidmFsdWUiOiIifSx7Im5hbWUiOiJJc1Zpc2libGUiLCJ2YWx1ZSI6InRydWUifV0sImF0dHJpYnV0ZXMiOlt7Im5hbWUiOiJVbmlxdWVJRCIsInZhbHVlIjoiYWJkMjE5NDYtZDYxYy00ZDViLTgyNzctNDhlYjVmZjdmZmQ2In0seyJuYW1lIjoiSUQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6Ik5hbWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlZhbHVlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJDbGFzcyIsInZhbHVlIjoiIn0seyJuYW1lIjoiUGFyZW50IiwidmFsdWUiOiIifSx7Im5hbWUiOiJXaW5kb3dUaXRsZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiUm9sZSIsInZhbHVlIjoiUHVzaEJ1dHRvbiJ9LHsibmFtZSI6IlBhdGgiLCJ2YWx1ZSI6IjF8LTF8LTF8MXwtMXwtM3wtMXwxfDJ8MSJ9LHsibmFtZSI6IkluZGV4IiwidmFsdWUiOiIwIn0seyJuYW1lIjoiTGVmdCIsInZhbHVlIjoiODMwIn0seyJuYW1lIjoiVG9wIiwidmFsdWUiOiI4MDkifSx7Im5hbWUiOiJXaWR0aCIsInZhbHVlIjoiMTYifSx7Im5hbWUiOiJIZWlnaHQiLCJ2YWx1ZSI6IjE2In0seyJuYW1lIjoiQ2xpY2tYIiwidmFsdWUiOiI4In0seyJuYW1lIjoiQ2xpY2tZIiwidmFsdWUiOiI5In0seyJuYW1lIjoiRGVzY3JpcHRpb24iLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlN0YXRlcyIsInZhbHVlIjoiIn0seyJuYW1lIjoiRGVmYXVsdEFjdGlvbiIsInZhbHVlIjoiIn1dLCJpc0xpbmtlZCI6ZmFsc2V9LCJvYmpQYXJlbnQiOm51bGwsIm9iakl0ZW0iOm51bGwsImNoaWxkcmVuIjpbXSwiaXRlbXMiOltdLCJzZWFyY2hDcml0ZXJpYSI6WzcsNjEsNjcsNTgsNjYsODBdLCJlcnJvciI6bnVsbCwiYnJvd3NlckZyYW1ld29yayI6InVuZGVmaW5lZCIsImNhcHR1cmVWZXJzaW9uIjo1MTAwLCJpc0NlZldpbkZvcm1zQXBwbGljYXRpb24iOmZhbHNlLCJhZHZhbmNlUHJvcGVydGllcyI6eyJhbmNlc3RvckVsZW1lbnQiOiIiLCJjc3NQYXRoIjoiW10iLCJhZHZhbmNlWHBhdGgiOiJbXSIsInByZWNlZGluZ1RleHQiOiIiLCJhbmNob3JUZXh0IjoiIn19",
+      "controlType": "BUTTON",
+      "technologyType": "HTML",
+      "browserType": "CHROME",
+      "criteria": {
+       "HTML Tag": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "DIV"
+        }
+       },
+       "UniqueID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "06d6fdf4-64d1-4f37-af0a-d0f112ede086"
+        }
+       },
+       "WindowTitle": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "innerHTML": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Left": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "830"
+        }
+       },
+       "Description": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "DOMXPath": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "//div[contains(@class,'message2')]"
+        }
+       },
+       "HTML Top": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "1114"
+        }
+       },
+       "HTML Left": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "822"
+        }
+       },
+       "Parent": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "ClickY": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "9"
+        }
+       },
+       "HTML ID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "ClickX": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "8"
+        }
+       },
+       "Index": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "outerHTML": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Class": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML FrameName": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML HasFrame": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "false"
+        }
+       },
+       "Name": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "States": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Type": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML FramePath": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML InnerText": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Alt": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Href": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML SourceIndex": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "ItemName": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Height": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "16"
+        }
+       },
+       "ID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Width": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "16"
+        }
+       },
+       "HTML Title": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Path": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "1|-1|-1|1|-1|-3|-1|1|2|1"
+        }
+       },
+       "HTML Height": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "16"
+        }
+       },
+       "HTML Value": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML TagIndex": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "10"
+        }
+       },
+       "Role": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "PushButton"
+        }
+       },
+       "Top": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "809"
+        }
+       },
+       "DefaultAction": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "ItemValue": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML ClassId": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Width": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "16"
+        }
+       },
+       "Value": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Name": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Class": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML FrameSrc": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "https://rpachallenge.com/"
+        }
+       },
+       "IsVisible": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "true"
+        }
+       },
+       "CSS Selector": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "div.message2"
+        }
+       }
+      },
+      "isElevated": false,
+      "capture": {
+       "thumbnailMetadataPath": "52f0f717-4566-4b04-8b7a-0b2f11911046.png",
+       "screenshotMetadataPath": "c251e056-a455-4ddd-8ae2-55cb2bbd64e5.png",
+       "screenshotRectangle": {
+        "x": 830,
+        "y": 809,
+        "width": 16,
+        "height": 16
+       },
+       "thumbnailRectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 16,
+        "height": 16
+       },
+       "securelyRecorded": false
+      }
+     },
+     "uiObjectWindow": {
+      "type": "WINDOW",
+      "expression": "$Browser1$"
+     }
+    }
+   },
+   {
+    "name": "runInBackground",
+    "value": {
+     "type": "BOOLEAN",
+     "boolean": false
+    }
+   },
+   {
+    "name": "advancedWait",
+    "value": {
+     "type": "STRING",
+     "string": "BASIC"
+    }
+   },
+   {
+    "name": "wait",
+    "value": {
+     "type": "NUMBER",
+     "number": "15"
+    }
+   },
+   {
+    "name": "value",
+    "value": {
+     "type": "STRING",
+     "string": "HTML InnerText"
+    }
+   }
+  ],
+  "returnTo": {
+   "type": "VARIABLE",
+   "variableName": "sResultMessage"
+  }
+ },
+ "keystrokes": {
+  "uid": "d343e5ca-e15f-4ca8-8951-447621373b56",
+  "commandName": "Keystrokes",
+  "packageName": "Keystrokes",
+  "disabled": false,
+  "attributes": [
+   {
+    "name": "windowValue",
+    "value": {
+     "type": "WINDOW",
+     "expression": "$Browser1$"
+    }
+   },
+   {
+    "name": "typeOfInputStringToType",
+    "value": {
+     "type": "STRING",
+     "string": "VALUE"
+    }
+   },
+   {
+    "name": "stringToType",
+    "value": {
+     "type": "STRING",
+     "expression": "$sFirstName$"
+    }
+   },
+   {
+    "name": "delay",
+    "value": {
+     "type": "NUMBER",
+     "number": "1"
+    }
+   }
+  ]
+ },
+ "openbrowser": {
+  "uid": "b959844c-a2f9-41bc-add3-df691e355be2",
+  "commandName": "openbrowser",
+  "packageName": "Browser",
+  "disabled": false,
+  "attributes": [
+   {
+    "name": "openOption",
+    "value": {
+     "type": "STRING",
+     "string": "NEW_WIN"
+    }
+   },
+   {
+    "name": "browser",
+    "value": {
+     "type": "STRING",
+     "string": "CHROME"
+    }
+   },
+   {
+    "name": "url",
+    "value": {
+     "type": "STRING",
+     "expression": "$sSiteUrl$"
+    }
+   },
+   {
+    "name": "timeoutValue",
+    "value": {
+     "type": "NUMBER",
+     "number": "240"
+    }
+   },
+   {
+    "name": "version",
+    "value": {
+     "type": "NUMBER",
+     "number": "3810"
+    }
+   }
+  ]
+ },
+ "window_variable": {
+  "name": "Browser1",
+  "description": "",
+  "type": "WINDOW",
+  "readOnly": true,
+  "input": false,
+  "output": false,
+  "defaultValue": {
+   "type": "WINDOW",
+   "window": {
+    "name": "Rpa Challenge",
+    "path": "",
+    "class": "Chrome_WidgetWin_",
+    "handle": "0",
+    "isChild": false,
+    "presetType": "NONE",
+    "windowType": "BROWSER_CHROME",
+    "browserTabUrl": "https://rpachallenge.com/",
+    "browserTabOpenNewWindow": false,
+    "nameCaseInsensitive": false,
+    "virtualType": "VIRTUAL_TYPE_NONE",
+    "virtualPath": ""
+   }
+  }
+ },
+ "textbox_settext": {
+  "uid": "caa2d87e-59f6-45a1-bf85-a83de5c60d44",
+  "commandName": "capture",
+  "packageName": "Recorder",
+  "disabled": false,
+  "attributes": [
+   {
+    "name": "uiObject",
+    "value": {
+     "type": "UIOBJECT",
+     "uiObject": {
+      "blob": "eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjpudWxsLCJwcm9wZXJ0aWVzIjpbeyJuYW1lIjoiVW5pcXVlSUQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IklEIiwidmFsdWUiOiIifSx7Im5hbWUiOiJOYW1lIiwidmFsdWUiOiJjdXN0b21lcmZpcnN0bmFtZSJ9LHsibmFtZSI6IlZhbHVlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJDbGFzcyIsInZhbHVlIjoiIn0seyJuYW1lIjoiUGFyZW50IiwidmFsdWUiOiIifSx7Im5hbWUiOiJXaW5kb3dUaXRsZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiUm9sZSIsInZhbHVlIjoiVGV4dEJveCJ9LHsibmFtZSI6IlBhdGgiLCJ2YWx1ZSI6IjR8MXwxfDN8MXwxIn0seyJuYW1lIjoiSW5kZXgiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJMZWZ0IiwidmFsdWUiOiItMTU2NCJ9LHsibmFtZSI6IlRvcCIsInZhbHVlIjoiNzI2In0seyJuYW1lIjoiV2lkdGgiLCJ2YWx1ZSI6IjUzMCJ9LHsibmFtZSI6IkhlaWdodCIsInZhbHVlIjoiMzgifSx7Im5hbWUiOiJDbGlja1giLCJ2YWx1ZSI6IjY4In0seyJuYW1lIjoiQ2xpY2tZIiwidmFsdWUiOiIxOCJ9LHsibmFtZSI6IkRlc2NyaXB0aW9uIiwidmFsdWUiOiIifSx7Im5hbWUiOiJTdGF0ZXMiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkRlZmF1bHRBY3Rpb24iLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkRPTVhQYXRoIiwidmFsdWUiOiIvL2lucHV0W0BpZD0nY3VzdG9tZXJmaXJzdG5hbWUnXSJ9LHsibmFtZSI6IkNTUyBTZWxlY3RvciIsInZhbHVlIjoiaW5wdXQjY3VzdG9tZXJmaXJzdG5hbWUifSx7Im5hbWUiOiJIVE1MIElEIiwidmFsdWUiOiJjdXN0b21lcmZpcnN0bmFtZSJ9LHsibmFtZSI6IkhUTUwgTmFtZSIsInZhbHVlIjoiY3VzdG9tZXJmaXJzdG5hbWUifSx7Im5hbWUiOiJIVE1MIEFsdCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUYWciLCJ2YWx1ZSI6IklOUFVUIn0seyJuYW1lIjoiSFRNTCBDbGFzcyIsInZhbHVlIjoiZm9ybS1jb250cm9sIGJnLXdoaXRlIGh1bWFuaXRhcmlhbi1yZXNwb25zZS1jaGFsbGVuZ2VfX3VuZGVybGluZSJ9LHsibmFtZSI6IkhUTUwgSW5uZXJUZXh0IiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFNvdXJjZUluZGV4IiwidmFsdWUiOiIwIn0seyJuYW1lIjoiSFRNTCBIcmVmIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFR5cGUiLCJ2YWx1ZSI6InRleHQifSx7Im5hbWUiOiJIVE1MIFZhbHVlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIENsYXNzSWQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVGl0bGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgSGVpZ2h0IiwidmFsdWUiOiIzOCJ9LHsibmFtZSI6IkhUTUwgV2lkdGgiLCJ2YWx1ZSI6IjUzMCJ9LHsibmFtZSI6IkhUTUwgVGFnSW5kZXgiLCJ2YWx1ZSI6IjEifSx7Im5hbWUiOiJIVE1MIFRvcCIsInZhbHVlIjoiMTAwMSJ9LHsibmFtZSI6IkhUTUwgTGVmdCIsInZhbHVlIjoiNDg0In0seyJuYW1lIjoiSFRNTCBIYXNGcmFtZSIsInZhbHVlIjoiZmFsc2UifSx7Im5hbWUiOiJIVE1MIEZyYW1lU3JjIiwidmFsdWUiOiJodHRwczovL3BhdGhmaW5kZXIuYXV0b21hdGlvbmFueXdoZXJlLmNvbS9jaGFsbGVuZ2VzL2h1bWFuaXRhcmlhbi1yZXNwb25zZS1jaGFsbGVuZ2UuaHRtbCJ9LHsibmFtZSI6IkhUTUwgRnJhbWVOYW1lIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIEZyYW1lUGF0aCIsInZhbHVlIjoiIn0seyJuYW1lIjoiaW5uZXJIVE1MIiwidmFsdWUiOiIifSx7Im5hbWUiOiJvdXRlckhUTUwiLCJ2YWx1ZSI6IjxpbnB1dCB0eXBlPVwidGV4dFwiIGlkPVwiY3VzdG9tZXJmaXJzdG5hbWVcIiBjbGFzcz1cImZvcm0tY29udHJvbCBiZy13aGl0ZSBodW1hbml0YXJpYW4tcmVzcG9uc2UtY2hhbGxlbmdlX191bmRlcmxpbmVcIiBuYW1lPVwiY3VzdG9tZXJmaXJzdG5hbWVcIiBwbGFjZWhvbGRlcj1cIkZpcnN0bmFtZVwiIHJlcXVpcmVkPVwicmVxdWlyZWRcIj4ifSx7Im5hbWUiOiJJc1Zpc2libGUiLCJ2YWx1ZSI6InRydWUifSx7Im5hbWUiOiJBZHZhbmNlUHJvcGVydGllc19BbmNob3JUZXh0IiwidmFsdWUiOiJQbGVhc2UgZmlsbCBpbiByZWNpcGllbnQgZGV0YWlscyB0byBhZGQgZWFjaCBuZXcgb25lIHRvIHRoZSBkYXRhYmFzZSJ9LHsibmFtZSI6IkNhcHR1cmVWZXJzaW9uIiwidmFsdWUiOiI1OTAwIn1dLCJjaGlsZHMiOltdfSwib2JqUGFyZW50Ijp7InVuaXF1ZUlEIjpudWxsLCJwcm9wZXJ0aWVzIjpbXSwiY2hpbGRzIjpbXX0sIm9iakl0ZW0iOnsidW5pcXVlSUQiOm51bGwsInByb3BlcnRpZXMiOltdLCJjaGlsZHMiOltdfSwiYnJvd3NlckZyYW1ld29yayI6InVuZGVmaW5lZCIsIml0ZW1zIjpbXSwic2VhcmNoQ3JpdGVyaWEiOlsiUGF0aCIsIklFVHlwZSIsIklFTmFtZSIsIklFSUQiLCJGcmFtZURPTVhQYXRoIiwiRE9NWFBhdGgiXSwiZXJyb3JOdW1iZXIiOiJOb25lIiwiYWR2YW5jZVByb3BlcnRpZXMiOnsiQW5jZXN0b3JFbGVtZW50IjoiPGRpdj48L2Rpdj4iLCJBZHZhbmNlRE9NWHBhdGgiOiJbXCIoKC8vc3BhbiB8IC8vdGV4dCgpKVtub3JtYWxpemUtc3BhY2UoKT0nUGxlYXNlIGZpbGwgaW4gcmVjaXBpZW50IGRldGFpbHMgdG8gYWRkIGVhY2ggbmV3IG9uZSB0byB0aGUgZGF0YWJhc2UnXS9mb2xsb3dpbmc6OmlucHV0W0B0eXBlPSd0ZXh0JyBhbmQgQHBsYWNlaG9sZGVyPSdGaXJzdG5hbWUnXSlbMV1cIixcIi8vc3Bhblt0ZXh0KCk9J0xvZ2dlZCBJbiddL2ZvbGxvd2luZzo6aW5wdXRcIixcIi8vZGl2W0BjbGFzcz0nZm9ybS1ncm91cCBjb2wnXS8vaW5wdXRcIixcIi8vaW5wdXRbQGlkPSdjdXN0b21lcmZpcnN0bmFtZSddXCIsXCJjdXN0b21lcmZpcnN0bmFtZVwiLFwiLy9pbnB1dFtjb250YWlucyhAY2xhc3MsJ2Zvcm0tY29udHJvbCBiZy13aGl0ZScpXVwiLFwiY3VzdG9tZXJmaXJzdG5hbWVcIixcIi8vaW5wdXRbQHBsYWNlaG9sZGVyPSdGaXJzdG5hbWUnXVwiXSIsIkNzc1BhdGgiOiJbXSIsIlByZWNlZGluZ1RleHQiOiJQbGVhc2UgZmlsbCBpbiByZWNpcGllbnQgZGV0YWlscyB0byBhZGQgZWFjaCBuZXcgb25lIHRvIHRoZSBkYXRhYmFzZSIsIkFkZGl0aW9uYWxQcm9wZXJ0aWVzIjp7ImFhX2dlbmFpX3N1cnJvdW5kaW5nQ29udGV4dCI6IntcInZlcnNpb25cIjoxLFwidGFyZ2V0XCI6e1widGFnXCI6XCJpbnB1dFwiLFwidHlwZVwiOlwidGV4dFwiLFwiaWRcIjpcImN1c3RvbWVyZmlyc3RuYW1lXCIsXCJuYW1lXCI6XCJjdXN0b21lcmZpcnN0bmFtZVwiLFwicGxhY2Vob2xkZXJcIjpcIkZpcnN0bmFtZVwiLFwidmlzaWJsZVwiOnRydWUsXCJpZFN0YWJpbGl0eVwiOlwic3RhYmxlXCIsXCJpZFN0YWJpbGl0eVJlYXNvblwiOlwic2VtYW50aWNOYW1lXCIsXCJuYW1lU3RhYmlsaXR5XCI6XCJzdGFibGVcIixcIm5hbWVTdGFiaWxpdHlSZWFzb25cIjpcInNlbWFudGljTmFtZVwiLFwic3RhYmxlQ2xhc3Nlc1wiOltcImZvcm0tY29udHJvbFwiLFwiYmctd2hpdGVcIixcImh1bWFuaXRhcmlhbi1yZXNwb25zZS1jaGFsbGVuZ2VfX3VuZGVybGluZVwiXX0sXCJwcmVjZWRpbmdTaWJsaW5nc1wiOlt7XCJwb3NpdGlvblwiOjEsXCJ0YWdcIjpcImRpdlwiLFwidGV4dFwiOlwiUGxlYXNlIGZpbGwgaW4gcmVjaXBpZW50IGRldGFpbHMgdG8gYWRkIGVhY2ggbmV3IG9uZSB0byB0aGUgZGF0YWJhc2VcIixcInZpc2libGVcIjp0cnVlLFwiZGlzdGFuY2VMZXZlbFwiOjJ9LHtcInBvc2l0aW9uXCI6MixcInRhZ1wiOlwiZGl2XCIsXCJ0ZXh0XCI6XCJSRUNJUElFTlQgREVUQUlMU1wiLFwidmlzaWJsZVwiOnRydWUsXCJzdGFibGVDbGFzc2VzXCI6W1widGV4dC11cHBlcmNhc2VcIl0sXCJkaXN0YW5jZUxldmVsXCI6Mn0se1wicG9zaXRpb25cIjozLFwidGFnXCI6XCJkaXZcIixcInRleHRcIjpcIkh1bWFuaXRhcmlhbiBSZXNwb25zZSBDaGFsbGVuZ2UgVGhlIFVuaVwiLFwidmlzaWJsZVwiOnRydWUsXCJzdGFibGVDbGFzc2VzXCI6W1wiY29udGFpbmVyXCIsXCJodW1hbml0YXJpYW4tcmVzcG9uc2UtY2hhbGxlbmdlX19pbnRyby1jb250YWluZXJcIixcInNoYWRvd1wiXSxcImRpc3RhbmNlTGV2ZWxcIjo1fSx7XCJwb3NpdGlvblwiOjQsXCJ0YWdcIjpcImhlYWRlclwiLFwidGV4dFwiOlwiSHVtYW5pdGFyaWFuIFJlc3BvbnNlIENoYWxsZW5nZSBMb2dnZWQgSW5cIixcInZpc2libGVcIjp0cnVlLFwic3RhYmxlQ2xhc3Nlc1wiOltcInN0aWNreS10b3BcIl0sXCJkaXN0YW5jZUxldmVsXCI6NX0se1wicG9zaXRpb25cIjo1LFwidGFnXCI6XCJub3NjcmlwdFwiLFwidGV4dFwiOlwiPGlmcmFtZSBzcmM9XFxcImh0dHBzOi8vd3d3Lmdvb2dsZXRhZ21hbmFnZXIuY29tL25zLmh0bWw/aWQ9R1RNLUtKNVo2RFxcXCIgaGVpZ2h0PVxcXCIwXFxcIiB3aWR0aD1cXFwiMFxcXCIgc3R5bGU9XFxcImRpc1wiLFwidmlzaWJsZVwiOnRydWUsXCJkaXN0YW5jZUxldmVsXCI6NX1dLFwiZm9sbG93aW5nU2libGluZ3NcIjpbe1wicG9zaXRpb25cIjoxLFwidGFnXCI6XCJkaXZcIixcInZpc2libGVcIjp0cnVlLFwic3RhYmxlQ2xhc3Nlc1wiOltcImZvcm0tZ3JvdXBcIixcImNvbFwiXSxcImlubmVySW5wdXRcIjp7XCJ0YWdcIjpcImlucHV0XCIsXCJ0eXBlXCI6XCJ0ZXh0XCIsXCJpZFwiOlwiY3VzdG9tZXJsYXN0bmFtZVwiLFwibmFtZVwiOlwiY3VzdG9tZXJsYXN0bmFtZVwiLFwicGxhY2Vob2xkZXJcIjpcIkxhc3RuYW1lXCJ9LFwiZGlzdGFuY2VMZXZlbFwiOjEsXCJpc0R5bmFtaWNcIjpmYWxzZX0se1wicG9zaXRpb25cIjoyLFwidGFnXCI6XCJkaXZcIixcInZpc2libGVcIjp0cnVlLFwic3RhYmxlQ2xhc3Nlc1wiOltcInJvd1wiXSxcImlubmVySW5wdXRcIjp7XCJ0YWdcIjpcImlucHV0XCIsXCJ0eXBlXCI6XCJlbWFpbFwiLFwiaWRcIjpcImVtYWlsXCIsXCJuYW1lXCI6XCJlbWFpbFwiLFwicGxhY2Vob2xkZXJcIjpcIkVtYWlsXCJ9LFwiZGlzdGFuY2VMZXZlbFwiOjIsXCJpc0R5bmFtaWNcIjpmYWxzZX0se1wicG9zaXRpb25cIjozLFwidGFnXCI6XCJkaXZcIixcInRleHRcIjpcIlNlbGVjdCBhIFN0YXRlIEFMIEFLIEFSIEFaXCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcInN0YWJsZUNsYXNzZXNcIjpbXCJyb3dcIl0sXCJpbm5lcklucHV0XCI6e1widGFnXCI6XCJzZWxlY3RcIixcInR5cGVcIjpcInNlbGVjdC1vbmVcIixcImlkXCI6XCJzdGF0ZVwiLFwibmFtZVwiOlwic3RhdGVcIn0sXCJkaXN0YW5jZUxldmVsXCI6MixcImlzRHluYW1pY1wiOmZhbHNlfSx7XCJwb3NpdGlvblwiOjQsXCJ0YWdcIjpcImRpdlwiLFwidGV4dFwiOlwiQWRkIFN1Ym1pdFwiLFwidmlzaWJsZVwiOnRydWUsXCJzdGFibGVDbGFzc2VzXCI6W1wiZm9ybS1yb3dcIixcImQtZmxleFwiLFwianVzdGlmeS1jb250ZW50LWNlbnRlclwiXSxcImlubmVySW5wdXRcIjp7XCJ0YWdcIjpcImJ1dHRvblwiLFwidHlwZVwiOlwiYnV0dG9uXCIsXCJpZFwiOlwiYWRkX2J1dHRvblwifSxcImRpc3RhbmNlTGV2ZWxcIjoyLFwiaXNEeW5hbWljXCI6ZmFsc2V9LHtcInBvc2l0aW9uXCI6NSxcInRhZ1wiOlwiYnJcIixcInZpc2libGVcIjp0cnVlLFwiZGlzdGFuY2VMZXZlbFwiOjUsXCJpc0R5bmFtaWNcIjpmYWxzZX1dLFwic3BhdGlhbE5laWdoYm9yc1wiOntcInJpZ2h0XCI6W3tcInRhZ1wiOlwiaW5wdXRcIixcInR5cGVcIjpcInRleHRcIixcInZpc2libGVMYWJlbFwiOlwiTGFzdG5hbWVcIixcImRpc3RhbmNlXCI6MjB9XSxcImFib3ZlXCI6W3tcInRhZ1wiOlwic3Ryb25nXCIsXCJ0ZXh0XCI6XCJSRUNJUElFTlQgREVUQUlMU1wiLFwiZGlzdGFuY2VcIjo3M30se1widGFnXCI6XCJhXCIsXCJyb2xlXCI6XCJidXR0b25cIixcInRleHRcIjpcIkxlYXJuIG1vcmUgYWJvdXQgVW5pdGVkIFdheSBCYXkgQXJlYVwiLFwiZGlzdGFuY2VcIjoyMDd9LHtcInRhZ1wiOlwiYVwiLFwicm9sZVwiOlwiYnV0dG9uXCIsXCJ0ZXh0XCI6XCJEb3dubG9hZCBTcHJlYWRzaGVldFwiLFwiZGlzdGFuY2VcIjo0NDF9XSxcImJlbG93XCI6W3tcInRhZ1wiOlwiaW5wdXRcIixcInR5cGVcIjpcImVtYWlsXCIsXCJ2aXNpYmxlTGFiZWxcIjpcIkVtYWlsXCIsXCJkaXN0YW5jZVwiOjI4fSx7XCJ0YWdcIjpcImJ1dHRvblwiLFwidHlwZVwiOlwiYnV0dG9uXCIsXCJ0ZXh0XCI6XCJBZGRcIixcImRpc3RhbmNlXCI6MTY4fV19LFwiY29udGFpbmVyQ29udGV4dFwiOlt7XCJ0YWdcIjpcImZvcm1cIixcImlkXCI6bnVsbCxcIm5hbWVcIjpudWxsLFwicm9sZVwiOm51bGwsXCJkYXRhQXR0cmlidXRlc1wiOm51bGwsXCJ0eXBlXCI6XCJmb3JtXCIsXCJjaGlsZEVsZW1lbnRDb3VudFwiOjg1LFwiYWN0aW9uXCI6XCJodHRwczovL3BhdGhmaW5kZXIuYXV0b21hdGlvbmFueXdoZXJlLmNvbS9jaGFsbGVuZ2VzL2h1bWFuaXRhcmlhbi1yZXNwb25zZS1jaGFsbGVuZ2UuaHRtbFwiLFwibWV0aG9kXCI6XCJnZXRcIixcImNsYXNzZXNcIjpudWxsfV0sXCJwb3NpdGlvbkNvbnRleHRcIjp7XCJudGhPZlR5cGVcIjoxLFwidG90YWxPZlR5cGVcIjoxLFwibnRoVmlzaWJsZU9mVHlwZVwiOjEsXCJ0b3RhbFZpc2libGVPZlR5cGVcIjoxLFwibnRoQ2hpbGRcIjoxLFwidG90YWxDaGlsZHJlblwiOjEsXCJpc0ZpcnN0T2ZUeXBlXCI6dHJ1ZSxcImlzTGFzdE9mVHlwZVwiOnRydWUsXCJzdGFibGVQYXJlbnRTZWxlY3RvclwiOlwiLmZvcm0tZ3JvdXBcIixcInN0YWJsZUFuY2VzdG9yXCI6XCJmb3JtXCIsXCJwYXRoRnJvbVN0YWJsZUFuY2VzdG9yXCI6XCJkaXY6bnRoLW9mLXR5cGUoMykgPiBkaXY6bnRoLW9mLXR5cGUoMSkgPiBpbnB1dFwifSxcImZ1bGxBbmNlc3RvckNoYWluXCI6W3tcImRlcHRoXCI6MSxcInRhZ1wiOlwiZGl2XCIsXCJzdGFibGVDbGFzc2VzXCI6W1wiZm9ybS1ncm91cFwiLFwiY29sXCJdfSx7XCJkZXB0aFwiOjIsXCJ0YWdcIjpcImRpdlwiLFwic3RhYmxlQ2xhc3Nlc1wiOltcInJvd1wiXX0se1wiZGVwdGhcIjo0LFwidGFnXCI6XCJkaXZcIixcInN0YWJsZUNsYXNzZXNcIjpbXCJzaWdudXAtZm9ybVwiXX0se1wiZGVwdGhcIjo1LFwidGFnXCI6XCJkaXZcIixcInN0YWJsZUNsYXNzZXNcIjpbXCJjb250YWluZXJcIixcImh1bWFuaXRhcmlhbi1yZXNwb25zZS1jaGFsbGVuZ2VfX3NpZ251cC1mb3JtLWNvbnRhaW5lclwiLFwic2hhZG93XCJdfV0sXCJsYWJlbEluZm9cIjpudWxsLFwic2VjdGlvbkNvbnRleHRcIjpudWxsLFwiaWZyYW1lSW5mb1wiOm51bGwsXCJyZWNvbW1lbmRlZFNlbGVjdG9yc1wiOlt7XCJwcmlvcml0eVwiOjIsXCJ0eXBlXCI6XCJpZFwiLFwic2VsZWN0b3JcIjpcIiNjdXN0b21lcmZpcnN0bmFtZVwiLFwieHBhdGhcIjpcIi8vKltAaWQ9XFxcImN1c3RvbWVyZmlyc3RuYW1lXFxcIl1cIixcInN0YWJpbGl0eVwiOlwic3RhYmxlXCIsXCJyZWFzb25cIjpcIlN0YWJsZSBJRFwifSx7XCJwcmlvcml0eVwiOjQsXCJ0eXBlXCI6XCJ0ZXh0LWNvbnRlbnRcIixcInNlbGVjdG9yXCI6bnVsbCxcInhwYXRoXCI6XCJpbnB1dFtwbGFjZWhvbGRlcj1cXFwiRmlyc3RuYW1lXFxcIl1cIixcInN0YWJpbGl0eVwiOlwic2VtaS1zdGFibGVcIixcInJlYXNvblwiOlwiVGV4dCBjb250ZW50OiBcXFwiRmlyc3RuYW1lXFxcIlwifSx7XCJwcmlvcml0eVwiOjYsXCJ0eXBlXCI6XCJjbGFzc1wiLFwic2VsZWN0b3JcIjpcIi5mb3JtLWNvbnRyb2xcIixcInhwYXRoXCI6XCIvLypbY29udGFpbnMoQGNsYXNzLCBcXFwiZm9ybS1jb250cm9sXFxcIildXCIsXCJzdGFiaWxpdHlcIjpcInNlbWktc3RhYmxlXCIsXCJyZWFzb25cIjpcIlN0YWJsZSBDU1MgY2xhc3M6IGZvcm0tY29udHJvbFwifSx7XCJwcmlvcml0eVwiOjcsXCJ0eXBlXCI6XCJwb3NpdGlvblwiLFwic2VsZWN0b3JcIjpcImZvcm0gPiBkaXY6bnRoLW9mLXR5cGUoMykgPiBkaXY6bnRoLW9mLXR5cGUoMSkgPiBpbnB1dFwiLFwieHBhdGhcIjpudWxsLFwic3RhYmlsaXR5XCI6XCJmcmFnaWxlXCIsXCJyZWFzb25cIjpcIlBvc2l0aW9uOiAxIG9mIDEgd2l0aGluIGZvcm1cIn1dfSIsImFhX2FjdGl2ZVBhZ2VMYW5ndWFnZSI6ImVuIn19fQ==",
+      "controlType": "TEXTBOX",
+      "technologyType": "HTML",
+      "browserType": "CHROME",
+      "criteria": {
+       "HTML Tag": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "INPUT"
+        }
+       },
+       "UniqueID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "690123bd-5a18-42a7-ae19-6966c6192cb6"
+        }
+       },
+       "WindowTitle": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Left": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "-1564"
+        }
+       },
+       "Description": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "innerHTML": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "DOMXPath": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "//input[@id='customerfirstname']"
+        }
+       },
+       "HTML Top": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "1001"
+        }
+       },
+       "Parent": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Left": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "484"
+        }
+       },
+       "ClickY": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "18"
+        }
+       },
+       "HTML ID": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "customerfirstname"
+        }
+       },
+       "ClickX": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "68"
+        }
+       },
+       "Index": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "outerHTML": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "<input type=\"text\" id=\"customerfirstname\" class=\"form-control bg-white humanitarian-response-challenge__underline\" name=\"customerfirstname\" placeholder=\"Firstname\" required=\"required\">"
+        }
+       },
+       "HTML Class": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "form-control bg-white humanitarian-response-challenge__underline"
+        }
+       },
+       "HTML FrameName": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML HasFrame": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "false"
+        }
+       },
+       "Name": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "customerfirstname"
+        }
+       },
+       "States": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Type": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "text"
+        }
+       },
+       "HTML FramePath": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML InnerText": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Alt": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Href": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML SourceIndex": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "ItemName": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "Height": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "38"
+        }
+       },
+       "ID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Width": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "530"
+        }
+       },
+       "HTML Title": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Path": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "4|1|1|3|1|1"
+        }
+       },
+       "HTML Height": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "38"
+        }
+       },
+       "HTML Value": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML TagIndex": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "1"
+        }
+       },
+       "Role": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "TextBox"
+        }
+       },
+       "Top": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "726"
+        }
+       },
+       "DefaultAction": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "ItemValue": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "HTML ClassId": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Width": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "530"
+        }
+       },
+       "Value": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Name": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "customerfirstname"
+        }
+       },
+       "Class": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML FrameSrc": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "https://pathfinder.automationanywhere.com/challenges/humanitarian-response-challenge.html"
+        }
+       },
+       "IsVisible": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "true"
+        }
+       },
+       "CSS Selector": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "input#customerfirstname"
+        }
+       }
+      },
+      "isElevated": false,
+      "capture": {
+       "thumbnailMetadataPath": "deacb085-4043-4c3a-a266-fb1feefbf995.png",
+       "screenshotMetadataPath": "2861ec37-bd67-4a47-bf4d-b49aea8053c4.png",
+       "screenshotRectangle": {
+        "x": 484,
+        "y": 696,
+        "width": 530,
+        "height": 38
+       },
+       "thumbnailRectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 530,
+        "height": 38
+       },
+       "securelyRecorded": false
+      }
+     },
+     "uiObjectWindow": {
+      "type": "WINDOW",
+      "expression": "$Browser1$"
+     }
+    }
+   },
+   {
+    "name": "textboxAction",
+    "value": {
+     "type": "STRING",
+     "string": "SETTEXT"
+    }
+   },
+   {
+    "name": "runInBackground",
+    "value": {
+     "type": "BOOLEAN",
+     "boolean": false
+    }
+   },
+   {
+    "name": "typeOfInput",
+    "value": {
+     "type": "STRING",
+     "string": "VALUE"
+    }
+   },
+   {
+    "name": "value",
+    "value": {
+     "type": "STRING",
+     "expression": "$rExcelRow{\"First Name\"}$"
+    }
+   },
+   {
+    "name": "advancedWait",
+    "value": {
+     "type": "STRING",
+     "string": "BASIC"
+    }
+   },
+   {
+    "name": "wait",
+    "value": {
+     "type": "NUMBER",
+     "number": "15"
+    }
+   }
+  ]
+ },
+ "combobox_select": {
+  "uid": "fe2c6659-1400-49e3-bd8d-bb241862a7af",
+  "commandName": "capture",
+  "packageName": "Recorder",
+  "disabled": false,
+  "attributes": [
+   {
+    "name": "uiObject",
+    "value": {
+     "type": "UIOBJECT",
+     "uiObject": {
+      "blob": "eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjpudWxsLCJwcm9wZXJ0aWVzIjpbeyJuYW1lIjoiVW5pcXVlSUQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IklEIiwidmFsdWUiOiIifSx7Im5hbWUiOiJOYW1lIiwidmFsdWUiOiJzdGF0ZSJ9LHsibmFtZSI6IlZhbHVlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJDbGFzcyIsInZhbHVlIjoiIn0seyJuYW1lIjoiUGFyZW50IiwidmFsdWUiOiIifSx7Im5hbWUiOiJXaW5kb3dUaXRsZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiUm9sZSIsInZhbHVlIjoiQ29tYm9Cb3gifSx7Im5hbWUiOiJQYXRoIiwidmFsdWUiOiI0fDF8MXwtMnwxfDEifSx7Im5hbWUiOiJJbmRleCIsInZhbHVlIjoiMCJ9LHsibmFtZSI6IkxlZnQiLCJ2YWx1ZSI6Ii0xNTY0In0seyJuYW1lIjoiVG9wIiwidmFsdWUiOiI4NTgifSx7Im5hbWUiOiJXaWR0aCIsInZhbHVlIjoiMzQxIn0seyJuYW1lIjoiSGVpZ2h0IiwidmFsdWUiOiIzOCJ9LHsibmFtZSI6IkNsaWNrWCIsInZhbHVlIjoiMTkxIn0seyJuYW1lIjoiQ2xpY2tZIiwidmFsdWUiOiIxOSJ9LHsibmFtZSI6IkRlc2NyaXB0aW9uIiwidmFsdWUiOiIifSx7Im5hbWUiOiJTdGF0ZXMiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkRlZmF1bHRBY3Rpb24iLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkRPTVhQYXRoIiwidmFsdWUiOiIvL3NlbGVjdFtAaWQ9J3N0YXRlJ10ifSx7Im5hbWUiOiJDU1MgU2VsZWN0b3IiLCJ2YWx1ZSI6InNlbGVjdCNzdGF0ZSJ9LHsibmFtZSI6IkhUTUwgSUQiLCJ2YWx1ZSI6InN0YXRlIn0seyJuYW1lIjoiSFRNTCBOYW1lIiwidmFsdWUiOiJzdGF0ZSJ9LHsibmFtZSI6IkhUTUwgQWx0IiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFRhZyIsInZhbHVlIjoiU0VMRUNUIn0seyJuYW1lIjoiSFRNTCBDbGFzcyIsInZhbHVlIjoiZm9ybS1jb250cm9sIGJnLXdoaXRlIGh1bWFuaXRhcmlhbi1yZXNwb25zZS1jaGFsbGVuZ2VfX3VuZGVybGluZSJ9LHsibmFtZSI6IkhUTUwgSW5uZXJUZXh0IiwidmFsdWUiOiJTZWxlY3QgYSBTdGF0ZSBBTCBBSyBBUiBBWiBDQSBDTyBDVCBEQyBERSBGTCBHQSBISSBJQSBJRCBJTCBJTiBLUyBLWSBMQSBNQSBNRCBNRSBNSSBNTiBNTyBNUyBNVCBOQyBORSBOSCBOSiBOTSBOViBOWSBORCBPSCBPSyBPUiBQQSBSSSBTQyBTRCBUTiBUWCBVVCBWVCBWQSBXQSBXSSBXViBXWSJ9LHsibmFtZSI6IkhUTUwgU291cmNlSW5kZXgiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJIVE1MIEhyZWYiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVHlwZSIsInZhbHVlIjoic2VsZWN0LW9uZSJ9LHsibmFtZSI6IkhUTUwgVmFsdWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgQ2xhc3NJZCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUaXRsZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBIZWlnaHQiLCJ2YWx1ZSI6IjM4In0seyJuYW1lIjoiSFRNTCBXaWR0aCIsInZhbHVlIjoiMzQxIn0seyJuYW1lIjoiSFRNTCBUYWdJbmRleCIsInZhbHVlIjoiMSJ9LHsibmFtZSI6IkhUTUwgVG9wIiwidmFsdWUiOiIxMTMzIn0seyJuYW1lIjoiSFRNTCBMZWZ0IiwidmFsdWUiOiI0ODQifSx7Im5hbWUiOiJIVE1MIEhhc0ZyYW1lIiwidmFsdWUiOiJmYWxzZSJ9LHsibmFtZSI6IkhUTUwgRnJhbWVTcmMiLCJ2YWx1ZSI6Imh0dHBzOi8vcGF0aGZpbmRlci5hdXRvbWF0aW9uYW55d2hlcmUuY29tL2NoYWxsZW5nZXMvaHVtYW5pdGFyaWFuLXJlc3BvbnNlLWNoYWxsZW5nZS5odG1sIn0seyJuYW1lIjoiSFRNTCBGcmFtZU5hbWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgRnJhbWVQYXRoIiwidmFsdWUiOiIifSx7Im5hbWUiOiJJdGVtQ29sbGVjdGlvbiIsInZhbHVlIjoiU2VsZWN0IGEgU3RhdGU8c2VwPkFMPHNlcD5BSzxzZXA+QVI8c2VwPkFaPHNlcD5DQTxzZXA+Q088c2VwPkNUPHNlcD5EQzxzZXA+REU8c2VwPkZMPHNlcD5HQTxzZXA+SEk8c2VwPklBPHNlcD5JRDxzZXA+SUw8c2VwPklOPHNlcD5LUzxzZXA+S1k8c2VwPkxBPHNlcD5NQTxzZXA+TUQ8c2VwPk1FPHNlcD5NSTxzZXA+TU48c2VwPk1PPHNlcD5NUzxzZXA+TVQ8c2VwPk5DPHNlcD5ORTxzZXA+Tkg8c2VwPk5KPHNlcD5OTTxzZXA+TlY8c2VwPk5ZPHNlcD5ORDxzZXA+T0g8c2VwPk9LPHNlcD5PUjxzZXA+UEE8c2VwPlJJPHNlcD5TQzxzZXA+U0Q8c2VwPlROPHNlcD5UWDxzZXA+VVQ8c2VwPlZUPHNlcD5WQTxzZXA+V0E8c2VwPldJPHNlcD5XVjxzZXA+V1kifSx7Im5hbWUiOiJpbm5lckhUTUwiLCJ2YWx1ZSI6IiAgICAgICAgICAgICAgICAgPG9wdGlvbiB2YWx1ZT1cIlwiIHNlbGVjdGVkPVwiXCI+U2VsZWN0IGEgU3RhdGU8L29wdGlvbj4gICAgICAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9XCJBTFwiPkFMPC9vcHRpb24+ICAgICAgICAgICAgICAgICA8b3B0aW9uIHZhbHVlPVwiQUtcIj5BSzwvb3B0aW9uPiAgICAgICAgICAgICAgICAgPG9wdGlvbiB2YWx1ZT1cIkFSXCI+QVI8L29wdGlvbj4gICAgICAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9XCJBWlwiPkFaPC9vcHRpb24+ICAgICAgICAgICAgICAgICA8b3B0aW9uIHZhbHVlPVwiQ0FcIj5DQTwvb3B0aW9uPiAgICAgICAgICAgICAgICAgPG9wdGlvbiB2YWx1ZT1cIkNPXCI+Q088L29wdGlvbj4gICAgICAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9XCJDVFwiPkNUPC9vcHRpb24+ICAgICAgICAgICAgICAgICA8b3B0aW9uIHZhbHVlPVwiRENcIj5EQzwvb3B0aW9uPiAgICAgICAgICAgICAgICAgPG9wdGlvbiB2YWx1ZT1cIkRFXCI+REU8L29wdGlvbj4gICAgICAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9XCJGTFwiPkZMPC9vcHRpb24+ICAgICAgICAgICAgICAgICA8b3B0aW9uIHZhbHVlPVwiR0FcIj5HQTwvb3B0aW9uPiAgICAgICAgICAgICAgICAgPG9wdGlvbiB2YWx1ZT1cIkhJXCI+SEk8L29wdGlvbj4gICAgICAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9XCJJQVwiPklBPC9vcHRpb24+ICAgICAgICAgICAgICAgICA8b3B0aW9uIHZhbHVlPVwiSURcIj5JRDwvb3B0aW9uPiAgICAgICAgICAgICAgICAgPG9wdGlvbiB2YWx1ZT1cIklMXCI+SUw8L29wdGlvbj4gICAgICAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9XCJJTlwiPklOPC9vcHRpb24+ICAgICAgICAgICAgICAgICA8b3B0aW9uIHZhbHVlPVwiS1NcIj5LUzwvb3B0aW9uPiAgICAgICAgICAgICAgICAgPG9wdGlvbiB2YWx1ZT1cIktZXCI+S1k8L29wdGlvbj4gICAgICAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9XCJMQVwiPkxBPC9vcHRpb24+ICAgICAgICAgICAgICAgICA8b3B0aW9uIHZhbHVlPVwiTUFcIj5NQSJ9LHsibmFtZSI6Im91dGVySFRNTCIsInZhbHVlIjoiPHNlbGVjdCBpZD1cInN0YXRlXCIgY2xhc3M9XCJmb3JtLWNvbnRyb2wgYmctd2hpdGUgaHVtYW5pdGFyaWFuLXJlc3BvbnNlLWNoYWxsZW5nZV9fdW5kZXJsaW5lXCIgbmFtZT1cInN0YXRlXCIgcmVxdWlyZWQ9XCJyZXF1aXJlZFwiPiAgICAgICAgICAgICAgICAgPG9wdGlvbiB2YWx1ZT1cIlwiIHNlbGVjdGVkPVwiXCI+U2VsZWN0IGEgU3RhdGU8L29wdGlvbj4gICAgICAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9XCJBTFwiPkFMPC9vcHRpb24+ICAgICAgICAgICAgICAgICA8b3B0aW9uIHZhbHVlPVwiQUtcIj5BSzwvb3B0aW9uPiAgICAgICAgICAgICAgICAgPG9wdGlvbiB2YWx1ZT1cIkFSXCI+QVI8L29wdGlvbj4gICAgICAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9XCJBWlwiPkFaPC9vcHRpb24+ICAgICAgICAgICAgICAgICA8b3B0aW9uIHZhbHVlPVwiQ0FcIj5DQTwvb3B0aW9uPiAgICAgICAgICAgICAgICAgPG9wdGlvbiB2YWx1ZT1cIkNPXCI+Q088L29wdGlvbj4gICAgICAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9XCJDVFwiPkNUPC9vcHRpb24+ICAgICAgICAgICAgICAgICA8b3B0aW9uIHZhbHVlPVwiRENcIj5EQzwvb3B0aW9uPiAgICAgICAgICAgICAgICAgPG9wdGlvbiB2YWx1ZT1cIkRFXCI+REU8L29wdGlvbj4gICAgICAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9XCJGTFwiPkZMPC9vcHRpb24+ICAgICAgICAgICAgICAgICA8b3B0aW9uIHZhbHVlPVwiR0FcIj5HQTwvb3B0aW9uPiAgICAgICAgICAgICAgICAgPG9wdGlvbiB2YWx1ZT1cIkhJXCI+SEk8L29wdGlvbj4gICAgICAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9XCJJQVwiPklBPC9vcHRpb24+ICAgICAgICAgICAgICAgICA8b3B0aW9uIHZhbHVlPVwiSURcIj5JRDwvb3B0aW9uPiAgICAgICAgICAgICAgICAgPG9wdGlvbiB2YWx1ZT1cIklMXCI+SUw8L29wdGlvbj4gICAgICAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9XCJJTlwiPklOPC9vcHRpb24+ICAgICAgICAgICAgICAgICA8b3B0aW9uIHZhbHVlPVwiS1NcIj5LUzwvb3B0aW9uPiAgICAgICAifSx7Im5hbWUiOiJJc1Zpc2libGUiLCJ2YWx1ZSI6InRydWUifSx7Im5hbWUiOiJBZHZhbmNlUHJvcGVydGllc19BbmNob3JUZXh0IiwidmFsdWUiOiJDbG90aGluZyBTaXplOiJ9LHsibmFtZSI6IkNhcHR1cmVWZXJzaW9uIiwidmFsdWUiOiI1OTAwIn1dLCJjaGlsZHMiOltdfSwib2JqUGFyZW50Ijp7InVuaXF1ZUlEIjpudWxsLCJwcm9wZXJ0aWVzIjpbXSwiY2hpbGRzIjpbXX0sIm9iakl0ZW0iOnsidW5pcXVlSUQiOm51bGwsInByb3BlcnRpZXMiOltdLCJjaGlsZHMiOltdfSwiYnJvd3NlckZyYW1ld29yayI6InVuZGVmaW5lZCIsIml0ZW1zIjpbIlNlbGVjdCBhIFN0YXRlIiwiQUwiLCJBSyIsIkFSIiwiQVoiLCJDQSIsIkNPIiwiQ1QiLCJEQyIsIkRFIiwiRkwiLCJHQSIsIkhJIiwiSUEiLCJJRCIsIklMIiwiSU4iLCJLUyIsIktZIiwiTEEiLCJNQSIsIk1EIiwiTUUiLCJNSSIsIk1OIiwiTU8iLCJNUyIsIk1UIiwiTkMiLCJORSIsIk5IIiwiTkoiLCJOTSIsIk5WIiwiTlkiLCJORCIsIk9IIiwiT0siLCJPUiIsIlBBIiwiUkkiLCJTQyIsIlNEIiwiVE4iLCJUWCIsIlVUIiwiVlQiLCJWQSIsIldBIiwiV0kiLCJXViIsIldZIl0sInNlYXJjaENyaXRlcmlhIjpbIlBhdGgiLCJJRVR5cGUiLCJJRU5hbWUiLCJJRUlEIiwiRnJhbWVET01YUGF0aCIsIkRPTVhQYXRoIl0sImVycm9yTnVtYmVyIjoiTm9uZSIsImFkdmFuY2VQcm9wZXJ0aWVzIjp7IkFuY2VzdG9yRWxlbWVudCI6IjxkaXY+PC9kaXY+IiwiQWR2YW5jZURPTVhwYXRoIjoiW1wiKCgvL3NwYW4gfCAvL3RleHQoKSlbbm9ybWFsaXplLXNwYWNlKCk9J0Nsb3RoaW5nIFNpemU6J10vcHJlY2VkaW5nOjpzZWxlY3QpW2xhc3QoKV1cIixcIi8vZGl2W2NvbnRhaW5zKEBjbGFzcywnZm9ybS1ncm91cCBjb2wnKV0vL3NlbGVjdFsxXVwiLFwiLy9zZWxlY3RbQGlkPSdzdGF0ZSddXCIsXCJzdGF0ZVwiLFwiLy9zZWxlY3RbY29udGFpbnMoQGNsYXNzLCdmb3JtLWNvbnRyb2wgYmctd2hpdGUnKV1cIixcInN0YXRlXCJdIiwiQ3NzUGF0aCI6IltcImlucHV0I2NpdHlcIl0iLCJQcmVjZWRpbmdUZXh0IjoiUGxlYXNlIGZpbGwgaW4gcmVjaXBpZW50IGRldGFpbHMgdG8gYWRkIGVhY2ggbmV3IG9uZSB0byB0aGUgZGF0YWJhc2UiLCJBZGRpdGlvbmFsUHJvcGVydGllcyI6eyJhYV9nZW5haV9zdXJyb3VuZGluZ0NvbnRleHQiOiJ7XCJ2ZXJzaW9uXCI6MSxcInRhcmdldFwiOntcInRhZ1wiOlwic2VsZWN0XCIsXCJpZFwiOlwic3RhdGVcIixcIm5hbWVcIjpcInN0YXRlXCIsXCJ0ZXh0XCI6XCJTZWxlY3QgYSBTdGF0ZSBBTCBBSyBBUiBBWlwiLFwidmlzaWJsZVwiOnRydWUsXCJpZFN0YWJpbGl0eVwiOlwic3RhYmxlXCIsXCJpZFN0YWJpbGl0eVJlYXNvblwiOlwic2VtYW50aWNOYW1lXCIsXCJuYW1lU3RhYmlsaXR5XCI6XCJzdGFibGVcIixcIm5hbWVTdGFiaWxpdHlSZWFzb25cIjpcInNlbWFudGljTmFtZVwiLFwic3RhYmxlQ2xhc3Nlc1wiOltcImZvcm0tY29udHJvbFwiLFwiYmctd2hpdGVcIixcImh1bWFuaXRhcmlhbi1yZXNwb25zZS1jaGFsbGVuZ2VfX3VuZGVybGluZVwiXX0sXCJwcmVjZWRpbmdTaWJsaW5nc1wiOlt7XCJwb3NpdGlvblwiOjEsXCJ0YWdcIjpcImRpdlwiLFwidmlzaWJsZVwiOnRydWUsXCJzdGFibGVDbGFzc2VzXCI6W1wicm93XCJdLFwiaW5uZXJJbnB1dFwiOntcInRhZ1wiOlwiaW5wdXRcIixcInR5cGVcIjpcImVtYWlsXCIsXCJpZFwiOlwiZW1haWxcIixcIm5hbWVcIjpcImVtYWlsXCIsXCJwbGFjZWhvbGRlclwiOlwiRW1haWxcIn0sXCJkaXN0YW5jZUxldmVsXCI6Mn0se1wicG9zaXRpb25cIjoyLFwidGFnXCI6XCJkaXZcIixcInZpc2libGVcIjp0cnVlLFwic3RhYmxlQ2xhc3Nlc1wiOltcInJvd1wiXSxcImlubmVySW5wdXRcIjp7XCJ0YWdcIjpcImlucHV0XCIsXCJ0eXBlXCI6XCJ0ZXh0XCIsXCJpZFwiOlwiY3VzdG9tZXJmaXJzdG5hbWVcIixcIm5hbWVcIjpcImN1c3RvbWVyZmlyc3RuYW1lXCIsXCJwbGFjZWhvbGRlclwiOlwiRmlyc3RuYW1lXCJ9LFwiZGlzdGFuY2VMZXZlbFwiOjJ9LHtcInBvc2l0aW9uXCI6MyxcInRhZ1wiOlwiZGl2XCIsXCJ0ZXh0XCI6XCJQbGVhc2UgZmlsbCBpbiByZWNpcGllbnQgZGV0YWlscyB0byBhZGQgZWFjaCBuZXcgb25lIHRvIHRoZSBkYXRhYmFzZVwiLFwidmlzaWJsZVwiOnRydWUsXCJkaXN0YW5jZUxldmVsXCI6Mn0se1wicG9zaXRpb25cIjo0LFwidGFnXCI6XCJkaXZcIixcInRleHRcIjpcIlJFQ0lQSUVOVCBERVRBSUxTXCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcInN0YWJsZUNsYXNzZXNcIjpbXCJ0ZXh0LXVwcGVyY2FzZVwiXSxcImRpc3RhbmNlTGV2ZWxcIjoyfSx7XCJwb3NpdGlvblwiOjUsXCJ0YWdcIjpcImRpdlwiLFwidGV4dFwiOlwiSHVtYW5pdGFyaWFuIFJlc3BvbnNlIENoYWxsZW5nZSBUaGUgVW5pXCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcInN0YWJsZUNsYXNzZXNcIjpbXCJjb250YWluZXJcIixcImh1bWFuaXRhcmlhbi1yZXNwb25zZS1jaGFsbGVuZ2VfX2ludHJvLWNvbnRhaW5lclwiLFwic2hhZG93XCJdLFwiZGlzdGFuY2VMZXZlbFwiOjV9XSxcImZvbGxvd2luZ1NpYmxpbmdzXCI6W3tcInBvc2l0aW9uXCI6MSxcInRhZ1wiOlwiZGl2XCIsXCJ0ZXh0XCI6XCJDbG90aGluZyBTaXplOiBTIE0gTFwiLFwidmlzaWJsZVwiOnRydWUsXCJzdGFibGVDbGFzc2VzXCI6W1wiZm9ybS1ncm91cFwiLFwiY29sXCJdLFwiaW5uZXJJbnB1dFwiOntcInRhZ1wiOlwiaW5wdXRcIixcInR5cGVcIjpcInJhZGlvXCIsXCJpZFwiOlwiY2xvdGhpbmdzaXplLXNcIixcIm5hbWVcIjpcImNsb3RoaW5nc2l6ZVwifSxcImRpc3RhbmNlTGV2ZWxcIjoxLFwiaXNEeW5hbWljXCI6ZmFsc2V9LHtcInBvc2l0aW9uXCI6MixcInRhZ1wiOlwiZGl2XCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcInN0YWJsZUNsYXNzZXNcIjpbXCJmb3JtLWdyb3VwXCIsXCJjb2xcIixcInBvc2l0aW9uLXJlbGF0aXZlXCJdLFwiaW5uZXJJbnB1dFwiOntcInRhZ1wiOlwiaW5wdXRcIixcInR5cGVcIjpcInRleHRcIixcImlkXCI6XCJkYXRlb2ZiaXJ0aFwiLFwibmFtZVwiOlwiZGF0ZW9mYmlydGhcIixcInBsYWNlaG9sZGVyXCI6XCJEYXRlIG9mIEJpcnRoIChNTS9ERC9ZWVlZKVwifSxcImRpc3RhbmNlTGV2ZWxcIjoxLFwiaXNEeW5hbWljXCI6ZmFsc2V9LHtcInBvc2l0aW9uXCI6MyxcInRhZ1wiOlwiZGl2XCIsXCJ0ZXh0XCI6XCJBZGQgU3VibWl0XCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcInN0YWJsZUNsYXNzZXNcIjpbXCJmb3JtLXJvd1wiLFwiZC1mbGV4XCIsXCJqdXN0aWZ5LWNvbnRlbnQtY2VudGVyXCJdLFwiaW5uZXJJbnB1dFwiOntcInRhZ1wiOlwiYnV0dG9uXCIsXCJ0eXBlXCI6XCJidXR0b25cIixcImlkXCI6XCJhZGRfYnV0dG9uXCJ9LFwiZGlzdGFuY2VMZXZlbFwiOjIsXCJpc0R5bmFtaWNcIjpmYWxzZX0se1wicG9zaXRpb25cIjo0LFwidGFnXCI6XCJiclwiLFwidmlzaWJsZVwiOnRydWUsXCJkaXN0YW5jZUxldmVsXCI6NSxcImlzRHluYW1pY1wiOmZhbHNlfSx7XCJwb3NpdGlvblwiOjUsXCJ0YWdcIjpcImRpdlwiLFwiaWRcIjpcIm15TW9kYWxcIixcInRleHRcIjpcIu6htlwiLFwidmlzaWJsZVwiOmZhbHNlLFwiaWRTdGFiaWxpdHlcIjpcInN0YWJsZVwiLFwiaWRTdGFiaWxpdHlSZWFzb25cIjpcInNlbWFudGljTmFtZVwiLFwic3RhYmxlQ2xhc3Nlc1wiOltcIm1vZGFsXCIsXCJmYWRlXCJdLFwiaW5uZXJJbnB1dFwiOntcInRhZ1wiOlwiYnV0dG9uXCIsXCJ0eXBlXCI6XCJzdWJtaXRcIixcImlkXCI6XCJidG4tbW9kYWxcIn0sXCJkaXN0YW5jZUxldmVsXCI6NSxcImlzRHluYW1pY1wiOmZhbHNlfV0sXCJzcGF0aWFsTmVpZ2hib3JzXCI6e1wicmlnaHRcIjpbe1widGFnXCI6XCJsYWJlbFwiLFwidGV4dFwiOlwiU1wiLFwiZGlzdGFuY2VcIjoxODZ9LHtcInRhZ1wiOlwibGFiZWxcIixcInRleHRcIjpcIk1cIixcImRpc3RhbmNlXCI6MjUyfSx7XCJ0YWdcIjpcImxhYmVsXCIsXCJ0ZXh0XCI6XCJMXCIsXCJkaXN0YW5jZVwiOjMyNH0se1widGFnXCI6XCJpbnB1dFwiLFwidHlwZVwiOlwidGV4dFwiLFwidmlzaWJsZUxhYmVsXCI6XCJEYXRlIG9mIEJpcnRoIChNTS9ERC9ZWVlZKVwiLFwiZGlzdGFuY2VcIjozOTh9XSxcImFib3ZlXCI6W3tcInRhZ1wiOlwiaW5wdXRcIixcInR5cGVcIjpcImVtYWlsXCIsXCJ2aXNpYmxlTGFiZWxcIjpcIkVtYWlsXCIsXCJkaXN0YW5jZVwiOjI4fSx7XCJ0YWdcIjpcImlucHV0XCIsXCJ0eXBlXCI6XCJ0ZXh0XCIsXCJ2aXNpYmxlTGFiZWxcIjpcIkZpcnN0bmFtZVwiLFwiZGlzdGFuY2VcIjo5NH0se1widGFnXCI6XCJzdHJvbmdcIixcInRleHRcIjpcIlJFQ0lQSUVOVCBERVRBSUxTXCIsXCJkaXN0YW5jZVwiOjIwNX1dLFwiYmVsb3dcIjpbXX0sXCJjb250YWluZXJDb250ZXh0XCI6W3tcInRhZ1wiOlwiZm9ybVwiLFwiaWRcIjpudWxsLFwibmFtZVwiOm51bGwsXCJyb2xlXCI6bnVsbCxcImRhdGFBdHRyaWJ1dGVzXCI6bnVsbCxcInR5cGVcIjpcImZvcm1cIixcImNoaWxkRWxlbWVudENvdW50XCI6ODUsXCJhY3Rpb25cIjpcImh0dHBzOi8vcGF0aGZpbmRlci5hdXRvbWF0aW9uYW55d2hlcmUuY29tL2NoYWxsZW5nZXMvaHVtYW5pdGFyaWFuLXJlc3BvbnNlLWNoYWxsZW5nZS5odG1sXCIsXCJtZXRob2RcIjpcImdldFwiLFwiY2xhc3Nlc1wiOm51bGx9XSxcInBvc2l0aW9uQ29udGV4dFwiOntcIm50aE9mVHlwZVwiOjEsXCJ0b3RhbE9mVHlwZVwiOjEsXCJudGhWaXNpYmxlT2ZUeXBlXCI6MSxcInRvdGFsVmlzaWJsZU9mVHlwZVwiOjEsXCJudGhDaGlsZFwiOjEsXCJ0b3RhbENoaWxkcmVuXCI6MSxcImlzRmlyc3RPZlR5cGVcIjp0cnVlLFwiaXNMYXN0T2ZUeXBlXCI6dHJ1ZSxcInN0YWJsZVBhcmVudFNlbGVjdG9yXCI6XCIuZm9ybS1ncm91cFwiLFwic3RhYmxlQW5jZXN0b3JcIjpcImZvcm1cIixcInBhdGhGcm9tU3RhYmxlQW5jZXN0b3JcIjpcImRpdjpudGgtb2YtdHlwZSg1KSA+IGRpdjpudGgtb2YtdHlwZSgxKSA+IHNlbGVjdFwifSxcImZ1bGxBbmNlc3RvckNoYWluXCI6W3tcImRlcHRoXCI6MSxcInRhZ1wiOlwiZGl2XCIsXCJzdGFibGVDbGFzc2VzXCI6W1wiZm9ybS1ncm91cFwiLFwiY29sXCJdfSx7XCJkZXB0aFwiOjIsXCJ0YWdcIjpcImRpdlwiLFwic3RhYmxlQ2xhc3Nlc1wiOltcInJvd1wiXX0se1wiZGVwdGhcIjo0LFwidGFnXCI6XCJkaXZcIixcInN0YWJsZUNsYXNzZXNcIjpbXCJzaWdudXAtZm9ybVwiXX0se1wiZGVwdGhcIjo1LFwidGFnXCI6XCJkaXZcIixcInN0YWJsZUNsYXNzZXNcIjpbXCJjb250YWluZXJcIixcImh1bWFuaXRhcmlhbi1yZXNwb25zZS1jaGFsbGVuZ2VfX3NpZ251cC1mb3JtLWNvbnRhaW5lclwiLFwic2hhZG93XCJdfV0sXCJsYWJlbEluZm9cIjpudWxsLFwic2VjdGlvbkNvbnRleHRcIjpudWxsLFwiaWZyYW1lSW5mb1wiOm51bGwsXCJyZWNvbW1lbmRlZFNlbGVjdG9yc1wiOlt7XCJwcmlvcml0eVwiOjIsXCJ0eXBlXCI6XCJpZFwiLFwic2VsZWN0b3JcIjpcIiNzdGF0ZVwiLFwieHBhdGhcIjpcIi8vKltAaWQ9XFxcInN0YXRlXFxcIl1cIixcInN0YWJpbGl0eVwiOlwic3RhYmxlXCIsXCJyZWFzb25cIjpcIlN0YWJsZSBJRFwifSx7XCJwcmlvcml0eVwiOjYsXCJ0eXBlXCI6XCJjbGFzc1wiLFwic2VsZWN0b3JcIjpcIi5mb3JtLWNvbnRyb2xcIixcInhwYXRoXCI6XCIvLypbY29udGFpbnMoQGNsYXNzLCBcXFwiZm9ybS1jb250cm9sXFxcIildXCIsXCJzdGFiaWxpdHlcIjpcInNlbWktc3RhYmxlXCIsXCJyZWFzb25cIjpcIlN0YWJsZSBDU1MgY2xhc3M6IGZvcm0tY29udHJvbFwifSx7XCJwcmlvcml0eVwiOjcsXCJ0eXBlXCI6XCJwb3NpdGlvblwiLFwic2VsZWN0b3JcIjpcImZvcm0gPiBkaXY6bnRoLW9mLXR5cGUoNSkgPiBkaXY6bnRoLW9mLXR5cGUoMSkgPiBzZWxlY3RcIixcInhwYXRoXCI6bnVsbCxcInN0YWJpbGl0eVwiOlwiZnJhZ2lsZVwiLFwicmVhc29uXCI6XCJQb3NpdGlvbjogMSBvZiAxIHdpdGhpbiBmb3JtXCJ9XX0iLCJhYV9hY3RpdmVQYWdlTGFuZ3VhZ2UiOiJlbiJ9fX0=",
+      "controlType": "COMBOBOX",
+      "technologyType": "HTML",
+      "browserType": "CHROME",
+      "criteria": {
+       "HTML Tag": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "SELECT"
+        }
+       },
+       "UniqueID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "1c460de7-bcf2-4be7-b5ef-2cc2bb371f1c"
+        }
+       },
+       "WindowTitle": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Left": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "-1564"
+        }
+       },
+       "Description": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "innerHTML": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "                 <option value=\"\" selected=\"\">Select a State</option>                 <option value=\"AL\">AL</option>                 <option value=\"AK\">AK</option>                 <option value=\"AR\">AR</option>                 <option value=\"AZ\">AZ</option>                 <option value=\"CA\">CA</option>                 <option value=\"CO\">CO</option>                 <option value=\"CT\">CT</option>                 <option value=\"DC\">DC</option>                 <option value=\"DE\">DE</option>                 <option value=\"FL\">FL</option>                 <option value=\"GA\">GA</option>                 <option value=\"HI\">HI</option>                 <option value=\"IA\">IA</option>                 <option value=\"ID\">ID</option>                 <option value=\"IL\">IL</option>                 <option value=\"IN\">IN</option>                 <option value=\"KS\">KS</option>                 <option value=\"KY\">KY</option>                 <option value=\"LA\">LA</option>                 <option value=\"MA\">MA"
+        }
+       },
+       "DOMXPath": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "//select[@id='state']"
+        }
+       },
+       "HTML Top": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "1133"
+        }
+       },
+       "Parent": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Left": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "484"
+        }
+       },
+       "ClickY": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "19"
+        }
+       },
+       "HTML ID": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "state"
+        }
+       },
+       "ClickX": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "191"
+        }
+       },
+       "Index": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "outerHTML": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "<select id=\"state\" class=\"form-control bg-white humanitarian-response-challenge__underline\" name=\"state\" required=\"required\">                 <option value=\"\" selected=\"\">Select a State</option>                 <option value=\"AL\">AL</option>                 <option value=\"AK\">AK</option>                 <option value=\"AR\">AR</option>                 <option value=\"AZ\">AZ</option>                 <option value=\"CA\">CA</option>                 <option value=\"CO\">CO</option>                 <option value=\"CT\">CT</option>                 <option value=\"DC\">DC</option>                 <option value=\"DE\">DE</option>                 <option value=\"FL\">FL</option>                 <option value=\"GA\">GA</option>                 <option value=\"HI\">HI</option>                 <option value=\"IA\">IA</option>                 <option value=\"ID\">ID</option>                 <option value=\"IL\">IL</option>                 <option value=\"IN\">IN</option>                 <option value=\"KS\">KS</option>       "
+        }
+       },
+       "HTML Class": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "form-control bg-white humanitarian-response-challenge__underline"
+        }
+       },
+       "HTML FrameName": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML HasFrame": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "false"
+        }
+       },
+       "Name": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "state"
+        }
+       },
+       "States": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Type": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "select-one"
+        }
+       },
+       "HTML FramePath": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML InnerText": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "Select a State AL AK AR AZ CA CO CT DC DE FL GA HI IA ID IL IN KS KY LA MA MD ME MI MN MO MS MT NC NE NH NJ NM NV NY ND OH OK OR PA RI SC SD TN TX UT VT VA WA WI WV WY"
+        }
+       },
+       "HTML Alt": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Href": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML SourceIndex": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "ItemName": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "Height": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "38"
+        }
+       },
+       "ID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Width": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "341"
+        }
+       },
+       "HTML Title": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Path": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "4|1|1|-2|1|1"
+        }
+       },
+       "HTML Height": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "38"
+        }
+       },
+       "HTML Value": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "ItemCollection": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "Select a State<sep>AL<sep>AK<sep>AR<sep>AZ<sep>CA<sep>CO<sep>CT<sep>DC<sep>DE<sep>FL<sep>GA<sep>HI<sep>IA<sep>ID<sep>IL<sep>IN<sep>KS<sep>KY<sep>LA<sep>MA<sep>MD<sep>ME<sep>MI<sep>MN<sep>MO<sep>MS<sep>MT<sep>NC<sep>NE<sep>NH<sep>NJ<sep>NM<sep>NV<sep>NY<sep>ND<sep>OH<sep>OK<sep>OR<sep>PA<sep>RI<sep>SC<sep>SD<sep>TN<sep>TX<sep>UT<sep>VT<sep>VA<sep>WA<sep>WI<sep>WV<sep>WY"
+        }
+       },
+       "HTML TagIndex": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "1"
+        }
+       },
+       "Role": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "ComboBox"
+        }
+       },
+       "Top": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "858"
+        }
+       },
+       "DefaultAction": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "ItemValue": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "HTML ClassId": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Width": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "341"
+        }
+       },
+       "Value": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Name": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "state"
+        }
+       },
+       "Class": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML FrameSrc": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "https://pathfinder.automationanywhere.com/challenges/humanitarian-response-challenge.html"
+        }
+       },
+       "IsVisible": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "true"
+        }
+       },
+       "CSS Selector": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "select#state"
+        }
+       }
+      },
+      "isElevated": false,
+      "capture": {
+       "thumbnailMetadataPath": "6ae45624-482d-4e83-bc22-8776b8b9a664.png",
+       "screenshotMetadataPath": "caa83abd-b778-4ce7-a127-e288e82bc644.png",
+       "screenshotRectangle": {
+        "x": 484,
+        "y": 828,
+        "width": 341,
+        "height": 38
+       },
+       "thumbnailRectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 341,
+        "height": 38
+       },
+       "securelyRecorded": false
+      }
+     },
+     "uiObjectWindow": {
+      "type": "WINDOW",
+      "expression": "$Browser1$"
+     }
+    }
+   },
+   {
+    "name": "comboboxAction",
+    "value": {
+     "type": "STRING",
+     "string": "SELECTITEMBYTEXT"
+    }
+   },
+   {
+    "name": "runInBackground",
+    "value": {
+     "type": "BOOLEAN",
+     "boolean": false
+    }
+   },
+   {
+    "name": "value",
+    "value": {
+     "type": "STRING",
+     "expression": "$rExcelRow{State}$"
+    }
+   },
+   {
+    "name": "advancedWait",
+    "value": {
+     "type": "STRING",
+     "string": "BASIC"
+    }
+   },
+   {
+    "name": "wait",
+    "value": {
+     "type": "NUMBER",
+     "number": "15"
+    }
+   }
+  ]
+ },
+ "radio_select": {
+  "uid": "49b04292-b0a5-4266-ad70-940fc2d82c17",
+  "commandName": "capture",
+  "packageName": "Recorder",
+  "disabled": false,
+  "attributes": [
+   {
+    "name": "uiObject",
+    "value": {
+     "type": "UIOBJECT",
+     "uiObject": {
+      "blob": "eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjpudWxsLCJwcm9wZXJ0aWVzIjpbeyJuYW1lIjoiVW5pcXVlSUQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IklEIiwidmFsdWUiOiIifSx7Im5hbWUiOiJOYW1lIiwidmFsdWUiOiJjbG90aGluZ3NpemUifSx7Im5hbWUiOiJWYWx1ZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiQ2xhc3MiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlBhcmVudCIsInZhbHVlIjoiIn0seyJuYW1lIjoiV2luZG93VGl0bGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlJvbGUiLCJ2YWx1ZSI6IlJhZGlvQnV0dG9uIn0seyJuYW1lIjoiUGF0aCIsInZhbHVlIjoiNHwxfDF8LTJ8MnwxfDJ8MSJ9LHsibmFtZSI6IkluZGV4IiwidmFsdWUiOiIwIn0seyJuYW1lIjoiTGVmdCIsInZhbHVlIjoiLTEwMzcifSx7Im5hbWUiOiJUb3AiLCJ2YWx1ZSI6Ijg2OCJ9LHsibmFtZSI6IldpZHRoIiwidmFsdWUiOiIxNyJ9LHsibmFtZSI6IkhlaWdodCIsInZhbHVlIjoiMTcifSx7Im5hbWUiOiJDbGlja1giLCJ2YWx1ZSI6IjEyIn0seyJuYW1lIjoiQ2xpY2tZIiwidmFsdWUiOiIxMCJ9LHsibmFtZSI6IkRlc2NyaXB0aW9uIiwidmFsdWUiOiIifSx7Im5hbWUiOiJTdGF0ZXMiLCJ2YWx1ZSI6IkRlc2VsZWN0ZWQifSx7Im5hbWUiOiJEZWZhdWx0QWN0aW9uIiwidmFsdWUiOiIifSx7Im5hbWUiOiJET01YUGF0aCIsInZhbHVlIjoiLy9pbnB1dFtAaWQ9J2Nsb3RoaW5nc2l6ZS1zJ10ifSx7Im5hbWUiOiJDU1MgU2VsZWN0b3IiLCJ2YWx1ZSI6ImlucHV0I2Nsb3RoaW5nc2l6ZS1zIn0seyJuYW1lIjoiSFRNTCBJRCIsInZhbHVlIjoiY2xvdGhpbmdzaXplLXMifSx7Im5hbWUiOiJIVE1MIE5hbWUiLCJ2YWx1ZSI6ImNsb3RoaW5nc2l6ZSJ9LHsibmFtZSI6IkhUTUwgQWx0IiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFRhZyIsInZhbHVlIjoiSU5QVVQifSx7Im5hbWUiOiJIVE1MIENsYXNzIiwidmFsdWUiOiJodW1hbml0YXJpYW4tcmVzcG9uc2UtY2hhbGxlbmdlX19jbG90aGluZy1zaXplIG1yLTEifSx7Im5hbWUiOiJIVE1MIElubmVyVGV4dCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBTb3VyY2VJbmRleCIsInZhbHVlIjoiMCJ9LHsibmFtZSI6IkhUTUwgSHJlZiIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUeXBlIiwidmFsdWUiOiJyYWRpbyJ9LHsibmFtZSI6IkhUTUwgVmFsdWUiLCJ2YWx1ZSI6IlMifSx7Im5hbWUiOiJIVE1MIENsYXNzSWQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVGl0bGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgSGVpZ2h0IiwidmFsdWUiOiIxNyJ9LHsibmFtZSI6IkhUTUwgV2lkdGgiLCJ2YWx1ZSI6IjE3In0seyJuYW1lIjoiSFRNTCBUYWdJbmRleCIsInZhbHVlIjoiNSJ9LHsibmFtZSI6IkhUTUwgVG9wIiwidmFsdWUiOiIxMTQ0In0seyJuYW1lIjoiSFRNTCBMZWZ0IiwidmFsdWUiOiIxMDExIn0seyJuYW1lIjoiSFRNTCBIYXNGcmFtZSIsInZhbHVlIjoiZmFsc2UifSx7Im5hbWUiOiJIVE1MIEZyYW1lU3JjIiwidmFsdWUiOiJodHRwczovL3BhdGhmaW5kZXIuYXV0b21hdGlvbmFueXdoZXJlLmNvbS9jaGFsbGVuZ2VzL2h1bWFuaXRhcmlhbi1yZXNwb25zZS1jaGFsbGVuZ2UuaHRtbCJ9LHsibmFtZSI6IkhUTUwgRnJhbWVOYW1lIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIEZyYW1lUGF0aCIsInZhbHVlIjoiIn0seyJuYW1lIjoiaW5uZXJIVE1MIiwidmFsdWUiOiIifSx7Im5hbWUiOiJvdXRlckhUTUwiLCJ2YWx1ZSI6IjxpbnB1dCB0eXBlPVwicmFkaW9cIiBpZD1cImNsb3RoaW5nc2l6ZS1zXCIgY2xhc3M9XCJodW1hbml0YXJpYW4tcmVzcG9uc2UtY2hhbGxlbmdlX19jbG90aGluZy1zaXplIG1yLTFcIiBuYW1lPVwiY2xvdGhpbmdzaXplXCIgcmVxdWlyZWQ9XCJyZXF1aXJlZFwiIHZhbHVlPVwiU1wiPiJ9LHsibmFtZSI6IklzVmlzaWJsZSIsInZhbHVlIjoidHJ1ZSJ9LHsibmFtZSI6IkFkdmFuY2VQcm9wZXJ0aWVzX0FuY2hvclRleHQiLCJ2YWx1ZSI6IlMifSx7Im5hbWUiOiJDYXB0dXJlVmVyc2lvbiIsInZhbHVlIjoiNTkwMCJ9XSwiY2hpbGRzIjpbXX0sIm9ialBhcmVudCI6eyJ1bmlxdWVJRCI6bnVsbCwicHJvcGVydGllcyI6W10sImNoaWxkcyI6W119LCJvYmpJdGVtIjp7InVuaXF1ZUlEIjpudWxsLCJwcm9wZXJ0aWVzIjpbXSwiY2hpbGRzIjpbXX0sImJyb3dzZXJGcmFtZXdvcmsiOiJ1bmRlZmluZWQiLCJpdGVtcyI6W10sInNlYXJjaENyaXRlcmlhIjpbIlBhdGgiLCJJRVR5cGUiLCJJRU5hbWUiLCJJRUlEIiwiSUVWYWx1ZSIsIkZyYW1lRE9NWFBhdGgiLCJET01YUGF0aCJdLCJlcnJvck51bWJlciI6Ik5vbmUiLCJhZHZhbmNlUHJvcGVydGllcyI6eyJBbmNlc3RvckVsZW1lbnQiOiI8bGFiZWw+PGlucHV0PjwvbGFiZWw+IiwiQWR2YW5jZURPTVhwYXRoIjoiW1wiKCgvL3NwYW4gfCAvL3RleHQoKSlbbm9ybWFsaXplLXNwYWNlKCk9J1MnXS9wcmVjZWRpbmc6OmlucHV0W0B0eXBlPSdyYWRpbyddKVtsYXN0KCldXCIsXCIvL2xhYmVsW2NvbnRhaW5zKEBjbGFzcywnZC1mbGV4IGFsaWduLWl0ZW1zLWNlbnRlcicpXS8vaW5wdXRcIixcIi8vbGFiZWxbQGZvcj0nY2xvdGhpbmdzaXplLXMnXS8vaW5wdXRbMV1cIixcIi8vaW5wdXRbQHR5cGU9J3JhZGlvJ11cIixcIi8vaW5wdXRbQGlkPSdjbG90aGluZ3NpemUtcyddXCIsXCJjbG90aGluZ3NpemUtc1wiLFwiLy9pbnB1dFtAY2xhc3M9J2h1bWFuaXRhcmlhbi1yZXNwb25zZS1jaGFsbGVuZ2VfX2Nsb3RoaW5nLXNpemUgbXItMSddXCIsXCIvL2lucHV0W0BuYW1lPSdjbG90aGluZ3NpemUnXVwiXSIsIkNzc1BhdGgiOiJbXCJzZWxlY3Qjc3RhdGVcIl0iLCJQcmVjZWRpbmdUZXh0IjoiIiwiQWRkaXRpb25hbFByb3BlcnRpZXMiOnsiYWFfZ2VuYWlfc3Vycm91bmRpbmdDb250ZXh0Ijoie1widmVyc2lvblwiOjEsXCJ0YXJnZXRcIjp7XCJ0YWdcIjpcImlucHV0XCIsXCJ0eXBlXCI6XCJyYWRpb1wiLFwiaWRcIjpcImNsb3RoaW5nc2l6ZS1zXCIsXCJuYW1lXCI6XCJjbG90aGluZ3NpemVcIixcInZhbHVlXCI6XCJTXCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcImlkU3RhYmlsaXR5XCI6XCJzdGFibGVcIixcImlkU3RhYmlsaXR5UmVhc29uXCI6XCJzZW1hbnRpY05hbWVcIixcIm5hbWVTdGFiaWxpdHlcIjpcInN0YWJsZVwiLFwibmFtZVN0YWJpbGl0eVJlYXNvblwiOlwic2VtYW50aWNOYW1lXCIsXCJzdGFibGVDbGFzc2VzXCI6W1wiaHVtYW5pdGFyaWFuLXJlc3BvbnNlLWNoYWxsZW5nZV9fY2xvdGhpbmctc2l6ZVwiXSxcImFzc29jaWF0ZWRMYWJlbFwiOlwiU1wifSxcInByZWNlZGluZ1NpYmxpbmdzXCI6W3tcInBvc2l0aW9uXCI6MSxcInRhZ1wiOlwiZGl2XCIsXCJ0ZXh0XCI6XCJDbG90aGluZyBTaXplOlwiLFwidmlzaWJsZVwiOnRydWUsXCJzdGFibGVDbGFzc2VzXCI6W1wiZC1mbGV4XCIsXCJhbGlnbi1pdGVtcy1jZW50ZXJcIl0sXCJkaXN0YW5jZUxldmVsXCI6MX0se1wicG9zaXRpb25cIjoyLFwidGFnXCI6XCJkaXZcIixcInRleHRcIjpcIlNlbGVjdCBhIFN0YXRlIEFMIEFLIEFSIEFaXCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcInN0YWJsZUNsYXNzZXNcIjpbXCJmb3JtLWdyb3VwXCIsXCJjb2xcIl0sXCJpbm5lcklucHV0XCI6e1widGFnXCI6XCJzZWxlY3RcIixcInR5cGVcIjpcInNlbGVjdC1vbmVcIixcImlkXCI6XCJzdGF0ZVwiLFwibmFtZVwiOlwic3RhdGVcIn0sXCJkaXN0YW5jZUxldmVsXCI6M30se1wicG9zaXRpb25cIjozLFwidGFnXCI6XCJkaXZcIixcInZpc2libGVcIjp0cnVlLFwic3RhYmxlQ2xhc3Nlc1wiOltcInJvd1wiXSxcImlubmVySW5wdXRcIjp7XCJ0YWdcIjpcImlucHV0XCIsXCJ0eXBlXCI6XCJlbWFpbFwiLFwiaWRcIjpcImVtYWlsXCIsXCJuYW1lXCI6XCJlbWFpbFwiLFwicGxhY2Vob2xkZXJcIjpcIkVtYWlsXCJ9LFwiZGlzdGFuY2VMZXZlbFwiOjR9LHtcInBvc2l0aW9uXCI6NCxcInRhZ1wiOlwiZGl2XCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcInN0YWJsZUNsYXNzZXNcIjpbXCJyb3dcIl0sXCJpbm5lcklucHV0XCI6e1widGFnXCI6XCJpbnB1dFwiLFwidHlwZVwiOlwidGV4dFwiLFwiaWRcIjpcImN1c3RvbWVyZmlyc3RuYW1lXCIsXCJuYW1lXCI6XCJjdXN0b21lcmZpcnN0bmFtZVwiLFwicGxhY2Vob2xkZXJcIjpcIkZpcnN0bmFtZVwifSxcImRpc3RhbmNlTGV2ZWxcIjo0fSx7XCJwb3NpdGlvblwiOjUsXCJ0YWdcIjpcImRpdlwiLFwidGV4dFwiOlwiUGxlYXNlIGZpbGwgaW4gcmVjaXBpZW50IGRldGFpbHMgdG8gYWRkIGVhY2ggbmV3IG9uZSB0byB0aGUgZGF0YWJhc2VcIixcInZpc2libGVcIjp0cnVlLFwiZGlzdGFuY2VMZXZlbFwiOjR9XSxcImZvbGxvd2luZ1NpYmxpbmdzXCI6W3tcInBvc2l0aW9uXCI6MSxcInRhZ1wiOlwibGFiZWxcIixcInRleHRcIjpcIk1cIixcInZpc2libGVcIjp0cnVlLFwic3RhYmxlQ2xhc3Nlc1wiOltcImQtZmxleFwiLFwiYWxpZ24taXRlbXMtY2VudGVyXCJdLFwiaW5uZXJJbnB1dFwiOntcInRhZ1wiOlwiaW5wdXRcIixcInR5cGVcIjpcInJhZGlvXCIsXCJpZFwiOlwiY2xvdGhpbmdzaXplLW1cIixcIm5hbWVcIjpcImNsb3RoaW5nc2l6ZVwifSxcImRpc3RhbmNlTGV2ZWxcIjoxLFwiaXNEeW5hbWljXCI6ZmFsc2V9LHtcInBvc2l0aW9uXCI6MixcInRhZ1wiOlwibGFiZWxcIixcInRleHRcIjpcIkxcIixcInZpc2libGVcIjp0cnVlLFwic3RhYmxlQ2xhc3Nlc1wiOltcImQtZmxleFwiLFwiYWxpZ24taXRlbXMtY2VudGVyXCJdLFwiaW5uZXJJbnB1dFwiOntcInRhZ1wiOlwiaW5wdXRcIixcInR5cGVcIjpcInJhZGlvXCIsXCJpZFwiOlwiY2xvdGhpbmdzaXplLWxcIixcIm5hbWVcIjpcImNsb3RoaW5nc2l6ZVwifSxcImRpc3RhbmNlTGV2ZWxcIjoxLFwiaXNEeW5hbWljXCI6ZmFsc2V9LHtcInBvc2l0aW9uXCI6MyxcInRhZ1wiOlwiZGl2XCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcInN0YWJsZUNsYXNzZXNcIjpbXCJmb3JtLWdyb3VwXCIsXCJjb2xcIixcInBvc2l0aW9uLXJlbGF0aXZlXCJdLFwiaW5uZXJJbnB1dFwiOntcInRhZ1wiOlwiaW5wdXRcIixcInR5cGVcIjpcInRleHRcIixcImlkXCI6XCJkYXRlb2ZiaXJ0aFwiLFwibmFtZVwiOlwiZGF0ZW9mYmlydGhcIixcInBsYWNlaG9sZGVyXCI6XCJEYXRlIG9mIEJpcnRoIChNTS9ERC9ZWVlZKVwifSxcImRpc3RhbmNlTGV2ZWxcIjozLFwiaXNEeW5hbWljXCI6ZmFsc2V9LHtcInBvc2l0aW9uXCI6NCxcInRhZ1wiOlwiZGl2XCIsXCJ0ZXh0XCI6XCJBZGQgU3VibWl0XCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcInN0YWJsZUNsYXNzZXNcIjpbXCJmb3JtLXJvd1wiLFwiZC1mbGV4XCIsXCJqdXN0aWZ5LWNvbnRlbnQtY2VudGVyXCJdLFwiaW5uZXJJbnB1dFwiOntcInRhZ1wiOlwiYnV0dG9uXCIsXCJ0eXBlXCI6XCJidXR0b25cIixcImlkXCI6XCJhZGRfYnV0dG9uXCJ9LFwiZGlzdGFuY2VMZXZlbFwiOjQsXCJpc0R5bmFtaWNcIjpmYWxzZX1dLFwic3BhdGlhbE5laWdoYm9yc1wiOntcImxlZnRcIjpbXSxcInJpZ2h0XCI6W3tcInRhZ1wiOlwibGFiZWxcIixcInRleHRcIjpcIk1cIixcImRpc3RhbmNlXCI6NDl9LHtcInRhZ1wiOlwibGFiZWxcIixcInRleHRcIjpcIkxcIixcImRpc3RhbmNlXCI6MTIwfSx7XCJ0YWdcIjpcImlucHV0XCIsXCJ0eXBlXCI6XCJ0ZXh0XCIsXCJ2aXNpYmxlTGFiZWxcIjpcIkRhdGUgb2YgQmlydGggKE1NL0REL1lZWVkpXCIsXCJkaXN0YW5jZVwiOjE5NX1dLFwiYWJvdmVcIjpbe1widGFnXCI6XCJhXCIsXCJyb2xlXCI6XCJidXR0b25cIixcInRleHRcIjpcIkxlYXJuIG1vcmUgYWJvdXQgVW5pdGVkIFdheSBCYXkgQXJlYVwiLFwiZGlzdGFuY2VcIjozNDl9XSxcImJlbG93XCI6W119LFwiY29udGFpbmVyQ29udGV4dFwiOlt7XCJ0YWdcIjpcImZvcm1cIixcImlkXCI6bnVsbCxcIm5hbWVcIjpudWxsLFwicm9sZVwiOm51bGwsXCJkYXRhQXR0cmlidXRlc1wiOm51bGwsXCJ0eXBlXCI6XCJmb3JtXCIsXCJjaGlsZEVsZW1lbnRDb3VudFwiOjg1LFwiYWN0aW9uXCI6XCJodHRwczovL3BhdGhmaW5kZXIuYXV0b21hdGlvbmFueXdoZXJlLmNvbS9jaGFsbGVuZ2VzL2h1bWFuaXRhcmlhbi1yZXNwb25zZS1jaGFsbGVuZ2UuaHRtbFwiLFwibWV0aG9kXCI6XCJnZXRcIixcImNsYXNzZXNcIjpudWxsfV0sXCJwb3NpdGlvbkNvbnRleHRcIjp7XCJudGhPZlR5cGVcIjoxLFwidG90YWxPZlR5cGVcIjoxLFwibnRoVmlzaWJsZU9mVHlwZVwiOjEsXCJ0b3RhbFZpc2libGVPZlR5cGVcIjoxLFwibnRoQ2hpbGRcIjoxLFwidG90YWxDaGlsZHJlblwiOjEsXCJpc0ZpcnN0T2ZUeXBlXCI6dHJ1ZSxcImlzTGFzdE9mVHlwZVwiOnRydWUsXCJzdGFibGVQYXJlbnRTZWxlY3RvclwiOlwiLmQtZmxleFwiLFwic3RhYmxlQW5jZXN0b3JcIjpcImZvcm1cIixcInBhdGhGcm9tU3RhYmxlQW5jZXN0b3JcIjpcImRpdjpudGgtb2YtdHlwZSg1KSA+IGRpdjpudGgtb2YtdHlwZSgyKSA+IGRpdiA+IGxhYmVsOm50aC1vZi10eXBlKDEpID4gaW5wdXRcIn0sXCJmdWxsQW5jZXN0b3JDaGFpblwiOlt7XCJkZXB0aFwiOjEsXCJ0YWdcIjpcImxhYmVsXCIsXCJzdGFibGVDbGFzc2VzXCI6W1wiZC1mbGV4XCIsXCJhbGlnbi1pdGVtcy1jZW50ZXJcIl19LHtcImRlcHRoXCI6MixcInRhZ1wiOlwiZGl2XCIsXCJzdGFibGVDbGFzc2VzXCI6W1wiZC1mbGV4XCIsXCJqdXN0aWZ5LWNvbnRlbnQtYmV0d2VlblwiLFwiZm9ybS1jb250cm9sXCJdfSx7XCJkZXB0aFwiOjMsXCJ0YWdcIjpcImRpdlwiLFwic3RhYmxlQ2xhc3Nlc1wiOltcImZvcm0tZ3JvdXBcIixcImNvbFwiXX0se1wiZGVwdGhcIjo0LFwidGFnXCI6XCJkaXZcIixcInN0YWJsZUNsYXNzZXNcIjpbXCJyb3dcIl19LHtcImRlcHRoXCI6NixcInRhZ1wiOlwiZGl2XCIsXCJzdGFibGVDbGFzc2VzXCI6W1wic2lnbnVwLWZvcm1cIl19LHtcImRlcHRoXCI6NyxcInRhZ1wiOlwiZGl2XCIsXCJzdGFibGVDbGFzc2VzXCI6W1wiY29udGFpbmVyXCIsXCJodW1hbml0YXJpYW4tcmVzcG9uc2UtY2hhbGxlbmdlX19zaWdudXAtZm9ybS1jb250YWluZXJcIixcInNoYWRvd1wiXX1dLFwibGFiZWxJbmZvXCI6e1widGV4dFwiOlwiU1wiLFwibGFiZWxJZFwiOm51bGwsXCJsYWJlbEZvclwiOlwiY2xvdGhpbmdzaXplLXNcIixcImFyaWFMYWJlbGxlZEJ5XCI6bnVsbCxcIm1ldGhvZFwiOlwiZm9yLWF0dHJpYnV0ZVwifSxcInNlY3Rpb25Db250ZXh0XCI6bnVsbCxcImlmcmFtZUluZm9cIjpudWxsLFwicmVjb21tZW5kZWRTZWxlY3RvcnNcIjpbe1wicHJpb3JpdHlcIjoyLFwidHlwZVwiOlwiaWRcIixcInNlbGVjdG9yXCI6XCIjY2xvdGhpbmdzaXplLXNcIixcInhwYXRoXCI6XCIvLypbQGlkPVxcXCJjbG90aGluZ3NpemUtc1xcXCJdXCIsXCJzdGFiaWxpdHlcIjpcInN0YWJsZVwiLFwicmVhc29uXCI6XCJTdGFibGUgSURcIn0se1wicHJpb3JpdHlcIjo0LFwidHlwZVwiOlwibGFiZWwtdGV4dC1zaWJsaW5nXCIsXCJzZWxlY3RvclwiOm51bGwsXCJ4cGF0aFwiOlwiLy9sYWJlbFtjb250YWlucyguLCBcXFwiU1xcXCIpXS9mb2xsb3dpbmc6OmlucHV0WzFdXCIsXCJzdGFiaWxpdHlcIjpcInNlbWktc3RhYmxlXCIsXCJyZWFzb25cIjpcIkZpcnN0IGlucHV0IGFmdGVyIGxhYmVsIFxcXCJTXFxcIlwifSx7XCJwcmlvcml0eVwiOjYsXCJ0eXBlXCI6XCJjbGFzc1wiLFwic2VsZWN0b3JcIjpcIi5odW1hbml0YXJpYW4tcmVzcG9uc2UtY2hhbGxlbmdlX19jbG90aGluZy1zaXplXCIsXCJ4cGF0aFwiOlwiLy8qW2NvbnRhaW5zKEBjbGFzcywgXFxcImh1bWFuaXRhcmlhbi1yZXNwb25zZS1jaGFsbGVuZ2VfX2Nsb3RoaW5nLXNpemVcXFwiKV1cIixcInN0YWJpbGl0eVwiOlwic2VtaS1zdGFibGVcIixcInJlYXNvblwiOlwiU3RhYmxlIENTUyBjbGFzczogaHVtYW5pdGFyaWFuLXJlc3BvbnNlLWNoYWxsZW5nZV9fY2xvdGhpbmctc2l6ZVwifSx7XCJwcmlvcml0eVwiOjcsXCJ0eXBlXCI6XCJwb3NpdGlvblwiLFwic2VsZWN0b3JcIjpcImZvcm0gPiBkaXY6bnRoLW9mLXR5cGUoNSkgPiBkaXY6bnRoLW9mLXR5cGUoMikgPiBkaXYgPiBsYWJlbDpudGgtb2YtdHlwZSgxKSA+IGlucHV0XCIsXCJ4cGF0aFwiOm51bGwsXCJzdGFiaWxpdHlcIjpcImZyYWdpbGVcIixcInJlYXNvblwiOlwiUG9zaXRpb246IDEgb2YgMSB3aXRoaW4gZm9ybVwifV19IiwiYWFfYWN0aXZlUGFnZUxhbmd1YWdlIjoiZW4ifX19",
+      "controlType": "RADIO",
+      "technologyType": "HTML",
+      "browserType": "CHROME",
+      "criteria": {
+       "HTML Tag": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "INPUT"
+        }
+       },
+       "UniqueID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "1a774f0e-b51a-4c38-8f05-b81a591a03ab"
+        }
+       },
+       "WindowTitle": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Left": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "-1037"
+        }
+       },
+       "Description": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "innerHTML": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "DOMXPath": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "//input[@id='clothingsize-s']"
+        }
+       },
+       "HTML Top": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "1144"
+        }
+       },
+       "Parent": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Left": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "1011"
+        }
+       },
+       "ClickY": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "10"
+        }
+       },
+       "HTML ID": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "clothingsize-s"
+        }
+       },
+       "ClickX": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "12"
+        }
+       },
+       "Index": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "outerHTML": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "<input type=\"radio\" id=\"clothingsize-s\" class=\"humanitarian-response-challenge__clothing-size mr-1\" name=\"clothingsize\" required=\"required\" value=\"S\">"
+        }
+       },
+       "HTML Class": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "humanitarian-response-challenge__clothing-size mr-1"
+        }
+       },
+       "HTML FrameName": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML HasFrame": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "false"
+        }
+       },
+       "Name": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "clothingsize"
+        }
+       },
+       "States": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "Deselected"
+        }
+       },
+       "HTML Type": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "radio"
+        }
+       },
+       "HTML FramePath": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML InnerText": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Alt": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Href": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML SourceIndex": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "ItemName": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "Height": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "17"
+        }
+       },
+       "ID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Width": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "17"
+        }
+       },
+       "HTML Title": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Path": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "4|1|1|-2|2|1|2|1"
+        }
+       },
+       "HTML Height": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "17"
+        }
+       },
+       "HTML Value": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "S"
+        }
+       },
+       "HTML TagIndex": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "5"
+        }
+       },
+       "Role": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "RadioButton"
+        }
+       },
+       "Top": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "868"
+        }
+       },
+       "DefaultAction": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "ItemValue": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "HTML ClassId": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Width": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "17"
+        }
+       },
+       "Value": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Name": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "clothingsize"
+        }
+       },
+       "Class": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML FrameSrc": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "https://pathfinder.automationanywhere.com/challenges/humanitarian-response-challenge.html"
+        }
+       },
+       "IsVisible": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "true"
+        }
+       },
+       "CSS Selector": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "input#clothingsize-s"
+        }
+       }
+      },
+      "isElevated": false,
+      "capture": {
+       "thumbnailMetadataPath": "1e8a567f-3e93-412f-bebc-26b009913b2d.png",
+       "screenshotMetadataPath": "1bbe4851-142d-4c9f-a958-d819e822597f.png",
+       "screenshotRectangle": {
+        "x": 1011,
+        "y": 838,
+        "width": 17,
+        "height": 17
+       },
+       "thumbnailRectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 17,
+        "height": 17
+       },
+       "securelyRecorded": false
+      }
+     },
+     "uiObjectWindow": {
+      "type": "WINDOW",
+      "expression": "$Browser1$"
+     }
+    }
+   },
+   {
+    "name": "radioAction",
+    "value": {
+     "type": "STRING",
+     "string": "SELECT"
+    }
+   },
+   {
+    "name": "runInBackground",
+    "value": {
+     "type": "BOOLEAN",
+     "boolean": false
+    }
+   },
+   {
+    "name": "advancedWait",
+    "value": {
+     "type": "STRING",
+     "string": "BASIC"
+    }
+   },
+   {
+    "name": "wait",
+    "value": {
+     "type": "NUMBER",
+     "number": "15"
+    }
+   }
+  ]
+ },
+ "label_getproperty": {
+  "uid": "0a92087e-9acf-4a93-88f7-c2c56d044486",
+  "commandName": "capture",
+  "packageName": "Recorder",
+  "disabled": false,
+  "attributes": [
+   {
+    "name": "uiObject",
+    "value": {
+     "type": "UIOBJECT",
+     "uiObject": {
+      "blob": "eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjpudWxsLCJwcm9wZXJ0aWVzIjpbeyJuYW1lIjoiVW5pcXVlSUQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IklEIiwidmFsdWUiOiIifSx7Im5hbWUiOiJOYW1lIiwidmFsdWUiOiIifSx7Im5hbWUiOiJWYWx1ZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiQ2xhc3MiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlBhcmVudCIsInZhbHVlIjoiIn0seyJuYW1lIjoiV2luZG93VGl0bGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlJvbGUiLCJ2YWx1ZSI6IlN0YXRpY1RleHQifSx7Im5hbWUiOiJQYXRoIiwidmFsdWUiOiI2fDF8MXwtMnwxfDF8MXwxIn0seyJuYW1lIjoiSW5kZXgiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJMZWZ0IiwidmFsdWUiOiItMTI5MyJ9LHsibmFtZSI6IlRvcCIsInZhbHVlIjoiNTUzIn0seyJuYW1lIjoiV2lkdGgiLCJ2YWx1ZSI6IjUzOCJ9LHsibmFtZSI6IkhlaWdodCIsInZhbHVlIjoiNzgifSx7Im5hbWUiOiJDbGlja1giLCJ2YWx1ZSI6IjI3OCJ9LHsibmFtZSI6IkNsaWNrWSIsInZhbHVlIjoiMjIifSx7Im5hbWUiOiJEZXNjcmlwdGlvbiIsInZhbHVlIjoiIn0seyJuYW1lIjoiU3RhdGVzIiwidmFsdWUiOiIifSx7Im5hbWUiOiJEZWZhdWx0QWN0aW9uIiwidmFsdWUiOiIifSx7Im5hbWUiOiJET01YUGF0aCIsInZhbHVlIjoiLy9oNFtAaWQ9J3N1Y2Nlc3MtdGl0bGUnXSJ9LHsibmFtZSI6IkNTUyBTZWxlY3RvciIsInZhbHVlIjoiaDQjc3VjY2Vzcy10aXRsZSJ9LHsibmFtZSI6IkhUTUwgSUQiLCJ2YWx1ZSI6InN1Y2Nlc3MtdGl0bGUifSx7Im5hbWUiOiJIVE1MIE5hbWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgQWx0IiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFRhZyIsInZhbHVlIjoiSDQifSx7Im5hbWUiOiJIVE1MIENsYXNzIiwidmFsdWUiOiJtb2RhbC10aXRsZSBteC1hdXRvIG1iLTEifSx7Im5hbWUiOiJIVE1MIElubmVyVGV4dCIsInZhbHVlIjoiR29vZCBUcnksIHlvdSBnb3QgNjIgZmllbGRzIG91dCBvZiA3MCBjb3JyZWN0LiJ9LHsibmFtZSI6IkhUTUwgU291cmNlSW5kZXgiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJIVE1MIEhyZWYiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVHlwZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBWYWx1ZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBDbGFzc0lkIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFRpdGxlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIEhlaWdodCIsInZhbHVlIjoiNzgifSx7Im5hbWUiOiJIVE1MIFdpZHRoIiwidmFsdWUiOiI1MzgifSx7Im5hbWUiOiJIVE1MIFRhZ0luZGV4IiwidmFsdWUiOiIxIn0seyJuYW1lIjoiSFRNTCBUb3AiLCJ2YWx1ZSI6IjQzNiJ9LHsibmFtZSI6IkhUTUwgTGVmdCIsInZhbHVlIjoiNzU1In0seyJuYW1lIjoiSFRNTCBIYXNGcmFtZSIsInZhbHVlIjoiZmFsc2UifSx7Im5hbWUiOiJIVE1MIEZyYW1lU3JjIiwidmFsdWUiOiJodHRwczovL3BhdGhmaW5kZXIuYXV0b21hdGlvbmFueXdoZXJlLmNvbS9jaGFsbGVuZ2VzL2h1bWFuaXRhcmlhbi1yZXNwb25zZS1jaGFsbGVuZ2UuaHRtbCJ9LHsibmFtZSI6IkhUTUwgRnJhbWVOYW1lIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIEZyYW1lUGF0aCIsInZhbHVlIjoiIn0seyJuYW1lIjoiaW5uZXJIVE1MIiwidmFsdWUiOiJHb29kIFRyeSwgeW91IGdvdCA2MiBmaWVsZHMgb3V0IG9mIDcwIGNvcnJlY3QuIn0seyJuYW1lIjoib3V0ZXJIVE1MIiwidmFsdWUiOiI8aDQgY2xhc3M9XCJtb2RhbC10aXRsZSBteC1hdXRvIG1iLTFcIiBpZD1cInN1Y2Nlc3MtdGl0bGVcIj5Hb29kIFRyeSwgeW91IGdvdCA2MiBmaWVsZHMgb3V0IG9mIDcwIGNvcnJlY3QuPC9oND4ifSx7Im5hbWUiOiJJc1Zpc2libGUiLCJ2YWx1ZSI6InRydWUifSx7Im5hbWUiOiJBZHZhbmNlUHJvcGVydGllc19BbmNob3JUZXh0IiwidmFsdWUiOiIifSx7Im5hbWUiOiJDYXB0dXJlVmVyc2lvbiIsInZhbHVlIjoiNTkwMCJ9XSwiY2hpbGRzIjpbXX0sIm9ialBhcmVudCI6eyJ1bmlxdWVJRCI6bnVsbCwicHJvcGVydGllcyI6W10sImNoaWxkcyI6W119LCJvYmpJdGVtIjp7InVuaXF1ZUlEIjpudWxsLCJwcm9wZXJ0aWVzIjpbXSwiY2hpbGRzIjpbXX0sImJyb3dzZXJGcmFtZXdvcmsiOiJ1bmRlZmluZWQiLCJpdGVtcyI6W10sInNlYXJjaENyaXRlcmlhIjpbIlBhdGgiLCJJRUlEIiwiRnJhbWVET01YUGF0aCIsIkRPTVhQYXRoIl0sImVycm9yTnVtYmVyIjoiTm9uZSIsImFkdmFuY2VQcm9wZXJ0aWVzIjp7IkFuY2VzdG9yRWxlbWVudCI6IjxkaXY+PGRpdj48aT48L2k+PC9kaXY+PC9kaXY+IiwiQWR2YW5jZURPTVhwYXRoIjoiW1wiLy9kaXZbQGNsYXNzPSdjb2wtbGctMTInXS8vaDRbMV1cIixcIi8vaDRbY29udGFpbnMoQGNsYXNzLCdtb2RhbC10aXRsZSBteC1hdXRvJyldXCIsXCIvL2g0W0BpZD0nc3VjY2Vzcy10aXRsZSddXCIsXCJzdWNjZXNzLXRpdGxlXCJdIiwiQ3NzUGF0aCI6IltcImlucHV0I2d1aWR2YWx1ZVwiXSIsIlByZWNlZGluZ1RleHQiOiJlcnJvcl9vdXRsaW5lIiwiQWRkaXRpb25hbFByb3BlcnRpZXMiOnsiYWFfZ2VuYWlfc3Vycm91bmRpbmdDb250ZXh0Ijoie1widmVyc2lvblwiOjEsXCJ0YXJnZXRcIjp7XCJ0YWdcIjpcImg0XCIsXCJpZFwiOlwic3VjY2Vzcy10aXRsZVwiLFwidGV4dFwiOlwiR29vZCBUcnksIHlvdSBnb3QgNjIgZmllbGRzIG91dCBvZiA3MCBjb3JyZWN0LlwiLFwidmlzaWJsZVwiOnRydWUsXCJpZFN0YWJpbGl0eVwiOlwic3RhYmxlXCIsXCJpZFN0YWJpbGl0eVJlYXNvblwiOlwic2VtYW50aWNOYW1lXCIsXCJzdGFibGVDbGFzc2VzXCI6W1wibW9kYWwtdGl0bGVcIixcIm14LWF1dG9cIl19LFwicHJlY2VkaW5nU2libGluZ3NcIjpbe1wicG9zaXRpb25cIjoxLFwidGFnXCI6XCJkaXZcIixcInZpc2libGVcIjp0cnVlLFwic3RhYmxlQ2xhc3Nlc1wiOltcIm1vZGFsLWJhbm5lclwiLFwicnBhLWRldi1tb2RhbC1iYW5uZXJcIl0sXCJkaXN0YW5jZUxldmVsXCI6NH0se1wicG9zaXRpb25cIjoyLFwidGFnXCI6XCJkaXZcIixcInRleHRcIjpcImVycm9yX291dGxpbmVcIixcInZpc2libGVcIjp0cnVlLFwic3RhYmxlQ2xhc3Nlc1wiOltcIm1vZGFsLWhlYWRlclwiXSxcImRpc3RhbmNlTGV2ZWxcIjo0fV0sXCJmb2xsb3dpbmdTaWJsaW5nc1wiOlt7XCJwb3NpdGlvblwiOjEsXCJ0YWdcIjpcImRpdlwiLFwidGV4dFwiOlwiYWxhcm0gVGltZSAxMC4wMjAgc2Vjb25kc1wiLFwidmlzaWJsZVwiOnRydWUsXCJkaXN0YW5jZUxldmVsXCI6MSxcImlzRHluYW1pY1wiOmZhbHNlfSx7XCJwb3NpdGlvblwiOjIsXCJ0YWdcIjpcImRpdlwiLFwidGV4dFwiOlwic3BlZWQgQWNjdXJhY3kgODguNTclXCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcImRpc3RhbmNlTGV2ZWxcIjoxLFwiaXNEeW5hbWljXCI6ZmFsc2V9LHtcInBvc2l0aW9uXCI6MyxcInRhZ1wiOlwiZGl2XCIsXCJpZFwiOlwiZ3VpZFwiLFwidGV4dFwiOlwidmVyaWZpZWRcIixcInZpc2libGVcIjp0cnVlLFwiaWRTdGFiaWxpdHlcIjpcInN0YWJsZVwiLFwiaWRTdGFiaWxpdHlSZWFzb25cIjpcInNlbWFudGljTmFtZVwiLFwic3RhYmxlQ2xhc3Nlc1wiOltcInJvd1wiXSxcImlubmVySW5wdXRcIjp7XCJ0YWdcIjpcImlucHV0XCIsXCJ0eXBlXCI6XCJ0ZXh0XCIsXCJpZFwiOlwiZ3VpZHZhbHVlXCJ9LFwiZGlzdGFuY2VMZXZlbFwiOjIsXCJpc0R5bmFtaWNcIjpmYWxzZX0se1wicG9zaXRpb25cIjo0LFwidGFnXCI6XCJkaXZcIixcInRleHRcIjpcIk9LIERvd25sb2FkIGNlcnRpZmljYXRlXCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcInN0YWJsZUNsYXNzZXNcIjpbXCJtb2RhbC1mb290ZXJcIl0sXCJpbm5lcklucHV0XCI6e1widGFnXCI6XCJidXR0b25cIixcInR5cGVcIjpcInN1Ym1pdFwiLFwiaWRcIjpcImJ0bi1tb2RhbFwifSxcImRpc3RhbmNlTGV2ZWxcIjo0LFwiaXNEeW5hbWljXCI6ZmFsc2V9XSxcInNwYXRpYWxOZWlnaGJvcnNcIjp7XCJhYm92ZVwiOlt7XCJ0YWdcIjpcImlcIixcInRleHRcIjpcImVycm9yX291dGxpbmVcIixcImRpc3RhbmNlXCI6MTUyfV0sXCJiZWxvd1wiOlt7XCJ0YWdcIjpcImgyXCIsXCJ0ZXh0XCI6XCJhbGFybSBUaW1lXCIsXCJkaXN0YW5jZVwiOjEzfSx7XCJ0YWdcIjpcImgyXCIsXCJ0ZXh0XCI6XCJzcGVlZCBBY2N1cmFjeVwiLFwiZGlzdGFuY2VcIjoxM30se1widGFnXCI6XCJoM1wiLFwidGV4dFwiOlwiMTAuMDIwIHNlY29uZHNcIixcImRpc3RhbmNlXCI6NjN9LHtcInRhZ1wiOlwiaW5wdXRcIixcInR5cGVcIjpcInRleHRcIixcImRpc3RhbmNlXCI6MTI4fSx7XCJ0YWdcIjpcInNwYW5cIixcInRleHRcIjpcInZlcmlmaWVkXCIsXCJkaXN0YW5jZVwiOjEzNn1dfSxcImNvbnRhaW5lckNvbnRleHRcIjpbe1widGFnXCI6XCJkaXZcIixcImlkXCI6XCJteU1vZGFsXCIsXCJuYW1lXCI6bnVsbCxcInJvbGVcIjpcImRpYWxvZ1wiLFwiZGF0YUF0dHJpYnV0ZXNcIjpudWxsLFwidHlwZVwiOlwibW9kYWxcIixcImNoaWxkRWxlbWVudENvdW50XCI6MzMsXCJpZFN0YWJpbGl0eVwiOlwic3RhYmxlXCIsXCJjbGFzc2VzXCI6XCJtb2RhbFwiLFwiYXJpYUxhYmVsXCI6bnVsbH1dLFwicG9zaXRpb25Db250ZXh0XCI6e1wibnRoT2ZUeXBlXCI6MSxcInRvdGFsT2ZUeXBlXCI6MSxcIm50aFZpc2libGVPZlR5cGVcIjoxLFwidG90YWxWaXNpYmxlT2ZUeXBlXCI6MSxcIm50aENoaWxkXCI6MSxcInRvdGFsQ2hpbGRyZW5cIjoxLFwiaXNGaXJzdE9mVHlwZVwiOnRydWUsXCJpc0xhc3RPZlR5cGVcIjp0cnVlLFwic3RhYmxlUGFyZW50U2VsZWN0b3JcIjpudWxsfSxcImZ1bGxBbmNlc3RvckNoYWluXCI6W3tcImRlcHRoXCI6MixcInRhZ1wiOlwiZGl2XCIsXCJzdGFibGVDbGFzc2VzXCI6W1wicm93XCJdfSx7XCJkZXB0aFwiOjMsXCJ0YWdcIjpcImRpdlwiLFwic3RhYmxlQ2xhc3Nlc1wiOltcImNvbnRhaW5lclwiXX0se1wiZGVwdGhcIjo0LFwidGFnXCI6XCJkaXZcIixcInN0YWJsZUNsYXNzZXNcIjpbXCJtb2RhbC1ib2R5XCJdfSx7XCJkZXB0aFwiOjUsXCJ0YWdcIjpcImRpdlwiLFwic3RhYmxlQ2xhc3Nlc1wiOltcIm1vZGFsLWNvbnRlbnRcIl19LHtcImRlcHRoXCI6NixcInRhZ1wiOlwiZGl2XCIsXCJzdGFibGVDbGFzc2VzXCI6W1wibW9kYWwtZGlhbG9nXCIsXCJtb2RhbC1jb25maXJtXCIsXCJtb2RhbC1kaWFsb2ctY2VudGVyZWRcIl19LHtcImRlcHRoXCI6NyxcInRhZ1wiOlwiZGl2XCIsXCJpZFwiOlwibXlNb2RhbFwiLFwicm9sZVwiOlwiZGlhbG9nXCIsXCJzdGFibGVDbGFzc2VzXCI6W1wibW9kYWxcIixcImZhZGVcIixcInNob3dcIl19LHtcImRlcHRoXCI6OCxcInRhZ1wiOlwiYm9keVwiLFwic3RhYmxlQ2xhc3Nlc1wiOltcIm1vZGFsLW9wZW5cIl19XSxcImxhYmVsSW5mb1wiOm51bGwsXCJzZWN0aW9uQ29udGV4dFwiOm51bGwsXCJpZnJhbWVJbmZvXCI6bnVsbCxcInJlY29tbWVuZGVkU2VsZWN0b3JzXCI6W3tcInByaW9yaXR5XCI6MixcInR5cGVcIjpcImlkXCIsXCJzZWxlY3RvclwiOlwiI3N1Y2Nlc3MtdGl0bGVcIixcInhwYXRoXCI6XCIvLypbQGlkPVxcXCJzdWNjZXNzLXRpdGxlXFxcIl1cIixcInN0YWJpbGl0eVwiOlwic3RhYmxlXCIsXCJyZWFzb25cIjpcIlN0YWJsZSBJRFwifSx7XCJwcmlvcml0eVwiOjYsXCJ0eXBlXCI6XCJjbGFzc1wiLFwic2VsZWN0b3JcIjpcIi5tb2RhbC10aXRsZVwiLFwieHBhdGhcIjpcIi8vKltjb250YWlucyhAY2xhc3MsIFxcXCJtb2RhbC10aXRsZVxcXCIpXVwiLFwic3RhYmlsaXR5XCI6XCJzZW1pLXN0YWJsZVwiLFwicmVhc29uXCI6XCJTdGFibGUgQ1NTIGNsYXNzOiBtb2RhbC10aXRsZVwifV19IiwiYWFfYWN0aXZlUGFnZUxhbmd1YWdlIjoiZW4ifX19",
+      "controlType": "LABEL",
+      "technologyType": "HTML",
+      "browserType": "CHROME",
+      "criteria": {
+       "HTML Tag": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "H4"
+        }
+       },
+       "UniqueID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "5c459170-be63-46e9-a7c6-b111da8184c7"
+        }
+       },
+       "WindowTitle": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Left": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "-1293"
+        }
+       },
+       "Description": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "innerHTML": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "Good Try, you got 62 fields out of 70 correct."
+        }
+       },
+       "DOMXPath": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "//h4[@id='success-title']"
+        }
+       },
+       "HTML Top": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "436"
+        }
+       },
+       "Parent": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Left": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "755"
+        }
+       },
+       "ClickY": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "22"
+        }
+       },
+       "HTML ID": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "success-title"
+        }
+       },
+       "ClickX": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "278"
+        }
+       },
+       "Index": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "outerHTML": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "<h4 class=\"modal-title mx-auto mb-1\" id=\"success-title\">Good Try, you got 62 fields out of 70 correct.</h4>"
+        }
+       },
+       "HTML Class": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "modal-title mx-auto mb-1"
+        }
+       },
+       "HTML FrameName": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML HasFrame": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "false"
+        }
+       },
+       "Name": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "States": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Type": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML FramePath": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML InnerText": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "Good Try, you got 62 fields out of 70 correct."
+        }
+       },
+       "HTML Alt": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Href": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML SourceIndex": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "ItemName": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "Height": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "78"
+        }
+       },
+       "ID": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Width": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "538"
+        }
+       },
+       "HTML Title": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Path": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "6|1|1|-2|1|1|1|1"
+        }
+       },
+       "HTML Height": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "78"
+        }
+       },
+       "HTML Value": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML TagIndex": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "1"
+        }
+       },
+       "Role": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "StaticText"
+        }
+       },
+       "Top": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "553"
+        }
+       },
+       "DefaultAction": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "ItemValue": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "0"
+        }
+       },
+       "HTML ClassId": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Width": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "538"
+        }
+       },
+       "Value": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML Name": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "Class": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": ""
+        }
+       },
+       "HTML FrameSrc": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "https://pathfinder.automationanywhere.com/challenges/humanitarian-response-challenge.html"
+        }
+       },
+       "IsVisible": {
+        "enabled": false,
+        "value": {
+         "type": "STRING",
+         "string": "true"
+        }
+       },
+       "CSS Selector": {
+        "enabled": true,
+        "value": {
+         "type": "STRING",
+         "string": "h4#success-title"
+        }
+       }
+      },
+      "isElevated": false,
+      "capture": {
+       "thumbnailMetadataPath": "fc5e4929-bdf7-41b1-ba11-66ae53146c84.png",
+       "screenshotMetadataPath": "b22e1de5-0aaf-49ea-ae67-73715d785e3e.png",
+       "screenshotRectangle": {
+        "x": 755,
+        "y": 523,
+        "width": 538,
+        "height": 78
+       },
+       "thumbnailRectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 423,
+        "height": 61
+       },
+       "securelyRecorded": false
+      }
+     },
+     "uiObjectWindow": {
+      "type": "WINDOW",
+      "expression": "$Browser1$"
+     }
+    }
+   },
+   {
+    "name": "labelAction",
+    "value": {
+     "type": "STRING",
+     "string": "GETPROPERTY"
+    }
+   },
+   {
+    "name": "runInBackground",
+    "value": {
+     "type": "BOOLEAN",
+     "boolean": false
+    }
+   },
+   {
+    "name": "value",
+    "value": {
+     "type": "STRING",
+     "string": "innerHTML"
+    }
+   },
+   {
+    "name": "advancedWait",
+    "value": {
+     "type": "STRING",
+     "string": "BASIC"
+    }
+   },
+   {
+    "name": "wait",
+    "value": {
+     "type": "NUMBER",
+     "number": "15"
+    }
+   }
+  ],
+  "returnTo": {
+   "type": "VARIABLE",
+   "variableName": "sResponseMessage"
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "scheduling",
+  "name": "Scheduling",
+  "version": "1.0.0",
+  "min_core": "1.12.5",
+  "kind": "specialist",
+  "status": "experimental",
+  "summary": "Runs a checked-in bot on a schedule on a machine you choose. Odd patterns (weekdays at 08:00 and 16:00, first and third Monday, the 1st and 15th, every 90 minutes until 18:00) become the several Control Room schedules they need; lists, pauses and deletes them too.",
+  "triggers": [
+    "schedule",
+    "scheduled",
+    "on a schedule",
+    "recurring",
+    "run it every",
+    "every day",
+    "every weekday",
+    "every hour",
+    "every morning",
+    "every monday",
+    "every week",
+    "every month",
+    "daily",
+    "weekly",
+    "monthly",
+    "nightly"
+  ],
+  "docs": [
+    "capabilities/scheduling/README.md"
+  ],
+  "entrypoints": {
+    "module": "scripts/schedules.py",
+    "functions": [
+      "plan_schedules",
+      "describe",
+      "build_schedule_request"
+    ]
+  },
+  "requires": {},
+  "alternatives": [],
+  "tests": [
+    "tests/test_schedules.py"
+  ],
+  "maintainers": [
+    "Micah Smith"
+  ],
+  "examples": [
+    "Run the AP invoice bot at 8:00, 12:00 and 16:00 on weekdays, on the finance runner.",
+    "Run the payroll check on the first and third Monday of the month at 9:00 Eastern.",
+    "Run the reconciliation every 90 minutes between 6:00 and 18:00 on weekdays, and show me where it will run before you create anything."
+  ]
+}

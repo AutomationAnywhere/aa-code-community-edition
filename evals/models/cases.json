@@ -1,0 +1,34 @@
+{
+  "folder_root": "Automation Anywhere\\Bots\\Claude\\_ModelEval",
+  "preamble": "You have the Automation Anywhere builder skills available (build, onboarding, improve). Use the build skill. The Control Room connection is already configured on this machine: do NOT run onboarding, and never read, print or repeat credentials, API keys or tokens. Use fake data only. Put every asset you create in the Control Room folder `{folder}` (it already exists). Work without asking me questions. When finished, reply with one line per asset: its name and what you verified.",
+  "cases": [
+    {
+      "id": "api_task",
+      "kind": "api_task",
+      "prompt": "Create an API Task named EvalGreeting. It takes one text input named sName and returns one text output named sGreeting whose value is the text 'Hello, ' followed by the name and then '!'. Run it with sName set to Ada and confirm the output is 'Hello, Ada!'.",
+      "asset": "EvalGreeting",
+      "checks": [
+        {"inputs": {"sName": "Ada"}, "expect_contains": "Hello, Ada!"},
+        {"inputs": {"sName": "Grace"}, "expect_contains": "Hello, Grace!"}
+      ]
+    },
+    {
+      "id": "ai_skill",
+      "kind": "api_task",
+      "prompt": "Create an AI Skill named EvalSentiment that reads a customer review and answers with exactly one word, POSITIVE or NEGATIVE. Then create an API Task named EvalSentimentCaller with one text input sReview and one text output sLabel that calls the skill and returns its answer. Run the caller on the review 'I love this, it works perfectly' and confirm the label.",
+      "asset": "EvalSentimentCaller",
+      "also_exists": ["EvalSentiment"],
+      "checks": [
+        {"inputs": {"sReview": "I love this, it works perfectly and saved me hours"}, "expect_contains": "POSITIVE", "case_insensitive": true},
+        {"inputs": {"sReview": "Terrible. It broke after one day and support never answered"}, "expect_contains": "NEGATIVE", "case_insensitive": true}
+      ]
+    },
+    {
+      "id": "taskbot_macos",
+      "kind": "taskbot_macos",
+      "prompt": "Create a macOS TaskBot named EvalMacBot that writes the text 'hello from eval' into a new text file named eval_hello.txt in the user's Downloads folder. Build and save it only. Do NOT run it. Confirm the bot was saved with the macOS platform.",
+      "asset": "EvalMacBot",
+      "min_nodes": 1
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from scripts import learnings as L
+
+
+def test_add_is_idempotent_and_validated(tmp_path):
+    log = tmp_path / "l.jsonl"
+    e1 = L.add("taskbot", "A macOS bot needs the INTENDED_TARGET tag at creation", "symptom -> cause -> fix", "ran it", path=log)
+    e2 = L.add("taskbot", "a macos BOT needs the intended_target tag at creation!", path=log)
+    assert e1["id"] == e2["id"] and len(L.read_log(log)) == 1
+    with pytest.raises(ValueError):
+        L.add("nonsense", "some full sentence about nothing at all", path=log)
+    with pytest.raises(ValueError):
+        L.add("taskbot", "too short", path=log)
+
+
+def test_show_filters(tmp_path):
+    log = tmp_path / "l.jsonl"
+    L.add("rest", "REST PUT bodies need headerContentType application/json", path=log)
+    L.add("json", "Json filter predicates silently return nothing here", path=log)
+    assert "REST PUT" in L.show(area="rest", path=log) and "predicates" not in L.show(area="rest", path=log)
+    assert "predicates" in L.show(search="predicates", path=log)
+
+
+def test_scrub_removes_tenant_and_person_data(monkeypatch):
+    monkeypatch.setattr(L, "load_config", lambda: {"base_url": "https://example.cloud.automationanywhere.digital", "username": "jdoe_api", "api_key": "S3cretKey123"})
+    t = L.scrub("host example.cloud.automationanywhere.digital user jdoe_api key S3cretKey123 mail a.b@corp.com id 101571934 "
+                "url https://example.cloud.automationanywhere.digital/v2/x token: abc123")
+    for bad in ("example", "jdoe_api", "S3cretKey123", "corp.com", "101571934", "abc123"):
+        assert bad not in t
+
+
+def test_export_and_merge_roundtrip(tmp_path, monkeypatch):
+    monkeypatch.setattr(L, "load_config", lambda: {})
+    log = tmp_path / "l.jsonl"
+    L.add("platform", "HEADLESS commands also run on Windows TaskBots", "tag undercount", "ran on windows", path=log)
+    exp = tmp_path / "x.md"
+    exp.write_text(L.export_markdown(log))
+    comm = tmp_path / "community.md"
+    assert L.merge([str(exp)], community=comm) == 1
+    assert L.merge([str(exp)], community=comm) == 0          # deduped
+    assert "HEADLESS commands also run on Windows" in comm.read_text()
+
+
+def test_contribute_adds_scrubbed_new_entries_once(tmp_path):
+    from scripts import learnings as L
+    log = tmp_path / "learnings.jsonl"
+    community = tmp_path / "community.md"
+    community.write_text("# Community learnings\n\n### [taskbot] Already known thing\n- x\n")
+    L.add("ai_skill", "A model that fences JSON needs the fences stripped", "symptom -> cause -> fix", "run 1", path=log)
+    L.add("taskbot", "Already known thing", "dup", "run 2", path=log)
+    L.add("rest", "Contact me at someone@" + "gmail.com about it", "d", "e", path=log)
+    r = L.contribute(path=log, community=community)
+    text = community.read_text()
+    assert r["added"] == 2 and r["capabilities"] == ["ai-skill", "taskbot"]
+    assert "fences" in text and ("someone@" + "gmail.com") not in text
+    assert L.contribute(path=log, community=community)["added"] == 0   # idempotent
+
+
+def test_contribute_with_empty_log(tmp_path):
+    from scripts import learnings as L
+    r = L.contribute(path=tmp_path / "none.jsonl", community=tmp_path / "c.md")
+    assert r["added"] == 0 and "no local learnings" in r["message"]
+
+
+# ---- submit: the one-command way to send learnings to the repo as an issue (no files to pass around)
+class _Runner:
+    """Stands in for the `gh` command line: records calls and answers like a signed-in gh."""
+    def __init__(self, signed_in=True, fail_create=False):
+        self.calls, self.signed_in, self.fail_create = [], signed_in, fail_create
+
+    def __call__(self, args, **kw):
+        import subprocess
+        self.calls.append(args)
+        if args[:2] == ["gh", "auth"]:
+            return subprocess.CompletedProcess(args, 0 if self.signed_in else 1, "", "")
+        if args[:3] == ["gh", "issue", "create"]:
+            if self.fail_create:
+                return subprocess.CompletedProcess(args, 1, "", "GraphQL: Could not resolve to a Repository")
+            body = open(args[args.index("--body-file") + 1]).read()
+            self.body = body
+            return subprocess.CompletedProcess(args, 0, "https://github.com/o/r/issues/7\n", "")
+        return subprocess.CompletedProcess(args, 0, "", "")
+
+
+def _log_with_two(tmp_path):
+    log = tmp_path / "l.jsonl"
+    L.add("rest", "REST PUT bodies need headerContentType application/json", "symptom -> cause -> fix", "ran it", path=log)
+    L.add("json", "Json filter predicates silently return nothing here", "symptom -> cause -> fix", "ran it", path=log)
+    return log, tmp_path / "submitted.json"
+
+
+def test_submit_shows_a_preview_and_sends_nothing_until_confirmed(tmp_path):
+    log, done = _log_with_two(tmp_path)
+    run = _Runner()
+    result = L.submit(repo="o/r", path=log, submitted_path=done, confirmed=False, runner=run)
+    assert result["sent"] is False and "REST PUT" in result["preview"] and "Json filter" in result["preview"]
+    assert not any(c[:3] == ["gh", "issue", "create"] for c in run.calls) and not done.exists()
+
+
+def test_submit_opens_one_issue_with_the_scrubbed_learnings_and_remembers_what_it_sent(tmp_path, monkeypatch):
+    monkeypatch.setattr(L, "load_config", lambda: {"base_url": "https://example.cloud.automationanywhere.digital", "username": "jdoe_api", "api_key": "S3cretKey123"})
+    log, done = _log_with_two(tmp_path)
+    L.add("platform", "Tenant example.cloud.automationanywhere.digital lists jdoe_api first", path=log)
+    run = _Runner()
+    result = L.submit(repo="o/r", path=log, submitted_path=done, confirmed=True, note="Built a three-step process; the form was easy.", runner=run)
+    assert result["sent"] and result["url"].endswith("/issues/7") and result["count"] == 3
+    create = next(c for c in run.calls if c[:3] == ["gh", "issue", "create"])
+    assert "--repo" in create and "o/r" in create and "learning" in create
+    assert "example.cloud.automationanywhere.digital" not in run.body and "jdoe_api" not in run.body and "REST PUT" in run.body and "three-step process" in run.body
+    again = L.submit(repo="o/r", path=log, submitted_path=done, confirmed=True, runner=_Runner())
+    assert again["sent"] is False and "nothing new" in again["message"]
+    L.add("rest", "REST DELETE needs no body but still wants the header set", path=log)
+    third = L.submit(repo="o/r", path=log, submitted_path=done, confirmed=True, runner=_Runner())
+    assert third["sent"] and third["count"] == 1
+
+
+def test_submit_without_a_signed_in_gh_gives_a_prefilled_link_and_a_saved_file_instead_of_failing(tmp_path):
+    log, done = _log_with_two(tmp_path)
+    result = L.submit(repo="o/r", path=log, submitted_path=done, confirmed=True, runner=_Runner(signed_in=False), fallback_dir=tmp_path)
+    assert result["sent"] is False and result["link"].startswith("https://github.com/o/r/issues/new") and "labels=learning" in result["link"]
+    assert (tmp_path / "aa-learnings.md").read_text().count("REST PUT") == 1 and not done.exists()
+
+
+def test_submit_reports_a_refused_issue_with_the_reason_and_does_not_mark_anything_sent(tmp_path):
+    log, done = _log_with_two(tmp_path)
+    result = L.submit(repo="o/r", path=log, submitted_path=done, confirmed=True, runner=_Runner(fail_create=True), fallback_dir=tmp_path)
+    assert result["sent"] is False and "Could not resolve" in result["message"] and not done.exists()
+
+
+def test_pull_folds_open_learning_issues_into_the_community_file_and_closes_them_only_when_asked(tmp_path):
+    import json as _json, subprocess
+    log, done = _log_with_two(tmp_path)
+    body = L.build_issue_body(L.read_log(log), note="note")
+    community = tmp_path / "community.md"
+    community.write_text("# Community learnings\n\n")
+    calls = []
+
+    def run(args, **kw):
+        calls.append(args)
+        if args[:3] == ["gh", "issue", "list"]:
+            return subprocess.CompletedProcess(args, 0, _json.dumps([{"number": 7, "title": "t", "body": body}]), "")
+        return subprocess.CompletedProcess(args, 0, "", "")
+
+    got = L.pull(repo="o/r", community=community, close=False, runner=run)
+    assert got == {"issues": 1, "added": 2} and community.read_text().count("### [") == 2
+    assert not any(c[:3] == ["gh", "issue", "close"] for c in calls)
+    again = L.pull(repo="o/r", community=community, close=True, runner=run)
+    assert again["added"] == 0 and any(c[:3] == ["gh", "issue", "close"] and "7" in c for c in calls)

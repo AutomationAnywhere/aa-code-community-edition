@@ -1,0 +1,17 @@
+reference/aa_full_command_schema.json
+catalog/
+.aa_token_cache.json
+.aa_config.json
+__pycache__/
+*.pyc
+.pytest_cache/
+.superpowers/
+*.har
+.DS_Store
+**/.DS_Store
+.worktrees/
+reference/aa_package_metainfo.json
+.claude/scheduled_tasks.lock
+*.env
+dist/
+evals/models/results/

@@ -1,0 +1,69 @@
+{
+  "commandGroups": [
+    {
+      "label": "Database",
+      "name": "command-group:database",
+      "items": ["database#insertupdatedelete"],
+      "packageName": "Database",
+      "packageKey": "database",
+      "packageVersion": "5.6.6",
+      "isPackageDisabled": false,
+      "isPackageRestricted": false
+    }
+  ],
+  "commandProperties": {},
+  "commandMap": {
+    "database#insertupdatedelete": {
+      "name": "insertUpdateDelete",
+      "label": "Insert/Update/Delete",
+      "allowedAgentTargets": ["HEADLESS", "MAC_OS"],
+      "attributes": [
+        {
+          "name": "query",
+          "label": "Statement",
+          "type": "TEXTAREA",
+          "options": [],
+          "attributes": [],
+          "rules": [{"id": "0", "name": "NOT_EMPTY", "value": ""}]
+        },
+        {
+          "name": "timeOut",
+          "label": "Timeout for the query in seconds",
+          "type": "NUMBER",
+          "options": [],
+          "attributes": [],
+          "rules": []
+        },
+        {
+          "name": "session",
+          "label": "Session name",
+          "type": "SESSION",
+          "options": [],
+          "attributes": [],
+          "rules": []
+        }
+      ]
+    },
+    "excel#closespreadsheet": {
+      "name": "closeSpreadsheet",
+      "label": "Close spreadsheet",
+      "allowedAgentTargets": ["WINDOWS", "MAC_OS"],
+      "attributes": [
+        {
+          "name": "session",
+          "label": "Session name",
+          "type": "SESSION",
+          "options": [],
+          "attributes": [],
+          "rules": [{"id": "0", "name": "NOT_EMPTY", "value": ""}]
+        }
+      ]
+    },
+    " mysterypkg#dosomething": {
+      "name": "doSomething",
+      "label": "Do something",
+      "allowedAgentTargets": ["WINDOWS"],
+      "attributes": []
+    }
+  }
+}

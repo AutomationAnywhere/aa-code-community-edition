@@ -1,0 +1,503 @@
+{
+ "_about": "Read from the Control Room editor's own node catalog (the Process editor bundle) on 2026-11-01. 'tree' flags are structural rules; 'attributeRules' are what the editor validates before it saves hasErrors=false; 'meta' are the values `$&Step{meta}{name}$` can read.",
+ "commands": {
+  "Agent": {
+   "package": "AutomationAnywhereWorkflowTask",
+   "tree": {},
+   "attributeRules": {
+    "automation": [
+     "NOT_EMPTY",
+     {
+      "AUTOMATION_FILE_TYPE": "application/vnd.aa.aiagent"
+     },
+     "AUTOMATION_FILE_INDIRECT"
+    ],
+    "targetUsers": [
+     "NOT_EMPTY"
+    ]
+   },
+   "meta": [
+    "assignedTo",
+    "createdOn",
+    "executionCount",
+    "id",
+    "status",
+    "title",
+    "type",
+    "updatedOn"
+   ]
+  },
+  "Api": {
+   "package": "AutomationAnywhereWorkflowTask",
+   "tree": {},
+   "attributeRules": {
+    "automation": [
+     "NOT_EMPTY",
+     {
+      "AUTOMATION_FILE_TYPE": "application/vnd.aa.headlessbot"
+     }
+    ]
+   },
+   "meta": [
+    "assignedTo",
+    "createdOn",
+    "executionCount",
+    "id",
+    "status",
+    "title",
+    "type",
+    "updatedOn"
+   ]
+  },
+  "Bot": {
+   "package": "AutomationAnywhereWorkflowTask",
+   "tree": {},
+   "attributeRules": {
+    "automation": [
+     "NOT_EMPTY",
+     {
+      "AUTOMATION_FILE_TYPE": "application/vnd.aa.taskbot"
+     }
+    ],
+    "executionMode": [
+     "NOT_EMPTY"
+    ],
+    "queueTimeout": [
+     "NOT_EMPTY",
+     {
+      "GREATER_THAN_EQUALS": "60"
+     },
+     {
+      "LESS_THAN_EQUALS": "86400"
+     }
+    ]
+   },
+   "meta": [
+    "assignedTo",
+    "createdOn",
+    "executionCount",
+    "id",
+    "status",
+    "title",
+    "type",
+    "updatedOn"
+   ]
+  },
+  "DocumentExtraction": {
+   "package": "AutomationAnywhereWorkflowTask",
+   "tree": {},
+   "attributeRules": {
+    "subType": [
+     "NOT_EMPTY",
+     "SELECT_MODES"
+    ],
+    "subType>automation": [
+     "NOT_EMPTY",
+     {
+      "AUTOMATION_FILE_TYPE": "application/vnd.aa.taskbot"
+     }
+    ],
+    "subType>executionMode": [
+     "NOT_EMPTY"
+    ],
+    "subType>queueTimeout": [
+     "NOT_EMPTY",
+     {
+      "GREATER_THAN_EQUALS": "60"
+     },
+     {
+      "LESS_THAN_EQUALS": "86400"
+     }
+    ],
+    "subType>inputFilePath": [
+     "NOT_EMPTY"
+    ],
+    "subType>learningInstanceName": [
+     "NOT_EMPTY"
+    ]
+   },
+   "meta": [
+    "assignedTo",
+    "createdOn",
+    "executionCount",
+    "id",
+    "status",
+    "title",
+    "type",
+    "updatedOn"
+   ]
+  },
+  "Filter": {
+   "package": "AutomationAnywhereWorkflowTask",
+   "tree": {},
+   "attributeRules": {
+    "valueToFilter": [
+     "NOT_EMPTY"
+    ],
+    "valueToFilter>filterType": [
+     "NOT_EMPTY"
+    ],
+    "conditional": [
+     "NOT_EMPTY",
+     "CONDITION_NO_GROUPS"
+    ]
+   },
+   "meta": [
+    "assignedTo",
+    "createdOn",
+    "currentKey",
+    "currentValue",
+    "executionCount",
+    "id",
+    "status",
+    "title",
+    "type",
+    "updatedOn"
+   ],
+   "outputs": [
+    "value"
+   ]
+  },
+  "Process": {
+   "package": "AutomationAnywhereWorkflowTask",
+   "tree": {},
+   "attributeRules": {
+    "automation": [
+     "NOT_EMPTY",
+     {
+      "AUTOMATION_FILE_TYPE": "application/vnd.aa.workflow"
+     },
+     "AUTOMATION_FILE_INDIRECT"
+    ],
+    "targetUsers": [
+     "NOT_EMPTY"
+    ]
+   },
+   "meta": [
+    "assignedTo",
+    "createdOn",
+    "executionCount",
+    "id",
+    "status",
+    "title",
+    "type",
+    "updatedOn"
+   ]
+  },
+  "Approval": {
+   "package": "AutomationAnywhereWorkflowTask",
+   "tree": {},
+   "attributeRules": {
+    "automation": [
+     "NOT_EMPTY",
+     {
+      "AUTOMATION_FILE_TYPE": "application/vnd.aa.form"
+     }
+    ],
+    "taskRequesterAndAssignment": [
+     "NOT_EMPTY",
+     "SELECT_MODES"
+    ],
+    "taskRequesterAndAssignment>taskRequester": [
+     "NOT_EMPTY"
+    ],
+    "taskRequesterAndAssignment>taskRequester>taskRequesterGroup": [
+     "NOT_EMPTY"
+    ],
+    "taskRequesterAndAssignment>taskAssignment": [
+     "NOT_EMPTY"
+    ],
+    "taskRequesterAndAssignment>taskAssignment>taskAssignmentGroup": [
+     "NOT_EMPTY"
+    ],
+    "requiredApprovalCount": [
+     "NOT_EMPTY",
+     "NOT_EXPRESSION",
+     "NUMBER_INTEGER",
+     {
+      "GREATER_THAN_EQUALS": "1"
+     },
+     {
+      "LESS_THAN_EQUALS": "50"
+     }
+    ],
+    "taskExpirationTime": [
+     "NOT_EMPTY"
+    ],
+    "taskExpirationTime>taskExpirationTimeCustom": [
+     "NOT_EMPTY",
+     {
+      "GREATER_THAN_EQUALS": "60"
+     },
+     {
+      "LESS_THAN_EQUALS": "3888000"
+     }
+    ],
+    "approveButtonLabel": [
+     "NOT_EMPTY"
+    ],
+    "approveButtonLabel>approveButtonCustomLabel": [
+     "NOT_EMPTY",
+     "NOT_EXPRESSION"
+    ],
+    "declineButtonLabel": [
+     "NOT_EMPTY"
+    ],
+    "declineButtonLabel>declineButtonCustomLabel": [
+     "NOT_EMPTY",
+     "NOT_EXPRESSION"
+    ]
+   },
+   "meta": [
+    "contributor",
+    "createdOn",
+    "executionCount",
+    "id",
+    "status",
+    "submittedOn",
+    "title",
+    "type",
+    "updatedOn"
+   ]
+  },
+  "DocumentValidation": {
+   "package": "AutomationAnywhereWorkflowTask",
+   "tree": {},
+   "attributeRules": {
+    "documentId": [
+     "NOT_EMPTY"
+    ],
+    "taskContributor": [
+     "NOT_EMPTY"
+    ],
+    "taskContributor>autoAssignUser": [
+     "NOT_EMPTY"
+    ],
+    "taskRequesterAndAssignment": [
+     "NOT_EMPTY",
+     "SELECT_MODES"
+    ],
+    "taskRequesterAndAssignment>taskRequester": [
+     "NOT_EMPTY"
+    ],
+    "taskRequesterAndAssignment>taskRequester>taskRequesterGroup": [
+     "NOT_EMPTY"
+    ],
+    "taskRequesterAndAssignment>taskAssignment": [
+     "NOT_EMPTY"
+    ],
+    "taskRequesterAndAssignment>taskAssignment>taskAssignmentGroup": [
+     "NOT_EMPTY"
+    ]
+   },
+   "meta": [
+    "assignedTo",
+    "createdOn",
+    "executionCount",
+    "id",
+    "openedOn",
+    "status",
+    "submittedOn",
+    "title",
+    "type",
+    "updatedOn"
+   ],
+   "outputs": [
+    "outputFileID",
+    "reason",
+    "version"
+   ]
+  },
+  "Form": {
+   "package": "AutomationAnywhereWorkflowTask",
+   "tree": {},
+   "attributeRules": {
+    "formMode": [
+     "NOT_EMPTY",
+     "SELECT_MODES"
+    ],
+    "formMode>formButtons": [
+     {
+      "ENTRYLIST_MAXIMUM": "4"
+     },
+     "NOT_EMPTY"
+    ],
+    "formMode>type": [
+     "NOT_EMPTY"
+    ],
+    "formMode>label": [
+     "NOT_EMPTY",
+     "NOT_EXPRESSION"
+    ],
+    "formMode>taskExpirationTime": [
+     "NOT_EMPTY"
+    ],
+    "formMode>taskExpirationTime>taskExpirationTimeCustom": [
+     "NOT_EMPTY",
+     {
+      "GREATER_THAN_EQUALS": "60"
+     },
+     {
+      "LESS_THAN_EQUALS": "3888000"
+     }
+    ],
+    "formMode>taskContributor": [
+     "NOT_EMPTY"
+    ],
+    "formMode>taskContributor>autoAssignUser": [
+     "NOT_EMPTY"
+    ],
+    "taskRequesterAndAssignment": [
+     "NOT_EMPTY",
+     "SELECT_MODES"
+    ],
+    "taskRequesterAndAssignment>taskRequester": [
+     "NOT_EMPTY"
+    ],
+    "taskRequesterAndAssignment>taskRequester>taskRequesterGroup": [
+     "NOT_EMPTY"
+    ],
+    "taskRequesterAndAssignment>taskAssignment": [
+     "NOT_EMPTY"
+    ],
+    "taskRequesterAndAssignment>taskAssignment>taskAssignmentGroup": [
+     "NOT_EMPTY"
+    ],
+    "automation": [
+     "NOT_EMPTY",
+     {
+      "AUTOMATION_FILE_TYPE": "application/vnd.aa.form"
+     }
+    ]
+   },
+   "meta": [
+    "assignedTo",
+    "createdOn",
+    "executionCount",
+    "id",
+    "openedOn",
+    "status",
+    "submittedOn",
+    "title",
+    "type",
+    "updatedOn"
+   ]
+  },
+  "If": {
+   "package": "AutomationAnywhereWorkflowLogic",
+   "tree": {
+    "branchable": true,
+    "defaultBranch": "Else",
+    "mandatoryBranch": "Else",
+    "nestable": true,
+    "nestableLeaf": true,
+    "firstChildNotAllowed": "If",
+    "leaf": true
+   },
+   "attributeRules": {
+    "conditional": [
+     "NOT_EMPTY",
+     "CONDITION_NO_GROUPS"
+    ],
+    "requestAttributes": [
+     "BUSINESSATTRIBUTES_OVERRIDE"
+    ]
+   }
+  },
+  "Elseif": {
+   "package": "AutomationAnywhereWorkflowLogic",
+   "tree": {
+    "branchOf": "If",
+    "nestable": true,
+    "nestableLeaf": true,
+    "firstChildNotAllowed": "If"
+   },
+   "attributeRules": {
+    "conditional": [
+     "NOT_EMPTY",
+     "CONDITION_NO_GROUPS"
+    ],
+    "requestAttributes": [
+     "BUSINESSATTRIBUTES_OVERRIDE"
+    ]
+   }
+  },
+  "Else": {
+   "package": "AutomationAnywhereWorkflowLogic",
+   "tree": {
+    "branchOf": "If",
+    "branchEnd": true,
+    "nestable": true,
+    "nestableLeaf": true,
+    "firstChildNotAllowed": "If"
+   },
+   "attributeRules": {
+    "requestAttributes": [
+     "BUSINESSATTRIBUTES_OVERRIDE"
+    ]
+   }
+  },
+  "Root": {
+   "package": "AutomationAnywhereWorkflowEvent",
+   "tree": {
+    "hidden": true
+   },
+   "attributeRules": {
+    "requestTitle": [
+     "NOT_EMPTY"
+    ],
+    "startWith": [
+     "NOT_EMPTY",
+     "SELECT_MODES"
+    ],
+    "startWith>automation": [
+     "NOT_EMPTY",
+     {
+      "AUTOMATION_FILE_TYPE": "application/vnd.aa.form"
+     },
+     "AUTOMATION_NOT_INPUT_VALUES"
+    ],
+    "fileStorage": [
+     "NOT_EMPTY"
+    ],
+    "requestAttributes": [
+     "BUSINESSATTRIBUTES_ROOT"
+    ]
+   },
+   "meta": [
+    "createdBy",
+    "createdOn",
+    "updatedOn",
+    "openedOn",
+    "submittedOn",
+    "RefId",
+    "title",
+    "id"
+   ]
+  },
+  "End": {
+   "package": "AutomationAnywhereWorkflowEvent",
+   "tree": {
+    "leaf": true
+   },
+   "attributeRules": {
+    "status": [
+     "NOT_EMPTY"
+    ]
+   }
+  },
+  "Goto": {
+   "package": "AutomationAnywhereWorkflowEvent",
+   "tree": {
+    "leaf": true
+   },
+   "attributeRules": {
+    "target": [
+     "NOT_EMPTY",
+     "ANCHOR_NOT_ROOT",
+     "ANCHOR_INCLUDE_OVERRIDE"
+    ]
+   }
+  }
+ }
+}

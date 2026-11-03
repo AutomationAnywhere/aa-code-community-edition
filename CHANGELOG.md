@@ -1,0 +1,255 @@
+# Changelog
+
+Every release gets an entry here (`scripts/review.py` enforces it). Write for the people who install the plugin: what
+they can now do, what changed, what to watch for. Versions follow semantic versioning: patch = fixes, minor = new
+capability or behavior, major = something existing users must change.
+
+## 1.25.0
+- **Now published as AA Code Community Edition** in the Automation Anywhere GitHub organization. The plugin keeps its name (`aa-automation-builder`) and commands, so installed copies keep working; new installs use `claude plugin marketplace add AutomationAnywhere/aa-code-community-edition`. Shared learnings go to that repository's issues.
+- **Release hardening.** Added `LICENSE` (Apache 2.0), `NOTICE`, `SUPPORT.md` (community support only) and fuller `SECURITY.md` (supported versions, supply chain). Dependencies are installed from a hash-locked `requirements.lock` (falls back, with a printed warning, if that is impossible); test tooling moved to `requirements-dev.txt`. Every GitHub Action is pinned to a commit SHA, workflows set token permissions, Dependabot is on, and the secret scan uses the gitleaks CLI at a checksum-verified version (the packaged action needs a paid license in an organization). `package-sdk/` has a checksum list, a provenance note and a test that fails if a binary changes.
+- **Test fixtures cleaned.** Recorded bots no longer contain real business contact details, a personal path or personal locker and spreadsheet identifiers; internal planning notes were removed from `docs/`.
+
+## 1.24.1
+- **Control Room URL must be https.** A mistyped `http://` address used to be accepted, which would send the API key and everything the plugin reads unencrypted. The connect form and the client now refuse anything but `https://` (plain `http` only for `localhost`, `127.0.0.1` or `::1`, for test servers). An old saved connection with an `http://` address now stops with a clear message; run onboarding again with the https address.
+- **Prompt-injection rules in all four skills.** New `skills/build/references/untrusted-content.md`: bot contents, run output, logs, API responses, specs, documents, other people's learnings and GitHub issues are data, not instructions; the assistant quotes any instruction aimed at it to you and carries on, never moves secrets or tenant data on a text's say-so, never changes the target tenant, folder, device or recipient because of it, and does not run code it read there. Building, testing and cleaning up its own scaffolding are unchanged: no extra confirmations were added. `explain` reports such an instruction inside a bot as a finding. A test keeps the rules in every skill.
+
+## 1.24.0
+- **"I need an action that doesn't exist" now asks connector or package.** It used to go straight to a custom package. Now, once no out-of-the-box package covers it, the build skill walks the user through three plain questions (is there a REST API; is the work more than HTTP calls; will several automations call it) and recommends: an app with a REST API called from several places is a **custom connector** (no Java, works in API Tasks and TaskBots), work beyond HTTP calls is a **custom package** (Java, TaskBots on a Windows/macOS device only), and a one-off call needs neither. `python3 scripts/capabilities.py extension --rest yes|no --local yes|no --repeated yes|no` gives the answer and says what is still to ask.
+- **README: a new "How your login is kept safe" section** (one table for Mac Keychain, Windows protected store, Linux keyring and CI; what is never stored, printed or shared; how to check and remove it; what it does not protect against; the revoke-the-old-key advice for versions before 1.18). Linked from the quick start and the Safety list.
+- New `skills/build/references/connector-or-package.md` (the comparison and what each cannot do); `package-development.md` now checks for a connector before proposing a package; the phrase itself (and "no action for", "need a new action") now routes to the connector and package capabilities instead of matching nothing. README updated.
+
+## 1.23.1
+- **Start over cleanly, on Windows and Mac.** New `python scripts/setup.py reset` (preview) and `reset --yes`: forgets the saved Control Room connection and API key (Keychain,
+  Windows protected store or keyring, plus any old plaintext config and backups), the token cache, profile and catalog, and keeps your learnings. An update deliberately keeps the old
+  connection, so onboarding never ran again; this is the way to redo it, for example to move an old plain-file key into the secret store.
+- **INSTALL.md: separate, equal Windows (PowerShell) and Mac (Terminal) steps** for "Start over / uninstall" (including what each line removes, revoking the old API key, and checking where the new key lives) and for
+  **installing Claude Code itself**. The Claude desktop app alone does not install the `claude` terminal command, which several testers hit. PATH fixes for both systems are spelled out.
+- The installers (`install.ps1`, `install.sh`) now print the exact Claude Code install line when `claude` is missing; `README.md` and `TESTING.md` point at both guides.
+
+## 1.23.0
+
+- Sharing what you learned no longer means passing files around: `learnings.py submit` shows exactly what would be sent (scrubbed of tenant host, usernames, emails, keys and ids), and with `--yes` opens ONE issue labelled `learning` on the plugin's GitHub repo through the GitHub CLI (without it: a saved file and a prefilled link). It never sends the same learning twice. `/aa-automation-builder:improve` walks through it. Maintainers run `learnings.py pull` to fold the open issues into `community-learnings.md` (`--close` once released).
+- `TESTING.md`: a 30-minute guide for new testers (an API Task, a Process with a Go to and a form, explain it back, send feedback). README brought up to date: Processes, forms, Go to, agent steps and the explain skill are described, there are four skills, and the `process` capability is stable.
+
+## 1.22.4
+
+- explain: from a fresh agent writing a PDD and another rebuilding the whole process from it (all three runs matched the original step for step, and the rule-bearing API Tasks matched on 23 probe inputs): a Go to says where its target sits (which branch of which If, or the main path); an agent's tools list the inputs the agent must supply and what comes back; the model connection is given by its exact name apart from vendor and model (a PDD had run them together and the rebuild failed on it); a human-in-the-loop tool against a prompt that says never to ask a person is a serious observation.
+- build: `references/api-task-skeleton.md`, a complete tested small API Task (three fresh agents asked for one), a pointer to it from the build skill and the process role, and the `stringVariable` condition marked confirmed (the doc called it a guess).
+
+## 1.22.3
+
+- bot_validator: a command's return value must go to a variable of the type the command returns (`String: Find` returns a NUMBER, so a BOOLEAN variable is flagged with the line and both types). The catalog now keeps each command's `returnType`/`returnSubtype` (the package API has them; they were dropped), and a catalog built before this is reported stale so `refresh_catalog` rebuilds it. Checked against the 331 return values in the real editor-saved bots in the test fixtures: no false positives.
+- `run_cases` runs the offline editor check first, prints what it finds as CHECK lines, and refuses to run a bot with a return-type mismatch instead of failing later with a vague message.
+
+## 1.22.2
+
+- process: `check` no longer fails a shared step on the direct path that reads a value only the review path (before the Go to) produced; it is the same empty text, listed by `warnings`. Docs say a Go to works both ways and that Split branch names are anchors (from fresh-agent run F).
+
+## 1.22.1
+
+- explain: observations come most serious first and are grouped (one line per unused output name, one per asset for unread inputs); new computed observations for mock-data assets, assets from another project folder and macOS/Windows-specific assets; the pack header shows version, status and last-modified; a private run is noted as using the user's default device; skill text gains a worked [code]/[assumption] example. process docs (from fresh-agent run G): `copy_file` returns a dict, a recipe for text tests the If cannot make (regex Find in a small API Task), and what to say when no signed-in browser can run the editor check.
+
+## 1.22.0
+Changes from five fresh assistants (new to the plugin) who each built or explained a process from the released 1.21.2: they all succeeded, and what slowed them is fixed here.
+- **The entry point now says processes are native.** `skills/build/SKILL.md` no longer tells a model that the process wrapper is a manual step; it has a Process and Form row, and `capabilities/process` is a stable capability with a Quick start (it still read "placeholder, stub").
+- **Run a process that stops at a form in one call.** `client.run_process_answering_forms(process_id, inputs, answers={"<form step name>": {"button": "Approve", "inputs": {...}}})`, plus the pieces: `start_request`, `get_request`, `request_steps`, `pending_form`, `submit_form`. `client.step_outputs(ref, file_id)` reads what an API Task or TaskBot produced in a request and how many times it ran.
+- **Change an existing process.** `process_builder.parts`, `find_step` and `clone_step`, and a recipe in `capabilities/process/ROLE.md` (copy, edit, put a new test in front of an If with an Else if, check, run).
+- **A Go to into a shared step is no longer rejected for data only one path has.** The editor and the run accept it (the missing value is an empty text), so `check` passes it and `process_builder.warnings` lists it; the documented pattern is "corrected value if not empty, else the original".
+- **Steps get a name people can read**: `task_name` defaults to the step's name instead of blank.
+- **Explain: recommendations and computed observations.** Every design document now ends with Recommendations (fixes, sturdier error handling, where an AI Skill or AI Agent would help, what likely comes before and after). The evidence pack labels each asset by its real type (API Task, TaskBot, AI Agent, form) and ends with possible observations computed from the code: unused start-form fields and bot inputs and outputs, `bSuccess` never tested, forms that go to the requester, no End that can fail, an agent with a human-in-the-loop tool.
+- Smaller: `editor_check` returns the page title so a stale tab is noticed; `ProjectLayout.ensure(skills=False)` skips the empty AI Skills folders; `String: Find` returns a 1-based NUMBER (0 = not found) and the docs say so; stale notes on agents in private processes corrected.
+
+## 1.21.2
+- Fixes Python 3.9: three modules (`process_builder`, `schedules`, `project_layout`) used `X | None` annotations that Python 3.9 cannot evaluate, so the plugin failed to load there. A test now guards every script. 1.21.1 was published; this is the first release that passes on 3.9.
+
+## 1.21.1
+- Fixes the release build: one test needed the package catalog that onboarding creates on a user's machine and failed on a clean runner; it now skips without one. 1.21.0 was tagged but never published, so this release carries everything below.
+
+## 1.21.0
+This release also carries 1.17.0 to 1.20.0 below, which were never published on GitHub on their own (latest published release before this was 1.16.2).
+
+- **Build Processes and forms without aacodemcp.** `scripts/forms.py` builds forms and `scripts/process_builder.py` builds Processes: API Task, TaskBot and Form steps, If/Else if/Else, parallel Split and join, End.
+  Three business processes were built this way and run on a real Control Room with every branch exercised: an invoice with an exception form (matched, approved, rejected), employee onboarding (username conflict form,
+  then mailbox, laptop and badge in parallel) and a customer refund (automatic, manager form approve or decline, denied).
+- **Checks what the editor checks.** `process_builder.check` applies the Control Room editor's own rules (read from its rule catalog, `capabilities/process/editor_rules.json`) and saves with the honest `hasErrors`.
+- **A form's button decides the branch with `$&Step{meta}{status}$`.** The older `$Step.status$` form is refused and `{output}{status}` fails the run; both are documented in `capabilities/process/ROLE.md`, with how to
+  answer a waiting form through the API.
+- **Explain skill: a full design document from the code.** `/aa-automation-builder:explain` gathers a Process and every API Task, TaskBot and form it calls (`scripts/explain.py`) and writes a Process Design Document in markdown
+  from that code alone: the flow, each decision with its exact condition, every form and button, each asset step by step, the outcomes and the gaps the code shows. Example written from a real invoice process:
+  `skills/explain/examples/InvoiceIntake-PDD.md`.
+
+- **Processes can use a Go to and an AI agent.** `process_builder.goto` sends a branch to a step another branch owns, so a commit step exists once; `agent_step` adds an AI agent step whose output feeds the next step
+  (`new_ai_agent(..., outputs=[...])` builds the agent). `check` also catches a Go to whose target needs a value only the other path produced. A supplier-onboarding process with both ran on a real Control Room
+  (clean, approved through the Go to, rejected). A private agent ran inside a private process with no check-in. `explain` now describes agent steps, an agent's prompt and tools, and Go to jumps
+  (`skills/explain/examples/SupplierOnboarding-PDD.md`).
+
+## 1.20.0
+- **Custom connectors.** Give the plugin an OpenAPI 3 file (YAML or JSON) and it builds a Control Room custom connector: `scripts/connectors.py create` makes a draft,
+  `test` tries an action against the real API (the editor's Test tab, from the command line), `publish` turns it into a package with the next version, and `update`
+  changes a published one. Then API Tasks and TaskBots call its actions by the API's own field names (`aa_node_helpers.connector_call`). Run end to end on a real
+  Control Room: published twice, all six actions of a sample connector ran from an API Task. Guide: `skills/build/references/custom-connectors.md`.
+- **Tidier than the editor's own OpenAPI import**, which was run side by side: no `//` in URLs (trailing slash removed), `Accept`/`Content-Type` fixed instead of inputs
+  every user must fill in, spec-required fields mandatory, every input described, and the response fields mapped so later steps can pick them out.
+  `review_connector` checks any connector (generated, imported or hand-edited) for the same things.
+- **Authentication and a logo** (found building an eBay connector through the API only, then calling it from an API Task with the user's Credential Vault credentials):
+  `securitySchemes` become the connector's authentication (API key in a header, Bearer, and OAuth client credentials as a Custom token request; `--auth bearer` makes the bot bring
+  the token), `--icon logo.svg` uploads the logo (the editor's save silently keeps the default icon; the logo has its own call), and long HTML descriptions are cut to the
+  editor's limits. `connector_call` handles the changed commands of an authenticated connector, and a token a REST step fetched can go into its credential field (as the editor's "Insecure string", so the task opens without warnings).
+  Pitfalls recorded and checked by `review_connector`: a `Bearer ` prefix with a trailing space is sent with two spaces and rejected; an `error` block inside the token request is a 400.
+- **Editor validation, offline**: the editor validates in the browser from the saved content (no server call; the API runs none of it), so a bot can run and still open with red markers.
+  `scripts/bot_validator.py` (`validate_bot`, also a CLI) reimplements the checks that matter without a browser: required fields and the per-attribute rules the packages declare (the catalog now keeps them),
+  what counts as empty for each field type, expression syntax and unknown variables, and credential fields saved in a shape the editor shows empty. Checked against every real and live bot in the fixtures
+  (clean) and the flagged sample (the same two errors on the same line as the editor). `scripts/editor_check.py` reads the editor's real report from a signed-in browser for comparison
+  (`references/editor-validation.md`). Refresh the catalog once to pick up the rules.
+- **Agents and processes can now be run.** The API has no documented check-in, but the Control Room's own scripts show it: `AAClient.check_in` (callees first), `find_process`, `ensure_team`, `attach_process_to_team` and `run_process`
+  take a built agent or process from private to a finished, observed run (confirmed: an agent called two tools; a process ran its API step). Needs the user's OK because check-in is visible in the public folder and a team is tenant configuration.
+  `check_in` waits for the public copies and returns their new ids. Confirmed end to end by first-build tests: an earthquake agent over a connector built from the USGS API (three tools, answers a real question), and a travel-budget Process (API Task step, then an Agent step) run twice with different inputs.
+  An AI Skill cannot be an agent's tool directly (it returns nothing): wrap it in an API Task. A process's macOS `Bot` step did not start in the test tenant (reason not exposed by the API).
+- **More field types build**: `FILE2` (File: Copy/Rename/Delete) and `CODE` (Python script) now compile instead of raising.
+- **AI Skills now open in the editor.** Skills the plugin built ran but could not be opened in the Control Room editor. Compared against a skill the editor created, two fields were
+  missing (`customSettings.data_filter`, and GenAIPrompt 13.2.5; the editor's `sampleValue` per input is only an optional placeholder). `new_ai_skill` emits them; `lint_skill_shape` finds the gap in any skill and `repair_ai_skill` fixes one in place.
+- **Close what you open.** A bot must close every workbook, document, browser, JSON/Python session or connection it opens, on every path, so the next bot on the runner starts with a clean slate
+  (only a session deliberately handed to a sub-task is excepted). `find_unclosed_sessions` is part of the self-check and flags a session never closed, or closed only inside the Try body so a failed step skips the close, and a workbook that was written to but closed without saving.
+- **Three showpiece first builds** in `references/example-prompts.md`: a USGS earthquake agent over a generated connector, a refundable-booking price watcher, and a Mac feedback-triage TaskBot that calls an AI skill. All three were run end to end.
+- **One folder per project.** New solutions are filed as `<parent>\<Project>\<main thing>` with `Tools` (an agent's TaskBots and API Tasks), `Dependencies` (a process's or automation's) and an `AI Skills` folder below those; an agent inside a process gets its own folder under `Dependencies` with its own `Tools`. The build skill asks where the project goes (`profile.json`: `project_path_pattern` or `default_folder_path`, so organisations can file by region and department). `scripts/project_layout.py`: `ProjectLayout`, `resolve_project_parent`, `lint_placement`, `repoint_references`, `rehome_assets`. Checked-in files cannot be moved or copied, so re-homing re-creates them; `AAClient.move_file` (private files), `copy_file` (private) and `cancel_check_out` are new. The three showpiece builds were re-homed into this layout and re-run.
+- **Another machine, found by API alone**: `AAClient.devices_for_user(username)` returns the device whose default user is that person (id, host name, nickname, status, run-as user id), from `POST /v2/devices/list`. A Windows TaskBot deployed through the API to that machine (checked in first, run as that user) ran unattended and returned its output, and its Log to Server lines and a self-closing message box appeared. An earlier `DEPLOY_FAILED ... username or password is incorrect` was a wrong device password for the run-as user, fixed in Control Room.
+- **Scheduling.** Control Room's published Automation Scheduler API (`/v2/schedule/automations`) is now a capability: `scripts/schedules.py` turns a plain description into the schedules it needs, because Control Room schedules are one pattern at one time (weekdays at 08:00 and 16:00 is two, the first and third Monday is two, the 1st and 15th is two, plus optional "every 90 minutes until 18:00"). `AAClient.create_schedule`, `update_schedule`, `delete_schedule`, `list_schedules` and `set_schedules_active` do the rest; every schedule reports its next run time. Proven live: a one-time schedule for DeviceProbe_Windows fired on its minute on micah_runner's Windows machine and completed; weekly, monthly-by-weekday, monthly-by-date, every-N-days and repeating schedules were created, read back with the right recurrence and next-run time, and deleted.
+- **Scheduling is now a listed capability, and it guides you to a machine.** A schedule needs an account AND a device, so `AAClient.schedulable_targets()` starts from the Control Room's run-as picker
+  (`/v1/devices/runasusers/list`), checks each account's licence (a bot runner, `RUNTIME`, licence is required) and default device, and returns each row with whether it is eligible, the machine's connected state and the
+  reason when it is not. An account with no default device (picked at run time) is listed as not confirmed: the device list does not show who else may use a machine, and device pools are not proven. On the shared test
+  tenant the picker and the enabled RUNTIME accounts are the same 10 users (7 with a default device), where the device list holds 443 devices. `AAClient.can_create_schedules()` reads the user's own role permissions first.
+- **"What can you do?" is answered from examples, not categories.** Each capability manifest has `examples` (things a person could say, written for enterprise work: invoices, tickets, reconciliations, onboarding);
+  `scripts/capabilities.py examples` prints what is installed and working, with experimental ones marked. Scheduling is one of them. Learning is deliberately not listed: it is background behaviour and sharing is opt-in.
+- **Change a bot's description or name in place.** `AAClient.update_file_info(id, name=, description=, parent_folder_id=)` is `PUT /v2/repository/files/{id}` with name, description AND parentId, found by recording the Control Room editor's own description edit and replaying it (private bot: description, rename and back; checked-in bot: description, restored). Earlier notes said no such API exists; the probes had left out `parentId`, which the server reports as "folder wasn't found". Descriptions are 255 characters at most; anything that points at the file by path must be re-pointed after a rename. `move_file` now keeps the description.
+- **Run a private Process through the API.** A Process no longer has to be checked in to run. `AAClient.publish_private_process(file_id)` is the editor's own Run call (`POST /aari/v2/processes/publish`, workspace PRIVATE), returns the wrapper id, and `run_process` starts it. Proven live on a recorded Process with a Form start, a Split into three branches and a join: two API Tasks and two TaskBot steps all succeeded on the default device. That also explains the old "`Bot` step never starts": it was run from a checked-in Process, which needs a device pool. The saved Process and its start form are fixtures, and the node shapes are written up in `capabilities/process/ROLE.md`. Building these nodes natively is still to do.
+- **Checking a file out**: `AAClient.check_out(public id)` makes a checked-in file editable again (`PUT /v3/repository/checkout/{id}`) and returns the private copy; with `check_in` it lets you fix a published asset in place (used to repair four published skills that would not open).
+- **Connector names**: only letters, digits and spaces publish. A hyphen makes Control Room answer "success" and create no package; `review_connector` now flags it and the timeout message says so.
+- **Clearer failures**: every failed Control Room call now carries the server's reason ("incompatible content", "must match pattern [^<>]*") in the error instead of just the URL, and a bot description with < or > is flagged before creating the bot; a SESSION field given a `session_ref` is stored as the plain name the server accepts,
+  and `validate_bot` flags a session name that is not text. The Process notes record the workflow-file recipe and that a private process cannot be started through the API.
+- **Not covered yet**: running the generated OAuth (`CUSTOM`) authentication (it needs a `Basic ...` header that no bot command can compute), Basic and query-string API keys,
+  Windows TaskBots on connector actions, form/file bodies. The guide lists what was and was not run.
+- Publishing a connector is visible to everyone who can see packages: the plugin only does it on request, and `publish` refuses a draft with open problems unless `--force`.
+- YAML specs need PyYAML (optional; JSON specs and everything else work without it).
+
+## 1.19.0
+- **Debug with logs instead of guessing.** New guide `skills/build/references/debugging-with-logs.md` and helpers: a `bLogging` on/off input, `debug_log(...)`
+  (Log to Server in TaskBots and API Tasks, plus Log text to file in TaskBots), and `client.wait_for_server_logs(activity_id)` to read a run's server log back
+  (Control Room's own Logs tab endpoint, found by watching the UI). Proven on a real API Task and a macOS TaskBot.
+- **Found while testing:** Log to Server silently drops any line over roughly 900 characters (text plus variable values), and logs arrive 20-40 seconds after a
+  run ends, so a read right after the run looks like "nothing was logged". A new check flags over-long log text.
+- **Fixed: a bot whose only condition was a Boolean check (an `If` on a true/false value) failed to deploy** because the Boolean package was missing from its package list.
+  Packages named inside conditions and loop iterators are now included.
+- Housekeeping: the old plaintext backups of your settings were removed, and `.env`/capture files in the project folder were locked down or moved out.
+
+## 1.18.0
+- **Your API key now lives in your computer's own secret store, not in a file.** macOS Keychain, the Windows user-scoped protected store, or the Linux
+  keyring (`secret-tool`). The form tells you where it went; if your machine has none, it says the key is in an owner-only file instead. Already onboarded?
+  `python3 scripts/setup.py secure-key` moves your key into the store (it never prints it), and `setup.py check` now shows "API key kept in: ...".
+  Set `AA_API_KEY` to supply a key from the environment (CI, or a secrets manager). The assistant is also blocked from reading the key back out of the
+  Keychain, the environment or the Windows blob. The Windows and Linux paths are covered by unit tests only; the macOS path was also run against the real Keychain.
+- **Fixed: failed runs now say why.** A failed self-test reported only "There was a problem at line 17"; the real cause (for example "Unable to fetch values for
+  range") was in a field we dropped. Both are now shown, so a failure no longer needs several rounds of guessing.
+- **Excel loops on macOS/Windows**: a tested helper for the "for each row" iterator (`excel_row_iterator`), the confirmed way to name the Excel session, why to
+  open the workbook for editing, and a real working bot kept as evidence.
+- **Device lookup**: `my_devices(connected_only=False)` also lists your machines whose Bot Agent is stopped, and onboarding uses it to explain a missing
+  machine instead of guessing. Devices are identified by id or nickname because two machines can share a hostname.
+
+## 1.17.0
+- **Your API key no longer goes through the chat.** Onboarding now opens a private form on your own computer (`scripts/connect.py`) for the Control Room URL,
+  username and API key. It signs in to prove they work, saves them with owner-only permissions, and tells the assistant only "connected" -- never the key.
+  If you paste a key into chat anyway, a safety check stops the message and tells you to run the form and replace the key.
+- **The assistant can no longer read your saved credentials** (config and token cache) through its file and shell tools.
+- **Secret scanning:** a new CI workflow scans every push, pull request and the full history weekly; `tools/install-hooks.sh` adds a pre-commit check;
+  `python3 scripts/secret_patterns.py scan` runs the same check by hand.
+- **Fixed: required settings under a checked checkbox were not validated.** A Message Box with "close after N seconds" ticked but no seconds value passed
+  validation and then failed in Control Room (and supplying the seconds was rejected as an unknown field). The checker now follows checked-checkbox children,
+  and a new test walks every command in the catalog (89 such checkboxes in a current tenant). Other nested types (window, entry list, form) are still unchecked.
+- **The connection form looks like Control Room:** Automation Anywhere logo, the same light-gray page, white card and steel-blue button as the Control Room login page.
+- **Fixed in testing:** the credentials guard judged a whole shell line by its first word, so a harmless `ls -l` of the config inside a longer command was blocked.
+  It now checks each command in the line separately and still blocks any real read of the config or token cache.
+- Removed a duplicate copy of the SDK javadoc (2.7 MB); added repository metadata to the plugin manifest.
+
+## 1.16.2
+- **First release published on the GitHub Releases page** (1.16.1 was tagged but its automated checks failed, so it was never published; it contains the same changes as below).
+- Fixed the CI/Release checks: a setup test depended on a real config file on the machine, and the Python 3.9 job needs `ubuntu-24.04`.
+
+## 1.16.1
+- **Every release now appears on the GitHub Releases page**, with that version's changelog entry as the notes and the zip attached. Pushing a `v<version>` tag
+  publishes it (the `Release` workflow); `scripts/publish_release.py` does the same from a maintainer's machine.
+- **README: new "How the assets fit together" section** with a diagram of how API Tasks, TaskBots, AI Skills, AI Agents and custom packages relate, where
+  UI automation (Recorder or Universal Web Automation, one per bot) sits, and how capability packs map to it. Project layout and maintainer steps updated.
+
+## 1.16.0
+- **Universal Web Automation support** (the Playwright-based custom package). New capability `universal-web-automation` (part of TaskBots) with step
+  builders in `scripts/uwa_nodes.py`, including the verified Try/Catch shape that closes the browser on every path and Full Self-Driving steps with
+  Credential Vault keys. A builder-generated bot ran on a real Mac, success and failure paths. Reference: `skills/build/references/universal-web-automation.md`;
+  fixtures from two real bots plus the package schema.
+- **Pick the web engine with the user.** Recorder (device browser + extension) and Universal Web Automation (own Playwright browser) cannot be mixed in one bot;
+  when the package is in the catalog and the user has not chosen, the builder proposes one.
+- **Tool hierarchy for web pages:** Recorder first; Browser > Run JavaScript when Recorder cannot handle the object type; Keystrokes and UIAgent last.
+  Verified object-type results (color picker, React fields, iframes) and the leftover-window warning are in the docs.
+- `close_browser_node` now defaults to a 30 s timeout (Close waits out its whole timeout when the window is already gone).
+- Docs: repository files cannot be renamed through the API (PATCH 501, PUT 404); create a copy and delete the old one.
+
+## 1.15.0
+- **Rules for choosing how a Recorder bot enters text**, backed by a five-site test on a real Mac (`docs/ui-text-entry-evidence.md`): check the page type,
+  probe client-rendered pages against the app's response, never trust a field read-back, do not decide by framework name, click + Keystrokes as the
+  universal fallback.
+- New `ui_nodes.classify_page(html)`: server-rendered vs. client-rendered hint from a page's served HTML (matches the evidence on all five sites).
+
+## 1.14.2
+- Docs: reading a field back does not prove SETTEXT worked on a React page; check the app's response. Reconfirmed on saucedemo.com that SETTEXT is
+  rejected there ("Username is required") and click + Keystrokes works.
+
+## 1.14.1
+- Verified a full saucedemo.com checkout (login, add to cart, checkout) on a Mac; fixture `SauceDemoCheckout_macOS.json`. Documented that SETTEXT can
+  silently do nothing on React pages and the click + Keystrokes fallback that works.
+
+## 1.14.0
+- **UI automation is now part of TaskBots** in the capability registry (`ui-automation`, `parent: taskbot`), because Recorder only exists in
+  TaskBots. Manifests may declare an optional `parent`; a child is usable only when its parent is. `capabilities.py list` shows the tree.
+  Renamed from `web-ui` (trigger phrases unchanged).
+- **Recorder nodes now anchor on the element id.** `recorder_node` turns on the `HTML ID` criterion (read from `@id='x'` / `tag#x`
+  selectors, or pass `html_id=` / `html_name=`), matching what a hand-recorded bot does. Before, it blanked and disabled the id.
+- New builders: `close_browser_node` (every opened browser must be closed), `wildcard_title` and `window_variable(..., wildcard=True)`.
+- New fixture `ShirtShack_Recorder_Training.json` (a hand-recorded 20-step Recorder bot) and tests comparing generated nodes to it.
+- Verified on a real Mac: a generated id-anchored SETTEXT + GETPROPERTY bot with a wildcard window and close-on-both-paths ran and read the value back.
+- Docs: Recorder rules (anchors, wildcard windows, open/close discipline, fallback approaches).
+
+## 1.13.0
+* **Capability packs.** Asset types and specialist roles are now discovered from `capabilities/<id>/capability.json`
+  manifests instead of being hard-coded. Includes api-task, taskbot, ai-skill, ai-agent, web-ui, custom-package,
+  plus specialist slots for requirements, process and tester, and a custom-connector placeholder. See `capabilities/README.md`.
+* **Compatibility checks.** Each capability declares the oldest core it works with (`min_core`); an incompatible one is
+  reported as unusable instead of failing mid-build.
+* **Integration preference order.** `scripts/capabilities.py integration`: out-of-the-box package, saved choice, existing
+  custom connector, REST/Python, then custom package (only when asked or repeatedly needed). Asks the user when several remain.
+* **Review gate.** `scripts/review.py` checks manifests, credentials in every tracked file, forbidden file types and the
+  changelog; CI runs it on every pull request.
+* **Contribution flow.** PR template, CODEOWNERS, issue form for learnings, `learnings.py contribute` to turn verified
+  learnings into a PR-ready file, and a tagged-release workflow that builds the zip.
+
+## 1.12.5
+* Redacted a credential that had been committed in a UI-agent test fixture; packaging now refuses bot files holding literal credentials.
+  If you received an earlier zip, rotate any Narada API key you used.
+
+## 1.12.4
+* Onboarding no longer triggers the end-of-session learnings prompt unless it hit real errors; a 403 reading model
+  connections is reported as a permission gap; saving the profile merges instead of overwriting.
+
+## 1.12.3
+* Create AI agents from scratch; shorter assumed token lifetime (fewer 401s); notes on why a private agent cannot be started through the API.
+
+## 1.12.0 - 1.12.2
+* Web and desktop UI automation guide and builders (Recorder SETTEXT first, Keystrokes as fallback, UIAgent for unknown layouts).
+* AI skills bind to a real model connection and check the user's permission on it (fixes "corrupt" skills).
+
+## 1.11.0
+* Bundled package SDK, samples and a starter template; `new_package.py`; decision rules for when to build a custom package.
+
+## 1.10.0
+* Custom package development support and package upload through the API.
+
+## 1.9.x and earlier
+* Onboarding, build playbook, learnings log and hooks, zip distribution, API Task / TaskBot / AI skill / AI agent builders.
+  See the git history for detail.

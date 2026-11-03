@@ -1,0 +1,656 @@
+{
+  "triggers": [
+    {
+      "uid": "6a47bafc-2a48-4e69-a77f-e9d6dd8d8417",
+      "triggerName": "UniversalListener",
+      "packageName": "universalTrigger",
+      "triggerType": "CLOUD",
+      "disabled": false,
+      "anchor": {
+        "type": "STRING",
+        "string": "Universalwebtrigger"
+      },
+      "attributes": [
+        {
+          "name": "listenerName",
+          "value": {
+            "type": "STRING",
+            "string": "oli_opportunity_intake",
+            "label": "oli_opportunity_intake"
+          }
+        },
+        {
+          "name": "signatureScheme",
+          "value": {
+            "type": "STRING",
+            "string": "NO_VALIDATION"
+          }
+        }
+      ],
+      "returnTo": {
+        "type": "DICTIONARY",
+        "dictionary": [
+          {
+            "key": "Response",
+            "value": {
+              "type": "VARIABLE",
+              "variableName": "sResponse"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "uid": "81cf1994-ad76-4fa7-b4d9-fcb93b98481e",
+      "commandName": "StartSession",
+      "packageName": "Json",
+      "disabled": false,
+      "attributes": [
+        {
+          "name": "inputType",
+          "value": {
+            "type": "STRING",
+            "string": "text"
+          }
+        },
+        {
+          "name": "data",
+          "value": {
+            "type": "STRING",
+            "expression": "$sResponse$"
+          }
+        }
+      ],
+      "returnTo": {
+        "type": "SESSION",
+        "sessionName": {
+          "type": "STRING",
+          "string": "Default"
+        },
+        "sessionTarget": "LOCAL"
+      }
+    },
+    {
+      "uid": "7966fcb5-4499-4c10-9ab4-1d3c4e82aab1",
+      "commandName": "GetNodes",
+      "packageName": "Json",
+      "disabled": false,
+      "attributes": [
+        {
+          "name": "session",
+          "value": {
+            "type": "SESSION",
+            "sessionName": {
+              "type": "STRING",
+              "string": "Default"
+            }
+          }
+        },
+        {
+          "name": "entryList",
+          "value": {
+            "type": "LIST",
+            "list": [
+              {
+                "type": "DICTIONARY",
+                "dictionary": [
+                  {
+                    "key": "nodePath",
+                    "value": {
+                      "type": "STRING",
+                      "string": "id"
+                    }
+                  },
+                  {
+                    "key": "dataType",
+                    "value": {
+                      "type": "STRING",
+                      "string": "String"
+                    }
+                  },
+                  {
+                    "key": "outputKeyName",
+                    "value": {
+                      "type": "STRING",
+                      "string": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "DICTIONARY",
+                "dictionary": [
+                  {
+                    "key": "nodePath",
+                    "value": {
+                      "type": "STRING",
+                      "string": "datetime"
+                    }
+                  },
+                  {
+                    "key": "dataType",
+                    "value": {
+                      "type": "STRING",
+                      "string": "String"
+                    }
+                  },
+                  {
+                    "key": "outputKeyName",
+                    "value": {
+                      "type": "STRING",
+                      "string": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "DICTIONARY",
+                "dictionary": [
+                  {
+                    "key": "nodePath",
+                    "value": {
+                      "type": "STRING",
+                      "string": "opportunity"
+                    }
+                  },
+                  {
+                    "key": "dataType",
+                    "value": {
+                      "type": "STRING",
+                      "string": "String"
+                    }
+                  },
+                  {
+                    "key": "outputKeyName",
+                    "value": {
+                      "type": "STRING",
+                      "string": ""
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "returnTo": {
+        "type": "DICTIONARY",
+        "dictionary": [
+          {
+            "key": "id",
+            "value": {
+              "type": "VARIABLE",
+              "variableName": "sID"
+            }
+          },
+          {
+            "key": "datetime",
+            "value": {
+              "type": "VARIABLE",
+              "variableName": "sDatetime"
+            }
+          },
+          {
+            "key": "opportunity",
+            "value": {
+              "type": "VARIABLE",
+              "variableName": "sOpportunity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "uid": "f2eb04e6-496c-44c1-938e-a55c1c514ce6",
+      "commandName": "EndSession",
+      "packageName": "Json",
+      "disabled": false,
+      "attributes": [
+        {
+          "name": "session",
+          "value": {
+            "sessionName": {
+              "string": "Default",
+              "type": "STRING"
+            },
+            "type": "SESSION"
+          }
+        }
+      ]
+    },
+    {
+      "uid": "2b865bdd-8c08-4f32-b702-a448f4d193dc",
+      "commandName": "connect",
+      "packageName": "Google Sheets v1",
+      "disabled": true,
+      "attributes": [
+        {
+          "name": "userEmailAddress",
+          "value": {
+            "type": "STRING",
+            "string": "me"
+          }
+        },
+        {
+          "name": "session",
+          "value": {
+            "type": "STRING",
+            "string": "Default"
+          }
+        },
+        {
+          "name": "authenticationMode",
+          "value": {
+            "type": "STRING",
+            "string": "OAuthCRConnection"
+          }
+        },
+        {
+          "name": "oAuthConnection",
+          "value": {
+            "type": "OAUTHCONNECTION",
+            "oauthConnection": {
+              "connectionName": "oli-capstone-project",
+              "isShared": false
+            }
+          }
+        },
+        {
+          "name": "timeout",
+          "value": {
+            "type": "NUMBER",
+            "number": "10"
+          }
+        }
+      ]
+    },
+    {
+      "uid": "3c6d93aa-f4fa-42f2-b100-03934ddb8eb6",
+      "commandName": "Open",
+      "packageName": "Google Sheets v1",
+      "disabled": true,
+      "attributes": [
+        {
+          "name": "userEmailAddress",
+          "value": {
+            "type": "STRING",
+            "string": "me"
+          }
+        },
+        {
+          "name": "session",
+          "value": {
+            "type": "STRING",
+            "string": "Default"
+          }
+        },
+        {
+          "name": "sheetOption",
+          "value": {
+            "type": "STRING",
+            "string": "BYID"
+          }
+        },
+        {
+          "name": "id",
+          "value": {
+            "type": "STRING",
+            "expression": "$_SPREADSHEET_ID_$"
+          }
+        },
+        {
+          "name": "isSpecificWorksheet",
+          "value": {
+            "type": "BOOLEAN",
+            "boolean": false
+          }
+        },
+        {
+          "name": "containsHeader",
+          "value": {
+            "type": "BOOLEAN",
+            "boolean": false
+          }
+        }
+      ]
+    },
+    {
+      "uid": "1b829066-5930-4591-adb8-3be323f60d10",
+      "commandName": "GoToCell",
+      "packageName": "Google Sheets v1",
+      "disabled": true,
+      "attributes": [
+        {
+          "name": "sessionName",
+          "value": {
+            "type": "STRING",
+            "string": "Default"
+          }
+        },
+        {
+          "name": "cellOption",
+          "value": {
+            "type": "STRING",
+            "string": "specificCell"
+          }
+        },
+        {
+          "name": "cellAddress",
+          "value": {
+            "type": "STRING",
+            "string": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "uid": "eaebb12e-c6e5-4832-9ef5-4988540d4b1f",
+      "commandName": "GoToCell",
+      "packageName": "Google Sheets v1",
+      "disabled": true,
+      "attributes": [
+        {
+          "name": "sessionName",
+          "value": {
+            "type": "STRING",
+            "string": "Default"
+          }
+        },
+        {
+          "name": "cellOption",
+          "value": {
+            "type": "STRING",
+            "string": "EndOfColumn"
+          }
+        }
+      ]
+    },
+    {
+      "uid": "74173098-abac-4d20-aa4e-08cfa1f1c41f",
+      "commandName": "GoToCell",
+      "packageName": "Google Sheets v1",
+      "disabled": true,
+      "attributes": [
+        {
+          "name": "sessionName",
+          "value": {
+            "type": "STRING",
+            "string": "Default"
+          }
+        },
+        {
+          "name": "cellOption",
+          "value": {
+            "type": "STRING",
+            "string": "OneCellDown"
+          }
+        }
+      ]
+    },
+    {
+      "uid": "629218be-7879-4216-91fb-ad00d5d4b9e2",
+      "commandName": "SetSingleCell",
+      "packageName": "Google Sheets v1",
+      "disabled": true,
+      "attributes": [
+        {
+          "name": "sessionName",
+          "value": {
+            "type": "STRING",
+            "string": "Default"
+          }
+        },
+        {
+          "name": "cellOption",
+          "value": {
+            "type": "STRING",
+            "string": "ACTIVECELL"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "type": "STRING",
+            "expression": "$sID$"
+          }
+        }
+      ]
+    },
+    {
+      "uid": "a60bb9f3-855d-4d22-91cc-1b9425fcff61",
+      "commandName": "GoToCell",
+      "packageName": "Google Sheets v1",
+      "disabled": true,
+      "attributes": [
+        {
+          "name": "sessionName",
+          "value": {
+            "type": "STRING",
+            "string": "Default"
+          }
+        },
+        {
+          "name": "cellOption",
+          "value": {
+            "type": "STRING",
+            "string": "OneCellRight"
+          }
+        }
+      ]
+    },
+    {
+      "uid": "33824710-57f1-4de1-ba61-87a81e3d0099",
+      "commandName": "SetSingleCell",
+      "packageName": "Google Sheets v1",
+      "disabled": true,
+      "attributes": [
+        {
+          "name": "sessionName",
+          "value": {
+            "type": "STRING",
+            "string": "Default"
+          }
+        },
+        {
+          "name": "cellOption",
+          "value": {
+            "type": "STRING",
+            "string": "ACTIVECELL"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "type": "STRING",
+            "expression": "$sDatetime$"
+          }
+        }
+      ]
+    },
+    {
+      "uid": "918b3023-2839-4c0f-9e24-e5e0ec01e988",
+      "commandName": "GoToCell",
+      "packageName": "Google Sheets v1",
+      "disabled": true,
+      "attributes": [
+        {
+          "name": "sessionName",
+          "value": {
+            "type": "STRING",
+            "string": "Default"
+          }
+        },
+        {
+          "name": "cellOption",
+          "value": {
+            "type": "STRING",
+            "string": "OneCellRight"
+          }
+        }
+      ]
+    },
+    {
+      "uid": "cc798c8b-3ea9-4107-91c7-30db9ae5ae1d",
+      "commandName": "SetSingleCell",
+      "packageName": "Google Sheets v1",
+      "disabled": true,
+      "attributes": [
+        {
+          "name": "sessionName",
+          "value": {
+            "type": "STRING",
+            "string": "Default"
+          }
+        },
+        {
+          "name": "cellOption",
+          "value": {
+            "type": "STRING",
+            "string": "ACTIVECELL"
+          }
+        },
+        {
+          "name": "value",
+          "value": {
+            "type": "STRING",
+            "expression": "$sOpportunity$"
+          }
+        }
+      ]
+    },
+    {
+      "uid": "38089b64-9bb5-474f-a5df-0735411689c9",
+      "commandName": "CloseSpreadsheet",
+      "packageName": "Google Sheets v1",
+      "disabled": true,
+      "attributes": [
+        {
+          "name": "session",
+          "value": {
+            "string": "Default",
+            "type": "STRING"
+          }
+        }
+      ]
+    },
+    {
+      "uid": "7da64b0b-ea9c-4afa-a6d7-f1559b7d5a42",
+      "commandName": "disconnect",
+      "packageName": "Google Sheets v1",
+      "disabled": true,
+      "attributes": [
+        {
+          "name": "userEmailAddress",
+          "value": {
+            "type": "STRING",
+            "string": "me"
+          }
+        },
+        {
+          "name": "session",
+          "value": {
+            "type": "STRING",
+            "string": "Default"
+          }
+        },
+        {
+          "name": "isLogout",
+          "value": {
+            "type": "BOOLEAN",
+            "boolean": false
+          }
+        }
+      ]
+    }
+  ],
+  "variables": [
+    {
+      "name": "sID",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sDatetime",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sOpportunity",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "_SPREADSHEET_ID_",
+      "description": "The ID of the spreadsheet containing the opportunities",
+      "type": "STRING",
+      "readOnly": true,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": "EXAMPLE_SPREADSHEET_ID_00000000000000000000"
+      }
+    },
+    {
+      "name": "sResponse",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": true,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    }
+  ],
+  "packages": [
+    {
+      "name": "Google Sheets v1",
+      "version": "2.18.1",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Json",
+      "version": "1.11.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "universalTrigger",
+      "version": "1.3.1",
+      "settingsAttributes": []
+    }
+  ],
+  "properties": {
+    "botCodeVersion": "7",
+    "improvedNumberSupport": true,
+    "timeout": "0s",
+    "automationPriority": "PRIORITY_MEDIUM",
+    "runInChildWindow": false,
+    "runInChildWindowMode": "DESKTOP"
+  },
+  "workItemTemplateName": null
+}

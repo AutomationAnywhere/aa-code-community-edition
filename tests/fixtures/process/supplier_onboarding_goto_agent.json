@@ -1,0 +1,1549 @@
+{
+ "triggers": [],
+ "nodes": [
+  {
+   "uid": "4f51b6d0-0eed-4249-b12e-cbc8b163b8db",
+   "layout": {
+    "x": 140,
+    "y": 140,
+    "outgoingEdgeSelfHandle": "HANDLEBOTTOM"
+   },
+   "commandName": "Root",
+   "packageName": "AutomationAnywhereWorkflowEvent",
+   "anchor": {
+    "type": "STRING",
+    "string": "ProcessRequest"
+   },
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "requestTitle",
+     "value": {
+      "type": "STRING",
+      "string": "Supplier onboarding"
+     }
+    },
+    {
+     "name": "taskName",
+     "value": {
+      "type": "STRING",
+      "string": "Request Creation"
+     }
+    },
+    {
+     "name": "startWith",
+     "value": {
+      "type": "STRING",
+      "string": "FORM"
+     }
+    },
+    {
+     "name": "automation",
+     "value": {
+      "type": "AUTOMATION",
+      "automation": {
+       "variables": [
+        {
+         "name": "TextBox0",
+         "type": "STRING",
+         "description": "Supplier name",
+         "elementType": "TextBox",
+         "input": true,
+         "output": true,
+         "inputRequired": false
+        },
+        {
+         "name": "TextBox1",
+         "type": "STRING",
+         "description": "Tax id (leave empty if none)",
+         "elementType": "TextBox",
+         "input": true,
+         "output": true,
+         "inputRequired": false
+        },
+        {
+         "name": "TextBox2",
+         "type": "STRING",
+         "description": "Contact email",
+         "elementType": "TextBox",
+         "input": true,
+         "output": true,
+         "inputRequired": false
+        },
+        {
+         "name": "TextBox3",
+         "type": "STRING",
+         "description": "Country",
+         "elementType": "TextBox",
+         "input": true,
+         "output": true,
+         "inputRequired": false
+        },
+        {
+         "name": "TextArea0",
+         "type": "STRING",
+         "description": "What will they supply?",
+         "elementType": "TextArea",
+         "input": true,
+         "output": true,
+         "inputRequired": false
+        }
+       ],
+       "inputVariables": [],
+       "outputAnnotations": [],
+       "inputOptions": [],
+       "inputData": [],
+       "metaData": [],
+       "previewData": [],
+       "file": {
+        "type": "FILE",
+        "string": "repository:///Automation%20Anywhere/Bots/Claude/SupplierOnboarding/StartForm"
+       }
+      }
+     }
+    },
+    {
+     "name": "fileStorage",
+     "value": {
+      "type": "STRING",
+      "string": "aari"
+     }
+    },
+    {
+     "name": "piiTag",
+     "value": {
+      "type": "STRING",
+      "string": ""
+     }
+    }
+   ],
+   "children": []
+  },
+  {
+   "uid": "572d2775-0189-4329-baa2-f39cb5fd1eb5",
+   "layout": {
+    "x": 140,
+    "y": 340,
+    "incomingEdgeSelfHandle": "HANDLETOP",
+    "incomingEdgeSourceHandle": "HANDLEBOTTOM"
+   },
+   "commandName": "Api",
+   "packageName": "AutomationAnywhereWorkflowTask",
+   "anchor": {
+    "type": "STRING",
+    "string": "ValidateSupplier"
+   },
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "taskName",
+     "value": {
+      "type": "STRING",
+      "string": "Screen the supplier"
+     }
+    },
+    {
+     "name": "hideTask",
+     "value": {
+      "type": "BOOLEAN",
+      "boolean": false
+     }
+    },
+    {
+     "name": "automation",
+     "value": {
+      "type": "AUTOMATION",
+      "automation": {
+       "variables": [
+        {
+         "name": "sSupplier",
+         "type": "STRING",
+         "defaultValue": {
+          "type": "STRING",
+          "string": ""
+         },
+         "input": true
+        },
+        {
+         "name": "sTaxId",
+         "type": "STRING",
+         "defaultValue": {
+          "type": "STRING",
+          "string": ""
+         },
+         "input": true
+        },
+        {
+         "name": "sCountry",
+         "type": "STRING",
+         "defaultValue": {
+          "type": "STRING",
+          "string": ""
+         },
+         "input": true
+        },
+        {
+         "name": "sResult",
+         "type": "STRING",
+         "defaultValue": {
+          "type": "STRING",
+          "string": ""
+         },
+         "output": true
+        },
+        {
+         "name": "sReason",
+         "type": "STRING",
+         "defaultValue": {
+          "type": "STRING",
+          "string": ""
+         },
+         "output": true
+        },
+        {
+         "name": "bSuccess",
+         "type": "BOOLEAN",
+         "defaultValue": {
+          "type": "BOOLEAN",
+          "boolean": "true"
+         },
+         "output": true
+        },
+        {
+         "name": "sErrorMessage",
+         "type": "STRING",
+         "defaultValue": {
+          "type": "STRING",
+          "string": ""
+         },
+         "output": true
+        }
+       ],
+       "inputVariables": [
+        {
+         "key": "sSupplier",
+         "value": {
+          "type": "STRING",
+          "expression": "$&ProcessRequest{input}{TextBox0}$"
+         }
+        },
+        {
+         "key": "sTaxId",
+         "value": {
+          "type": "STRING",
+          "expression": "$&ProcessRequest{input}{TextBox1}$"
+         }
+        },
+        {
+         "key": "sCountry",
+         "value": {
+          "type": "STRING",
+          "expression": "$&ProcessRequest{input}{TextBox3}$"
+         }
+        }
+       ],
+       "outputAnnotations": [],
+       "inputOptions": [],
+       "inputData": [],
+       "metaData": [],
+       "previewData": [],
+       "file": {
+        "type": "FILE",
+        "string": "repository:///Automation%20Anywhere/Bots/Claude/SupplierOnboarding/Dependencies/ValidateSupplier"
+       }
+      }
+     }
+    },
+    {
+     "name": "piiTag",
+     "value": {
+      "type": "STRING",
+      "string": ""
+     }
+    }
+   ],
+   "children": []
+  },
+  {
+   "uid": "b4581be0-84c1-434f-a0da-4966388cdf84",
+   "layout": {
+    "x": 140,
+    "y": 540,
+    "incomingEdgeSelfHandle": "HANDLETOP",
+    "incomingEdgeSourceHandle": "HANDLEBOTTOM"
+   },
+   "commandName": "If",
+   "packageName": "AutomationAnywhereWorkflowLogic",
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "requestTitle",
+     "value": {
+      "type": "STRING",
+      "string": ""
+     }
+    },
+    {
+     "name": "message",
+     "value": {
+      "type": "STRING",
+      "string": "Needs review?"
+     }
+    },
+    {
+     "name": "description",
+     "value": {
+      "type": "STRING",
+      "string": "Needs review?"
+     }
+    },
+    {
+     "attributes": [
+      {
+       "name": "source",
+       "value": {
+        "type": "STRING",
+        "expression": "$&ValidateSupplier{output}{sResult}$"
+       }
+      },
+      {
+       "name": "operator",
+       "value": {
+        "type": "STRING",
+        "string": "EQ"
+       }
+      },
+      {
+       "name": "target",
+       "value": {
+        "type": "STRING",
+        "string": "REVIEW"
+       }
+      },
+      {
+       "name": "caseSensitive",
+       "value": {
+        "type": "BOOLEAN",
+        "boolean": true
+       }
+      }
+     ],
+     "name": "conditional",
+     "value": {
+      "type": "CONDITIONAL",
+      "conditionalName": "String",
+      "packageName": "AutomationAnywhereWorkflowLogic"
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "35420304-76dc-4d0b-adb2-4d5febdf2106",
+     "layout": {
+      "x": 140,
+      "y": 740,
+      "incomingEdgeSelfHandle": "HANDLETOP",
+      "incomingEdgeSourceHandle": "HANDLEBOTTOM"
+     },
+     "commandName": "Agent",
+     "packageName": "AutomationAnywhereWorkflowTask",
+     "anchor": {
+      "type": "STRING",
+      "string": "AssessRisk"
+     },
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "automation",
+       "value": {
+        "type": "AUTOMATION",
+        "automation": {
+         "variables": [
+          {
+           "name": "sSupplier",
+           "type": "STRING",
+           "defaultValue": {},
+           "input": true
+          },
+          {
+           "name": "sCountry",
+           "type": "STRING",
+           "defaultValue": {},
+           "input": true
+          },
+          {
+           "name": "sReason",
+           "type": "STRING",
+           "defaultValue": {},
+           "input": true
+          },
+          {
+           "name": "sAssessment",
+           "type": "STRING",
+           "defaultValue": {},
+           "output": true
+          }
+         ],
+         "inputVariables": [
+          {
+           "key": "sSupplier",
+           "value": {
+            "type": "STRING",
+            "expression": "$&ProcessRequest{input}{TextBox0}$"
+           }
+          },
+          {
+           "key": "sCountry",
+           "value": {
+            "type": "STRING",
+            "expression": "$&ProcessRequest{input}{TextBox3}$"
+           }
+          },
+          {
+           "key": "sReason",
+           "value": {
+            "type": "STRING",
+            "expression": "$&ValidateSupplier{output}{sReason}$"
+           }
+          }
+         ],
+         "outputAnnotations": [],
+         "inputOptions": [],
+         "inputData": [],
+         "metaData": [],
+         "previewData": [],
+         "file": {
+          "type": "FILE",
+          "string": "repository:///Automation%20Anywhere/Bots/Claude/SupplierOnboarding/Dependencies/SupplierRiskAgent/SupplierRiskAgent"
+         }
+        }
+       }
+      },
+      {
+       "name": "taskName",
+       "value": {
+        "type": "STRING",
+        "string": "Assess the supplier's risk"
+       }
+      },
+      {
+       "name": "hideTask",
+       "value": {
+        "type": "BOOLEAN",
+        "boolean": false
+       }
+      },
+      {
+       "name": "targetUsers",
+       "value": {
+        "type": "USERGROUP",
+        "userGroup": {
+         "type": "TEAM",
+         "names": [
+          "Claude Test Team"
+         ]
+        }
+       }
+      }
+     ],
+     "children": []
+    },
+    {
+     "uid": "122d31fc-fea5-43ef-983b-e9ee2fc0586b",
+     "layout": {
+      "x": 140,
+      "y": 940,
+      "incomingEdgeSelfHandle": "HANDLETOP",
+      "incomingEdgeSourceHandle": "HANDLEBOTTOM"
+     },
+     "commandName": "Form",
+     "packageName": "AutomationAnywhereWorkflowTask",
+     "anchor": {
+      "type": "STRING",
+      "string": "ReviewSupplier"
+     },
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "taskName",
+       "value": {
+        "type": "STRING",
+        "string": "Decide on the supplier"
+       }
+      },
+      {
+       "name": "hideTask",
+       "value": {
+        "type": "BOOLEAN",
+        "boolean": false
+       }
+      },
+      {
+       "name": "formMode",
+       "value": {
+        "type": "STRING",
+        "string": "INTERACTIVE"
+       }
+      },
+      {
+       "name": "formButtons",
+       "value": {
+        "type": "LIST",
+        "list": [
+         {
+          "type": "DICTIONARY",
+          "dictionary": [
+           {
+            "key": "type",
+            "value": {
+             "type": "STRING",
+             "string": "PRIMARY"
+            }
+           },
+           {
+            "key": "label",
+            "value": {
+             "type": "STRING",
+             "string": "Approve supplier"
+            }
+           }
+          ]
+         },
+         {
+          "type": "DICTIONARY",
+          "dictionary": [
+           {
+            "key": "type",
+            "value": {
+             "type": "STRING",
+             "string": "SECONDARY"
+            }
+           },
+           {
+            "key": "label",
+            "value": {
+             "type": "STRING",
+             "string": "Reject supplier"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "taskExpirationTime",
+       "value": {
+        "type": "STRING",
+        "string": "NONE"
+       }
+      },
+      {
+       "name": "taskContributor",
+       "value": {
+        "type": "STRING",
+        "string": "CREATOR"
+       }
+      },
+      {
+       "name": "taskRequesterAndAssignment",
+       "value": {
+        "type": "STRING",
+        "string": "DEFAULT"
+       }
+      },
+      {
+       "name": "taskShowInRequested",
+       "value": {
+        "type": "BOOLEAN",
+        "boolean": false
+       }
+      },
+      {
+       "name": "automation",
+       "value": {
+        "type": "AUTOMATION",
+        "automation": {
+         "variables": [
+          {
+           "name": "TextBox0",
+           "type": "STRING",
+           "description": "Supplier",
+           "elementType": "TextBox",
+           "input": true,
+           "output": true
+          },
+          {
+           "name": "TextBox1",
+           "type": "STRING",
+           "description": "Country",
+           "elementType": "TextBox",
+           "input": true,
+           "output": true
+          },
+          {
+           "name": "TextArea0",
+           "type": "STRING",
+           "description": "Why it stopped",
+           "elementType": "TextArea",
+           "input": true,
+           "output": true
+          },
+          {
+           "name": "TextArea1",
+           "type": "STRING",
+           "description": "Risk agent's assessment",
+           "elementType": "TextArea",
+           "input": true,
+           "output": true
+          },
+          {
+           "name": "TextArea2",
+           "type": "STRING",
+           "description": "Your comment (sent to the supplier if you reject)",
+           "elementType": "TextArea",
+           "input": true,
+           "output": true
+          }
+         ],
+         "inputVariables": [
+          {
+           "key": "TextBox0",
+           "value": {
+            "type": "STRING",
+            "expression": "$&ProcessRequest{input}{TextBox0}$"
+           }
+          },
+          {
+           "key": "TextBox1",
+           "value": {
+            "type": "STRING",
+            "expression": "$&ProcessRequest{input}{TextBox3}$"
+           }
+          },
+          {
+           "key": "TextArea0",
+           "value": {
+            "type": "STRING",
+            "expression": "$&ValidateSupplier{output}{sReason}$"
+           }
+          },
+          {
+           "key": "TextArea1",
+           "value": {
+            "type": "STRING",
+            "expression": "$&AssessRisk{output}{sAssessment}$"
+           }
+          }
+         ],
+         "outputAnnotations": [],
+         "inputOptions": [],
+         "inputData": [],
+         "metaData": [],
+         "previewData": [],
+         "file": {
+          "type": "FILE",
+          "string": "repository:///Automation%20Anywhere/Bots/Claude/SupplierOnboarding/Dependencies/ReviewForm"
+         }
+        }
+       }
+      },
+      {
+       "name": "piiTag",
+       "value": {
+        "type": "STRING",
+        "string": ""
+       }
+      }
+     ],
+     "children": []
+    },
+    {
+     "uid": "0c32b6de-981d-4f95-9353-b46d8969b860",
+     "layout": {
+      "x": 140,
+      "y": 1140,
+      "incomingEdgeSelfHandle": "HANDLETOP",
+      "incomingEdgeSourceHandle": "HANDLEBOTTOM"
+     },
+     "commandName": "If",
+     "packageName": "AutomationAnywhereWorkflowLogic",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "requestTitle",
+       "value": {
+        "type": "STRING",
+        "string": ""
+       }
+      },
+      {
+       "name": "message",
+       "value": {
+        "type": "STRING",
+        "string": "Approved?"
+       }
+      },
+      {
+       "name": "description",
+       "value": {
+        "type": "STRING",
+        "string": "Approved?"
+       }
+      },
+      {
+       "attributes": [
+        {
+         "name": "source",
+         "value": {
+          "type": "STRING",
+          "expression": "$&ReviewSupplier{meta}{status}$"
+         }
+        },
+        {
+         "name": "operator",
+         "value": {
+          "type": "STRING",
+          "string": "EQ"
+         }
+        },
+        {
+         "name": "target",
+         "value": {
+          "type": "STRING",
+          "string": "Approve supplier"
+         }
+        },
+        {
+         "name": "caseSensitive",
+         "value": {
+          "type": "BOOLEAN",
+          "boolean": true
+         }
+        }
+       ],
+       "name": "conditional",
+       "value": {
+        "type": "CONDITIONAL",
+        "conditionalName": "String",
+        "packageName": "AutomationAnywhereWorkflowLogic"
+       }
+      }
+     ],
+     "children": [
+      {
+       "uid": "67e16f43-a0f2-4d5a-ac1a-b611581f06d4",
+       "layout": {
+        "x": 140,
+        "y": 1340,
+        "incomingEdgeSelfHandle": "HANDLETOP",
+        "incomingEdgeSourceHandle": "HANDLEBOTTOM"
+       },
+       "commandName": "Goto",
+       "packageName": "AutomationAnywhereWorkflowEvent",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "target",
+         "value": {
+          "type": "STRING",
+          "string": "CommitSupplier"
+         }
+        }
+       ],
+       "children": []
+      }
+     ],
+     "branches": [
+      {
+       "uid": "788eeaa8-3cd4-4fc2-a357-f39077b58947",
+       "layout": {
+        "x": 460,
+        "y": 1340,
+        "incomingEdgeSelfHandle": "HANDLETOP",
+        "incomingEdgeSourceHandle": "HANDLEBOTTOM"
+       },
+       "commandName": "Else",
+       "packageName": "AutomationAnywhereWorkflowLogic",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "requestTitle",
+         "value": {
+          "type": "STRING",
+          "string": ""
+         }
+        },
+        {
+         "name": "message",
+         "value": {
+          "type": "STRING",
+          "string": "Other"
+         }
+        }
+       ],
+       "children": [
+        {
+         "uid": "b05b38ea-7123-4b23-b031-80912707c4e9",
+         "layout": {
+          "x": 460,
+          "y": 1540,
+          "incomingEdgeSelfHandle": "HANDLETOP",
+          "incomingEdgeSourceHandle": "HANDLEBOTTOM"
+         },
+         "commandName": "Api",
+         "packageName": "AutomationAnywhereWorkflowTask",
+         "anchor": {
+          "type": "STRING",
+          "string": "NotifyRejection"
+         },
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "taskName",
+           "value": {
+            "type": "STRING",
+            "string": "Tell the supplier they were not approved"
+           }
+          },
+          {
+           "name": "hideTask",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": false
+           }
+          },
+          {
+           "name": "automation",
+           "value": {
+            "type": "AUTOMATION",
+            "automation": {
+             "variables": [
+              {
+               "name": "sSupplier",
+               "type": "STRING",
+               "defaultValue": {
+                "type": "STRING",
+                "string": ""
+               },
+               "input": true
+              },
+              {
+               "name": "sEmail",
+               "type": "STRING",
+               "defaultValue": {
+                "type": "STRING",
+                "string": ""
+               },
+               "input": true
+              },
+              {
+               "name": "sReason",
+               "type": "STRING",
+               "defaultValue": {
+                "type": "STRING",
+                "string": ""
+               },
+               "input": true
+              },
+              {
+               "name": "sMessage",
+               "type": "STRING",
+               "defaultValue": {
+                "type": "STRING",
+                "string": ""
+               },
+               "output": true
+              },
+              {
+               "name": "bSuccess",
+               "type": "BOOLEAN",
+               "defaultValue": {
+                "type": "BOOLEAN",
+                "boolean": "true"
+               },
+               "output": true
+              },
+              {
+               "name": "sErrorMessage",
+               "type": "STRING",
+               "defaultValue": {
+                "type": "STRING",
+                "string": ""
+               },
+               "output": true
+              }
+             ],
+             "inputVariables": [
+              {
+               "key": "sSupplier",
+               "value": {
+                "type": "STRING",
+                "expression": "$&ProcessRequest{input}{TextBox0}$"
+               }
+              },
+              {
+               "key": "sEmail",
+               "value": {
+                "type": "STRING",
+                "expression": "$&ProcessRequest{input}{TextBox2}$"
+               }
+              },
+              {
+               "key": "sReason",
+               "value": {
+                "type": "STRING",
+                "expression": "$&ReviewSupplier{output}{TextArea2}$"
+               }
+              }
+             ],
+             "outputAnnotations": [],
+             "inputOptions": [],
+             "inputData": [],
+             "metaData": [],
+             "previewData": [],
+             "file": {
+              "type": "FILE",
+              "string": "repository:///Automation%20Anywhere/Bots/Claude/SupplierOnboarding/Dependencies/NotifyRejection"
+             }
+            }
+           }
+          },
+          {
+           "name": "piiTag",
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          }
+         ],
+         "children": []
+        },
+        {
+         "uid": "fbf81513-2dcc-4294-87cc-555f963014e2",
+         "layout": {
+          "x": 460,
+          "y": 1740,
+          "incomingEdgeSelfHandle": "HANDLETOP",
+          "incomingEdgeSourceHandle": "HANDLEBOTTOM"
+         },
+         "commandName": "End",
+         "packageName": "AutomationAnywhereWorkflowEvent",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "status",
+           "value": {
+            "type": "STRING",
+            "string": "CANCEL"
+           }
+          }
+         ],
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "branches": [
+    {
+     "uid": "f0e2c4ba-df4f-48c1-a535-fa21a0ec1827",
+     "layout": {
+      "x": 780,
+      "y": 740,
+      "incomingEdgeSelfHandle": "HANDLETOP",
+      "incomingEdgeSourceHandle": "HANDLEBOTTOM"
+     },
+     "commandName": "Else",
+     "packageName": "AutomationAnywhereWorkflowLogic",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "requestTitle",
+       "value": {
+        "type": "STRING",
+        "string": ""
+       }
+      },
+      {
+       "name": "message",
+       "value": {
+        "type": "STRING",
+        "string": "Other"
+       }
+      }
+     ],
+     "children": [
+      {
+       "uid": "89c74f6c-2a9a-4dde-9715-e8053eccb045",
+       "layout": {
+        "x": 780,
+        "y": 940,
+        "incomingEdgeSelfHandle": "HANDLETOP",
+        "incomingEdgeSourceHandle": "HANDLEBOTTOM"
+       },
+       "commandName": "Api",
+       "packageName": "AutomationAnywhereWorkflowTask",
+       "anchor": {
+        "type": "STRING",
+        "string": "CommitSupplier"
+       },
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "taskName",
+         "value": {
+          "type": "STRING",
+          "string": "Write the supplier record"
+         }
+        },
+        {
+         "name": "hideTask",
+         "value": {
+          "type": "BOOLEAN",
+          "boolean": false
+         }
+        },
+        {
+         "name": "automation",
+         "value": {
+          "type": "AUTOMATION",
+          "automation": {
+           "variables": [
+            {
+             "name": "sSupplier",
+             "type": "STRING",
+             "defaultValue": {
+              "type": "STRING",
+              "string": ""
+             },
+             "input": true
+            },
+            {
+             "name": "sTaxId",
+             "type": "STRING",
+             "defaultValue": {
+              "type": "STRING",
+              "string": ""
+             },
+             "input": true
+            },
+            {
+             "name": "sEmail",
+             "type": "STRING",
+             "defaultValue": {
+              "type": "STRING",
+              "string": ""
+             },
+             "input": true
+            },
+            {
+             "name": "sCountry",
+             "type": "STRING",
+             "defaultValue": {
+              "type": "STRING",
+              "string": ""
+             },
+             "input": true
+            },
+            {
+             "name": "sRecordId",
+             "type": "STRING",
+             "defaultValue": {
+              "type": "STRING",
+              "string": ""
+             },
+             "output": true
+            },
+            {
+             "name": "bSuccess",
+             "type": "BOOLEAN",
+             "defaultValue": {
+              "type": "BOOLEAN",
+              "boolean": "true"
+             },
+             "output": true
+            },
+            {
+             "name": "sErrorMessage",
+             "type": "STRING",
+             "defaultValue": {
+              "type": "STRING",
+              "string": ""
+             },
+             "output": true
+            }
+           ],
+           "inputVariables": [
+            {
+             "key": "sSupplier",
+             "value": {
+              "type": "STRING",
+              "expression": "$&ProcessRequest{input}{TextBox0}$"
+             }
+            },
+            {
+             "key": "sTaxId",
+             "value": {
+              "type": "STRING",
+              "expression": "$&ProcessRequest{input}{TextBox1}$"
+             }
+            },
+            {
+             "key": "sEmail",
+             "value": {
+              "type": "STRING",
+              "expression": "$&ProcessRequest{input}{TextBox2}$"
+             }
+            },
+            {
+             "key": "sCountry",
+             "value": {
+              "type": "STRING",
+              "expression": "$&ProcessRequest{input}{TextBox3}$"
+             }
+            }
+           ],
+           "outputAnnotations": [],
+           "inputOptions": [],
+           "inputData": [],
+           "metaData": [],
+           "previewData": [],
+           "file": {
+            "type": "FILE",
+            "string": "repository:///Automation%20Anywhere/Bots/Claude/SupplierOnboarding/Dependencies/CommitSupplier"
+           }
+          }
+         }
+        },
+        {
+         "name": "piiTag",
+         "value": {
+          "type": "STRING",
+          "string": ""
+         }
+        }
+       ],
+       "children": []
+      },
+      {
+       "uid": "37df0222-798a-4041-8ff1-c2ec7a1fd1ba",
+       "layout": {
+        "x": 780,
+        "y": 1140,
+        "incomingEdgeSelfHandle": "HANDLETOP",
+        "incomingEdgeSourceHandle": "HANDLEBOTTOM"
+       },
+       "commandName": "Split",
+       "packageName": "AutomationAnywhereWorkflowLogic",
+       "disabled": false,
+       "attributes": [],
+       "children": [
+        {
+         "uid": "a6c987e2-c506-491c-b1c0-8f68294ee2ed",
+         "layout": {
+          "x": 780,
+          "y": 2140,
+          "incomingEdgeSelfHandle": "HANDLETOP",
+          "incomingEdgeSourceHandle": "HANDLEBOTTOM"
+         },
+         "commandName": "SplitMerge",
+         "packageName": "AutomationAnywhereWorkflowLogic",
+         "disabled": false,
+         "attributes": []
+        },
+        {
+         "uid": "972552ea-792e-4816-9c07-be62d41189ae",
+         "layout": {
+          "x": 780,
+          "y": 2340,
+          "incomingEdgeSelfHandle": "HANDLETOP",
+          "incomingEdgeSourceHandle": "HANDLEBOTTOM"
+         },
+         "commandName": "End",
+         "packageName": "AutomationAnywhereWorkflowEvent",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "status",
+           "value": {
+            "type": "STRING",
+            "string": "SUCCESS"
+           }
+          }
+         ],
+         "children": []
+        }
+       ],
+       "branches": [
+        {
+         "uid": "5ed71d70-69e6-4471-a8f9-0b58a3b11533",
+         "layout": {
+          "x": 780,
+          "y": 1340,
+          "incomingEdgeSelfHandle": "HANDLETOP",
+          "incomingEdgeSourceHandle": "HANDLEBOTTOM"
+         },
+         "commandName": "SplitBranchStart",
+         "packageName": "AutomationAnywhereWorkflowLogic",
+         "anchor": {
+          "type": "STRING",
+          "string": "Purchasing"
+         },
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "type",
+           "value": {
+            "type": "STRING",
+            "string": "ALWAYS_RUN"
+           }
+          }
+         ],
+         "children": [
+          {
+           "uid": "b040352f-cd2e-4265-8848-cb72e046d9b0",
+           "layout": {
+            "x": 780,
+            "y": 1540,
+            "incomingEdgeSelfHandle": "HANDLETOP",
+            "incomingEdgeSourceHandle": "HANDLEBOTTOM"
+           },
+           "commandName": "Api",
+           "packageName": "AutomationAnywhereWorkflowTask",
+           "anchor": {
+            "type": "STRING",
+            "string": "NotifyBuyer"
+           },
+           "disabled": false,
+           "attributes": [
+            {
+             "name": "taskName",
+             "value": {
+              "type": "STRING",
+              "string": "Tell purchasing"
+             }
+            },
+            {
+             "name": "hideTask",
+             "value": {
+              "type": "BOOLEAN",
+              "boolean": false
+             }
+            },
+            {
+             "name": "automation",
+             "value": {
+              "type": "AUTOMATION",
+              "automation": {
+               "variables": [
+                {
+                 "name": "sSupplier",
+                 "type": "STRING",
+                 "defaultValue": {
+                  "type": "STRING",
+                  "string": ""
+                 },
+                 "input": true
+                },
+                {
+                 "name": "sRecordId",
+                 "type": "STRING",
+                 "defaultValue": {
+                  "type": "STRING",
+                  "string": ""
+                 },
+                 "input": true
+                },
+                {
+                 "name": "sMessage",
+                 "type": "STRING",
+                 "defaultValue": {
+                  "type": "STRING",
+                  "string": ""
+                 },
+                 "output": true
+                },
+                {
+                 "name": "bSuccess",
+                 "type": "BOOLEAN",
+                 "defaultValue": {
+                  "type": "BOOLEAN",
+                  "boolean": "true"
+                 },
+                 "output": true
+                },
+                {
+                 "name": "sErrorMessage",
+                 "type": "STRING",
+                 "defaultValue": {
+                  "type": "STRING",
+                  "string": ""
+                 },
+                 "output": true
+                }
+               ],
+               "inputVariables": [
+                {
+                 "key": "sSupplier",
+                 "value": {
+                  "type": "STRING",
+                  "expression": "$&ProcessRequest{input}{TextBox0}$"
+                 }
+                },
+                {
+                 "key": "sRecordId",
+                 "value": {
+                  "type": "STRING",
+                  "expression": "$&CommitSupplier{output}{sRecordId}$"
+                 }
+                }
+               ],
+               "outputAnnotations": [],
+               "inputOptions": [],
+               "inputData": [],
+               "metaData": [],
+               "previewData": [],
+               "file": {
+                "type": "FILE",
+                "string": "repository:///Automation%20Anywhere/Bots/Claude/SupplierOnboarding/Dependencies/NotifyBuyer"
+               }
+              }
+             }
+            },
+            {
+             "name": "piiTag",
+             "value": {
+              "type": "STRING",
+              "string": ""
+             }
+            }
+           ],
+           "children": []
+          },
+          {
+           "uid": "7f71632a-b943-4439-8e93-1ea183a7ff79",
+           "layout": {
+            "x": 780,
+            "y": 1740,
+            "incomingEdgeSelfHandle": "HANDLETOP",
+            "incomingEdgeSourceHandle": "HANDLEBOTTOM"
+           },
+           "commandName": "SplitBranchEnd",
+           "packageName": "AutomationAnywhereWorkflowLogic",
+           "disabled": false,
+           "attributes": [],
+           "children": []
+          }
+         ]
+        },
+        {
+         "uid": "10d8b8be-65b0-4866-a1b6-e5293e8e4a49",
+         "layout": {
+          "x": 1100,
+          "y": 1340,
+          "incomingEdgeSelfHandle": "HANDLETOP",
+          "incomingEdgeSourceHandle": "HANDLEBOTTOM"
+         },
+         "commandName": "SplitBranchStart",
+         "packageName": "AutomationAnywhereWorkflowLogic",
+         "anchor": {
+          "type": "STRING",
+          "string": "Portal"
+         },
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "type",
+           "value": {
+            "type": "STRING",
+            "string": "ALWAYS_RUN"
+           }
+          }
+         ],
+         "children": [
+          {
+           "uid": "e1bce064-5ca1-48a1-9f2f-4ae0749f62b5",
+           "layout": {
+            "x": 1100,
+            "y": 1540,
+            "incomingEdgeSelfHandle": "HANDLETOP",
+            "incomingEdgeSourceHandle": "HANDLEBOTTOM"
+           },
+           "commandName": "Api",
+           "packageName": "AutomationAnywhereWorkflowTask",
+           "anchor": {
+            "type": "STRING",
+            "string": "ProvisionPortal"
+           },
+           "disabled": false,
+           "attributes": [
+            {
+             "name": "taskName",
+             "value": {
+              "type": "STRING",
+              "string": "Create the portal login"
+             }
+            },
+            {
+             "name": "hideTask",
+             "value": {
+              "type": "BOOLEAN",
+              "boolean": false
+             }
+            },
+            {
+             "name": "automation",
+             "value": {
+              "type": "AUTOMATION",
+              "automation": {
+               "variables": [
+                {
+                 "name": "sSupplier",
+                 "type": "STRING",
+                 "defaultValue": {
+                  "type": "STRING",
+                  "string": ""
+                 },
+                 "input": true
+                },
+                {
+                 "name": "sEmail",
+                 "type": "STRING",
+                 "defaultValue": {
+                  "type": "STRING",
+                  "string": ""
+                 },
+                 "input": true
+                },
+                {
+                 "name": "sRecordId",
+                 "type": "STRING",
+                 "defaultValue": {
+                  "type": "STRING",
+                  "string": ""
+                 },
+                 "input": true
+                },
+                {
+                 "name": "sPortalUser",
+                 "type": "STRING",
+                 "defaultValue": {
+                  "type": "STRING",
+                  "string": ""
+                 },
+                 "output": true
+                },
+                {
+                 "name": "bSuccess",
+                 "type": "BOOLEAN",
+                 "defaultValue": {
+                  "type": "BOOLEAN",
+                  "boolean": "true"
+                 },
+                 "output": true
+                },
+                {
+                 "name": "sErrorMessage",
+                 "type": "STRING",
+                 "defaultValue": {
+                  "type": "STRING",
+                  "string": ""
+                 },
+                 "output": true
+                }
+               ],
+               "inputVariables": [
+                {
+                 "key": "sSupplier",
+                 "value": {
+                  "type": "STRING",
+                  "expression": "$&ProcessRequest{input}{TextBox0}$"
+                 }
+                },
+                {
+                 "key": "sEmail",
+                 "value": {
+                  "type": "STRING",
+                  "expression": "$&ProcessRequest{input}{TextBox2}$"
+                 }
+                },
+                {
+                 "key": "sRecordId",
+                 "value": {
+                  "type": "STRING",
+                  "expression": "$&CommitSupplier{output}{sRecordId}$"
+                 }
+                }
+               ],
+               "outputAnnotations": [],
+               "inputOptions": [],
+               "inputData": [],
+               "metaData": [],
+               "previewData": [],
+               "file": {
+                "type": "FILE",
+                "string": "repository:///Automation%20Anywhere/Bots/Claude/SupplierOnboarding/Dependencies/ProvisionPortal"
+               }
+              }
+             }
+            },
+            {
+             "name": "piiTag",
+             "value": {
+              "type": "STRING",
+              "string": ""
+             }
+            }
+           ],
+           "children": []
+          },
+          {
+           "uid": "5cbe1b85-2cd1-4a8c-b6a1-30baf5a39d95",
+           "layout": {
+            "x": 1100,
+            "y": 1740,
+            "incomingEdgeSelfHandle": "HANDLETOP",
+            "incomingEdgeSourceHandle": "HANDLEBOTTOM"
+           },
+           "commandName": "SplitBranchEnd",
+           "packageName": "AutomationAnywhereWorkflowLogic",
+           "disabled": false,
+           "attributes": [],
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "orphans": [],
+ "swimlanes": [],
+ "swimlaneStacking": "TOP_TO_BOTTOM",
+ "variables": [],
+ "packages": [
+  {
+   "name": "AutomationAnywhereWorkflowEvent",
+   "version": "1.0.6",
+   "settingsAttributes": []
+  },
+  {
+   "name": "AutomationAnywhereWorkflowLogic",
+   "version": "1.2.3",
+   "settingsAttributes": []
+  },
+  {
+   "name": "AutomationAnywhereWorkflowTask",
+   "version": "2.1.0",
+   "settingsAttributes": []
+  }
+ ],
+ "properties": {
+  "processCodeVersion": "2"
+ }
+}

@@ -1,0 +1,10 @@
+version: 2
+updates:
+  # Keeps the SHA-pinned GitHub Actions current (it rewrites the commit SHA and the version comment together).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: weekly}
+  # Python dependencies. requirements.lock / requirements-dev.lock are regenerated from these (see SECURITY.md).
+  - package-ecosystem: pip
+    directory: /
+    schedule: {interval: weekly}

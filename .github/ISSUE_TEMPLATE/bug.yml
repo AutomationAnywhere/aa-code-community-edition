@@ -1,0 +1,16 @@
+name: Bug report
+description: The plugin built something wrong, failed, or behaved unexpectedly
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes: {label: "Plugin version (python3 scripts/setup.py check)"}
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes: {label: "What you asked for and what happened"}
+    validations: {required: true}
+  - type: textarea
+    id: error
+    attributes:
+      label: "Error text (scrubbed of tenant names, usernames and keys)"
