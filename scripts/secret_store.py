@@ -26,6 +26,7 @@ from pathlib import Path
 
 SERVICE = "aa-automation-builder"
 ENV_KEY = "AA_API_KEY"
+ENV_PASSWORD = "AA_PASSWORD"   # the same slot for a password sign-in (Community Edition has no API keys)
 ENV_BACKEND = "AA_SECRET_BACKEND"  # set to "file" to skip the OS store
 
 
@@ -153,8 +154,8 @@ def store_key(base_url: str, username: str, key: str, backend="default") -> str 
     return backend.name
 
 
-def fetch_key(base_url: str, username: str, backend="default") -> str | None:
-    env = os.environ.get(ENV_KEY, "").strip()
+def fetch_key(base_url: str, username: str, backend="default", env_name: str = ENV_KEY) -> str | None:
+    env = os.environ.get(env_name, "").strip()
     if env:
         return env
     backend = default_backend() if backend == "default" else backend

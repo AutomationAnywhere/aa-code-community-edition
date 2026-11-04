@@ -45,7 +45,8 @@ def check(try_auth: bool = True) -> dict:
     r["config_present"] = all(k in cfg for k in ("base_url", "username", "api_key"))
     r["control_room"] = cfg.get("base_url")
     r["key_storage"] = key_storage()
-    r["key_advice"] = ("run: python3 scripts/setup.py secure-key  (moves your API key out of a plain file into "
+    r["auth_method"] = cfg.get("auth_method") or "api_key"
+    r["key_advice"] = ("run: python3 scripts/setup.py secure-key  (moves your saved login secret out of a plain file into "
                        "your system's secret store)") if r["key_storage"] == "file" and default_backend() else None
     r["auth_ok"], r["auth_error"] = None, None
     if r["config_present"] and r["requests_installed"] and try_auth:
@@ -67,10 +68,11 @@ def check(try_auth: bool = True) -> dict:
     r["next_step"] = (
         "install Python 3.9+ (python.org), open a NEW terminal window, and re-run" if not r["python_ok"] else
         "run: python3 scripts/setup.py install-deps" if not r["requests_installed"] else
-        f"the saved API key is no longer in the {r['key_storage']} -- re-run onboarding step 1 with a fresh key"
+        f"the saved {'password' if r['auth_method'] == 'password' else 'API key'} is no longer in the {r['key_storage']} -- re-run onboarding step 1 with {'your password' if r['auth_method'] == 'password' else 'a fresh key'}"
         if not r["config_present"] and cfg.get("api_key_storage") not in (None, "file") else
         "run the onboarding skill (/aa-automation-builder:onboarding)" if not r["config_present"] else
-        "API key rejected or Control Room unreachable -- re-run onboarding step 1-2 with a fresh key" if r["auth_ok"] is False else
+        ("password rejected (was it changed?) or Control Room unreachable -- re-run onboarding step 1-2" if r["auth_method"] == "password"
+         else "API key rejected or Control Room unreachable -- re-run onboarding step 1-2 with a fresh key") if r["auth_ok"] is False else
         "run the onboarding skill to build the catalog" if not files else "ready")
     return r
 
@@ -164,7 +166,7 @@ def _reset(argv: list) -> int:
         print("Run it for real with:  python3 scripts/setup.py reset --yes")
         return 0
     print("Done: the saved connection and API key are gone.")
-    print("Next: generate a new API key in Control Room (profile menu -> API key) and revoke the old one,")
+    print("Next: generate a new API key in Control Room (profile menu -> API key) and revoke the old one (if you signed in with a password, change it),")
     print("then run /aa-automation-builder:onboarding in Claude Code.")
     return 0
 
@@ -190,7 +192,7 @@ def main(argv=None) -> int:
     print(f"  {mark(r['python_ok'])} Python {r['python']} (need {MIN_PY[0]}.{MIN_PY[1]}+)  [{r['python_executable']}]")
     print(f"  {mark(r['requests_installed'])} 'requests' installed")
     print(f"  {mark(r['config_present'])} Control Room connection saved ({r['control_room'] or 'none'})")
-    print(f"  {mark(None if r['key_storage'] == 'none' else r['key_storage'] in _STORE_NAMES or r['key_storage'] == 'env')} API key kept in: "
+    print(f"  {mark(None if r['key_storage'] == 'none' else r['key_storage'] in _STORE_NAMES or r['key_storage'] == 'env')} {'Password' if r['auth_method'] == 'password' else 'API key'} kept in: "
           f"{_STORE_NAMES.get(r['key_storage'], r['key_storage'])}" + (f"  -- {r['key_advice']}" if r['key_advice'] else ""))
     print(f"  {mark(r['auth_ok'])} Control Room login works" + (f"  -- {r['auth_error']}" if r['auth_error'] else ""))
     print(f"  {mark(bool(r['catalog_packages']))} command catalog: {r['catalog_packages']} packages"

@@ -18,7 +18,7 @@ def test_save_then_load_config_round_trips(tmp_path):
 
     save_config(config, path)
 
-    assert load_config(path) == config
+    assert load_config(path) == {**config, "auth_method": "api_key"}   # older logins load as API-key logins
 
 
 def test_save_config_restricts_file_permissions(tmp_path):

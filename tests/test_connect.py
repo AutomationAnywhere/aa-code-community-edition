@@ -25,7 +25,7 @@ def _serve(session):
 
 
 def _post(url, session, **over):
-    data = {"csrf": session.csrf, "base_url": "https://cr.example.com/", "username": "me", "api_key": SECRET, **over}
+    data = {"csrf": session.csrf, "base_url": "https://cr.example.com/", "username": "me", "secret": SECRET, **over}
     req = urllib.request.Request(url, urllib.parse.urlencode(data).encode(), method="POST")
     try:
         with urllib.request.urlopen(req) as r:
@@ -44,7 +44,7 @@ def test_valid_submit_verifies_saves_and_never_returns_the_key(tmp_path):
     finally:
         server.shutdown()
     assert status == 200 and s.done.is_set()
-    assert verified == [("https://cr.example.com", "me", SECRET)]
+    assert verified == [("https://cr.example.com", "me", SECRET, "api_key")]
     assert load_config(str(cfg))["api_key"] == SECRET
     assert stat.S_IMODE(cfg.stat().st_mode) == 0o600
     assert SECRET not in json.dumps(s.result) and SECRET not in body

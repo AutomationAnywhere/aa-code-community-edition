@@ -136,7 +136,13 @@ def check_control_room_url(url: str) -> str:
 
 
 class AAClient:
-    def __init__(self, base_url: str, username: str, api_key: str, token_cache_path: str = DEFAULT_TOKEN_CACHE_PATH):
+    def __init__(self, base_url: str, username: str, api_key: str, token_cache_path: str = DEFAULT_TOKEN_CACHE_PATH,
+                 auth_method: str = "api_key"):
+        """`api_key` is the stored secret: an API key, or the account password when `auth_method` is "password" (Community Edition
+        Control Rooms have no API keys)."""
+        if auth_method not in ("api_key", "password"):
+            raise ValueError("auth_method must be one of: api_key, password")
+        self.auth_method = auth_method
         self.base_url = check_control_room_url(base_url)
         self.username = username
         self.api_key = api_key
@@ -163,6 +169,7 @@ class AAClient:
             username=config["username"],
             api_key=config["api_key"],
             token_cache_path=token_cache_path,
+            auth_method=config.get("auth_method", "api_key"),
         )
 
     def _load_cached_token(self) -> None:
@@ -183,10 +190,10 @@ class AAClient:
 
         resp = requests.post(
             f"{self.base_url}/v2/authentication",
-            json={"username": self.username, "apiKey": self.api_key},
+            json={"username": self.username, ("password" if self.auth_method == "password" else "apiKey"): self.api_key},
             timeout=_HTTP_TIMEOUT_SECONDS,
         )
-        resp.raise_for_status()      # plain on purpose: this is the call that carries the API key
+        resp.raise_for_status()      # plain on purpose: this is the call that carries the API key or password
         data = resp.json()
         self._token = data["token"]
         # Confirmed against a real /v2/authentication response: ttlSeconds

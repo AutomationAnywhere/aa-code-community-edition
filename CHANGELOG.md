@@ -4,6 +4,11 @@ Every release gets an entry here (`scripts/review.py` enforces it). Write for th
 they can now do, what changed, what to watch for. Versions follow semantic versioning: patch = fixes, minor = new
 capability or behavior, major = something existing users must change.
 
+## 1.27.0
+- **Works with Community Edition Control Rooms.** They have no API keys, so the connect form now asks how you sign in: **API key** (still preferred) or **Password**. The password goes the same safe way as a key: typed only into the local form, stored in the Keychain, Windows protected store or Linux keyring, never in `config.json`, never printed. The saved connection records which kind it is (`auth_method`); logins saved by earlier versions keep working as API-key logins. CI can supply it with `AA_PASSWORD`.
+- **The risk is stated, not hidden.** A password is your whole login, not just API access, and it cannot be revoked on its own. The form, `SECURITY.md` and the README say so and ask for a password used nowhere else, ideally on an account made for this. The hooks that stop the assistant reading saved credentials now also block reading `AA_PASSWORD`. A password has no recognisable shape, so the chat guard cannot spot one: entering it in the form is the only safe way.
+- `setup.py check` and the "start over" message name which kind of secret you use.
+
 ## 1.26.0
 - **The plugin now finds out what you can build.** `python3 scripts/entitlements.py check` reads the Control Room's licence (read-only: the licence list and details) and your own role, and reports Processes, TaskBots, API Tasks, AI Skills and AI Agents as `confirmed`, `attested`, `likely`, `unlikely`, `unavailable` or `unknown`, each with its reason. AI Skills and Agents follow AI automation credits; TaskBots follow the DEVELOPMENT licence on your account; the Process and API Task rules are inferred from product names. Many users cannot read the licence: that is reported as `unknown` and never blocks anything.
 - **Your word and a smoke test beat inference.** `entitlements.py attest <capability> yes|no` records what you say you can build. `entitlements.py test <capability>` (after you agree) creates an empty throw-away file of that kind in your build folder, deletes it, and records whether the Control Room accepted or refused it, with its own words. A server or network error records nothing.

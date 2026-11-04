@@ -75,13 +75,15 @@ catalog, and the user's profile -- and prints a `NEXT:` line. Act on it:
 * Everything `OK` and `NEXT: ready` -> onboarding was done before; skip to Step 4b if they want to update their
   preferences, otherwise go straight to the build skill.
 
-## Step 1: Connect through the secure form (never ask for the API key in chat)
+## Step 1: Connect through the secure form (never ask for the API key or password in chat)
 
-**Rule: never ask the user to type or paste their API key into the conversation, and never put it in a command or code.**
-Anything typed into chat is kept in the transcript and prompt history. The key goes through a local form instead.
+**Rule: never ask the user to type or paste their API key or password into the conversation, and never put it in a command or code.**
+Anything typed into chat is kept in the transcript and prompt history. The secret goes through a local form instead.
 
 Before running it, tell the user (in your words): you'll open a short form in their browser for the Control Room URL,
-username and API key; the key goes only to their own computer and their Control Room, never to you. If they don't have a key
+username and how they sign in (an API key or a password); the secret goes only to their own computer and their Control Room, never to you.
+**Community Edition Control Rooms have no API keys: those users choose Password.** Say so plainly when they pick it: a password is their whole login,
+not just API access, so it should be one they use nowhere else (ideally an account made for this). Everyone else should prefer an API key. If they don't have a key
 yet: in Control Room open the profile menu (top right) and use the API-key option. If that option isn't there their role
 lacks the "generate API key" permission -- ask a Control Room admin. Also confirm this user can create and run bots in the
 private workspace (a later 403 is a role issue for the admin, not something to work around).

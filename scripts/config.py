@@ -34,6 +34,16 @@ DEFAULT_CONFIG_PATH = str(AA_HOME / "config.json")
 
 REQUIRED_KEYS = ("base_url", "username", "api_key")
 
+#: How the user signs in. The stored secret keeps the name `api_key` for every method (so older saved logins keep working); `auth_method`
+#: says what it is. A Community Edition Control Room has no API keys, so it signs in with the account password.
+AUTH_METHODS = ("api_key", "password")
+DEFAULT_AUTH_METHOD = "api_key"
+_ENV_BY_METHOD = {"api_key": secret_store.ENV_KEY, "password": secret_store.ENV_PASSWORD}
+
+
+def _env_name(config: dict) -> str:
+    return _ENV_BY_METHOD.get(config.get("auth_method") or DEFAULT_AUTH_METHOD, secret_store.ENV_KEY)
+
 
 STORAGE_MARKER = "api_key_storage"  # which secure store holds the key; absent means the key is in this file
 
@@ -49,7 +59,7 @@ def _read_raw(path: str | None) -> dict:
 def key_storage(path: str | None = None) -> str:
     """Where the API key lives: "env", a secure store's name (e.g. "keychain"), "file" (plaintext, owner-only), or "none"."""
     raw = _read_raw(path)
-    if os.environ.get(secret_store.ENV_KEY, "").strip():
+    if os.environ.get(_env_name(raw), "").strip():
         return "env"
     return raw.get(STORAGE_MARKER) or ("file" if raw.get("api_key") else "none")
 
@@ -58,11 +68,12 @@ def load_config(path: str | None = None, backend="default") -> dict:
     """The saved connection, with `api_key` filled in from wherever it lives (environment, secure store or the file)."""
     config = _read_raw(path)
     if config.get("base_url") and config.get("username"):
-        env = os.environ.get(secret_store.ENV_KEY, "").strip()
+        config.setdefault("auth_method", DEFAULT_AUTH_METHOD)
+        env = os.environ.get(_env_name(config), "").strip()
         if env:
             config["api_key"] = env
         elif "api_key" not in config and config.get(STORAGE_MARKER) not in (None, "file"):
-            key = secret_store.fetch_key(config["base_url"], config["username"], backend=backend)
+            key = secret_store.fetch_key(config["base_url"], config["username"], backend=backend, env_name=_env_name(config))
             if key:
                 config["api_key"] = key
     return config
@@ -84,6 +95,8 @@ def save_config(config: dict, path: str | None = None, backend="default") -> str
     missing = [k for k in REQUIRED_KEYS if k not in config]
     if missing:
         raise ValueError(f"Config is missing required key(s): {missing}")
+    if config.get("auth_method", DEFAULT_AUTH_METHOD) not in AUTH_METHODS:
+        raise ValueError("auth_method must be one of: " + ", ".join(AUTH_METHODS))
 
     if backend == "default":
         backend = secret_store.default_backend() if path is None else None

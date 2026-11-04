@@ -26,7 +26,7 @@ _SECRET_FILES = re.compile(r"(\.aa-automation-builder[\\/](config|token_cache)\.
 # Reading the key back out of its other homes: the OS store, the environment, the Windows blob.
 _KEY_STORE_READ = re.compile(
     r"(find-(generic|internet)-password[^\n]*(\s-[wg]\b|aa-automation-builder)"
-    r"|dump-keychain|secret-tool\s+lookup|\bAA_API\w*|\.dpapi\b)"
+    r"|dump-keychain|secret-tool\s+lookup|\bAA_(?:API|PASSWORD)\w*|\.dpapi\b)"
 )
 _METADATA_ONLY = ("ls", "stat", "test", "[", "file", "wc", "chmod", "shred", "rm")
 

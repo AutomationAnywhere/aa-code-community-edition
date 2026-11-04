@@ -141,7 +141,7 @@ usable only when its parent is.
 
 ## How your login is kept safe
 
-Connecting needs one secret: your Control Room **API key** (the plugin never asks for your password). Builds starting with 1.18+ store it in the operating
+Connecting needs one secret: your Control Room **API key**, or, on a Community Edition Control Room (which has no API keys), your **password** (an API key is preferred because it is narrower and can be revoked on its own; the plugin never asks for either in chat). Builds starting with 1.18+ store it in the operating
 system's own protected store, not in a file you could open, copy, sync or paste into a chat. Onboarding stores it, reads it back to prove it worked, and tells you
 where it is.
 

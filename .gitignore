@@ -15,3 +15,5 @@ reference/aa_package_metainfo.json
 *.env
 dist/
 evals/models/results/
+.env
+.env.*
