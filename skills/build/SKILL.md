@@ -306,6 +306,13 @@ summarize with an LLM", that part is an AI Skill called from an API Task (`GenAI
 agent. Say which assets you'll create and why before building (one sentence each), then build leaf tools first,
 the skill next, the agent last (`references/solution-design.md`, "Build order").
 
+**Process first.** Before settling on a shape, read what this user can build (`python3 scripts/entitlements.py show`). When Processes are
+available, **every solution is a Process that calls the TaskBots and API Tasks doing the work, even a simple one**, and a solution
+that grows later grows by extending the Process (`references/process-first.md`). Say so in one sentence in your plan ("a Process that
+calls one API Task"). If Process access is unproven, ask and offer the smoke test from onboarding (step 4c) instead of skipping it; if it is
+not available, build the worker on its own and say what a Process would add. Name capabilities the user has licensed and has not used
+yet when they fit the request, and never push one the verdicts say they cannot build.
+
 ## Mid-build type changes: the user asks for something the current type can't do
 
 This comes up whenever a user, partway through describing or building an

@@ -1099,6 +1099,42 @@ class AAClient:
                 return out
             offset += 200
 
+    def license_details(self) -> dict | None:
+        """`GET /v2/license/details` (License API): type, expiry and mode of the Control Room licence. None when this account may not read
+        it (401/403/404), which is normal for a non-admin user -- never an error."""
+        resp = requests.get(f"{self.base_url}/v2/license/details", headers=self._headers(), timeout=_HTTP_TIMEOUT_SECONDS)
+        if resp.status_code in (401, 403, 404):
+            return None
+        _raise_for_status(resp)
+        details = resp.json()
+        details.pop("tenantLicenseToken", None)       # a tenant identifier nobody needs to keep
+        return details
+
+    def license_products(self) -> list | None:
+        """`POST /v2/license/product/list`: every licensed product with its metrics (purchased / used / available counts). Read-only; the
+        licence API's `PUT /sync` is deliberately not wrapped. None when this account may not read it (401/403/404)."""
+        out, offset = [], 0
+        while True:
+            resp = requests.post(f"{self.base_url}/v2/license/product/list", headers=self._headers(), timeout=_HTTP_TIMEOUT_SECONDS,
+                                 json={"page": {"offset": offset, "length": 200}})
+            if resp.status_code in (401, 403, 404):
+                return None
+            _raise_for_status(resp)
+            batch = resp.json().get("list", [])
+            out.extend(batch)
+            if len(batch) < 200:
+                return out
+            offset += 200
+
+    def my_user_record(self) -> dict | None:
+        """The API user's own record (licence features, roles, permissions). None when it cannot be read."""
+        resp = requests.get(f"{self.base_url}/v2/usermanagement/users/{self.current_user_id()}", headers=self._headers(),
+                            timeout=_HTTP_TIMEOUT_SECONDS)
+        if resp.status_code in (401, 403, 404):
+            return None
+        _raise_for_status(resp)
+        return resp.json()
+
     def can_create_schedules(self) -> bool | None:
         """Whether the API user's own role lets them create schedules (a `taskscheduling` permission such as `addschedule`), from their user
         record. None when the record cannot be read. The server still has the last word; this only avoids offering what will be refused."""

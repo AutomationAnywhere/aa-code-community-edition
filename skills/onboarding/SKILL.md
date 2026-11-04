@@ -216,6 +216,35 @@ These answers make every later build faster and safer. Ask conversationally, the
    Saving preferences: `save_profile({...})` MERGES into the stored profile, so you can set one field at a time.
 5. **Naming habit**: a short prefix for their projects (optional).
 
+## Step 4c: What can this user build here? (licence, role, a test, their own word)
+
+Not everyone can build everything: AI Skills and Agents need AI automation credits and a role that can use model connections, Processes
+need their own licence and role, and a TaskBot needs the DEVELOPMENT licence on the user's account. Find out, instead of assuming, and
+never let the answer block onboarding (every read can be denied).
+
+1. **Read what the Control Room will say** (read-only: the licence list, the licence details and the user's own record):
+   ```bash
+   python3 scripts/entitlements.py check
+   ```
+   It prints one line per capability: Processes, TaskBots, API Tasks, AI Skills, AI Agents, each `confirmed`, `attested`, `likely`,
+   `unlikely`, `unavailable` or `unknown` with the reason, and saves the result in the profile. Many users cannot read the licence list;
+   then the lines say `unknown`, which is fine.
+2. **Show the user the table in plain words and ask them to confirm it.** For every `likely`, `unlikely` or `unknown` line ask once:
+   "Can you build <this> in your Control Room?" Record the answer with `python3 scripts/entitlements.py attest <capability> yes|no`
+   (capabilities: `process`, `taskbot`, `api_task`, `ai_skill`, `ai_agent`). Their word counts, but a test beats it.
+3. **Offer a smoke test** for what is not yet `confirmed`: it creates an empty throw-away file of that kind (named `_aa_smoke_...`) in their
+   build folder and deletes it at once. Say exactly that, and ask first; it writes to their Control Room.
+   ```bash
+   python3 scripts/entitlements.py test <capability>
+   ```
+   Accepted = `confirmed`. Refused (permission or licence) = `unavailable`, recorded with the Control Room's own words. A server or network
+   error records nothing. If a test file could not be removed, the output names it: tell the user to delete it.
+4. **Say what it means for them**, briefly: with Processes available, everything is built as a Process that calls the workers
+   (`skills/build/references/process-first.md`); without them, workers are built on their own and you will say what a Process adds; anything
+   `unavailable` is never offered, and the user can ask an admin for access. Mention the capabilities they are licensed for and have not tried yet.
+
+Re-run `check` any time the licence or their role may have changed; saved smoke results and the user's answers are kept.
+
 ## Step 5: Prove the whole pipeline works, not just that files exist
 
 Step 4's checks are necessary but not sufficient -- a non-empty catalog
