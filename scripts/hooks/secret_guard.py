@@ -22,10 +22,10 @@ if str(ROOT) not in sys.path:
 
 from scripts.secret_patterns import find_secrets_in_prompt  # noqa: E402
 
-_SECRET_FILES = re.compile(r"(\.aa-automation-builder[\\/](config|token_cache)\.json|\.aa_config\.json|\.aa_token_cache\.json)")
+_SECRET_FILES = re.compile(r"(\.aa-(?:code-ce|automation-builder)[\\/](config|token_cache)\.json|\.aa_config\.json|\.aa_token_cache\.json)")
 # Reading the key back out of its other homes: the OS store, the environment, the Windows blob.
 _KEY_STORE_READ = re.compile(
-    r"(find-(generic|internet)-password[^\n]*(\s-[wg]\b|aa-automation-builder)"
+    r"(find-(generic|internet)-password[^\n]*(\s-[wg]\b|aa-(?:code-ce|automation-builder))"
     r"|dump-keychain|secret-tool\s+lookup|\bAA_(?:API|PASSWORD)\w*|\.dpapi\b)"
 )
 _METADATA_ONLY = ("ls", "stat", "test", "[", "file", "wc", "chmod", "shred", "rm")
@@ -77,7 +77,7 @@ def pretool_hook(payload: dict) -> dict:
         target = " ".join(str(inp.get(k, "")) for k in ("file_path", "path", "pattern"))
         if _SECRET_FILES.search(target):
             return _deny(why)
-        if tool == "Grep" and re.search(r"\.aa-automation-builder[\\/]?$", str(inp.get("path", ""))):
+        if tool == "Grep" and re.search(r"\.aa-(?:code-ce|automation-builder)[\\/]?$", str(inp.get("path", ""))):
             return _deny(why)
     elif tool == "Bash":
         command = str(inp.get("command", ""))

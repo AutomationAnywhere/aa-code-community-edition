@@ -12,7 +12,7 @@ maintainer, who merges many users' files into the shared references that ship in
   python3 scripts/learnings.py pull [--close]                       # MAINTAINER: fold the open `learning` issues into community-learnings.md
   python3 scripts/learnings.py contribute                           # CONTRIBUTOR with a git clone: add your scrubbed learnings to the repo, then open a PR
 
-Local log: ~/.aa-automation-builder/learnings.jsonl (survives plugin updates). Nothing is sent anywhere automatically: `submit` shows exactly what
+Local log: ~/.aa-code-ce/learnings.jsonl (survives plugin updates). Nothing is sent anywhere automatically: `submit` shows exactly what
 would go and sends only with --yes, and it never sends the same learning twice.
 """
 
@@ -110,7 +110,7 @@ def show(area: str | None = None, search: str | None = None, path: Path = LOG) -
 
 def export_markdown(path: Path = LOG) -> str:
     rows = read_log(path)
-    lines = ["# AA Automation Builder -- shared learnings", "",
+    lines = ["# AA Code CE -- shared learnings", "",
              f"Exported {datetime.date.today().isoformat()}; scrubbed of tenant/person-specific data. {len(rows)} entries.", ""]
     for r in rows:
         lines += [f"## [{r['area']}] {scrub(r['summary'])}", f"- id: {r['id']}", f"- date: {r['date']}",

@@ -16,7 +16,7 @@ The SDK and javadoc change between releases; the current ones are always at
 
 ## 1. When to build a package (decision rules -- apply in this order)
 
-1. **An out-of-the-box package in this Control Room always wins.** Search the catalog first (`~/.aa-automation-builder/catalog/`;
+1. **An out-of-the-box package in this Control Room always wins.** Search the catalog first (`~/.aa-code-ce/catalog/`;
    look for the application by name, and for generic packages such as REST Web Service, Database, Excel, Email). If a
    package that covers the application exists and is enabled, use it -- do not build or propose a competing one. Say
    which package you are using and why.

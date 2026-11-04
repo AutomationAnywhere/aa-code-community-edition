@@ -1,12 +1,12 @@
 ---
 name: improve
-description: Review, record and share what the AA Automation Builder has learned from your real work -- the errors it hit and their true causes, API behaviors, node shapes and platform quirks it confirmed -- so the plugin keeps getting better. Use this at the end of a build session, when the user says something worked differently than the skill expected, when they want to send their learnings to the plugin maintainer, when a maintainer wants to merge people's shared learnings into a release, or when the user asks how to update the plugin or give feedback. Invoke as /aa-automation-builder:improve.
+description: Review, record and share what the AA Code CE has learned from your real work -- the errors it hit and their true causes, API behaviors, node shapes and platform quirks it confirmed -- so the plugin keeps getting better. Use this at the end of a build session, when the user says something worked differently than the skill expected, when they want to send their learnings to the plugin maintainer, when a maintainer wants to merge people's shared learnings into a release, or when the user asks how to update the plugin or give feedback. Invoke as /aa-code-ce:improve.
 ---
 
-# AA Automation Builder -- Improve
+# AA Code CE -- Improve
 
 This plugin learns from use. Every confirmed discovery is written to a per-machine log
-(`~/.aa-automation-builder/learnings.jsonl`) that the build skill reads at the start of every session, so the same
+(`~/.aa-code-ce/learnings.jsonl`) that the build skill reads at the start of every session, so the same
 mistake is never made twice on this machine. Learnings can also be shared (scrubbed of tenant and personal data) so
 everyone's plugin improves in the next release. **Nothing is ever sent without the user's yes.**
 
@@ -65,8 +65,8 @@ Only when the user says they maintain this plugin. Submitted learnings arrive as
    increases), then `python3 scripts/package_release.py` for a shareable zip and/or push to GitHub.
 
 ## 4. Updating and feedback
-* Installed from GitHub: `claude plugin marketplace update aa-automation-builder-marketplace` then
-  `claude plugin update aa-automation-builder@aa-automation-builder-marketplace`, then restart Claude Code.
+* Installed from GitHub: `claude plugin marketplace update aa-code-ce-marketplace` then
+  `claude plugin update aa-code-ce@aa-code-ce-marketplace`, then restart Claude Code.
 * Installed from a zip: get the newest zip from whoever shared it and re-run its `install.sh` / `install.ps1`.
 * `python3 "$PROJECT_ROOT/scripts/setup.py" check` prints the installed version.
 * Bugs and ideas: send them to the person who shared the plugin; include `setup.py check` output and the (scrubbed)

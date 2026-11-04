@@ -23,7 +23,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts._deps import VENV, requests_available, venv_python_tag  # noqa: E402
-from scripts.config import AA_HOME, _read_raw, key_storage, load_config, load_profile, secure_existing_key  # noqa: E402
+from scripts.config import AA_HOME, LEGACY_HOME, _read_raw, key_storage, load_config, load_profile, secure_existing_key  # noqa: E402
 from scripts.secret_store import default_backend, forget_key  # noqa: E402
 
 MIN_PY = (3, 9)
@@ -70,7 +70,7 @@ def check(try_auth: bool = True) -> dict:
         "run: python3 scripts/setup.py install-deps" if not r["requests_installed"] else
         f"the saved {'password' if r['auth_method'] == 'password' else 'API key'} is no longer in the {r['key_storage']} -- re-run onboarding step 1 with {'your password' if r['auth_method'] == 'password' else 'a fresh key'}"
         if not r["config_present"] and cfg.get("api_key_storage") not in (None, "file") else
-        "run the onboarding skill (/aa-automation-builder:onboarding)" if not r["config_present"] else
+        "run the onboarding skill (/aa-code-ce:onboarding)" if not r["config_present"] else
         ("password rejected (was it changed?) or Control Room unreachable -- re-run onboarding step 1-2" if r["auth_method"] == "password"
          else "API key rejected or Control Room unreachable -- re-run onboarding step 1-2 with a fresh key") if r["auth_ok"] is False else
         "run the onboarding skill to build the catalog" if not files else "ready")
@@ -95,7 +95,7 @@ def pip_install(python: str) -> int:
 
 def install_deps() -> int:
     """Make `requests` importable. Tries a normal pip install; if the interpreter is 'externally managed' (PEP 668:
-    Homebrew/Debian) or pip is blocked, builds a private venv under ~/.aa-automation-builder/venv instead -- the scripts
+    Homebrew/Debian) or pip is blocked, builds a private venv under ~/.aa-code-ce/venv instead -- the scripts
     find it automatically, nothing to activate."""
     if requests_available():
         print("requests is already available")
@@ -120,7 +120,7 @@ def install_deps() -> int:
     return 0
 
 
-# What `reset` removes from ~/.aa-automation-builder/. Learnings (learnings.jsonl, submitted.json) and the private Python
+# What `reset` removes from ~/.aa-code-ce/. Learnings (learnings.jsonl, submitted.json) and the private Python
 # environment (venv) are deliberately NOT here: they are not secrets, and the venv is slow to rebuild.
 _RESET_FILES = ("config.json", "token_cache.json", "hook_state.json", "profile.json")
 _RESET_DIRS = ("catalog", "secrets")  # secrets/ holds the Windows protected-store blobs
@@ -140,6 +140,8 @@ def reset_connection(home: Path = None, confirmed: bool = False, backend="defaul
     raw = _read_raw(str(home / "config.json"))
     in_store = bool(raw.get("base_url") and raw.get("username"))
     plan = {"remove": remove, "key_store": in_store, "done": False}
+    if LEGACY_HOME.exists() and LEGACY_HOME != home:
+        plan["legacy_home"] = str(LEGACY_HOME)   # the folder from before the rename is not touched here
     if not confirmed:
         return plan
     if in_store:
@@ -163,11 +165,13 @@ def _reset(argv: list) -> int:
         if plan["key_store"]:
             print("  - the API key in your computer's secret store (if there is one)")
         print(f"Kept: your local learnings and the private Python environment, in {AA_HOME}.")
+        if plan.get("legacy_home"):
+            print(f"Not touched: the folder from before the rename, {plan['legacy_home']}. Delete it yourself if you want a clean slate.")
         print("Run it for real with:  python3 scripts/setup.py reset --yes")
         return 0
     print("Done: the saved connection and API key are gone.")
     print("Next: generate a new API key in Control Room (profile menu -> API key) and revoke the old one (if you signed in with a password, change it),")
-    print("then run /aa-automation-builder:onboarding in Claude Code.")
+    print("then run /aa-code-ce:onboarding in Claude Code.")
     return 0
 
 
@@ -188,7 +192,7 @@ def main(argv=None) -> int:
         return 1
     r = check()
     mark = lambda ok: "OK  " if ok else ("--  " if ok is None else "FAIL")
-    print(f"AA Automation Builder v{r['plugin_version']}")
+    print(f"AA Code CE v{r['plugin_version']}")
     print(f"  {mark(r['python_ok'])} Python {r['python']} (need {MIN_PY[0]}.{MIN_PY[1]}+)  [{r['python_executable']}]")
     print(f"  {mark(r['requests_installed'])} 'requests' installed")
     print(f"  {mark(r['config_present'])} Control Room connection saved ({r['control_room'] or 'none'})")

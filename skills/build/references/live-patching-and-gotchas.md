@@ -34,9 +34,9 @@ automatically. Details in `confirmed-node-shapes.md`.
 
 ## Auth
 
-`AAClient.authenticate()` caches a token in `~/.aa-automation-builder/token_cache.json`. A stale/expired
+`AAClient.authenticate()` caches a token in `~/.aa-code-ce/token_cache.json`. A stale/expired
 token shows up as 401s mid-task: delete that file and retry. If authentication itself returns 401 the API key
-is dead -- ask the user for a new one and write it to `~/.aa-automation-builder/config.json` (`"api_key"`);
+is dead -- ask the user for a new one and write it to `~/.aa-code-ce/config.json` (`"api_key"`);
 never echo keys back into chat or commit them.
 
 ## Real bugs and their fixes (each shipped once)

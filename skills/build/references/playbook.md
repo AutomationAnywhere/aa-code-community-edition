@@ -84,7 +84,7 @@ If this session confirmed something that wasn't already in the references -- an 
 behavior, a node/field shape, a platform quirk, a faster way to do a step -- record it:
 `python3 "$PROJECT_ROOT/scripts/learnings.py" add --area <area> --summary "<one sentence>" --detail "symptom -> cause -> fix" --evidence "<what proved it>"`
 Only record things you verified by running them. Then mention to the user that they can run the improve skill
-(`/aa-automation-builder:improve`) to review and share their learnings.
+(`/aa-code-ce:improve`) to review and share their learnings.
 
 ## Best practices to apply (and explain briefly when relevant)
 * One responsibility per tool; small interfaces (ids in, status/counts out); state in a database, not in the agent's head.

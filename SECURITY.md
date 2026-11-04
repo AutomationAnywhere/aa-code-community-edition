@@ -11,7 +11,7 @@ Only the latest release receives fixes. Updates apply only when the version in `
 
 ## How credentials are handled
 * The API key is entered only in the local form opened by `scripts/connect.py`; onboarding never asks for it in chat.
-* It is stored in the operating system's secret store: the macOS Keychain, the Windows user-scoped protected store (DPAPI), or the Linux Secret Service (`secret-tool`). Helpers receive it on standard input, never as a command-line argument. `~/.aa-automation-builder/config.json` then holds only the Control Room URL, username and the name of the store.
+* It is stored in the operating system's secret store: the macOS Keychain, the Windows user-scoped protected store (DPAPI), or the Linux Secret Service (`secret-tool`). Helpers receive it on standard input, never as a command-line argument. `~/.aa-code-ce/config.json` then holds only the Control Room URL, username and the name of the store.
 * If the machine has no usable secret store, the key stays in `config.json` with owner-only permissions (plain text on disk); the form and `setup.py check` say so. `python3 scripts/setup.py secure-key` moves an existing key into the secret store.
 * Set `AA_API_KEY` to supply the key from the environment instead (for CI or a secrets manager such as 1Password's `op run`); it takes priority over the store. Set `AA_SECRET_BACKEND=file` to skip the OS store.
 * What this does not do: stop other software running as you, in an unlocked session, from asking the same secret store. It keeps the key out of plain files, backups, sync folders, git and chat. Use a Control Room user with only the roles you need, and rotate the key if you think it was exposed.

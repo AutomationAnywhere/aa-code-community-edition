@@ -6,8 +6,8 @@ starts empty and grows with each release; the older findings from the plugin's o
 references (`confirmed-node-shapes.md`, `live-patching-and-gotchas.md`, `self-testing.md`).
 
 
-### [onboarding] When setup.py check passes under system Python 3.9 but ~/.aa-automation-builder/venv holds Python 3.12 packages, importing scripts.aa_client with python3 fails; run onboarding code with ~/.aa-automation-builder/venv/bin/python instead.
-- symptom -> 'import requests' falls into the venv's site-packages and urllib3 raises TypeError on 'type | type' under 3.9 -> cause: venv built with Python 3.12 while python3 is 3.9.6 -> fix: invoke scripts with ~/.aa-automation-builder/venv/bin/python
+### [onboarding] When setup.py check passes under system Python 3.9 but ~/.aa-code-ce/venv holds Python 3.12 packages, importing scripts.aa_client with python3 fails; run onboarding code with ~/.aa-code-ce/venv/bin/python instead.
+- symptom -> 'import requests' falls into the venv's site-packages and urllib3 raises TypeError on 'type | type' under 3.9 -> cause: venv built with Python 3.12 while python3 is 3.9.6 -> fix: invoke scripts with ~/.aa-code-ce/venv/bin/python
 - evidence: python3 failed with TypeError in urllib3/_base_connection.py; the venv python (3.12.13) authenticated, built the catalog and passed the self-test
 
 ### [control_room_api] find_file_by_path on a folder that does not exist can raise a 'matched N files, expected exactly 1' error because the substring search matches siblings with the same prefix, so that error does not mean the folder exists.

@@ -5,11 +5,11 @@ Each row was hit for real. Check here before debugging from scratch; add new one
 ## Setup and connection
 | Symptom | Cause | Fix |
 |---|---|---|
-| `Operation not permitted` / `getcwd: cannot access parent directories` running the installer (Mac) | macOS blocks Terminal from files in Downloads/Desktop/Documents, or the folder was moved under an open window | New Terminal; `cd ~`; move the folder to `~/aa-automation-builder`; `xattr -dr com.apple.quarantine`; run `bash ~/aa-automation-builder/install.sh` by full path; else enable Terminal under Privacy & Security > Files and Folders / Full Disk Access |
+| `Operation not permitted` / `getcwd: cannot access parent directories` running the installer (Mac) | macOS blocks Terminal from files in Downloads/Desktop/Documents, or the folder was moved under an open window | New Terminal; `cd ~`; move the folder to `~/aa-code-ce`; `xattr -dr com.apple.quarantine`; run `bash ~/aa-code-ce/install.sh` by full path; else enable Terminal under Privacy & Security > Files and Folders / Full Disk Access |
 | `claude: command not found` though Claude Code is installed (and the desktop app is) | The CLI lives in `~/.local/bin` (Windows: `~\.local\bin`) which isn't on this terminal's PATH; the desktop app does not provide the command | `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc`, then a new terminal window. The installers now locate `claude` themselves |
 | `python3: command not found` / `No module named requests` / "only finds Python 3.9" | Python missing, wrong interpreter, or a terminal window opened before you installed Python | Install Python 3.9+ (3.9 is fine); open a NEW terminal window; `python3 scripts/setup.py install-deps` (on Windows try `py -3` / `python`) |
 | 401 on authenticate | API key wrong/expired/revoked, or username mismatch | Generate a new API key in Control Room (profile menu -> API key; may need the "generate API key" permission -- ask an admin), re-run onboarding step 1-2 |
-| 401 mid-session after it worked | Cached bearer token expired | Delete `~/.aa-automation-builder/token_cache.json` and retry |
+| 401 mid-session after it worked | Cached bearer token expired | Delete `~/.aa-code-ce/token_cache.json` and retry |
 | Connection errors | Wrong URL (no trailing slash; must be the Control Room host) or network/VPN | Fix `base_url`; check VPN |
 | 403 on an endpoint | The API user's role lacks permission | Ask the admin for the role/permission; don't work around it |
 | Catalog empty / package "not found" | Package not enabled in this tenant, or catalog stale | Re-run `refresh_catalog(client)`; if still missing it isn't enabled |

@@ -4,7 +4,7 @@ Rather than hand-writing a test per command, walk every command in a catalog and
 assert the validator enforces what the catalog declares: required attributes,
 and the required children of a checked CHECKBOX. New packages are covered
 automatically. Runs on the committed mini schema in CI, and additionally on the
-tenant catalog under ~/.aa-automation-builder/catalog when one is present.
+tenant catalog under ~/.aa-code-ce/catalog when one is present.
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ from scripts.bot_builder import (
 )
 
 _MINI = Path(__file__).parent / "fixtures" / "mini_schema.json"
-_LOCAL = Path.home() / ".aa-automation-builder" / "catalog"
+_LOCAL = Path.home() / ".aa-code-ce" / "catalog"
 
 
 def _mini_entries():

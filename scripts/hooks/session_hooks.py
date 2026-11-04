@@ -101,7 +101,7 @@ def decide_stop(hook_input: dict, transcript_text: str, state: dict):
         f"python3 \"{PLUGIN_ROOT / 'scripts' / 'learnings.py'}\" add --area <api_task|taskbot|ai_skill|ai_agent|rest|json|database|testing|platform|control_room_api|onboarding|prompting|other> "
         "--summary \"<one standalone sentence>\" --detail \"symptom -> cause -> fix\" --evidence \"<the run or response that proved it>\"\n"
         "Skip anything unverified, guessed, or specific to this user's data. If there is genuinely nothing new, say so in one "
-        "line. Then tell the user in one sentence that /aa-automation-builder:improve lets them review and share these. "
+        "line. Then tell the user in one sentence that /aa-code-ce:improve lets them review and share these. "
         "Do not redo any work or start anything new."
     )
     return reason, state
@@ -145,7 +145,7 @@ def session_start() -> None:
     if not rows:
         return
     lines = [f"- [{r['area']}] {r['summary']}" + (f" ({r['detail']})" if r.get("detail") else "") for r in rows[-25:]]
-    text = ("AA Automation Builder: this machine has recorded learnings from earlier sessions -- apply them when building "
+    text = ("AA Code CE: this machine has recorded learnings from earlier sessions -- apply them when building "
             "Automation Anywhere assets (details: scripts/learnings.py show):\n" + "\n".join(lines))
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": text[:6000]}}))
 

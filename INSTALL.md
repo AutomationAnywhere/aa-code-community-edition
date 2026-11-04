@@ -1,4 +1,4 @@
-# Install: AA Automation Builder (for Claude Code)
+# Install: AA Code CE (for Claude Code)
 
 Build, test and fix Automation Anywhere automations by just describing them. Claude works directly in **your** Control Room.
 Setup takes about 10 minutes, once. You do **not** copy files into any Claude folder -- the installer does the wiring.
@@ -7,12 +7,25 @@ Setup takes about 10 minutes, once. You do **not** copy files into any Claude fo
 
 | You are... | Do this | Onboarding again? |
 |---|---|---|
-| **New** (never installed this) | Follow **Install** below, then run `/aa-automation-builder:onboarding` once | Yes, once |
+| **New** (never installed this) | Follow **Install** below, then run `/aa-code-ce:onboarding` once | Yes, once |
 | **Updating** (already installed an earlier version) | Follow **Update** at the bottom -- about a minute | **No.** Your Control Room connection, API key, preferences, catalog and learnings are kept |
 | **Starting over** (old version, you want a clean slate and a fresh API key) | Follow **Start over / uninstall** below, then install again | Yes -- that is the point |
 
-Your settings live in `~/.aa-automation-builder/` (Windows: `%USERPROFILE%\.aa-automation-builder\`), *outside* the plugin, and the
+Your settings live in `~/.aa-code-ce/` (Windows: `%USERPROFILE%\.aa-code-ce\`), *outside* the plugin, and the
 installer never touches them. Updating replaces only the plugin itself.
+
+## Coming from `aa-automation-builder`? (the plugin was renamed)
+
+The plugin is now **`aa-code-ce`** and its commands start with `/aa-code-ce:` (for example `/aa-code-ce:build`). Install it as
+described below, then remove the old plugin so the two do not both run:
+
+```bash
+claude plugin uninstall aa-automation-builder@aa-automation-builder-marketplace
+```
+
+You do **not** need to onboard again. The first time the new plugin runs it copies your saved connection, profile, catalog and
+learnings from `~/.aa-automation-builder/` to `~/.aa-code-ce/` and finds your Keychain / keyring login under its old name. Nothing
+is deleted from the old places, so you can go back. When you are happy, you can delete `~/.aa-automation-builder/` yourself.
 
 ## Before you start (both Mac and Windows)
 
@@ -75,15 +88,15 @@ Anything else, on either system: <https://code.claude.com/docs/en/troubleshoot-i
 
 ## Where to put the folder (read this first)
 
-The zip contains one folder, `aa-automation-builder`. Claude Code **remembers the location of that folder** and reads the plugin from
+The zip contains one folder, `aa-code-ce`. Claude Code **remembers the location of that folder** and reads the plugin from
 it, so it must stay where you put it. That's all "permanent" means: *pick a spot now and never move or delete the folder afterwards.*
 
 **Use your home folder** -- the simplest choice, and the commands below do it for you:
 
 | | Put it here | Don't put it here |
 |---|---|---|
-| Mac | `/Users/<you>/aa-automation-builder` (shown as `~/aa-automation-builder`) | Downloads, Desktop, or anywhere you tidy up |
-| Windows | `C:\Users\<you>\aa-automation-builder` (shown as `$HOME\aa-automation-builder`) | Downloads, Desktop, or an OneDrive-synced folder |
+| Mac | `/Users/<you>/aa-code-ce` (shown as `~/aa-code-ce`) | Downloads, Desktop, or anywhere you tidy up |
+| Windows | `C:\Users\<you>\aa-code-ce` (shown as `$HOME\aa-code-ce`) | Downloads, Desktop, or an OneDrive-synced folder |
 
 Never run the installer from *inside* the zip or from Downloads. If you ever move the folder, just run the installer again from the
 new location.
@@ -95,15 +108,15 @@ file name if yours differs (check with `ls ~/Downloads | grep aa-automation`):
 
 ```bash
 cd ~
-unzip ~/Downloads/aa-automation-builder-1.8.5.zip      # creates the folder ~/aa-automation-builder
-bash ~/aa-automation-builder/install.sh
+unzip ~/Downloads/aa-code-ce-1.8.5.zip      # creates the folder ~/aa-code-ce
+bash ~/aa-code-ce/install.sh
 ```
 (Use the full path on the last line and don't `cd` into the folder first: a Terminal window parked inside a folder that was
 moved or replaced stops working with "getcwd ... Operation not permitted".)
 
 * Already double-clicked the zip and have a folder in Downloads? Move it instead of unzipping:
-  `mv ~/Downloads/aa-automation-builder ~/aa-automation-builder`, then run the last line.
-* If macOS blocks it as "unverified", run `xattr -dr com.apple.quarantine ~/aa-automation-builder` once, then run `bash ~/aa-automation-builder/install.sh` again.
+  `mv ~/Downloads/aa-code-ce ~/aa-code-ce`, then run the last line.
+* If macOS blocks it as "unverified", run `xattr -dr com.apple.quarantine ~/aa-code-ce` once, then run `bash ~/aa-code-ce/install.sh` again.
 
 When it prints **Done**, **quit Claude Code completely and reopen it**.
 
@@ -114,13 +127,13 @@ file name if yours differs:
 
 ```powershell
 cd $HOME
-Unblock-File $HOME\Downloads\aa-automation-builder-1.8.5.zip
-Expand-Archive $HOME\Downloads\aa-automation-builder-1.8.5.zip -DestinationPath $HOME     # creates C:\Users\<you>\aa-automation-builder
-powershell -ExecutionPolicy Bypass -File $HOME\aa-automation-builder\install.ps1
+Unblock-File $HOME\Downloads\aa-code-ce-1.8.5.zip
+Expand-Archive $HOME\Downloads\aa-code-ce-1.8.5.zip -DestinationPath $HOME     # creates C:\Users\<you>\aa-code-ce
+powershell -ExecutionPolicy Bypass -File $HOME\aa-code-ce\install.ps1
 ```
 
 * Already unzipped it somewhere else (Downloads, Desktop)? Move it instead:
-  `Move-Item $HOME\Downloads\aa-automation-builder $HOME\aa-automation-builder`, then run the last line.
+  `Move-Item $HOME\Downloads\aa-code-ce $HOME\aa-code-ce`, then run the last line.
 * The last line only affects this one script (it doesn't change your computer's security settings).
 
 When it prints **Done**, **quit Claude Code completely and reopen it**.
@@ -130,7 +143,7 @@ When it prints **Done**, **quit Claude Code completely and reopen it**.
 In Claude Code type:
 
 ```
-/aa-automation-builder:onboarding
+/aa-code-ce:onboarding
 ```
 
 Claude will check your machine, open a secure form for your Control Room URL, username and API key (the key never goes through the chat), connect, learn what's enabled in your
@@ -145,12 +158,12 @@ More ideas: `skills/build/references/example-prompts.md`.
 
 | What | Where | Notes |
 |---|---|---|
-| The folder you ran the installer from | `~/aa-automation-builder` (Mac) / `C:\Users\<you>\aa-automation-builder` (Windows) | **Keep it where it is.** Claude Code remembers this location. If you move or delete it, run the installer again from the new place. |
+| The folder you ran the installer from | `~/aa-code-ce` (Mac) / `C:\Users\<you>\aa-code-ce` (Windows) | **Keep it where it is.** Claude Code remembers this location. If you move or delete it, run the installer again from the new place. |
 | The installed plugin | Claude Code's own plugin cache: `~/.claude/plugins/` (Windows: `%USERPROFILE%\.claude\plugins\`) | Managed by Claude Code. Don't edit. |
-| Your connection, API key, profile, catalog, learnings | `~/.aa-automation-builder/` (Windows: `%USERPROFILE%\.aa-automation-builder\`) | Stays on your computer, survives updates. The API key is in there -- never share this folder. |
+| Your connection, API key, profile, catalog, learnings | `~/.aa-code-ce/` (Windows: `%USERPROFILE%\.aa-code-ce\`) | Stays on your computer, survives updates. The API key is in there -- never share this folder. |
 
 This is a **plugin** (skills + scripts + hooks together), so it is installed through Claude Code's plugin system -- not by dropping
-files into a `skills` folder. Check it installed with `claude plugin list`; you should see `aa-automation-builder`.
+files into a `skills` folder. Check it installed with `claude plugin list`; you should see `aa-code-ce`.
 
 ## If you'd rather not use the script (manual install)
 
@@ -158,9 +171,9 @@ files into a `skills` folder. Check it installed with `claude plugin list`; you 
 cd <the unzipped folder>
 python3 scripts/setup.py install-deps          # Windows: python scripts\setup.py install-deps
 claude plugin marketplace add .
-claude plugin install aa-automation-builder@aa-automation-builder-marketplace
+claude plugin install aa-code-ce@aa-code-ce-marketplace
 ```
-Or, inside Claude Code: `/plugin` -> add marketplace -> enter the folder path -> install `aa-automation-builder`.
+Or, inside Claude Code: `/plugin` -> add marketplace -> enter the folder path -> install `aa-code-ce`.
 
 ## Start over / uninstall (old version, clean slate, new API key)
 
@@ -174,11 +187,11 @@ two do the same things. Lines that report something "does not exist" or "not fou
 Paste the lines one at a time:
 
 ```powershell
-claude plugin uninstall aa-automation-builder@aa-automation-builder-marketplace
-claude plugin marketplace remove aa-automation-builder-marketplace
-Remove-Item -Recurse -Force $HOME\aa-automation-builder -ErrorAction SilentlyContinue
+claude plugin uninstall aa-code-ce@aa-code-ce-marketplace
+claude plugin marketplace remove aa-code-ce-marketplace
+Remove-Item -Recurse -Force $HOME\aa-code-ce -ErrorAction SilentlyContinue
 Remove-Item -Recurse -Force $HOME\.claude\skills\build, $HOME\.claude\skills\onboarding, $HOME\.claude\skills\improve -ErrorAction SilentlyContinue
-Remove-Item -Recurse -Force $HOME\.aa-automation-builder -ErrorAction SilentlyContinue
+Remove-Item -Recurse -Force $HOME\.aa-code-ce -ErrorAction SilentlyContinue
 ```
 
 | Line | What it removes |
@@ -188,12 +201,12 @@ Remove-Item -Recurse -Force $HOME\.aa-automation-builder -ErrorAction SilentlyCo
 | 4 | leftovers of very early versions that copied skills into `.claude\skills` |
 | 5 | your saved connection, catalog and local learnings. **On Windows the API key lives in a protected file inside this folder, so it goes with it.** |
 
-Want to keep your learnings? Copy `learnings.jsonl` out of `.aa-automation-builder` before line 5 and put it back afterwards.
+Want to keep your learnings? Copy `learnings.jsonl` out of `.aa-code-ce` before line 5 and put it back afterwards.
 Already on **1.23.1 or newer**? This does the connection part for you instead of line 5 (it shows what it would remove, then needs `--yes`; it keeps your learnings):
 
 ```powershell
-python $HOME\aa-automation-builder\scripts\setup.py reset
-python $HOME\aa-automation-builder\scripts\setup.py reset --yes
+python $HOME\aa-code-ce\scripts\setup.py reset
+python $HOME\aa-code-ce\scripts\setup.py reset --yes
 ```
 
 ### Mac (Terminal)
@@ -201,12 +214,12 @@ python $HOME\aa-automation-builder\scripts\setup.py reset --yes
 Paste the lines one at a time:
 
 ```bash
-claude plugin uninstall aa-automation-builder@aa-automation-builder-marketplace
-claude plugin marketplace remove aa-automation-builder-marketplace
-rm -rf ~/aa-automation-builder
+claude plugin uninstall aa-code-ce@aa-code-ce-marketplace
+claude plugin marketplace remove aa-code-ce-marketplace
+rm -rf ~/aa-code-ce
 rm -rf ~/.claude/skills/build ~/.claude/skills/onboarding ~/.claude/skills/improve
-security delete-generic-password -s aa-automation-builder
-rm -rf ~/.aa-automation-builder
+security delete-generic-password -s aa-code-ce
+rm -rf ~/.aa-code-ce
 ```
 
 | Line | What it removes |
@@ -217,12 +230,12 @@ rm -rf ~/.aa-automation-builder
 | 5 | the API key saved in the macOS Keychain (versions 1.18 and newer). It removes one saved key per run: repeat until it says "not found". |
 | 6 | your saved connection, catalog and local learnings (older versions kept the key in a file in here, so it goes too) |
 
-Want to keep your learnings? Copy `learnings.jsonl` out of `.aa-automation-builder` before line 6 and put it back afterwards.
+Want to keep your learnings? Copy `learnings.jsonl` out of `.aa-code-ce` before line 6 and put it back afterwards.
 Already on **1.23.1 or newer**? This does lines 5-6 for you instead (it shows what it would remove, then needs `--yes`; it keeps your learnings):
 
 ```bash
-python3 ~/aa-automation-builder/scripts/setup.py reset
-python3 ~/aa-automation-builder/scripts/setup.py reset --yes
+python3 ~/aa-code-ce/scripts/setup.py reset
+python3 ~/aa-code-ce/scripts/setup.py reset --yes
 ```
 
 (Installed from GitHub instead of a zip? The script is inside Claude Code's plugin folder, so use the manual lines above; they work for everyone.)
@@ -231,9 +244,9 @@ python3 ~/aa-automation-builder/scripts/setup.py reset --yes
 
 1. **In Control Room, revoke your old API key and generate a new one** (profile menu -> API key). Versions before 1.18 stored the key in a plain file,
    and a folder that was ever copied, synced or backed up may still hold it. Deleting the folder doesn't un-leak a key.
-2. Install the newest version (the Windows or Mac section above), restart Claude Code, run `/aa-automation-builder:onboarding` and paste the **new** key
+2. Install the newest version (the Windows or Mac section above), restart Claude Code, run `/aa-code-ce:onboarding` and paste the **new** key
    into the secure form.
-3. Check where the key went: Windows `python $HOME\aa-automation-builder\scripts\setup.py check`, Mac `python3 ~/aa-automation-builder/scripts/setup.py check`.
+3. Check where the key went: Windows `python $HOME\aa-code-ce\scripts\setup.py check`, Mac `python3 ~/aa-code-ce/scripts/setup.py check`.
    It should say *"API key kept in: Windows protected store"* (Windows) or *"API key kept in: macOS Keychain"* (Mac).
 
 ## Update (you already have it installed)
@@ -242,19 +255,19 @@ You do **not** need to onboard again or re-enter your API key.
 
 1. Download the newest zip.
 2. **Replace the old folder with the new one in the same place:**
-   * Mac: `rm -rf ~/aa-automation-builder` then `unzip ~/Downloads/aa-automation-builder-<new version>.zip -d ~`
-   * Windows: `Remove-Item -Recurse -Force $HOME\aa-automation-builder` then
-     `Expand-Archive $HOME\Downloads\aa-automation-builder-<new version>.zip -DestinationPath $HOME`
+   * Mac: `rm -rf ~/aa-code-ce` then `unzip ~/Downloads/aa-code-ce-<new version>.zip -d ~`
+   * Windows: `Remove-Item -Recurse -Force $HOME\aa-code-ce` then
+     `Expand-Archive $HOME\Downloads\aa-code-ce-<new version>.zip -DestinationPath $HOME`
 
    (This only deletes the *plugin folder you unzipped*. Your settings are elsewhere -- see the table at the top.)
-3. Run the same installer as before: `bash ~/aa-automation-builder/install.sh` (Windows:
-   `powershell -ExecutionPolicy Bypass -File $HOME\aa-automation-builder\install.ps1`).
+3. Run the same installer as before: `bash ~/aa-code-ce/install.sh` (Windows:
+   `powershell -ExecutionPolicy Bypass -File $HOME\aa-code-ce\install.ps1`).
    It ends with **"This was an UPDATE ... your connection, settings and learnings were kept."**
 4. Quit and reopen Claude Code. Check the version with `claude plugin list`.
 
 Installed from GitHub instead? Two commands, then restart Claude Code:
-`claude plugin marketplace update aa-automation-builder-marketplace` and
-`claude plugin update aa-automation-builder@aa-automation-builder-marketplace`.
+`claude plugin marketplace update aa-code-ce-marketplace` and
+`claude plugin update aa-code-ce@aa-code-ce-marketplace`.
 
 ## Using TaskBots on your machine
 
@@ -269,9 +282,9 @@ because the folder was moved or replaced while the Terminal window was still ins
 
 ```bash
 cd ~
-mv ~/Downloads/aa-automation-builder ~/aa-automation-builder      # or Desktop / Documents; if even this is "not permitted", drag the folder to your home folder in Finder
-xattr -dr com.apple.quarantine ~/aa-automation-builder
-bash ~/aa-automation-builder/install.sh
+mv ~/Downloads/aa-code-ce ~/aa-code-ce      # or Desktop / Documents; if even this is "not permitted", drag the folder to your home folder in Finder
+xattr -dr com.apple.quarantine ~/aa-code-ce
+bash ~/aa-code-ce/install.sh
 ```
 Still blocked? **System Settings -> Privacy & Security -> Files and Folders** (or **Full Disk Access**) -> turn on **Terminal**, then reopen Terminal.
 Company-managed Macs sometimes restrict this; if the toggle is greyed out, ask IT, or unzip straight into your home folder as above.
@@ -295,14 +308,14 @@ claude --version                                                   # should now 
 
 ## Something not working?
 
-* Run `python3 ~/aa-automation-builder/scripts/setup.py check` (Windows: `python $HOME\aa-automation-builder\scripts\setup.py check`) -- it says what's missing.
+* Run `python3 ~/aa-code-ce/scripts/setup.py check` (Windows: `python $HOME\aa-code-ce\scripts\setup.py check`) -- it says what's missing.
 * `claude: command not found` / `python3: command not found` -> install Claude Code / Python (see the top), reopen the terminal.
 * "401 / unauthorized" during setup -> the API key is wrong, expired, or needs the generate-API-key permission.
 * More fixes: `skills/build/references/troubleshooting.md` (Claude reads it too -- you can just describe the problem to it).
 
 ## Help it get better
 
-After a build session, run `/aa-automation-builder:improve`. It lists what Claude learned (errors and their real causes), strips
+After a build session, run `/aa-code-ce:improve`. It lists what Claude learned (errors and their real causes), strips
 anything tenant- or person-specific, shows you exactly what would be sent, and on your yes opens one issue on the plugin's GitHub repo (it needs
 `gh auth login` once, and access to the repository; without them it saves the text and gives you a link instead). Nothing is sent automatically.
 First time testing? Follow [`TESTING.md`](TESTING.md).

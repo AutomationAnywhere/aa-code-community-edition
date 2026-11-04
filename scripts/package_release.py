@@ -1,7 +1,7 @@
 """
 package_release.py -- build a clean, versioned zip of the plugin that can be handed to anyone (no GitHub access needed).
 
-  python3 scripts/package_release.py            # writes dist/aa-automation-builder-<version>.zip
+  python3 scripts/package_release.py            # writes dist/aa-code-ce-<version>.zip
 
 The zip contains only what a user needs (plugin manifest, skills, scripts, tests + fixtures, README, installers) and none
 of the development material (git history, HAR captures, env files, handoff drafts, the javadoc dump, design plans). It also
@@ -68,15 +68,15 @@ def main() -> int:
         return 1
     out_dir = ROOT / "dist"
     out_dir.mkdir(exist_ok=True)
-    out = out_dir / f"aa-automation-builder-{version}.zip"
-    top = "aa-automation-builder"
+    out = out_dir / f"aa-code-ce-{version}.zip"
+    top = "aa-code-ce"
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for f in paths:
             info = zipfile.ZipInfo.from_file(f, f"{top}/{f.relative_to(ROOT).as_posix()}")
             info.compress_type = zipfile.ZIP_DEFLATED
             data = f.read_bytes()
             if f.name == "INSTALL.md":  # the commands name the zip file: always match THIS release
-                data = re.sub(rb"aa-automation-builder-\d+\.\d+\.\d+\.zip", f"aa-automation-builder-{version}.zip".encode(), data)
+                data = re.sub(rb"aa-code-ce-\d+\.\d+\.\d+\.zip", f"aa-code-ce-{version}.zip".encode(), data)
             z.writestr(info, data)
     print(f"wrote {out} ({out.stat().st_size // 1024} KB, {len(paths)} files)")
     return 0

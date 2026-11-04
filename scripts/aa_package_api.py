@@ -5,7 +5,7 @@
   python3 scripts/aa_package_api.py upload build/libs/Twilio-1.0.7.jar [--make-default]
   python3 scripts/aa_package_api.py default Twilio 1.0.6        # also rolls back
 
-Uses the connection saved by onboarding (~/.aa-automation-builder/config.json); no secret is handled here.
+Uses the connection saved by onboarding (~/.aa-code-ce/config.json); no secret is handled here.
 """
 from __future__ import annotations
 import argparse

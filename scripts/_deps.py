@@ -2,7 +2,7 @@
 _deps.py -- find the one third-party dependency (`requests`) even when it can't be pip-installed system-wide.
 
 Modern Homebrew/Debian Pythons refuse `pip install` into the system interpreter (PEP 668, "externally-managed-environment").
-`scripts/setup.py install-deps` therefore falls back to a private virtual environment at ~/.aa-automation-builder/venv, and
+`scripts/setup.py install-deps` therefore falls back to a private virtual environment at ~/.aa-code-ce/venv, and
 this module makes that environment's packages importable from any script without the user activating anything.
 """
 
@@ -14,7 +14,7 @@ import re
 import sys
 from pathlib import Path
 
-VENV = Path.home() / ".aa-automation-builder" / "venv"
+VENV = Path.home() / ".aa-code-ce" / "venv"
 
 
 def _tag() -> str:

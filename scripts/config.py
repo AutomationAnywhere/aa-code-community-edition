@@ -9,6 +9,7 @@ during onboarding, rather than on every session or in every project.
 from __future__ import annotations
 import json
 import os
+import shutil
 from pathlib import Path
 
 from scripts import secret_store
@@ -21,14 +22,51 @@ from scripts import secret_store
 #: This was previously `Path(__file__).resolve().parent.parent /
 #: ".aa_config.json"` -- i.e. relative to this script's own location. For
 #: an installed plugin that resolves to a path INSIDE the versioned plugin
-#: cache (e.g. `~/.claude/plugins/cache/.../aa-automation-builder/1.0.0/
+#: cache (e.g. `~/.claude/plugins/cache/.../aa-code-ce/1.0.0/
 #: .aa_config.json`), which is broken two ways: it silently orphans saved
 #: credentials on every plugin version bump (a new version = a new cache
 #: folder), and it contradicts the actual intent (onboard once, use
 #: everywhere) since nothing about that path is really "per project" or
 #: "per machine" -- it's "per plugin version," which is neither. A fixed
 #: home-directory location has neither problem.
-AA_HOME = Path.home() / ".aa-automation-builder"
+AA_HOME = Path.home() / ".aa-code-ce"
+#: The folder's name before the plugin was renamed. It is copied into AA_HOME the first time the new plugin runs and is never
+#: deleted, so going back to the old plugin still works.
+LEGACY_HOME = Path.home() / ".aa-automation-builder"
+_NOT_MIGRATED = ("venv", "token_cache.json")  # the private Python environment holds absolute paths; the token is short-lived
+_MIGRATED_MARKER = ".migrated-from-aa-automation-builder"
+
+
+def migrate_legacy_home(legacy: Path = None, new: Path = None) -> bool:
+    """Copy what the old plugin saved (connection, profile, catalog, learnings, Windows secret blobs) into the new folder.
+
+    Files already in the new folder are never overwritten, and nothing is removed from the old one. Runs once: a marker file
+    records it. Returns True if it copied anything."""
+    legacy, new = Path(legacy or LEGACY_HOME), Path(new or AA_HOME)
+    if not legacy.is_dir() or (new / _MIGRATED_MARKER).exists():
+        return False
+    copied = False
+    try:
+        new.mkdir(parents=True, exist_ok=True)
+        os.chmod(new, 0o700)
+        for src in sorted(legacy.rglob("*")):
+            rel = src.relative_to(legacy)
+            if rel.parts[0] in _NOT_MIGRATED:
+                continue
+            dest = new / rel
+            if src.is_dir():
+                dest.mkdir(parents=True, exist_ok=True)
+                os.chmod(dest, 0o700)
+            elif not dest.exists():
+                shutil.copy2(src, dest)
+                copied = True
+        (new / _MIGRATED_MARKER).write_text("")
+    except OSError:
+        return copied                       # never block the user over this; the next run tries again
+    return copied
+
+
+migrate_legacy_home()
 
 DEFAULT_CONFIG_PATH = str(AA_HOME / "config.json")
 

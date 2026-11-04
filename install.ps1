@@ -1,5 +1,5 @@
-# One-command install of the AA Automation Builder plugin from THIS folder (no GitHub needed). Windows PowerShell.
-# Unzip into your home folder first (and leave it there) (e.g. C:\Users\you\aa-automation-builder). Re-run with a newer version to update.
+# One-command install of the AA Code CE plugin from THIS folder (no GitHub needed). Windows PowerShell.
+# Unzip into your home folder first (and leave it there) (e.g. C:\Users\you\aa-code-ce). Re-run with a newer version to update.
 $ErrorActionPreference = "Stop"
 $Dir = Split-Path -Parent $MyInvocation.MyCommand.Path
 
@@ -52,9 +52,15 @@ Write-Host "==> Installing / updating the plugin"
 Write-Host ""
 & $Claude plugin list
 Write-Host ""
-if (Test-Path "$HOME\.aa-automation-builder\config.json") {
+$OldPlugin = "aa-automation-builder"   # the name before the rename
+if ((& $Claude plugin list 2>$null | Out-String) -match $OldPlugin) {
+  Write-Host "NOTE: the old plugin ($OldPlugin) is still installed. Remove it so the two do not both run:"
+  Write-Host "  claude plugin uninstall $OldPlugin@$OldPlugin-marketplace"
+  Write-Host ""
+}
+if ((Test-Path "$HOME\.aa-code-ce\config.json") -or (Test-Path "$HOME\.$OldPlugin\config.json")) {
   Write-Host "Done. This was an UPDATE/re-install: your Control Room connection, settings and learnings were kept"
-  Write-Host "($HOME\.aa-automation-builder). Just restart Claude Code -- no need to onboard again."
+  Write-Host "($HOME\.aa-code-ce; anything saved under the old name is copied over the first time the plugin runs). Just restart Claude Code -- no need to onboard again."
 } else {
-  Write-Host "Done. Restart Claude Code, then type:  /aa-automation-builder:onboarding   (one-time setup)"
+  Write-Host "Done. Restart Claude Code, then type:  /aa-code-ce:onboarding   (one-time setup)"
 }

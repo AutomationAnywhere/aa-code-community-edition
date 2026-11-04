@@ -2,8 +2,8 @@
 
 Usage:
     python scripts/build_catalog.py \
-        --schema ~/.aa-automation-builder/reference/aa_full_command_schema.json \
-        --out ~/.aa-automation-builder/catalog/
+        --schema ~/.aa-code-ce/reference/aa_full_command_schema.json \
+        --out ~/.aa-code-ce/catalog/
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ from pathlib import Path
 #: its parent) is what ends up on sys.path[0] -- confirmed by actually
 #: running it standalone. Keep both definitions in sync if this ever
 #: changes.
-AA_HOME = Path.home() / ".aa-automation-builder"
+AA_HOME = Path.home() / ".aa-code-ce"
 
 
 def load_schema(path: str) -> dict:

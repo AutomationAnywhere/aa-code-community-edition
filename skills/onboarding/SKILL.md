@@ -1,9 +1,9 @@
 ---
 name: onboarding
-description: Guided, one-time-per-machine setup that connects this plugin's "build" skill to a real Automation Anywhere Control Room tenant -- collects the Control Room URL/username/API key, validates them by actually authenticating, and builds the package catalog from a live API call (no browser needed). Everything it saves lives in one fixed, per-machine location (~/.aa-automation-builder/), not inside any particular project -- so this only needs to run once per machine (or again if you switch Control Room tenants), not once per project. Use this whenever the user first tries to build an AA automation and that location doesn't exist or is incomplete yet, whenever they mention connecting to Control Room / setting up their API key / getting started with AA automation, or whenever they say setup seems broken or stale (new credentials, packages changed in the tenant). Invoke as /aa-automation-builder:onboarding.
+description: Guided, one-time-per-machine setup that connects this plugin's "build" skill to a real Automation Anywhere Control Room tenant -- collects the Control Room URL/username/API key, validates them by actually authenticating, and builds the package catalog from a live API call (no browser needed). Everything it saves lives in one fixed, per-machine location (~/.aa-code-ce/), not inside any particular project -- so this only needs to run once per machine (or again if you switch Control Room tenants), not once per project. Use this whenever the user first tries to build an AA automation and that location doesn't exist or is incomplete yet, whenever they mention connecting to Control Room / setting up their API key / getting started with AA automation, or whenever they say setup seems broken or stale (new credentials, packages changed in the tenant). Invoke as /aa-code-ce:onboarding.
 ---
 
-# AA Automation Builder — Onboarding
+# AA Code CE — Onboarding
 
 Run this before using this plugin's "build" skill for the first time on a
 given machine, or whenever setup needs redoing (new credentials or
@@ -40,7 +40,7 @@ sys.path.insert(0, PROJECT_ROOT)  # resolved for real, not hardcoded
 ```
 
 **Everything this skill *writes* goes to one fixed, per-machine home:
-`~/.aa-automation-builder/`** (`scripts.config.AA_HOME`) -- config,
+`~/.aa-code-ce/`** (`scripts.config.AA_HOME`) -- config,
 catalog, and the captured schema/metainfo files all live there, never
 inside `PROJECT_ROOT` and never inside whatever project the user happens
 to be working in when they run this. That's the whole point: onboard once
@@ -98,7 +98,7 @@ python3 "$PROJECT_ROOT/scripts/connect.py"
   `http://127.0.0.1:...` address to open. It is only reachable from their own machine.
 * Wait for it to finish. Success prints `{"ok": true, "base_url": ..., "username": ...}` -- no key. The form already signed in
   to Control Room to prove the details work, and saved them. The API key goes into the computer's own secret store (macOS
-  Keychain, Windows protected store, or Linux Secret Service) and is kept out of `~/.aa-automation-builder/config.json`.
+  Keychain, Windows protected store, or Linux Secret Service) and is kept out of `~/.aa-code-ce/config.json`.
   The JSON also says `key_storage` -- where the key went (`"file"` means no secret store was available).
 * `{"ok": false, "error": "timed out..."}` -> run it again. A sign-in failure is shown in the form itself, so the user can fix it there.
 * On a machine with no browser (SSH, container), ask the user to run `python3 scripts/connect.py` from a terminal that has a
@@ -118,7 +118,7 @@ python3 "$PROJECT_ROOT/scripts/setup.py" check
 and say plainly "Connected to Control Room successfully" only if the login line reports OK. Then tell the user where the
 key is: "API key kept in: macOS Keychain" (or the Windows / Linux equivalent) means it is not in any file. If it says
 `file`, say so plainly: no system secret store was available, so the key is in an owner-only file and the folder
-`~/.aa-automation-builder` must never be copied, shared or committed. If the report shows a `secure-key` suggestion (an
+`~/.aa-code-ce` must never be copied, shared or committed. If the report shows a `secure-key` suggestion (an
 older install that still has the key in the file), offer to run `python3 "$PROJECT_ROOT/scripts/setup.py" secure-key`; it
 moves the key into the secret store and never prints it. Never read the key back to check; `setup.py check` is the test.
 
@@ -127,7 +127,7 @@ moves the key into the secret store and never prints it. Never read the key back
 ```python
 from scripts.build_catalog import refresh_catalog
 
-catalog = refresh_catalog(client)  # writes ~/.aa-automation-builder/catalog/*.json
+catalog = refresh_catalog(client)  # writes ~/.aa-code-ce/catalog/*.json
 print(f"Captured {len(catalog)} packages, {sum(len(p['commands']) for p in catalog.values())} commands")
 ```
 
@@ -179,7 +179,7 @@ nothing to remember to re-run by hand.
 ## Step 4b: Learn how they want to work (profile, ~1 minute)
 
 These answers make every later build faster and safer. Ask conversationally, then save them with
-`scripts.config.save_profile({...})` (`~/.aa-automation-builder/profile.json`, non-secret, survives plugin updates):
+`scripts.config.save_profile({...})` (`~/.aa-code-ce/profile.json`, non-secret, survives plugin updates):
 
 1. **Where should new automations go?** Default: a folder they name in the private workspace (offer to create one, e.g.
    `Bots\\Claude`). Create it with `folder_id = client.ensure_folder("Bots\\Claude")` (get-or-create; never conclude a folder
@@ -327,12 +327,12 @@ plain words what they can do now:
 * **How testing works**: API Tasks run through the API and you read the outputs yourself; TaskBots run on *their own*
   connected machine (from the profile); AI Skills they test with the editor's Test button; anything that sends mail or
   writes to shared systems is confirmed with them first.
-* **Where things live**: connection + profile + catalog + learnings are in `~/.aa-automation-builder/` (this covers every
+* **Where things live**: connection + profile + catalog + learnings are in `~/.aa-code-ce/` (this covers every
   project on this machine and survives plugin updates); the API key is NOT in that folder when a system secret store was
   available (it is in the macOS Keychain / Windows protected store / Linux keyring); the doctor's "API key kept in" line
   says which. Still never copy or share that folder.
 * **It stays current**: the catalog refreshes itself when packages change; update the plugin with the two commands in the
-  README ("Updating"); and `/aa-automation-builder:improve` records and shares what the plugin learns from their work.
+  README ("Updating"); and `/aa-code-ce:improve` records and shares what the plugin learns from their work.
 * A heads-up on Control Room quirks they may meet: files must be checked out for the API to edit them; ids change after a
   check-in/check-out; a TaskBot's platform is fixed when it's created.
 
@@ -348,4 +348,4 @@ skill in the Control Room editor first. Anything that calls a vendor needs its O
 set up by them in Control Room -- ask for the *names*, never the secrets.
 
 One machine means one active tenant: re-running onboarding for a different Control Room replaces
-`~/.aa-automation-builder/config.json` and the catalog.
+`~/.aa-code-ce/config.json` and the catalog.

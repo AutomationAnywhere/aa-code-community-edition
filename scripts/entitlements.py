@@ -198,7 +198,7 @@ def record_attestation(cap: str, value: bool, path: str | None = None) -> None:
     _update("attested", cap, bool(value), path)
 
 
-_SMOKE_DESCRIPTION = "Throw-away check made by the AA Automation Builder to see whether this account may create this kind of file. Safe to delete."
+_SMOKE_DESCRIPTION = "Throw-away check made by the AA Code CE to see whether this account may create this kind of file. Safe to delete."
 _REFUSED = (401, 402, 403)       # permission or licence answers; anything else (500, timeouts) says nothing about entitlement
 
 

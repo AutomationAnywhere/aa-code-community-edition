@@ -162,7 +162,7 @@ class AAClient:
         if missing:
             raise ValueError(
                 f"Config at {path or 'the default per-machine config location'} is missing "
-                f"{missing} -- run the aa-automation-builder-onboarding skill first."
+                f"{missing} -- run the aa-code-ce-onboarding skill first."
             )
         return cls(
             base_url=config["base_url"],
@@ -493,7 +493,7 @@ class AAClient:
             if t.get("name") == name:
                 return int(t["id"])
         resp = requests.post(f"{self.base_url}/aari/v2/teams", headers=self._headers(), timeout=_HTTP_TIMEOUT_SECONDS,
-                             json={"name": name, "description": "Created by the aa-automation-builder plugin for test runs; safe to delete.",
+                             json={"name": name, "description": "Created by the aa-code-ce plugin for test runs; safe to delete.",
                                    "requestVisibility": visibility, "users": [{"userId": int(user_id), "teamRole": "ADMIN"}]})
         _raise_for_status(resp)
         return int(resp.json()["id"])

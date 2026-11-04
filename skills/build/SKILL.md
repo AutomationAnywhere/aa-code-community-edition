@@ -1,9 +1,9 @@
 ---
 name: build
-description: Build Automation Anywhere solutions -- API Tasks, TaskBots, AI Skills (prompts), and AI Agents with their tools -- from a plain-language description, choosing the right automation type and Windows/macOS platform and publishing to Control Room or exporting an importable zip. Also edits and tests existing ones (patch a live bot, update a skill's prompt, add a tool to an agent, wire sub-tasks, self-test through the API). Use this whenever the user wants to build, create, change, test or generate an Automation Anywhere bot, automation, API Task, TaskBot, AI Skill, AI Agent or agent tool, or mentions Automation Anywhere, Control Room, or AA package/command names (e.g. Database, Rest, Excel, SAP) in the context of wanting something automated -- even if they don't use the word "automation" explicitly. Requires onboarding first (see the "onboarding" skill in this same plugin), once per machine, if ~/.aa-automation-builder/ doesn't exist or is incomplete yet.
+description: Build Automation Anywhere solutions -- API Tasks, TaskBots, AI Skills (prompts), and AI Agents with their tools -- from a plain-language description, choosing the right automation type and Windows/macOS platform and publishing to Control Room or exporting an importable zip. Also edits and tests existing ones (patch a live bot, update a skill's prompt, add a tool to an agent, wire sub-tasks, self-test through the API). Use this whenever the user wants to build, create, change, test or generate an Automation Anywhere bot, automation, API Task, TaskBot, AI Skill, AI Agent or agent tool, or mentions Automation Anywhere, Control Room, or AA package/command names (e.g. Database, Rest, Excel, SAP) in the context of wanting something automated -- even if they don't use the word "automation" explicitly. Requires onboarding first (see the "onboarding" skill in this same plugin), once per machine, if ~/.aa-code-ce/ doesn't exist or is incomplete yet.
 ---
 
-# AA Automation Builder
+# AA Code CE
 
 **API-first. Not "API when convenient" -- API first, every time, for
 everything in this skill except the one unavoidable step.** Everything
@@ -59,7 +59,7 @@ from scripts.aa_client import AAClient
 The *data* this skill reads and writes -- `catalog/`, `config.json`,
 `token_cache.json` -- is specific to one AA tenant and one machine, not to
 whatever project the user happens to be working in, so it all lives at
-one fixed location: `~/.aa-automation-builder/` (`scripts.config.AA_HOME`).
+one fixed location: `~/.aa-code-ce/` (`scripts.config.AA_HOME`).
 Onboard once per machine (or again if the Control Room tenant changes)
 and every project on that machine just works with no further setup.
 `scripts/aa_client.py` and `scripts/config.py` already default to this
@@ -126,13 +126,13 @@ say. Answer from that, in plain language, and:
   the user and several Control Room schedules for them to otherwise create by hand.
 * **Say which capabilities are experimental** ("works as far as verified") in the same breath, never after.
 * **Do not list "learning" as a capability.** The plugin records verified discoveries on this machine in the background and shares nothing unless the user
-  asks (`/aa-automation-builder:improve`); mention it only if they ask how the plugin improves or what data it keeps.
+  asks (`/aa-code-ce:improve`); mention it only if they ask how the plugin improves or what data it keeps.
 * End by asking what they are trying to get done, not by offering a menu.
 
 ## Start here (every session)
 
 1. **Check the machine**: `python3 "$PROJECT_ROOT/scripts/setup.py" check`. Anything other than `ready` -> run the
-   onboarding skill (`/aa-automation-builder:onboarding`) before building.
+   onboarding skill (`/aa-code-ce:onboarding`) before building.
 2. **Read what this machine has already learned**: `python3 "$PROJECT_ROOT/scripts/learnings.py" show`, and skim
    `references/community-learnings.md`. Apply it; don't rediscover it.
 3. **Follow `references/playbook.md`**: understand the request (ask only what's missing), plan out loud, build -> run ->
@@ -140,7 +140,7 @@ say. Answer from that, in plain language, and:
 4. **Hit an error?** Check `references/troubleshooting.md` first. If the cause is still unclear after reading the whole error, do not guess and
    re-run: add logging (`references/debugging-with-logs.md`) and read what the run says.
 5. **Before you finish** (a stop hook will remind you once if you forget): if you confirmed something new by running it, record it
-   (`scripts/learnings.py add ...`) and mention `/aa-automation-builder:improve` to the user. This is how the plugin gets
+   (`scripts/learnings.py add ...`) and mention `/aa-code-ce:improve` to the user. This is how the plugin gets
    better for everyone.
 
 You work **directly in the user's Control Room through its API**: you create folders and bots, save content, run API
@@ -189,8 +189,8 @@ reference before touching each asset type -- they hold the confirmed shapes and 
 
 ## Step 0: Catalog setup and freshness -- run this check on EVERY build, not just the first
 
-**If nothing exists under `~/.aa-automation-builder/` yet, run the
-`/aa-automation-builder:onboarding` skill first** -- it collects
+**If nothing exists under `~/.aa-code-ce/` yet, run the
+`/aa-code-ce:onboarding` skill first** -- it collects
 credentials and builds the initial catalog conversationally, with
 validation at each step.
 
@@ -218,7 +218,7 @@ if is_stale:
 `AAClient.fetch_package_details()` (`POST /v3/packages/versions/details`,
 batched -- confirmed live: 151 packages/1,345 commands in one call for a
 real tenant, cross-checked with zero gaps against every real fixture in
-`tests/fixtures/real_bots/`) and writes `~/.aa-automation-builder/
+`tests/fixtures/real_bots/`) and writes `~/.aa-code-ce/
 catalog/*.json` fresh. **No browser step, ever, for this** -- see
 `skills/onboarding/SKILL.md`'s Step 4 for why this wasn't always true.
 
@@ -249,7 +249,7 @@ if issues:
 `test_integration_recompile.py`) validates the catalog-generation logic
 against a captured schema *file* (`PROJECT_ROOT/reference/
 aa_full_command_schema.json`, separate from a real user's live
-`~/.aa-automation-builder/`) and **skips** when that file is absent -- a
+`~/.aa-code-ce/`) and **skips** when that file is absent -- a
 skip there means the logic hasn't actually been validated in this repo,
 treat it as setup-incomplete for repo development, not a pass. This is
 unrelated to how a real tenant's catalog gets built (always live, via
@@ -550,7 +550,7 @@ confirmed shape as a comment here and in `bot_builder.py` next to the
 helper that uses it.
 
 Once the step list is assembled, compile it (per "Code vs. data" above --
-`PROJECT_ROOT` on `sys.path`, data paths under `~/.aa-automation-builder/`):
+`PROJECT_ROOT` on `sys.path`, data paths under `~/.aa-code-ce/`):
 
 ```python
 import sys
@@ -558,7 +558,7 @@ sys.path.insert(0, PROJECT_ROOT)
 from scripts.build_catalog import load_catalog
 from scripts.bot_builder import compile_bot
 
-catalog = load_catalog()  # reads ~/.aa-automation-builder/catalog/*.json, already fresh per Step 0
+catalog = load_catalog()  # reads ~/.aa-code-ce/catalog/*.json, already fresh per Step 0
 automation_json = compile_bot(target, catalog, steps, variables=[...])
 ```
 
@@ -832,7 +832,7 @@ documented endpoint there. Check it before assuming something needs a
 browser or asking the user to look something up manually.
 
 **Live push** (`scripts/aa_client.py`; `AAClient.from_config()` reads
-`~/.aa-automation-builder/config.json` -- the onboarding skill wrote it
+`~/.aa-code-ce/config.json` -- the onboarding skill wrote it
 there, once per machine, not into any particular project or the plugin
 directory):
 ```python

@@ -1,6 +1,6 @@
 """Fixtures for the end-to-end proof suite.
 
-  pytest tests/e2e/test_offline_build.py        # no Control Room needed (uses ~/.aa-automation-builder/catalog)
+  pytest tests/e2e/test_offline_build.py        # no Control Room needed (uses ~/.aa-code-ce/catalog)
   AA_LIVE=1 pytest tests/e2e -v                 # builds + pushes + RUNS bots in Bots\\AAClaudeSkill on the live tenant
   AA_LIVE=1 AA_MAC_RUN_AS_USER_ID=<id> pytest tests/e2e -v -m device
                                                 # additionally runs the macOS TaskBot on that user's default device

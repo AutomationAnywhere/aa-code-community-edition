@@ -83,7 +83,7 @@ _STORAGE_NOTE = {
     "secret-service": "Your {what} is in your system keyring (Secret Service), not in a file.",
     "dpapi": "Your {what} is encrypted to your Windows account, not stored as plain text.",
     "file": "No system keychain was available, so your {what} is in an owner-only file on this computer. "
-            "Treat the folder ~/.aa-automation-builder as private.",
+            "Treat the folder ~/.aa-code-ce as private.",
 }
 _WHAT = {"api_key": "API key", "password": "password"}
 

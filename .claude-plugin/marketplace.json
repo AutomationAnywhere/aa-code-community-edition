@@ -1,11 +1,11 @@
 {
-  "name": "aa-automation-builder-marketplace",
+  "name": "aa-code-ce-marketplace",
   "owner": {
     "name": "Micah Smith"
   },
   "plugins": [
     {
-      "name": "aa-automation-builder",
+      "name": "aa-code-ce",
       "source": ".",
       "description": "Build, run, test and maintain Automation Anywhere solutions (API Tasks, TaskBots for Windows/macOS, AI Skills, AI Agents) from plain-language requests, working directly in your Control Room through its API. Includes guided onboarding, a build playbook, and a self-improving learnings log."
     }

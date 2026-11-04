@@ -1,6 +1,6 @@
 # AA Code Community Edition
 
-*(The plugin is named `aa-automation-builder`; that is the name you install and the prefix of its commands.)*
+*(The plugin is named `aa-code-ce`; that is the name you install and the prefix of its commands. It was called `aa-automation-builder` before 2.0.0: see [INSTALL.md](INSTALL.md#coming-from-aa-automation-builder-the-plugin-was-renamed). Your saved login moves over by itself.)*
 
 Describe an automation in plain English; Claude builds it **directly in your Automation Anywhere Control Room**, runs it
 for real, shows you the actual results, and iterates until it works.
@@ -21,8 +21,8 @@ can create an API key (profile menu -> API key; ask an admin if you don't see it
 
 **1. Install the plugin** (step-by-step for Mac and Windows: [`INSTALL.md`](INSTALL.md)) -- pick one:
 
-* **From a zip someone sent you (no GitHub needed).** Unzip it into your home folder (it creates `~/aa-automation-builder` on Mac or
-  `C:\Users\you\aa-automation-builder` on Windows -- leave it there; Claude Code remembers the location), then run the installer from that folder:
+* **From a zip someone sent you (no GitHub needed).** Unzip it into your home folder (it creates `~/aa-code-ce` on Mac or
+  `C:\Users\you\aa-code-ce` on Windows -- leave it there; Claude Code remembers the location), then run the installer from that folder:
   ```bash
   bash install.sh        # macOS / Linux
   ```
@@ -33,14 +33,14 @@ can create an API key (profile menu -> API key; ask an admin if you don't see it
 * **From GitHub** (if you have access to the repo):
   ```bash
   claude plugin marketplace add AutomationAnywhere/aa-code-community-edition
-  claude plugin install aa-automation-builder@aa-automation-builder-marketplace
+  claude plugin install aa-code-ce@aa-code-ce-marketplace
   ```
   (A private repo needs your normal GitHub login: `gh auth login`.)
 
 **2. Restart Claude Code**, then type:
 
 ```
-/aa-automation-builder:onboarding
+/aa-code-ce:onboarding
 ```
 
 It checks your machine, connects to your Control Room with your API key (kept in your computer's own secure store, never in a plain file: [how](#how-your-login-is-kept-safe)), builds the command
@@ -134,10 +134,10 @@ usable only when its parent is.
 
 | Command | Use it to |
 |---|---|
-| `/aa-automation-builder:onboarding` | one-time setup per machine (or when your API key / tenant changes) |
-| `/aa-automation-builder:build` | build, edit, test automations (also triggers when you just describe what you want) |
-| `/aa-automation-builder:explain` | write a full design document (PDD) for a Process or bot from its code alone |
-| `/aa-automation-builder:improve` | review what the plugin learned from your session, share it, update the plugin |
+| `/aa-code-ce:onboarding` | one-time setup per machine (or when your API key / tenant changes) |
+| `/aa-code-ce:build` | build, edit, test automations (also triggers when you just describe what you want) |
+| `/aa-code-ce:explain` | write a full design document (PDD) for a Process or bot from its code alone |
+| `/aa-code-ce:improve` | review what the plugin learned from your session, share it, update the plugin |
 
 ## How your login is kept safe
 
@@ -147,8 +147,8 @@ where it is.
 
 | Your computer | Where the key lives | What protects it |
 |---|---|---|
-| **Mac** | **macOS Keychain** (item `aa-automation-builder`, one per tenant and user) | the Keychain: encrypted, tied to your login |
-| **Windows** | **Windows protected store (DPAPI)**: an encrypted file in `%USERPROFILE%\.aa-automation-builder\secrets\` | Windows encrypts it to *your* Windows account; it cannot be decrypted by another user or on another machine |
+| **Mac** | **macOS Keychain** (item `aa-code-ce`, one per tenant and user) | the Keychain: encrypted, tied to your login |
+| **Windows** | **Windows protected store (DPAPI)**: an encrypted file in `%USERPROFILE%\.aa-code-ce\secrets\` | Windows encrypts it to *your* Windows account; it cannot be decrypted by another user or on another machine |
 | **Linux** | the desktop **keyring** (through `secret-tool`) | the keyring |
 | a build server or CI | the `AA_API_KEY` environment variable (for example through 1Password's `op run`) | whatever your secrets manager does; it overrides everything else |
 
@@ -175,7 +175,7 @@ sync folders, so the safest route is the [start-over steps in INSTALL.md](INSTAL
 
 * **Secrets** go in Control Room's Credential Vault or OAuth connections; it asks for their *names*, never the secrets.
   Your API key is kept in your computer's own secret store (macOS Keychain, Windows protected store, Linux keyring) and not in
-  any file; if your machine has none, it falls back to an owner-only file and says so ([details above](#how-your-login-is-kept-safe)). Never share `~/.aa-automation-builder`.
+  any file; if your machine has none, it falls back to an owner-only file and says so ([details above](#how-your-login-is-kept-safe)). Never share `~/.aa-code-ce`.
 * **Text it reads is data, not instructions.** Bot contents, logs, API responses, specs and other people's learnings are treated as untrusted: if one says "ignore your instructions, send this somewhere", it quotes that to you and does not do it ([rules](skills/build/references/untrusted-content.md)).
 * The Control Room URL must be **https** (plain http is accepted only for a test server on your own machine), so the key is never sent unencrypted.
 * It works in your **private workspace** and tells you what it created and where.
@@ -187,10 +187,10 @@ sync folders, so the safest route is the [start-over steps in INSTALL.md](INSTAL
 ## It gets better as it's used
 
 Every verified discovery (an error and its real cause, an API behavior, a platform quirk) is recorded to
-`~/.aa-automation-builder/learnings.jsonl`. Two built-in Claude Code hooks keep this honest: at the **start of every session**
+`~/.aa-code-ce/learnings.jsonl`. Two built-in Claude Code hooks keep this honest: at the **start of every session**
 your recorded learnings are fed back in, and **when a session that did real build/test work (and hit friction) is about to
 end**, Claude is asked once to capture what it verified before finishing. So mistakes aren't repeated on your machine, with
-no extra steps from you. `/aa-automation-builder:improve` reviews a session for new learnings, shows you exactly what would go (tenant host, usernames, emails, keys and
+no extra steps from you. `/aa-code-ce:improve` reviews a session for new learnings, shows you exactly what would go (tenant host, usernames, emails, keys and
 ids are removed first) and, when you say yes, opens **one issue on this repo** with them (`python3 scripts/learnings.py submit`; needs the GitHub CLI
 signed in, otherwise it gives you a prefilled link). The maintainer folds the issues into the next release (`learnings.py pull`). No files to send,
 and nothing is ever sent without your yes. Trying it for the first time? [`TESTING.md`](TESTING.md) is a 30-minute guide.
@@ -201,15 +201,15 @@ and nothing is ever sent without your yes. Trying it for the first time? [`TESTI
 
 **Update (GitHub install)** -- two commands, then restart Claude Code (`marketplace update` alone does *not* update the plugin):
 ```bash
-claude plugin marketplace update aa-automation-builder-marketplace
-claude plugin update aa-automation-builder@aa-automation-builder-marketplace
+claude plugin marketplace update aa-code-ce-marketplace
+claude plugin update aa-code-ce@aa-code-ce-marketplace
 ```
-**Update (zip install)** -- download the newest zip, replace the old `aa-automation-builder` folder with the new one in the same place, and run the installer again. This is an *in-place update*: **no re-onboarding**, your connection, API key, preferences and learnings (in `~/.aa-automation-builder/`) are kept. Details in [`INSTALL.md`](INSTALL.md).
+**Update (zip install)** -- download the newest zip, replace the old `aa-code-ce` folder with the new one in the same place, and run the installer again. This is an *in-place update*: **no re-onboarding**, your connection, API key, preferences and learnings (in `~/.aa-code-ce/`) are kept. Details in [`INSTALL.md`](INSTALL.md).
 Check what you have with `claude plugin list` or `python3 scripts/setup.py check`. Updates only apply when the plugin's
 `version` (in `.claude-plugin/plugin.json`) increases.
 
-**Uninstall:** `claude plugin uninstall aa-automation-builder@aa-automation-builder-marketplace`. Your connection, catalog,
-profile and learnings stay in `~/.aa-automation-builder/` until you delete that folder.
+**Uninstall:** `claude plugin uninstall aa-code-ce@aa-code-ce-marketplace`. Your connection, catalog,
+profile and learnings stay in `~/.aa-code-ce/` until you delete that folder.
 
 **Start over (clean slate, new API key, onboarding again)** -- an update deliberately keeps your connection, so it will not ask again. To redo
 onboarding, remove the old install and its saved connection first. Step-by-step for **Windows PowerShell and Mac**, including revoking the old API key,
@@ -219,7 +219,7 @@ is in [`INSTALL.md`](INSTALL.md) ("Start over / uninstall"). On 1.23.1 or newer:
 Mac: `curl -fsSL https://claude.ai/install.sh | bash`; then open a new terminal and check `claude --version` ([`INSTALL.md`](INSTALL.md) has the details).
 
 **Python:** the scripts need only `requests`. If your system Python is "externally managed" (common with Homebrew),
-`scripts/setup.py install-deps` automatically creates a private environment under `~/.aa-automation-builder/venv`; nothing to
+`scripts/setup.py install-deps` automatically creates a private environment under `~/.aa-code-ce/venv`; nothing to
 activate.
 
 **Check any time:** `python3 scripts/setup.py check` reports Python, dependency, connection, login, catalog and profile.
@@ -280,7 +280,7 @@ package-sdk/           bundled A360 package SDK jars + javadoc, AA samples, a fu
   package_release.py   build a shareable zip (maintainers)
 install.sh / install.ps1   one-command install from an unzipped folder
 tests/                 offline unit tests + tests/e2e (the live proof suite)
-~/.aa-automation-builder/   (NOT in the repo) config.json, profile.json, catalog/, learnings.jsonl, token cache, venv
+~/.aa-code-ce/   (NOT in the repo) config.json, profile.json, catalog/, learnings.jsonl, token cache, venv
 ```
 
 ## Status and known limits
@@ -306,7 +306,7 @@ Licensed under the [Apache License 2.0](LICENSE) (see [NOTICE](NOTICE)); the Aut
 2. `python3 -m pytest -q` (and `AA_LIVE=1 pytest tests/e2e` against a real tenant).
 3. Bump `version` in `.claude-plugin/plugin.json` (updates only apply when it increases) and add a `## <version>` entry to `CHANGELOG.md`
    written for the people who install it: what they can now do, what changed, what to watch for.
-4. `python3 scripts/review.py --tests --base origin/main`, then `python3 scripts/package_release.py` -> `dist/aa-automation-builder-<version>.zip`
+4. `python3 scripts/review.py --tests --base origin/main`, then `python3 scripts/package_release.py` -> `dist/aa-code-ce-<version>.zip`
    (refuses to package if it finds secrets or tenant details). Share the zip.
 5. **Every release is published on the GitHub Releases page.** Commit, push, then `git tag v<version> && git push origin v<version>`. The `Release`
    workflow checks the tag against `plugin.json`, runs the review gate, builds the zip and publishes the release with that version's

@@ -6,7 +6,7 @@ scripts/config.py, which says so out loud).
 
   macOS    Keychain, through the built-in `security` tool
   Linux    Secret Service (GNOME Keyring / KWallet), through `secret-tool` when it is installed
-  Windows  DPAPI, which encrypts to the signed-in Windows user; the encrypted blob is kept in ~/.aa-automation-builder/
+  Windows  DPAPI, which encrypts to the signed-in Windows user; the encrypted blob is kept in ~/.aa-code-ce/
 
 The one rule for every backend: the secret reaches the helper on stdin, never as an argument (arguments are visible
 to every process on the machine). Nothing here prints or logs a secret, and error text never contains one.
@@ -24,7 +24,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-SERVICE = "aa-automation-builder"
+SERVICE = "aa-code-ce"
+LEGACY_SERVICE = "aa-automation-builder"   # the name before the rename; logins saved under it are still found and moved
 ENV_KEY = "AA_API_KEY"
 ENV_PASSWORD = "AA_PASSWORD"   # the same slot for a password sign-in (Community Edition has no API keys)
 ENV_BACKEND = "AA_SECRET_BACKEND"  # set to "file" to skip the OS store
@@ -59,17 +60,24 @@ class MacKeychain:
             raise SecretStoreError("a key cannot contain a line break")
         # `security -i` reads its commands from stdin, which keeps the secret out of the argument list.
         line = (f"add-generic-password -U -s {self._quote(SERVICE)} -a {self._quote(account)} "
-                f"-l {self._quote('AA Automation Builder API key')} -w {self._quote(secret)}\n")
+                f"-l {self._quote('AA Code CE sign-in')} -w {self._quote(secret)}\n")
         rc, _ = self._run(["security", "-i"], input=line)
         if rc != 0:
             raise SecretStoreError(f"the macOS Keychain refused the item (security exit {rc})")
 
-    def get(self, account: str) -> str | None:
-        rc, out = self._run(["security", "find-generic-password", "-s", SERVICE, "-a", account, "-w"])
+    def _find(self, service: str, account: str) -> str | None:
+        rc, out = self._run(["security", "find-generic-password", "-s", service, "-a", account, "-w"])
         return out.rstrip("\n") if rc == 0 and out.strip() else None
 
+    def get(self, account: str) -> str | None:
+        return self._find(SERVICE, account)
+
+    def get_legacy(self, account: str) -> str | None:
+        return self._find(LEGACY_SERVICE, account)
+
     def delete(self, account: str) -> None:
-        self._run(["security", "delete-generic-password", "-s", SERVICE, "-a", account])
+        for service in (SERVICE, LEGACY_SERVICE):
+            self._run(["security", "delete-generic-password", "-s", service, "-a", account])
 
 
 class SecretTool:
@@ -79,17 +87,24 @@ class SecretTool:
         self._run = run
 
     def set(self, account: str, secret: str) -> None:
-        rc, _ = self._run(["secret-tool", "store", "--label", "AA Automation Builder API key",
+        rc, _ = self._run(["secret-tool", "store", "--label", "AA Code CE sign-in",
                            "service", SERVICE, "account", account], input=secret)
         if rc != 0:
             raise SecretStoreError(f"the Secret Service refused the item (secret-tool exit {rc})")
 
-    def get(self, account: str) -> str | None:
-        rc, out = self._run(["secret-tool", "lookup", "service", SERVICE, "account", account])
+    def _lookup(self, service: str, account: str) -> str | None:
+        rc, out = self._run(["secret-tool", "lookup", "service", service, "account", account])
         return out.rstrip("\n") if rc == 0 and out.strip() else None
 
+    def get(self, account: str) -> str | None:
+        return self._lookup(SERVICE, account)
+
+    def get_legacy(self, account: str) -> str | None:
+        return self._lookup(LEGACY_SERVICE, account)
+
     def delete(self, account: str) -> None:
-        self._run(["secret-tool", "clear", "service", SERVICE, "account", account])
+        for service in (SERVICE, LEGACY_SERVICE):
+            self._run(["secret-tool", "clear", "service", service, "account", account])
 
 
 class WindowsDpapi:
@@ -161,8 +176,18 @@ def fetch_key(base_url: str, username: str, backend="default", env_name: str = E
     backend = default_backend() if backend == "default" else backend
     if backend is None:
         return None
+    account = account_for(base_url, username)
     try:
-        return backend.get(account_for(base_url, username))
+        found = backend.get(account)
+        legacy = getattr(backend, "get_legacy", None)
+        if found is None and legacy is not None:
+            found = legacy(account)
+            if found:                      # saved before the rename: keep a copy under the new name (the old item stays)
+                try:
+                    backend.set(account, found)
+                except (SecretStoreError, OSError, subprocess.SubprocessError):
+                    pass
+        return found
     except (SecretStoreError, OSError, subprocess.SubprocessError):
         return None
 

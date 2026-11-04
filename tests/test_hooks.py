@@ -29,7 +29,7 @@ def test_no_nudge_without_aa_work():
 def test_nudges_once_when_work_and_errors_and_nothing_recorded():
     text = WORK + "\n" + result("SelfTestExecutionError: boom")
     reason, state = H.decide_stop({"session_id": "s"}, text, {})
-    assert reason and "learnings.py" in reason and "/aa-automation-builder:improve" in reason
+    assert reason and "learnings.py" in reason and "/aa-code-ce:improve" in reason
     assert H.decide_stop({"session_id": "s"}, text, state)[0] is None        # never twice per session
 
 
@@ -96,7 +96,7 @@ def test_long_documentation_reads_are_not_counted_as_errors():
 
 def test_onboarding_session_with_expected_errors_is_not_nudged():
     skill = json.dumps({"type": "assistant", "message": {"content": [
-        {"type": "tool_use", "name": "Skill", "input": {"skill": "aa-automation-builder:onboarding"}}]}})
+        {"type": "tool_use", "name": "Skill", "input": {"skill": "aa-code-ce:onboarding"}}]}})
     text = skill + "\n" + WORK + "\n" + result("HTTPError: 403 Forbidden") + "\n" + result("Traceback (most recent call last)")
     assert H.decide_stop({"session_id": "s"}, text, {})[0] is None
     many = text + "\n" + "\n".join(result("Traceback (most recent call last)") for _ in range(5))

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# One-command install of the AA Automation Builder plugin from THIS folder (no GitHub needed).
-# Unzip into your home folder first (and leave it there) (e.g. ~/aa-automation-builder) -- Claude Code keeps pointing at this folder.
+# One-command install of the AA Code CE plugin from THIS folder (no GitHub needed).
+# Unzip into your home folder first (and leave it there) (e.g. ~/aa-code-ce) -- Claude Code keeps pointing at this folder.
 # Run with:  bash install.sh   Re-run it with a newer unzipped version to update.
 set -euo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -10,7 +10,7 @@ DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # directory. Catch both early with plain instructions.
 if [ ! -r "$DIR/.claude-plugin/plugin.json" ]; then
   echo "Can't read the plugin files in $DIR (macOS probably blocked access). Move the folder to your home folder in Finder,"
-  echo "open a NEW Terminal window, and run:  bash ~/aa-automation-builder/install.sh"
+  echo "open a NEW Terminal window, and run:  bash ~/aa-code-ce/install.sh"
   echo "If it still fails: System Settings > Privacy & Security > Files and Folders (or Full Disk Access) > enable Terminal."
   exit 1
 fi
@@ -18,7 +18,7 @@ case "$DIR" in
   "$HOME/Downloads"*|"$HOME/Desktop"*|"$HOME/Documents"*)
     echo "WARNING: this folder is in a macOS-protected location ($DIR)."
     echo "  Claude Code reads the plugin from here later, and macOS may block that. Strongly recommended: move it to your home folder"
-    echo "  (so it is ~/aa-automation-builder), open a NEW Terminal window, and run:  bash ~/aa-automation-builder/install.sh"
+    echo "  (so it is ~/aa-code-ce), open a NEW Terminal window, and run:  bash ~/aa-code-ce/install.sh"
     echo "  Continuing anyway..."
     ;;
 esac
@@ -85,9 +85,15 @@ echo "==> Installing / updating the plugin"
 echo
 "$CLAUDE" plugin list 2>/dev/null | grep -A2 "$PLUGIN" || true
 echo
-if [ -f "$HOME/.aa-automation-builder/config.json" ]; then
+OLD_PLUGIN="aa-automation-builder"   # the name before the rename
+if "$CLAUDE" plugin list 2>/dev/null | grep -q "$OLD_PLUGIN"; then
+  echo "NOTE: the old plugin ($OLD_PLUGIN) is still installed. Remove it so the two do not both run:"
+  echo "  claude plugin uninstall $OLD_PLUGIN@$OLD_PLUGIN-marketplace"
+  echo
+fi
+if [ -f "$HOME/.aa-code-ce/config.json" ] || [ -f "$HOME/.$OLD_PLUGIN/config.json" ]; then
   echo "Done. This was an UPDATE/re-install: your Control Room connection, settings and learnings were kept"
-  echo "(~/.aa-automation-builder). Just restart Claude Code -- no need to onboard again."
+  echo "(~/.aa-code-ce; anything saved under the old name is copied over the first time the plugin runs). Just restart Claude Code -- no need to onboard again."
 else
-  echo "Done. Restart Claude Code, then type:  /aa-automation-builder:onboarding   (one-time setup)"
+  echo "Done. Restart Claude Code, then type:  /aa-code-ce:onboarding   (one-time setup)"
 fi

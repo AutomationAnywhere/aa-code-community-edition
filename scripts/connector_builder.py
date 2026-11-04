@@ -72,7 +72,7 @@ def load_spec(source: str) -> dict:
         yaml = _yaml()
         if yaml is None:
             raise ConnectorError("This spec is YAML and PyYAML is not installed. Install it (python3 -m pip install pyyaml; on a "
-                                 "Homebrew/Debian Python use ~/.aa-automation-builder/venv/bin/pip install pyyaml), "
+                                 "Homebrew/Debian Python use ~/.aa-code-ce/venv/bin/pip install pyyaml), "
                                  "or convert the spec to JSON.")
         return yaml.safe_load(text)
     except ConnectorError:
