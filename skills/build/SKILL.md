@@ -155,7 +155,7 @@ reference before touching each asset type -- they hold the confirmed shapes and 
 
 | asset | content type / `AAClient` target | read first |
 |---|---|---|
-| **Process** (steps, forms midway, If/Else, Split, Go to, AI agent step) and **Form** | `vnd.aa.workflow` / `vnd.aa.form` -- `process`, `form` | `capabilities/process/ROLE.md` (Quick start), `scripts/process_builder.py`, `scripts/forms.py` |
+| **Process** (steps, forms midway, If/Else, Split, Go to, AI agent step) and **Form** | `vnd.aa.workflow` / `vnd.aa.form` -- `process`, `form` | `capabilities/process/ROLE.md` (Quick start), `scripts/process_builder.py`, `scripts/forms.py`; swim lanes: `references/swimlanes.md` |
 | API Task / TaskBot | `headlessbot` / `taskbot` -- `api_task`, `taskbot_*` | this file + `references/confirmed-node-shapes.md` |
 | AI Skill (prompt) | `vnd.aa.prompt` -- `ai_skill` | `references/ai-skills.md` |
 | AI Agent (+ tools) | `vnd.aa.aiagent` -- `ai_agent` | `references/ai-agents.md` |

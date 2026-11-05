@@ -274,15 +274,22 @@ def _place(seq, x, y):
     return y, width
 
 
-def build(root_node: dict, steps: list, variables: list | None = None) -> dict:
-    """The Process content: the start, then the steps, laid out on a grid, with the packages the editor lists."""
+def build(root_node: dict, steps: list, variables: list | None = None, lanes: list | None = None, assign: dict | None = None) -> dict:
+    """The Process content: the start, then the steps, laid out on a grid, with the packages the editor lists.
+    `lanes` (ordered lane titles, top to bottom) lays the Process out in swim lanes, one per participant; `assign` maps a step name to its lane and
+    only needs the steps that change participant (see `scripts/swimlanes.py`). Without `lanes` the Process has none."""
     nodes = _fold([root_node] + list(copy.deepcopy(steps)))
     _put(nodes[0], 140, 140, first=True)
     _place(nodes[1:], 140, 140 + _STEP)
     used = {n["packageName"] for n in walk(nodes)}
-    return {"triggers": [], "nodes": nodes, "orphans": [], "swimlanes": [], "swimlaneStacking": "TOP_TO_BOTTOM",
+    proc = {"triggers": [], "nodes": nodes, "orphans": [], "swimlanes": [], "swimlaneStacking": "TOP_TO_BOTTOM",
             "variables": variables or [], "packages": [{"name": p, "version": v, "settingsAttributes": []} for p, v in _PACKAGE_VERSIONS.items() if p in used],
             "properties": {"processCodeVersion": "2"}}
+    if lanes:
+        from scripts import swimlanes   # imported here: swimlanes needs nothing from this module, and a Process without lanes needs nothing from it
+        swimlanes.add_swimlanes(proc, lanes, assign)
+        swimlanes.auto_layout(proc)
+    return proc
 
 
 # ---------------------------------------------------------------- checks
@@ -471,14 +478,25 @@ def check(proc: dict) -> list:
                  "(it publishes, then the run is refused with a preprocessing error)" for a in seen if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", a)]
     problems += _reference_problems(nodes, set())
     problems += _editor_rule_problems(nodes)
+    if proc.get("swimlanes"):
+        # Only the lane structure here. How the lines are drawn is worked out from coordinates, so it is a warning
+        # (see `warnings`) and never marks a runnable Process as having errors.
+        from scripts import swimlanes
+        problems += swimlanes.check_swimlanes(proc)
     return problems
 
 
 def warnings(proc: dict) -> list:
     """Things that run but deserve a second look. Today: a step that a Go to jumps into reads a value from a step that the Go to's own path never ran;
-    on that path the value is an empty text (confirmed live), which is right for a 'corrected value, if any' and wrong for anything else."""
+    on that path the value is an empty text (confirmed live), which is right for a 'corrected value, if any' and wrong for anything else.
+    With swim lanes, also the layout findings (a line through a step, two lines along one stretch, crossings), worked out from coordinates:
+    tell the user and ask them to look at the canvas."""
     notes = []
     _reference_problems(proc["nodes"], set(), notes)
+    if proc.get("swimlanes"):
+        from scripts import swimlanes
+        layout = swimlanes.check_layout(proc)
+        notes += [f"Layout: {m}" for m in layout["errors"] + layout["warnings"]]
     return notes
 
 

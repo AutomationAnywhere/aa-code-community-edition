@@ -5,7 +5,7 @@ anything else is written but unverified. Started 2026-11-01 from a review of wha
 
 ## Asset types we cannot create yet (in priority order)
 - [~] **Processes and forms**: built natively (`scripts/forms.py`, `scripts/process_builder.py`, no aacodemcp), validated with the editor's own rules and run end to end (three business processes, every branch, forms midway). Still missing:
-      Approval and Document steps, nested Processes, Dropdown/Date form options and form rules (the hybrid ports `add_richtext_relay`), swim lanes/layout beyond a plain grid (check the look in the editor), and a skill-level
+      Approval and Document steps, nested Processes, Dropdown/Date form options and form rules (the hybrid ports `add_richtext_relay`), layout beyond a plain grid or swim lanes (lanes are built, `swimlanes.py`; look at a Split with lanes in the editor), and a skill-level
       workflow (`capabilities/process` still has no guided flow or examples). Checked-in (public) runs need a team and device pool; only private runs are proven.
 - [x] **Goto and an AI agent inside a Process**: built (`goto`, `agent_step`), editor-clean and run on the tenant, all three paths (supplier onboarding). Open: an agent assigned to a role, a checked-in (public) run of a process with an agent.
 - [ ] **Work queues (Workload Management)**: queues, producer/consumer bots, work items, retries. Nothing built or documented.

@@ -5,7 +5,7 @@ Everything is native (no AA Code MCP): `scripts/forms.py`, `scripts/process_buil
 
 ## Quick start (a process with a form midway, run end to end)
 1. Build and test the API Tasks the process calls (see `skills/build/SKILL.md`); keep them in `<project>\Dependencies`. Build the forms with `forms.new_form(...)` + `forms.create_form(client, name, folder_id, form)`.
-2. Assemble: `root(title, start_form_path, start_form)`, then steps -- `api(...)`, `bot(...)`, `form_step(...)`, `agent_step(...)`, `if_(...)`, `split({...})`, `goto("StepName")`, `end("SUCCESS"|"FAIL"|"CANCEL")` -- and `build(root, steps)`. Name every step with `task_name=` (the name people see in the request).
+2. Assemble: `root(title, start_form_path, start_form)`, then steps -- `api(...)`, `bot(...)`, `form_step(...)`, `agent_step(...)`, `if_(...)`, `split({...})`, `goto("StepName")`, `end("SUCCESS"|"FAIL"|"CANCEL")` -- and `build(root, steps)`. Ask once whether the user wants swim lanes (one per participant); if so pass `lanes=[...]` and `assign={step name: lane}` to `build` (`skills/build/references/swimlanes.md`). Name every step with `task_name=` (the name people see in the request).
 3. `problems = process_builder.save_process(client, file_id, proc)` (create the file first with `client.create_bot(name, description, folder_id, "process")`). It runs the plugin's offline version of the editor's rules; `[]` means none found. For the real editor's verdict see "Validation".
 4. Run it: `pi = client.publish_private_process(file_id)`, then start the request, answer its forms and wait: `client.run_process_answering_forms(pi, inputs, answers={"<form step name>": {"button": "Approve", "inputs": {"TextArea1": "ok"}}})`.
    For one step at a time use `client.start_request`, `client.pending_form`, `client.submit_form` and `client.request_steps`.
@@ -55,6 +55,8 @@ To change an existing process see "Change an existing process" below. To describ
   SUCCESS, FAIL or CANCEL; an If needs its Else last; the first step in a branch cannot be an If; nothing may follow an End; every path must end; a Split needs 2 or more branches and a merge; a Form has 1 to 4 unique
   buttons (letters, digits, hyphens, spaces); a Bot's queue timeout is 60s to 86400s; the start needs a request title and every task an automation. `process_builder.check` applies these plus the run-time rules we proved
   (no spaces in step names, conditions hold references as expressions, references only to steps that have already run, parallel branches cannot see each other).
+* **Swim lanes (confirmed 2026-11-05).** `build(..., lanes=[...], assign={...})` (`skills/build/references/swimlanes.md`): a four-lane Process with an If and a four-branch Split whose branches sit in three lanes
+  published privately and ran to SUCCESS (every branch, the join and the step after it), and the editor drew it as laid out with no red markers. Lanes are layout only: they do not change how a Process runs.
 * **A fourth process with a Go to and an agent** (`tests/fixtures/process/supplier_onboarding_goto_agent.json`, example PDD `skills/explain/examples/SupplierOnboarding-PDD.md`): screening; on REVIEW an AI agent (two API Task tools)
   screens and rates the supplier, a Form shows its assessment, Approve goes to the single `CommitSupplier` step that the clean path also reaches, then two steps run in parallel; Reject composes a rejection and ends CANCEL.
   All three paths ran on the tenant (clean SUCCESS, approved SUCCESS with the commit executed once, rejected CANCELLED).
