@@ -4,6 +4,12 @@ Every release gets an entry here (`scripts/review.py` enforces it). Write for th
 they can now do, what changed, what to watch for. Versions follow semantic versioning: patch = fixes, minor = new
 capability or behavior, major = something existing users must change.
 
+## 2.1.0
+- **Swim lanes in Processes.** `process_builder.build(root, steps, lanes=[...], assign={...})` lays the Process out in lanes, one per participant (a team, an AI Agent, an automation), and `check` verifies them. You list only the steps that change participant; the rest join the lane of the step before them. The build skill now asks once whether you want lanes.
+- **Layout is checked.** Connections that run through a step or along the same line are errors in `check`; crossings, which lanes can make unavoidable, are reported as warnings. `swimlanes.auto_layout` moves steps (never between lanes) to clear them. A Split puts its branches in rows and the join after the widest branch.
+- **Lanes on an existing Process.** `swimlanes.add_swimlanes(proc, lanes, assign)` adds or replaces the lanes of a loaded Process and keeps the lane ids on a re-run.
+- Not yet looked at in the Control Room editor: a Process with lanes and a Split. Open it and check the canvas.
+
 ## 2.0.0
 - **Renamed to `aa-code-ce`.** The plugin used to be called `aa-automation-builder`, which no longer matched the project. Commands now start with `/aa-code-ce:` (`/aa-code-ce:onboarding`, `/aa-code-ce:build`, `/aa-code-ce:explain`, `/aa-code-ce:improve`), the install folder and release zip are `aa-code-ce` / `aa-code-ce-<version>.zip`, and the marketplace is `aa-code-ce-marketplace`. Because Claude Code treats a new name as a new plugin, **install it, then uninstall the old one** (`claude plugin uninstall aa-automation-builder@aa-automation-builder-marketplace`); the installers now remind you if it is still there.
 - **Your login and settings move with you.** The data folder is now `~/.aa-code-ce/`. The first time the new plugin runs it copies your connection, profile, catalog, learnings and (Windows) protected-store files over from `~/.aa-automation-builder/`, never overwriting anything and never deleting the old folder. The private Python environment and the short-lived token are not copied; they are rebuilt. The Keychain / Secret Service item is now stored as `aa-code-ce`; a login saved under the old name is found and re-saved under the new one, and the old item is left in place. No need to onboard again.

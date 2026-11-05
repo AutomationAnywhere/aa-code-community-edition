@@ -1,11 +1,11 @@
 {
   "id": "process",
   "name": "Process specialist",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "min_core": "1.12.5",
   "kind": "specialist",
   "status": "stable",
-  "summary": "Builds, validates, runs and explains Control Room Processes natively: forms (start form and forms midway), API Task / TaskBot / AI Agent steps, If/Else if/Else, parallel Split, Go to, with the editor's own validation rules.",
+  "summary": "Builds, validates, runs and explains Control Room Processes natively: forms (start form and forms midway), API Task / TaskBot / AI Agent steps, If/Else if/Else, parallel Split, Go to, optional swim lanes (one per participant), with the editor's own validation rules.",
   "triggers": [
     "process",
     "workflow",
@@ -17,13 +17,16 @@
     "goto",
     "split",
     "parallel",
+    "swim lane",
+    "swimlane",
     "ai agent step",
     "exception handling",
     "pdd",
     "process design document"
   ],
   "docs": [
-    "capabilities/process/ROLE.md"
+    "capabilities/process/ROLE.md",
+    "skills/build/references/swimlanes.md"
   ],
   "requires": {},
   "alternatives": [],
@@ -44,11 +47,13 @@
       "end",
       "build",
       "check",
-      "save_process"
+      "save_process",
+      "swimlanes.add_swimlanes"
     ]
   },
   "tests": [
     "tests/test_process_builder.py",
+    "tests/test_swimlanes.py",
     "tests/test_forms.py"
   ],
   "examples": [

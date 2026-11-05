@@ -1,0 +1,1834 @@
+{
+ "triggers": [],
+ "nodes": [
+  {
+   "uid": "683c9ca2-ddc2-4f8d-8fec-5253d23e6c6f",
+   "layout": {
+    "x": 75,
+    "y": 72,
+    "outgoingEdgeSelfHandle": "HANDLEBOTTOM",
+    "swimlaneUid": "c7d028d0-ce10-4433-b930-592fc95ac052"
+   },
+   "commandName": "Root",
+   "packageName": "AutomationAnywhereWorkflowEvent",
+   "anchor": {
+    "type": "STRING",
+    "string": "ProcessRequest"
+   },
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "requestTitle",
+     "value": {
+      "type": "STRING",
+      "string": "New Customer Inquiry"
+     }
+    },
+    {
+     "name": "taskName",
+     "value": {
+      "type": "STRING",
+      "string": "New Customer Inquiry"
+     }
+    },
+    {
+     "name": "startWith",
+     "value": {
+      "type": "STRING",
+      "string": "FORM"
+     }
+    },
+    {
+     "name": "automation",
+     "value": {
+      "type": "AUTOMATION",
+      "automation": {
+       "variables": [
+        {
+         "name": "TextBox0",
+         "type": "STRING",
+         "description": "Sender",
+         "elementType": "TextBox",
+         "input": true,
+         "inputRequired": false,
+         "output": true
+        },
+        {
+         "name": "TextBox1",
+         "type": "STRING",
+         "description": "Recipient",
+         "elementType": "TextBox",
+         "input": true,
+         "inputRequired": false,
+         "output": true
+        },
+        {
+         "name": "TextBox2",
+         "type": "STRING",
+         "description": "Subject",
+         "elementType": "TextBox",
+         "input": true,
+         "inputRequired": false,
+         "output": true
+        },
+        {
+         "name": "TextArea0",
+         "type": "STRING",
+         "description": "Body",
+         "elementType": "TextArea",
+         "input": true,
+         "inputRequired": false,
+         "output": true
+        },
+        {
+         "name": "File0",
+         "type": "FILE",
+         "description": "Attachment",
+         "elementType": "File",
+         "input": true,
+         "inputRequired": false,
+         "output": true
+        },
+        {
+         "name": "TextBox3",
+         "type": "STRING",
+         "description": "LI",
+         "elementType": "TextBox",
+         "input": true,
+         "inputRequired": false,
+         "output": true
+        }
+       ],
+       "inputVariables": [],
+       "outputAnnotations": [],
+       "inputOptions": [],
+       "inputData": [],
+       "previewData": [],
+       "file": {
+        "type": "FILE",
+        "string": "repository:///Automation%20Anywhere/Bots/Customer%20Inquiry/Forms/EmailContent"
+       }
+      }
+     }
+    },
+    {
+     "name": "fileStorage",
+     "value": {
+      "type": "STRING",
+      "string": "iqbot"
+     }
+    },
+    {
+     "name": "piiTag",
+     "value": {
+      "type": "STRING",
+      "string": ""
+     }
+    },
+    {
+     "name": "requestAttributes",
+     "value": {
+      "type": "LIST",
+      "list": [
+       {
+        "type": "DICTIONARY",
+        "dictionary": [
+         {
+          "key": "label",
+          "value": {
+           "type": "STRING",
+           "string": "ProcessMode"
+          }
+         },
+         {
+          "key": "visibility",
+          "value": {
+           "type": "STRING",
+           "string": "VISIBLE"
+          }
+         },
+         {
+          "key": "type",
+          "value": {
+           "type": "STRING",
+           "string": "STRING"
+          }
+         },
+         {
+          "key": "value",
+          "value": {
+           "type": "STRING",
+           "string": "Auto-Resolved"
+          }
+         }
+        ]
+       },
+       {
+        "type": "DICTIONARY",
+        "dictionary": [
+         {
+          "key": "label",
+          "value": {
+           "type": "STRING",
+           "string": "Customer"
+          }
+         },
+         {
+          "key": "visibility",
+          "value": {
+           "type": "STRING",
+           "string": "VISIBLE"
+          }
+         },
+         {
+          "key": "type",
+          "value": {
+           "type": "STRING",
+           "string": "STRING"
+          }
+         }
+        ]
+       },
+       {
+        "type": "DICTIONARY",
+        "dictionary": [
+         {
+          "key": "label",
+          "value": {
+           "type": "STRING",
+           "string": "Severity"
+          }
+         },
+         {
+          "key": "visibility",
+          "value": {
+           "type": "STRING",
+           "string": "VISIBLE"
+          }
+         },
+         {
+          "key": "type",
+          "value": {
+           "type": "STRING",
+           "string": "STRING"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "uid": "bf124a03-e559-46df-b3c5-c06479588130",
+   "layout": {
+    "x": 75,
+    "y": 43,
+    "incomingEdgeSelfHandle": "HANDLETOP",
+    "incomingEdgeSourceHandle": "HANDLEBOTTOM",
+    "outgoingEdgeSelfHandle": "HANDLERIGHT",
+    "swimlaneUid": "ebb17680-6b16-404d-8926-303d17de8908"
+   },
+   "commandName": "If",
+   "packageName": "AutomationAnywhereWorkflowLogic",
+   "children": [
+    {
+     "uid": "09ba11ce-fa54-4d9a-95f0-e309326d0aa5",
+     "layout": {
+      "x": 75,
+      "y": 243,
+      "incomingEdgeSelfHandle": "HANDLETOP",
+      "incomingEdgeSourceHandle": "HANDLEBOTTOM",
+      "swimlaneUid": "ebb17680-6b16-404d-8926-303d17de8908"
+     },
+     "commandName": "DocumentExtraction",
+     "packageName": "AutomationAnywhereWorkflowTask",
+     "anchor": {
+      "type": "STRING",
+      "string": "DocumentExtraction"
+     },
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "taskName",
+       "value": {
+        "type": "STRING",
+        "string": "Extraction"
+       }
+      },
+      {
+       "name": "hideTask",
+       "value": {
+        "type": "BOOLEAN",
+        "boolean": false
+       }
+      },
+      {
+       "name": "subType",
+       "value": {
+        "type": "STRING",
+        "string": "CLOUD_EXTRACTION"
+       }
+      },
+      {
+       "name": "inputFilePath",
+       "value": {
+        "type": "FILE",
+        "expression": "$&ProcessRequest{input}{File0}$"
+       }
+      },
+      {
+       "name": "learningInstanceName",
+       "value": {
+        "type": "STRING",
+        "string": "PurchaseOrder"
+       }
+      },
+      {
+       "name": "learningInstanceVersion",
+       "value": {
+        "type": "STRING",
+        "string": ""
+       }
+      },
+      {
+       "name": "packageVersion",
+       "value": {
+        "type": "STRING",
+        "string": ""
+       }
+      },
+      {
+       "name": "piiTag",
+       "value": {
+        "type": "STRING",
+        "string": ""
+       }
+      }
+     ]
+    },
+    {
+     "uid": "0ffb3ce6-3ea3-4604-9011-b006e7e7a407",
+     "layout": {
+      "x": 292,
+      "y": 243,
+      "incomingEdgeSelfHandle": "HANDLELEFT",
+      "incomingEdgeSourceHandle": "HANDLERIGHT",
+      "swimlaneUid": "ebb17680-6b16-404d-8926-303d17de8908"
+     },
+     "commandName": "Api",
+     "packageName": "AutomationAnywhereWorkflowTask",
+     "anchor": {
+      "type": "STRING",
+      "string": "Get Doc Data"
+     },
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "taskName",
+       "value": {
+        "type": "STRING",
+        "string": ""
+       }
+      },
+      {
+       "name": "hideTask",
+       "value": {
+        "type": "BOOLEAN",
+        "boolean": true
+       }
+      },
+      {
+       "name": "automation",
+       "value": {
+        "type": "AUTOMATION",
+        "automation": {
+         "variables": [
+          {
+           "name": "DocumentID",
+           "type": "STRING",
+           "defaultValue": {
+            "string": "00000000-0000-0000-0000-000000000000"
+           },
+           "input": true
+          },
+          {
+           "name": "CardJson",
+           "type": "STRING",
+           "defaultValue": {
+            "string": ""
+           },
+           "output": true
+          },
+          {
+           "name": "URL",
+           "type": "STRING",
+           "defaultValue": {
+            "string": "https://example.my.automationanywhere.digital"
+           },
+           "input": true
+          },
+          {
+           "name": "DocumentJson",
+           "type": "STRING",
+           "defaultValue": {
+            "string": ""
+           },
+           "output": true
+          },
+          {
+           "name": "OrderNo",
+           "type": "STRING",
+           "defaultValue": {
+            "string": ""
+           },
+           "output": true
+          },
+          {
+           "name": "OrderDate",
+           "type": "STRING",
+           "defaultValue": {
+            "string": ""
+           },
+           "output": true
+          },
+          {
+           "name": "OrderAmount",
+           "type": "STRING",
+           "defaultValue": {
+            "string": ""
+           },
+           "output": true
+          }
+         ],
+         "inputVariables": [
+          {
+           "key": "DocumentID",
+           "value": {
+            "type": "STRING",
+            "expression": "$&DocumentExtraction{output}{ExtractionBotOutput}{DocumentID}$"
+           }
+          }
+         ],
+         "outputAnnotations": [],
+         "inputOptions": [],
+         "inputData": [],
+         "previewData": [],
+         "file": {
+          "type": "FILE",
+          "string": "repository:///Automation%20Anywhere/Bots/Customer%20Inquiry/Tools/GetDocumentData"
+         }
+        }
+       }
+      },
+      {
+       "name": "piiTag",
+       "value": {
+        "type": "STRING",
+        "string": ""
+       }
+      }
+     ]
+    },
+    {
+     "uid": "413cda03-c40b-4e0a-aec0-5468de9b8fd7",
+     "layout": {
+      "x": 518,
+      "y": 243,
+      "incomingEdgeSelfHandle": "HANDLELEFT",
+      "incomingEdgeSourceHandle": "HANDLERIGHT",
+      "swimlaneUid": "ebb17680-6b16-404d-8926-303d17de8908"
+     },
+     "commandName": "Goto",
+     "packageName": "AutomationAnywhereWorkflowEvent",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "target",
+       "value": {
+        "type": "DICTIONARY",
+        "dictionary": [
+         {
+          "key": "name",
+          "value": {
+           "type": "STRING",
+           "string": "AI Agent"
+          }
+         },
+         {
+          "key": "overrides",
+          "value": {
+           "type": "DICTIONARY",
+           "dictionary": [
+            {
+             "key": "CustomerInquiry",
+             "value": {
+              "type": "STRING",
+              "expression": "$&ProcessRequest{input}{TextArea0}$"
+             }
+            },
+            {
+             "key": "EmailAddress",
+             "value": {
+              "type": "STRING",
+              "expression": "$&ProcessRequest{input}{TextBox0}$"
+             }
+            },
+            {
+             "key": "Subject",
+             "value": {
+              "type": "STRING",
+              "expression": "$&ProcessRequest{input}{TextBox2}$"
+             }
+            },
+            {
+             "key": "OrderAmount",
+             "value": {
+              "type": "STRING",
+              "expression": "$&\"Get Doc Data\"{output}{OrderAmount}$"
+             }
+            },
+            {
+             "key": "OrderNo",
+             "value": {
+              "type": "STRING",
+              "expression": "$&\"Get Doc Data\"{output}{OrderNo}$"
+             }
+            }
+           ]
+          }
+         },
+         {
+          "key": "types",
+          "value": {
+           "type": "DICTIONARY",
+           "dictionary": [
+            {
+             "key": "CustomerInquiry",
+             "value": {
+              "type": "STRING",
+              "string": "STRING"
+             }
+            },
+            {
+             "key": "EmailAddress",
+             "value": {
+              "type": "STRING",
+              "string": "STRING"
+             }
+            },
+            {
+             "key": "Subject",
+             "value": {
+              "type": "STRING",
+              "string": "STRING"
+             }
+            },
+            {
+             "key": "OrderAmount",
+             "value": {
+              "type": "STRING",
+              "string": "STRING"
+             }
+            },
+            {
+             "key": "OrderNo",
+             "value": {
+              "type": "STRING",
+              "string": "STRING"
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "branches": [
+    {
+     "uid": "07753af9-cf2e-4cf5-b779-433337b3f137",
+     "layout": {
+      "x": 292,
+      "y": 43,
+      "incomingEdgeSelfHandle": "HANDLELEFT",
+      "incomingEdgeSourceHandle": "HANDLERIGHT",
+      "swimlaneUid": "ebb17680-6b16-404d-8926-303d17de8908"
+     },
+     "commandName": "Else",
+     "packageName": "AutomationAnywhereWorkflowLogic",
+     "children": [
+      {
+       "uid": "47e5dd66-d52d-4ef3-b89b-a1dfa5eb420d",
+       "layout": {
+        "x": 518,
+        "y": 43,
+        "incomingEdgeSelfHandle": "HANDLELEFT",
+        "incomingEdgeSourceHandle": "HANDLERIGHT",
+        "swimlaneUid": "ebb17680-6b16-404d-8926-303d17de8908"
+       },
+       "commandName": "Agent",
+       "packageName": "AutomationAnywhereWorkflowTask",
+       "anchor": {
+        "type": "STRING",
+        "string": "AI Agent"
+       },
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "automation",
+         "value": {
+          "type": "AUTOMATION",
+          "automation": {
+           "variables": [
+            {
+             "name": "CustomerInquiry",
+             "description": "Content from the customer email",
+             "type": "STRING",
+             "defaultValue": {},
+             "input": true,
+             "inputRequired": true
+            },
+            {
+             "name": "Subject",
+             "description": "Subject from the customer email",
+             "type": "STRING",
+             "defaultValue": {},
+             "input": true,
+             "inputRequired": true
+            },
+            {
+             "name": "EmailAddress",
+             "description": "The customer email address",
+             "type": "STRING",
+             "defaultValue": {},
+             "input": true,
+             "inputRequired": true
+            },
+            {
+             "name": "OrderNo",
+             "description": "the order number from the attached order, can be empty",
+             "type": "STRING",
+             "defaultValue": {},
+             "input": true,
+             "inputRequired": true
+            },
+            {
+             "name": "OrderAmount",
+             "description": "the total order amount from the attached order , can be empty",
+             "type": "STRING",
+             "defaultValue": {},
+             "input": true,
+             "inputRequired": true
+            },
+            {
+             "name": "Response",
+             "description": "Customer Inquiry Response; Customer Inquiry Response ; format it as a HTML email",
+             "type": "STRING",
+             "defaultValue": {},
+             "output": true
+            },
+            {
+             "name": "Ticket_ID",
+             "description": "The CRM Ticket ID",
+             "type": "STRING",
+             "defaultValue": {},
+             "output": true
+            },
+            {
+             "name": "TicketStatus",
+             "description": "The CRM Ticket status",
+             "type": "STRING",
+             "defaultValue": {},
+             "output": true
+            },
+            {
+             "name": "CustomerCompanyName",
+             "description": "The customer company name from the CRM",
+             "type": "STRING",
+             "defaultValue": {},
+             "output": true
+            },
+            {
+             "name": "OrderNoExtracted",
+             "description": "the order number from the email or order document",
+             "type": "STRING",
+             "defaultValue": {},
+             "output": true
+            },
+            {
+             "name": "CustomerDetails",
+             "description": "Customer Street Address, City, Postal Code and Country",
+             "type": "STRING",
+             "defaultValue": {},
+             "output": true
+            },
+            {
+             "name": "Reason",
+             "description": "Reason if failed or cancelled",
+             "type": "STRING",
+             "defaultValue": {},
+             "output": true
+            }
+           ],
+           "inputVariables": [
+            {
+             "key": "CustomerInquiry",
+             "value": {
+              "type": "STRING",
+              "expression": "$&ProcessRequest{input}{TextArea0}$"
+             }
+            },
+            {
+             "key": "Subject",
+             "value": {
+              "type": "STRING",
+              "expression": "$&ProcessRequest{input}{TextBox2}$"
+             }
+            },
+            {
+             "key": "EmailAddress",
+             "value": {
+              "type": "STRING",
+              "expression": "$&ProcessRequest{input}{TextBox0}$"
+             }
+            },
+            {
+             "key": "OrderNo",
+             "value": {
+              "type": "STRING",
+              "string": "         "
+             }
+            },
+            {
+             "key": "OrderAmount",
+             "value": {
+              "type": "STRING",
+              "string": ""
+             }
+            }
+           ],
+           "outputAnnotations": [],
+           "inputOptions": [],
+           "metaData": [],
+           "inputData": [],
+           "previewData": [],
+           "file": {
+            "type": "FILE",
+            "string": "repository:///Automation%20Anywhere/Bots/Customer%20Inquiry/AI%20Agents/Customer%20Inquiry%20AI%20Agent"
+           }
+          }
+         }
+        },
+        {
+         "name": "taskName",
+         "value": {
+          "type": "STRING",
+          "string": "Customer Inquiry AI Agent"
+         }
+        },
+        {
+         "name": "hideTask",
+         "value": {
+          "type": "BOOLEAN",
+          "boolean": false
+         }
+        },
+        {
+         "name": "targetUsers",
+         "value": {
+          "type": "USERGROUP",
+          "userGroup": {
+           "type": "TEAM",
+           "names": [
+            "Copilot Automation"
+           ]
+          }
+         }
+        }
+       ]
+      },
+      {
+       "uid": "944c4c6e-e681-49f2-bb68-2fba5942a2a7",
+       "layout": {
+        "x": 739,
+        "y": 43,
+        "swimlaneUid": "ebb17680-6b16-404d-8926-303d17de8908",
+        "incomingEdgeSourceHandle": "HANDLERIGHT",
+        "incomingEdgeSelfHandle": "HANDLELEFT"
+       },
+       "commandName": "If",
+       "packageName": "AutomationAnywhereWorkflowLogic",
+       "children": [
+        {
+         "uid": "f9c617b4-f726-4daa-98d9-a1a913f56380",
+         "layout": {
+          "x": 992,
+          "y": 43,
+          "incomingEdgeSelfHandle": "HANDLETOP",
+          "incomingEdgeSourceHandle": "HANDLEBOTTOM",
+          "swimlaneUid": "ed86dbe2-7d8c-4c79-b7f2-f3e69c600c44"
+         },
+         "commandName": "Api",
+         "packageName": "AutomationAnywhereWorkflowTask",
+         "anchor": {
+          "type": "STRING",
+          "string": "Send Response"
+         },
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "taskName",
+           "value": {
+            "type": "STRING",
+            "string": "Send Response toCustomer"
+           }
+          },
+          {
+           "name": "piiTag",
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          {
+           "name": "hideTask",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": "false"
+           }
+          },
+          {
+           "name": "automation",
+           "value": {
+            "type": "AUTOMATION",
+            "automation": {
+             "file": {
+              "type": "FILE",
+              "string": "repository:///Automation%20Anywhere/Bots/Customer%20Inquiry/Tools/Send%20Response"
+             },
+             "variables": [
+              {
+               "name": "TicketId",
+               "type": "STRING",
+               "defaultValue": {
+                "string": ""
+               },
+               "input": true
+              },
+              {
+               "name": "Response",
+               "type": "STRING",
+               "defaultValue": {
+                "string": ""
+               },
+               "input": true
+              },
+              {
+               "name": "CustomerEmailAddress",
+               "type": "STRING",
+               "defaultValue": {
+                "string": ""
+               },
+               "input": true
+              }
+             ],
+             "inputVariables": [
+              {
+               "key": "TicketId",
+               "value": {
+                "type": "STRING",
+                "expression": "$&\"AI Agent\"{output}{Ticket_ID}$"
+               }
+              },
+              {
+               "key": "Response",
+               "value": {
+                "type": "STRING",
+                "expression": "$&\"AI Agent\"{output}{Response}$"
+               }
+              },
+              {
+               "key": "CustomerEmailAddress",
+               "value": {
+                "type": "STRING",
+                "expression": "$&ProcessRequest{input}{TextBox0}$"
+               }
+              }
+             ],
+             "inputOptions": [],
+             "inputData": [],
+             "previewData": []
+            }
+           }
+          }
+         ]
+        },
+        {
+         "uid": "9f7da558-2ece-44a8-a7d9-b608f7d0251c",
+         "layout": {
+          "x": 1187,
+          "y": 43,
+          "incomingEdgeSelfHandle": "HANDLELEFT",
+          "incomingEdgeSourceHandle": "HANDLERIGHT",
+          "swimlaneUid": "ed86dbe2-7d8c-4c79-b7f2-f3e69c600c44"
+         },
+         "commandName": "Api",
+         "packageName": "AutomationAnywhereWorkflowTask",
+         "anchor": {
+          "type": "STRING",
+          "string": "A2A Close Ticket"
+         },
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "taskName",
+           "value": {
+            "type": "STRING",
+            "string": "A2A Close Ticket"
+           }
+          },
+          {
+           "name": "piiTag",
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          {
+           "name": "hideTask",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": "false"
+           }
+          },
+          {
+           "name": "automation",
+           "value": {
+            "type": "AUTOMATION",
+            "automation": {
+             "file": {
+              "type": "FILE",
+              "string": "repository:///Automation%20Anywhere/Bots/Customer%20Inquiry/Tools/A2A%20Agent%20Ticket%20Handling"
+             },
+             "variables": [
+              {
+               "name": "TicketAction",
+               "type": "STRING",
+               "defaultValue": {
+                "string": ""
+               },
+               "input": true
+              },
+              {
+               "name": "ticket_id",
+               "type": "STRING",
+               "defaultValue": {
+                "string": ""
+               },
+               "input": true,
+               "output": true
+              },
+              {
+               "name": "ticket_status",
+               "type": "STRING",
+               "defaultValue": {
+                "string": ""
+               },
+               "output": true
+              },
+              {
+               "name": "Inquiry",
+               "type": "STRING",
+               "defaultValue": {
+                "string": ""
+               },
+               "input": true
+              },
+              {
+               "name": "emailaddress",
+               "type": "STRING",
+               "defaultValue": {
+                "string": ""
+               },
+               "input": true
+              }
+             ],
+             "inputVariables": [
+              {
+               "key": "TicketAction",
+               "value": {
+                "type": "STRING",
+                "string": "close"
+               }
+              },
+              {
+               "key": "ticket_id",
+               "value": {
+                "type": "STRING",
+                "expression": "$&\"AI Agent\"{output}{Ticket_ID}$"
+               }
+              },
+              {
+               "key": "Inquiry",
+               "value": {
+                "type": "STRING",
+                "expression": "$&ProcessRequest{input}{TextArea0}$"
+               }
+              },
+              {
+               "key": "emailaddress",
+               "value": {
+                "type": "STRING",
+                "expression": "$&ProcessRequest{input}{TextBox0}$"
+               }
+              }
+             ],
+             "inputOptions": [],
+             "inputData": [],
+             "previewData": []
+            }
+           }
+          }
+         ]
+        },
+        {
+         "uid": "e64417eb-b294-41d6-a4a2-206e7076e7e0",
+         "layout": {
+          "x": 1388,
+          "y": 43,
+          "incomingEdgeSelfHandle": "HANDLELEFT",
+          "incomingEdgeSourceHandle": "HANDLERIGHT",
+          "swimlaneUid": "ed86dbe2-7d8c-4c79-b7f2-f3e69c600c44"
+         },
+         "commandName": "End",
+         "packageName": "AutomationAnywhereWorkflowEvent",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "status",
+           "value": {
+            "type": "STRING",
+            "string": "SUCCESS"
+           }
+          }
+         ]
+        }
+       ],
+       "branches": [
+        {
+         "uid": "a259dcd4-2670-423f-930b-b220fddd4f7b",
+         "layout": {
+          "x": 739,
+          "y": 219,
+          "incomingEdgeSelfHandle": "HANDLEBOTTOM",
+          "incomingEdgeSourceHandle": "HANDLETOP",
+          "swimlaneUid": "c7d028d0-ce10-4433-b930-592fc95ac052"
+         },
+         "commandName": "Else",
+         "packageName": "AutomationAnywhereWorkflowLogic",
+         "children": [
+          {
+           "uid": "b36edb0f-46f4-4ca4-bed5-49fd39ab10ae",
+           "layout": {
+            "x": 739,
+            "y": 72,
+            "incomingEdgeSelfHandle": "HANDLEBOTTOM",
+            "incomingEdgeSourceHandle": "HANDLETOP",
+            "swimlaneUid": "c7d028d0-ce10-4433-b930-592fc95ac052"
+           },
+           "commandName": "Form",
+           "packageName": "AutomationAnywhereWorkflowTask",
+           "anchor": {
+            "type": "STRING",
+            "string": "Review AI Response"
+           },
+           "disabled": false,
+           "attributes": [
+            {
+             "name": "taskName",
+             "value": {
+              "type": "STRING",
+              "string": "Review AI Response"
+             }
+            },
+            {
+             "name": "hideTask",
+             "value": {
+              "type": "BOOLEAN",
+              "boolean": false
+             }
+            },
+            {
+             "name": "formMode",
+             "value": {
+              "type": "STRING",
+              "string": "INTERACTIVE"
+             }
+            },
+            {
+             "name": "formButtons",
+             "value": {
+              "type": "LIST",
+              "list": [
+               {
+                "type": "DICTIONARY",
+                "dictionary": [
+                 {
+                  "key": "type",
+                  "value": {
+                   "type": "STRING",
+                   "string": "PRIMARY"
+                  }
+                 },
+                 {
+                  "key": "label",
+                  "value": {
+                   "type": "STRING",
+                   "string": "Send"
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "DICTIONARY",
+                "dictionary": [
+                 {
+                  "key": "type",
+                  "value": {
+                   "type": "STRING",
+                   "string": "PRIMARY"
+                  }
+                 },
+                 {
+                  "key": "label",
+                  "value": {
+                   "type": "STRING",
+                   "string": "Investigate"
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "DICTIONARY",
+                "dictionary": [
+                 {
+                  "key": "type",
+                  "value": {
+                   "type": "STRING",
+                   "string": "PRIMARY"
+                  }
+                 },
+                 {
+                  "key": "label",
+                  "value": {
+                   "type": "STRING",
+                   "string": "Cancel"
+                  }
+                 }
+                ]
+               }
+              ]
+             }
+            },
+            {
+             "name": "taskExpirationTime",
+             "value": {
+              "type": "STRING",
+              "string": "NONE"
+             }
+            },
+            {
+             "name": "taskContributor",
+             "value": {
+              "type": "STRING",
+              "string": "CREATOR"
+             }
+            },
+            {
+             "name": "taskRequesterAndAssignment",
+             "value": {
+              "type": "STRING",
+              "string": "CUSTOM"
+             }
+            },
+            {
+             "name": "taskRequester",
+             "value": {
+              "type": "STRING",
+              "string": "CUSTOM"
+             }
+            },
+            {
+             "name": "taskRequesterGroup",
+             "value": {
+              "type": "USERGROUP",
+              "userGroup": {
+               "type": "TEAM",
+               "names": [
+                "Copilot Automation"
+               ]
+              }
+             }
+            },
+            {
+             "name": "taskAssignment",
+             "value": {
+              "type": "STRING",
+              "string": "CUSTOM"
+             }
+            },
+            {
+             "name": "taskAssignmentGroup",
+             "value": {
+              "type": "USERGROUP",
+              "userGroup": {
+               "type": "TEAM",
+               "names": [
+                "Copilot Automation"
+               ]
+              }
+             }
+            },
+            {
+             "name": "automation",
+             "value": {
+              "type": "AUTOMATION",
+              "automation": {
+               "variables": [
+                {
+                 "name": "TextBox2",
+                 "type": "STRING",
+                 "description": "Order No",
+                 "elementType": "TextBox",
+                 "input": true,
+                 "inputRequired": false,
+                 "output": true
+                },
+                {
+                 "name": "TextBox0",
+                 "type": "STRING",
+                 "description": "CRM Ticket ID",
+                 "elementType": "TextBox",
+                 "input": true,
+                 "inputRequired": false,
+                 "output": true
+                },
+                {
+                 "name": "TextBox1",
+                 "type": "STRING",
+                 "description": "CRM Ticket Status",
+                 "elementType": "TextBox",
+                 "input": true,
+                 "inputRequired": false,
+                 "output": true
+                },
+                {
+                 "name": "TextArea1",
+                 "type": "STRING",
+                 "description": "Customer Inquiry",
+                 "elementType": "TextArea",
+                 "input": true,
+                 "inputRequired": false,
+                 "output": true
+                },
+                {
+                 "name": "TextBox3",
+                 "type": "STRING",
+                 "description": "Customer Name",
+                 "elementType": "TextBox",
+                 "input": true,
+                 "inputRequired": false,
+                 "output": true
+                },
+                {
+                 "name": "TextArea2",
+                 "type": "STRING",
+                 "description": "Customer Address",
+                 "elementType": "TextArea",
+                 "input": true,
+                 "inputRequired": false,
+                 "output": true
+                },
+                {
+                 "name": "TextBox4",
+                 "type": "STRING",
+                 "description": "AI Agent Status",
+                 "elementType": "TextBox",
+                 "input": true,
+                 "inputRequired": false,
+                 "output": true
+                },
+                {
+                 "name": "RichTextEditor0",
+                 "type": "STRING",
+                 "description": "AI Recommended Response",
+                 "elementType": "RichTextEditor",
+                 "input": true,
+                 "inputRequired": false,
+                 "output": true
+                }
+               ],
+               "inputVariables": [
+                {
+                 "key": "TextBox2",
+                 "value": {
+                  "type": "STRING",
+                  "expression": "$&\"AI Agent\"{output}{OrderNoExtracted}$"
+                 }
+                },
+                {
+                 "key": "TextBox0",
+                 "value": {
+                  "type": "STRING",
+                  "expression": "$&\"AI Agent\"{output}{Ticket_ID}$"
+                 }
+                },
+                {
+                 "key": "TextBox1",
+                 "value": {
+                  "type": "STRING",
+                  "expression": "$&\"AI Agent\"{output}{TicketStatus}$"
+                 }
+                },
+                {
+                 "key": "TextArea1",
+                 "value": {
+                  "type": "STRING",
+                  "expression": "$&ProcessRequest{input}{TextArea0}$"
+                 }
+                },
+                {
+                 "key": "TextBox3",
+                 "value": {
+                  "type": "STRING",
+                  "expression": "$&\"AI Agent\"{output}{CustomerCompanyName}$"
+                 }
+                },
+                {
+                 "key": "TextArea2",
+                 "value": {
+                  "type": "STRING",
+                  "expression": "$&\"AI Agent\"{output}{CustomerDetails}$"
+                 }
+                },
+                {
+                 "key": "TextBox4",
+                 "value": {
+                  "type": "STRING",
+                  "expression": "$&\"AI Agent\"{output}{Reason}$"
+                 }
+                },
+                {
+                 "key": "RichTextEditor0",
+                 "value": {
+                  "type": "STRING",
+                  "expression": "$&\"AI Agent\"{output}{Response}$"
+                 }
+                }
+               ],
+               "outputAnnotations": [],
+               "inputOptions": [],
+               "inputData": [],
+               "previewData": [],
+               "file": {
+                "type": "FILE",
+                "string": "repository:///Automation%20Anywhere/Bots/Customer%20Inquiry/Forms/Show%20Response"
+               }
+              }
+             }
+            },
+            {
+             "name": "piiTag",
+             "value": {
+              "type": "STRING",
+              "string": ""
+             }
+            }
+           ]
+          },
+          {
+           "uid": "c83b9135-97ef-475d-96f0-44e4b6c776fa",
+           "layout": {
+            "x": 974,
+            "y": 72,
+            "incomingEdgeSelfHandle": "HANDLELEFT",
+            "incomingEdgeSourceHandle": "HANDLERIGHT",
+            "swimlaneUid": "c7d028d0-ce10-4433-b930-592fc95ac052"
+           },
+           "commandName": "If",
+           "packageName": "AutomationAnywhereWorkflowLogic",
+           "children": [
+            {
+             "uid": "831588dc-4117-4c69-b2bc-27e7dca5112d",
+             "layout": {
+              "x": 974,
+              "y": 219,
+              "incomingEdgeSelfHandle": "HANDLETOP",
+              "incomingEdgeSourceHandle": "HANDLEBOTTOM",
+              "swimlaneUid": "c7d028d0-ce10-4433-b930-592fc95ac052"
+             },
+             "commandName": "Goto",
+             "packageName": "AutomationAnywhereWorkflowEvent",
+             "disabled": false,
+             "attributes": [
+              {
+               "name": "status",
+               "value": {
+                "type": "STRING",
+                "string": "GOTO"
+               }
+              },
+              {
+               "name": "target",
+               "value": {
+                "type": "DICTIONARY",
+                "dictionary": [
+                 {
+                  "key": "name",
+                  "value": {
+                   "type": "STRING",
+                   "string": "Send Response"
+                  }
+                 },
+                 {
+                  "key": "overrides",
+                  "value": {
+                   "type": "DICTIONARY",
+                   "dictionary": [
+                    {
+                     "key": "Response",
+                     "value": {
+                      "type": "STRING",
+                      "expression": "$&\"Review AI Response\"{output}{RichTextEditor0}$"
+                     }
+                    },
+                    {
+                     "key": "TicketId",
+                     "value": {
+                      "type": "STRING",
+                      "expression": "$&\"AI Agent\"{output}{Ticket_ID}$"
+                     }
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "key": "types",
+                  "value": {
+                   "type": "DICTIONARY",
+                   "dictionary": [
+                    {
+                     "key": "TicketId",
+                     "value": {
+                      "type": "STRING",
+                      "string": "STRING"
+                     }
+                    },
+                    {
+                     "key": "Response",
+                     "value": {
+                      "type": "STRING",
+                      "string": "STRING"
+                     }
+                    },
+                    {
+                     "key": "CustomerEmailAddress",
+                     "value": {
+                      "type": "STRING",
+                      "string": "STRING"
+                     }
+                    }
+                   ]
+                  }
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           ],
+           "branches": [
+            {
+             "uid": "b339aff4-748d-4ea5-bf6e-50cf2082b659",
+             "layout": {
+              "x": 1181,
+              "y": 72,
+              "incomingEdgeSelfHandle": "HANDLELEFT",
+              "incomingEdgeSourceHandle": "HANDLERIGHT",
+              "swimlaneUid": "c7d028d0-ce10-4433-b930-592fc95ac052"
+             },
+             "commandName": "Else",
+             "packageName": "AutomationAnywhereWorkflowLogic",
+             "children": [
+              {
+               "uid": "011419e5-4ad7-4e76-b563-d19f87e9773c",
+               "layout": {
+                "x": 1378,
+                "y": 72,
+                "incomingEdgeSelfHandle": "HANDLELEFT",
+                "incomingEdgeSourceHandle": "HANDLERIGHT",
+                "swimlaneUid": "c7d028d0-ce10-4433-b930-592fc95ac052"
+               },
+               "commandName": "End",
+               "packageName": "AutomationAnywhereWorkflowEvent",
+               "disabled": false,
+               "attributes": [
+                {
+                 "name": "status",
+                 "value": {
+                  "type": "STRING",
+                  "string": "SUCCESS"
+                 }
+                },
+                {
+                 "name": "requestTitle",
+                 "value": {
+                  "type": "STRING",
+                  "string": ""
+                 }
+                },
+                {
+                 "name": "message",
+                 "value": {
+                  "type": "STRING",
+                  "string": ""
+                 }
+                }
+               ]
+              }
+             ],
+             "disabled": false,
+             "attributes": [
+              {
+               "name": "requestAttributes",
+               "value": {
+                "type": "LIST",
+                "list": []
+               }
+              }
+             ]
+            }
+           ],
+           "disabled": false,
+           "attributes": [
+            {
+             "name": "requestTitle",
+             "value": {
+              "type": "STRING",
+              "string": ""
+             }
+            },
+            {
+             "name": "message",
+             "value": {
+              "type": "STRING",
+              "string": ""
+             }
+            },
+            {
+             "name": "description",
+             "value": {
+              "type": "STRING",
+              "string": ""
+             }
+            },
+            {
+             "name": "conditional",
+             "attributes": [
+              {
+               "name": "operator",
+               "value": {
+                "type": "STRING",
+                "string": "EQ"
+               }
+              },
+              {
+               "name": "source",
+               "value": {
+                "type": "STRING",
+                "expression": "$&\"Review AI Response\"{meta}{status}$"
+               }
+              },
+              {
+               "name": "target",
+               "value": {
+                "type": "STRING",
+                "string": "Send"
+               }
+              },
+              {
+               "name": "caseSensitive",
+               "value": {
+                "type": "BOOLEAN",
+                "boolean": true
+               }
+              }
+             ],
+             "value": {
+              "type": "CONDITIONAL",
+              "packageName": "AutomationAnywhereWorkflowLogic",
+              "conditionalName": "String"
+             }
+            }
+           ]
+          }
+         ],
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "requestAttributes",
+           "value": {
+            "type": "LIST",
+            "list": []
+           }
+          }
+         ]
+        }
+       ],
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "requestTitle",
+         "value": {
+          "type": "STRING",
+          "string": ""
+         }
+        },
+        {
+         "name": "message",
+         "value": {
+          "type": "STRING",
+          "string": ""
+         }
+        },
+        {
+         "name": "description",
+         "value": {
+          "type": "STRING",
+          "string": ""
+         }
+        },
+        {
+         "name": "conditional",
+         "attributes": [
+          {
+           "name": "operator",
+           "value": {
+            "type": "STRING",
+            "string": "EQ"
+           }
+          },
+          {
+           "name": "source",
+           "value": {
+            "type": "STRING",
+            "expression": "$&\"AI Agent\"{meta}{status}$"
+           }
+          },
+          {
+           "name": "target",
+           "value": {
+            "type": "STRING",
+            "string": "SUCCESS"
+           }
+          },
+          {
+           "name": "caseSensitive",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": false
+           }
+          }
+         ],
+         "value": {
+          "type": "CONDITIONAL",
+          "packageName": "AutomationAnywhereWorkflowLogic",
+          "conditionalName": "String"
+         }
+        },
+        {
+         "name": "requestAttributes",
+         "value": {
+          "type": "LIST",
+          "list": []
+         }
+        }
+       ]
+      }
+     ],
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "requestAttributes",
+       "value": {
+        "type": "LIST",
+        "list": []
+       }
+      }
+     ]
+    }
+   ],
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "requestTitle",
+     "value": {
+      "type": "STRING",
+      "string": ""
+     }
+    },
+    {
+     "name": "message",
+     "value": {
+      "type": "STRING",
+      "string": ""
+     }
+    },
+    {
+     "name": "description",
+     "value": {
+      "type": "STRING",
+      "string": ""
+     }
+    },
+    {
+     "attributes": [
+      {
+       "name": "source",
+       "value": {
+        "type": "STRING",
+        "expression": "$&ProcessRequest{input}{File0}.File:toRepositoryPath$"
+       }
+      },
+      {
+       "name": "operator",
+       "value": {
+        "type": "STRING",
+        "string": "NEQ"
+       }
+      },
+      {
+       "name": "target",
+       "value": {
+        "type": "STRING",
+        "string": ""
+       }
+      },
+      {
+       "name": "caseSensitive",
+       "value": {
+        "type": "BOOLEAN",
+        "boolean": true
+       }
+      }
+     ],
+     "name": "conditional",
+     "value": {
+      "type": "CONDITIONAL",
+      "conditionalName": "String",
+      "packageName": "AutomationAnywhereWorkflowLogic"
+     }
+    }
+   ]
+  }
+ ],
+ "orphans": [],
+ "swimlanes": [
+  {
+   "uid": "c7d028d0-ce10-4433-b930-592fc95ac052",
+   "commandName": "Swimlane",
+   "packageName": "Swimlane",
+   "layout": {
+    "y": -214,
+    "x": 10,
+    "height": 377,
+    "width": 1572
+   },
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Customer Service Team"
+     }
+    }
+   ]
+  },
+  {
+   "uid": "ebb17680-6b16-404d-8926-303d17de8908",
+   "commandName": "Swimlane",
+   "packageName": "Swimlane",
+   "layout": {
+    "y": 163,
+    "x": 10,
+    "height": 395,
+    "width": 1572
+   },
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "AI Agents"
+     }
+    }
+   ]
+  },
+  {
+   "uid": "ed86dbe2-7d8c-4c79-b7f2-f3e69c600c44",
+   "commandName": "Swimlane",
+   "packageName": "Swimlane",
+   "layout": {
+    "y": 558,
+    "x": 10,
+    "height": 225,
+    "width": 1572
+   },
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Automations"
+     }
+    }
+   ]
+  }
+ ],
+ "swimlaneStacking": "TOP_TO_BOTTOM",
+ "variables": [],
+ "packages": [
+  {
+   "name": "AutomationAnywhereWorkflowEvent",
+   "version": "1.0.6",
+   "settingsAttributes": []
+  },
+  {
+   "name": "AutomationAnywhereWorkflowLogic",
+   "version": "1.2.3",
+   "settingsAttributes": []
+  },
+  {
+   "name": "AutomationAnywhereWorkflowTask",
+   "version": "2.1.0",
+   "settingsAttributes": []
+  },
+  {
+   "name": "File",
+   "version": "6.16.1",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Swimlane",
+   "version": "1.0.6",
+   "settingsAttributes": []
+  }
+ ],
+ "properties": {
+  "processCodeVersion": "2"
+ }
+}
