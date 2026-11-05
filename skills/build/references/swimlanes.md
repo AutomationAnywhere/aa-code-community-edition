@@ -69,5 +69,9 @@ and width grow to fit.
 The JSON shape is confirmed from an editor-saved Process with three lanes (`tests/fixtures/process/process_with_swimlanes.json`),
 and the helper's layout is tested offline against that file and against the builder's own Processes (If/Else, Split, Go to,
 Forms, agent steps). A two-lane Process was laid out, saved, published and started on a Control Room, and opened in the
-editor, which drew it correctly. Not yet looked at in the editor: Processes with a Split, and many parallel paths. Tell the user
-the layout was worked out from coordinates and ask them to look at the canvas.
+editor, which drew it correctly. A four-lane Process with an If and a four-branch Split (two branches in the Split's lane, one
+in each of two other lanes, a join and a step after it, forms only) was built with `build(..., lanes=, assign=)`, saved, published
+and run to SUCCESS on a Control Room (every branch ran), and the editor drew it as laid out: the fan-out turning in the gap
+between columns, each branch start in its step's lane, the join after the widest branch, no red markers. Lanes do not change how
+a Process runs. Not yet looked at: many parallel paths in one lane, and Splits nested in Splits. Tell the user the layout was
+worked out from coordinates and ask them to look at the canvas.
