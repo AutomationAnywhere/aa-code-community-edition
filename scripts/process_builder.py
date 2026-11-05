@@ -479,16 +479,24 @@ def check(proc: dict) -> list:
     problems += _reference_problems(nodes, set())
     problems += _editor_rule_problems(nodes)
     if proc.get("swimlanes"):
+        # Only the lane structure here. How the lines are drawn is worked out from coordinates, so it is a warning
+        # (see `warnings`) and never marks a runnable Process as having errors.
         from scripts import swimlanes
-        problems += swimlanes.check_swimlanes(proc) + swimlanes.check_layout(proc)["errors"]
+        problems += swimlanes.check_swimlanes(proc)
     return problems
 
 
 def warnings(proc: dict) -> list:
     """Things that run but deserve a second look. Today: a step that a Go to jumps into reads a value from a step that the Go to's own path never ran;
-    on that path the value is an empty text (confirmed live), which is right for a 'corrected value, if any' and wrong for anything else."""
+    on that path the value is an empty text (confirmed live), which is right for a 'corrected value, if any' and wrong for anything else.
+    With swim lanes, also the layout findings (a line through a step, two lines along one stretch, crossings), worked out from coordinates:
+    tell the user and ask them to look at the canvas."""
     notes = []
     _reference_problems(proc["nodes"], set(), notes)
+    if proc.get("swimlanes"):
+        from scripts import swimlanes
+        layout = swimlanes.check_layout(proc)
+        notes += [f"Layout: {m}" for m in layout["errors"] + layout["warnings"]]
     return notes
 
 

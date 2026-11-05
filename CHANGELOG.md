@@ -6,7 +6,8 @@ capability or behavior, major = something existing users must change.
 
 ## 2.1.0
 - **Swim lanes in Processes.** `process_builder.build(root, steps, lanes=[...], assign={...})` lays the Process out in lanes, one per participant (a team, an AI Agent, an automation), and `check` verifies them. You list only the steps that change participant; the rest join the lane of the step before them. The build skill now asks once whether you want lanes.
-- **Layout is checked.** Connections that run through a step or along the same line are errors in `check`; crossings, which lanes can make unavoidable, are reported as warnings. `swimlanes.auto_layout` moves steps (never between lanes) to clear them. A Split puts its branches in rows and the join after the widest branch.
+- **Layout is checked.** `process_builder.warnings` lists connections that run through a step or along the same line, and crossings, which lanes can make unavoidable (each prefixed `Layout: `). They are worked out from coordinates, so they never make `check` fail or mark the Process as having errors. `swimlanes.auto_layout` moves steps (never between lanes, never outside a lane) to clear them, and stays fast on large Processes (72 steps in under a second).
+- **Splits in lanes.** Each parallel branch gets a row of its own and leaves the Split sideways, so its line runs in the gap between columns instead of through other steps. The join goes after the widest branch.
 - **Lanes on an existing Process.** `swimlanes.add_swimlanes(proc, lanes, assign)` adds or replaces the lanes of a loaded Process and keeps the lane ids on a re-run.
 - Not yet looked at in the Control Room editor: a Process with lanes and a Split. Open it and check the canvas.
 

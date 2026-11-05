@@ -13,7 +13,8 @@ from scripts import process_builder as P
 lanes  = ["Customer Service Team", "AI Agents", "Automations"]
 assign = {"ProcessRequest": lanes[0], "Assess": lanes[1], "SendResponse": lanes[2]}   # step name (anchor) or uid -> lane title
 proc = P.build(root, steps, lanes=lanes, assign=assign)
-assert P.check(proc) == []        # also checks the lanes and that no connection runs through a node
+assert P.check(proc) == []        # also checks the lane structure
+print(P.warnings(proc))           # layout findings, prefixed "Layout: ": tell the user, ask them to look at the canvas
 ```
 
 `ProcessRequest` is the start step. List only the steps that change participant: every other node joins the lane of the node
@@ -29,19 +30,19 @@ sl.auto_layout(proc)                      # clears connections through nodes, se
 assert sl.check_swimlanes(proc) == []
 ```
 
-Do the layout last: rebuilding the Process with `build` without `lanes` loses it.
+Re-running replaces the lanes and keeps their uids, so a layout can be redone after the Process changes. Do the layout
+last: rebuilding the Process with `build` without `lanes` loses it.
 
-**A Split** lays its branches out one row apart, starting one column right of the Split, and puts the join (`SplitMerge`) one
-column right of the widest branch, in the lane and row where the last branch ends. The steps after the join follow it.
+**A Split** lays its branches out one column right of the Split, each on a row of its own (below everything already in that
+lane from that column rightwards), and every branch in the Split's lane leaves it sideways (`HANDLERIGHT` -> `HANDLELEFT`), so
+the lines turn in the gap between the two columns, where no step sits. Branches fanning out of one Split may share that first
+stretch; it is not reported. The join (`SplitMerge`) goes one column right of the widest branch, in the lane and row where the
+last branch ends, and the steps after the join follow it. Only the last branch's line into the join is checked; the editor
+draws the others.
 
-**Connection overlaps.** `sl.check_edge_overlaps(proc)` (with or without lanes) works out each connection's route from the saved coordinates and the editor's usual elbow routing, and lists any that run through a node other than its two ends, two connections that run along the same stretch of line, and two that cross. The routing was checked against editor screenshots and uses both saved handles: sideways out and in turns at the middle x (in either direction), up or down out and in turns at the middle y, and one of each (right out, bottom in) is a single L-shaped turn. A node is about 135 by 100 canvas units (`NODE_W`, `NODE_H`, measured from the screenshot, so approximate). The common bad case: an If's then-branch placed to the right instead of below, which shares the If -> Else line and crosses the Else's own branch. `process_builder.check` reports the errors among them, so a Process built with lanes is checked on every build. To fix a hit, move the node in the way, or the branch it sits in, to a clear row or column (for example an Else and its End into the Else If's row), save and check again. Tell the user it was worked out from coordinates and ask them to look at the canvas.
+**Connection overlaps.** `sl.check_edge_overlaps(proc)` (with or without lanes) works out each connection's route from the saved coordinates and the editor's usual elbow routing, and lists any that run through a node other than its two ends, two connections that run along the same stretch of line, and two that cross. The routing was checked against editor screenshots and uses both saved handles: sideways out and in turns at the middle x (in either direction), up or down out and in turns at the middle y, and one of each (right out, bottom in) is a single L-shaped turn. A node is about 135 by 100 canvas units (`NODE_W`, `NODE_H`, measured from the screenshot, so approximate). The common bad case: an If's then-branch placed to the right instead of below, which shares the If -> Else line and crosses the Else's own branch. `process_builder.warnings` reports them (prefixed `Layout: `) for a Process with lanes; `check` does not, because they are worked out from coordinates and must not mark a runnable Process as having errors. To fix a hit, move the node in the way, or the branch it sits in, to a clear row or column (for example an Else and its End into the Else If's row), save and check again. Tell the user it was worked out from coordinates and ask them to look at the canvas.
 
-**Layout policy.** Aim for no crossings, but accept them when they cannot be avoided (swim lanes often force a few). `sl.check_layout(proc)` returns `{"errors", "warnings"}`. Errors: a connection runs through a node, or two connections run along the same line; these make `process_builder.check` return a problem. Warnings: connections cross, or a connection doubles back through one of its own nodes (out of the top handle into the left handle of a node straight above; the editor was seen redrawing such a line back and forth); these are reported and allowed. `sl.auto_layout(proc)` (`build` runs it when you pass `lanes`) moves nodes by whole columns and rows, inside their own lane and clear of other nodes, to clear errors and reduce warnings, and recomputes the handles of the moved node and the nodes after it. It never changes a node's lane. Tell the user which warnings remain and ask them to look at the canvas.
-
-List only the steps that change participant. Every other node joins the lane of the node before it, which puts an If
-with whoever produced the result it reads, a Goto and an End with the step before them, and an Else with its If. The
-start step (Root) goes to the first lane unless listed. Re-running replaces the lanes and keeps their uids, so a layout
-can be redone after the Process changes. Do the layout last: rebuilding the Process loses it.
+**Layout policy.** Aim for no crossings, but accept them when they cannot be avoided (swim lanes often force a few). `sl.check_layout(proc)` returns `{"errors", "warnings"}`. Errors: a connection runs through a node, or two connections run along the same line; fix these when you can. Warnings: connections cross, or a connection doubles back through one of its own nodes (out of the top handle into the left handle of a node straight above; the editor was seen redrawing such a line back and forth); these are reported and allowed. `sl.auto_layout(proc)` (`build` runs it when you pass `lanes`) moves nodes by whole columns and rows, inside their own lane and clear of other nodes, to clear errors and reduce warnings, and recomputes the handles of the moved node and the nodes after it. It never changes a node's lane and keeps nodes inside their lane's height and width. Tell the user which errors and warnings remain and ask them to look at the canvas.
 
 ## JSON shape (read from an editor-saved Process with three lanes)
 

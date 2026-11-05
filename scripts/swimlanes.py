@@ -82,6 +82,31 @@ def _flow(proc):
         prev = n
 
 
+def _name(n):
+    return (n.get("anchor") or {}).get("string") or n.get("commandName")
+
+
+def _is_fan(n, pred):
+    """True for the connection from a Split to the start of one of its parallel branches."""
+    return pred is not None and pred.get("commandName") == "Split" and n.get("commandName") == "SplitBranchStart"
+
+
+def _sync_outgoing(flow, only=None):
+    """A node's own outgoing handle (when the file has one) names the edge to the node after it in its list: set it to
+    that node's incoming source handle, or drop it when nothing follows. `only` limits this to those node uids."""
+    follower = {p["uid"]: n for n, p, k in flow if k == "next" and p is not None}
+    for n, _, _ in flow:
+        lay = n.get("layout", {})
+        if "outgoingEdgeSelfHandle" not in lay or (only is not None and n["uid"] not in only):
+            continue
+        nxt = follower.get(n["uid"])
+        src = (nxt or {}).get("layout", {}).get("incomingEdgeSourceHandle")
+        if src is None:
+            del lay["outgoingEdgeSelfHandle"]
+        else:
+            lay["outgoingEdgeSelfHandle"] = src
+
+
 def _find_lane(lane_idx, name, what):
     if name not in lane_idx:
         raise EditError(f"{what} is assigned to lane {name!r}, which is not one of the lanes {list(lane_idx)}.")
@@ -106,7 +131,7 @@ def add_swimlanes(proc, lanes, assign=None, package_version=None):
         if key not in seen and not any((n.get("anchor") or {}).get("string") == key for n, _, _ in flow):
             raise EditError(f"No node has the anchor or uid {key!r}.")
 
-    pos, pred_of, occupied = {}, {}, set()      # uid -> (lane, col, row)
+    pos, occupied = {}, set()      # uid -> (lane, col, row)
     split_of = {n["children"][0]["uid"]: n for n, _, _ in flow
                 if n.get("commandName") == "Split" and n.get("children") and n["children"][0].get("commandName") == "SplitMerge"}
     for n, pred, kind in flow:
@@ -126,12 +151,15 @@ def add_swimlanes(proc, lanes, assign=None, package_version=None):
             col = p_col + (0 if kind in ("below",) else 1)
             row = p_row + (1 if kind == "below" else 0) if same else 0
             if kind == "merge":     # one column right of the widest branch, in the lane and row where the last branch ends
-                col = 1 + max(pos[u["uid"]][1] for u in _under(split_of[n["uid"]].get("branches", [])))
+                col = 1 + max((pos[u["uid"]][1] for u in _under(split_of[n["uid"]].get("branches", []))), default=p_col)
+            elif _is_fan(n, pred) and (lane, col, row) in occupied:
+                # A parallel branch whose spot is taken starts on a row of its own, below everything already in this lane
+                # from its column rightwards, so the branch's own steps do not land on top of other steps.
+                row = 1 + max((r for l, c, r in occupied if l == lane and c >= col), default=row - 1)
         while (lane, col, row) in occupied:
             row += 1
         occupied.add((lane, col, row))
         pos[n["uid"]] = (lane, col, row)
-        pred_of[n["uid"]] = pred
 
     # Lane geometry: contiguous, one width, tall enough for the lowest row used.
     max_row = [0] * len(lanes)
@@ -149,7 +177,6 @@ def add_swimlanes(proc, lanes, assign=None, package_version=None):
         return tops[lane] + Y0 + row * ROW_Y
 
     report = {t: [] for t in lanes}
-    by_uid = {}
     for n, pred, kind in flow:
         lane, col, row = pos[n["uid"]]
         lay = n.setdefault("layout", {})
@@ -157,24 +184,18 @@ def add_swimlanes(proc, lanes, assign=None, package_version=None):
             lay.pop(k, None)
         lay.update({"x": X0 + col * COL_X, "y": Y0 + row * ROW_Y, "swimlaneUid": lane_uid[lane]})
         if pred is not None:
-            if pos[pred["uid"]][0] == lane and pos[pred["uid"]][2] == row:
+            p_lane, p_col, p_row = pos[pred["uid"]]
+            if p_lane == lane and (p_row == row or (_is_fan(n, pred) and col > p_col)):
+                # Same row: left to right. A parallel branch on a lower row of the same lane also leaves the Split sideways:
+                # the line turns in the gap between the two columns, where no step sits.
                 self_h, src_h = "HANDLELEFT", "HANDLERIGHT"
             elif abs_y(n["uid"]) > abs_y(pred["uid"]):
                 self_h, src_h = "HANDLETOP", "HANDLEBOTTOM"
             else:
                 self_h, src_h = "HANDLEBOTTOM", "HANDLETOP"
             lay["incomingEdgeSelfHandle"], lay["incomingEdgeSourceHandle"] = self_h, src_h
-            by_uid[n["uid"]] = src_h
-        report[lanes[lane]].append((n.get("anchor") or {}).get("string") or n["commandName"])
-    # A node's own outgoing handle (when the file has one) names the edge to the node after it in its list.
-    follower = {p["uid"]: n for n, p, k in flow if k == "next" and p is not None}
-    for n, _, _ in flow:
-        if "outgoingEdgeSelfHandle" in n.get("layout", {}):
-            nxt = follower.get(n["uid"])
-            if nxt is None:
-                del n["layout"]["outgoingEdgeSelfHandle"]
-            else:
-                n["layout"]["outgoingEdgeSelfHandle"] = by_uid[nxt["uid"]]
+        report[lanes[lane]].append(_name(n))
+    _sync_outgoing(flow)
 
     proc["swimlanes"] = [
         {"uid": lane_uid[i], "commandName": "Swimlane", "packageName": "Swimlane",
@@ -227,19 +248,6 @@ def check_swimlanes(proc):
 
 
 NODE_W, NODE_H = 135, 100    # node box from the top-left x, y, measured from an editor screenshot (approximate)
-
-
-def _boxes(proc):
-    """uid -> (x0, y0, x1, y1) on the canvas: lane top added to a node's lane-relative y when the Process has lanes."""
-    tops = {l["uid"]: l["layout"]["y"] for l in proc.get("swimlanes", [])}
-    out = {}
-    for n, _, _ in _flow(proc):
-        lay = n.get("layout", {})
-        if "x" not in lay or "y" not in lay:
-            continue
-        x, y = lay["x"], lay["y"] + tops.get(lay.get("swimlaneUid"), 0)
-        out[n["uid"]] = (x, y, x + NODE_W, y + NODE_H)
-    return out
 
 
 _SIDE = {"HANDLELEFT": "L", "HANDLERIGHT": "R", "HANDLETOP": "T", "HANDLEBOTTOM": "B"}
@@ -306,45 +314,210 @@ def _inside_box(pt, box):
     return box[0] < pt[0] < box[2] and box[1] < pt[1] < box[3]
 
 
+_COST = {"error": 1000, "warning": 10}
+
+
+def _cost(findings):
+    return sum(_COST[s] for s, _, _ in findings)
+
+
+def _handles(pbox, box, fan=False):
+    """Default incoming handles (self, source) for a node at `box` after a predecessor at `pbox`: same row goes
+    sideways, otherwise straight up or down. A parallel branch to the right of its Split (`fan`) always goes sideways."""
+    pcx, pcy = (pbox[0] + pbox[2]) / 2, (pbox[1] + pbox[3]) / 2
+    cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+    if abs(cy - pcy) < NODE_H / 2 or (fan and cx > pcx):
+        return ("HANDLELEFT", "HANDLERIGHT") if cx >= pcx else ("HANDLERIGHT", "HANDLELEFT")
+    return ("HANDLETOP", "HANDLEBOTTOM") if cy > pcy else ("HANDLEBOTTOM", "HANDLETOP")
+
+
+class _Layout:
+    """The connections of a Process and what is wrong with them, kept up to date as nodes move. A connection is named
+    by the node it enters (every node has at most one node before it). Moving a node re-routes only the connections
+    into and out of it and rechecks only what they, or its box, can touch, so a move costs about the number of
+    connections rather than its square."""
+
+    def __init__(self, proc):
+        self.flow = list(_flow(proc))
+        self.node = {n["uid"]: n for n, _, _ in self.flow}
+        self.names = {u: _name(n) for u, n in self.node.items()}
+        self.pred = {n["uid"]: p["uid"] for n, p, _ in self.flow if p is not None}
+        self.succ = {}
+        for u, p in self.pred.items():
+            self.succ.setdefault(p, []).append(u)
+        self.lanes = {l["uid"]: l["layout"] for l in proc.get("swimlanes", [])}
+        self.tops = {u: l["y"] for u, l in self.lanes.items()}
+        self.boxes = {}
+        for u in self.node:
+            b = self._box(u)
+            if b is not None:
+                self.boxes[u] = b
+        self.edges = [u for u in self.node if u in self.pred and u in self.boxes and self.pred[u] in self.boxes]
+        self.idx = {u: i for i, u in enumerate(self.edges)}
+        self.segs, self.ebox = {}, {}     # a connection's segments, and the rectangle around them (a cheap first test)
+        for u in self.edges:
+            self.segs[u], self.ebox[u] = self._segs(u)
+        self.solo = {u: self._solo(u) for u in self.edges}
+        self.pair = {(a, b): self._pair(a, b) for i, a in enumerate(self.edges) for b in self.edges[i + 1:]}
+        self.total = sum(_cost(f) for f in self.solo.values()) + sum(_cost(f) for f in self.pair.values())
+
+    # -- geometry
+    def _box(self, u, x=None, y=None):
+        lay = self.node[u].get("layout", {})
+        x, y = lay.get("x") if x is None else x, lay.get("y") if y is None else y
+        if x is None or y is None:
+            return None
+        y += self.tops.get(lay.get("swimlaneUid"), 0)
+        return (x, y, x + NODE_W, y + NODE_H)
+
+    def _fan(self, u):
+        p = self.pred.get(u)
+        return (p is not None and _is_fan(self.node[u], self.node[p])
+                and self.node[u]["layout"].get("swimlaneUid") == self.node[p]["layout"].get("swimlaneUid"))
+
+    def _segs(self, u):
+        """(segments, rectangle around them or None)."""
+        lay = self.node[u].get("layout", {})
+        segs = [s for s in _route(self.boxes[self.pred[u]], self.boxes[u], lay.get("incomingEdgeSourceHandle"),
+                                  lay.get("incomingEdgeSelfHandle")) if s[0] != s[1]]
+        if not segs:
+            return segs, None
+        xs = [pt[0] for s in segs for pt in s]
+        ys = [pt[1] for s in segs for pt in s]
+        return segs, (min(xs), min(ys), max(xs), max(ys))
+
+    def _may_hit(self, u, b):
+        """The connection's rectangle overlaps box `b` (needed for any of its segments to run through it)."""
+        e = self.ebox[u]
+        return e is not None and b is not None and e[0] < b[2] and e[2] > b[0] and e[1] < b[3] and e[3] > b[1]
+
+    def _label(self, u):
+        return f"{self.names[self.pred[u]]} -> {self.names[u]}"
+
+    # -- findings: [(severity, message, uids involved)]
+    def _solo(self, u):
+        p, segs, out = self.pred[u], self.segs[u], []
+        crossed = [w for w, b in self.boxes.items()
+                   if w not in (u, p) and self._may_hit(u, b) and any(_hits(s, b) for s in segs)]
+        if crossed:
+            out.append(("error", f"The connection {self._label(u)} runs through {[self.names[w] for w in crossed]}.",
+                        (p, u, *crossed)))
+        if len(segs) == 2:   # an L: its corner inside a node at either end means the line doubles back through it
+            corner, lay = segs[0][1], self.node[u]["layout"]
+            if _inside_box(corner, self.boxes[u]) or _inside_box(corner, self.boxes[p]):
+                out.append(("warning", f"The connection {self._label(u)} doubles back through one of its own nodes "
+                                       f"(handles {lay.get('incomingEdgeSourceHandle')} -> "
+                                       f"{lay.get('incomingEdgeSelfHandle')}); the editor may redraw it back and forth.",
+                            (p, u)))
+        return out
+
+    def _pair(self, a, b):
+        if self.pred[a] == self.pred[b] and self._fan(a) and self._fan(b):
+            return []        # parallel branches fanning out of one Split share their first stretch by design
+        ea, eb = self.ebox[a], self.ebox[b]
+        if ea is None or eb is None or ea[0] > eb[2] or eb[0] > ea[2] or ea[1] > eb[3] or eb[1] > ea[3]:
+            return []        # rectangles apart (touching still counts): they can neither share a line nor cross
+        sa, sb = self.segs[a], self.segs[b]
+        uids = (self.pred[a], a, self.pred[b], b)
+        if any(_shared(x, y) for x in sa for y in sb):
+            return [("error", f"The connections {self._label(a)} and {self._label(b)} run along the same line.", uids)]
+        if any(_cross(x, y) for x in sa for y in sb):
+            return [("warning", f"The connections {self._label(a)} and {self._label(b)} cross.", uids)]
+        return []
+
+    def findings(self):
+        out = [f for u in self.edges for f in self.solo[u]]
+        for i, a in enumerate(self.edges):
+            for b in self.edges[i + 1:]:
+                out += self.pair[(a, b)]
+        return out
+
+    def involved(self):
+        """Nodes named in a finding, in flow order."""
+        hit = {u for f in self.findings() for u in f[2]}
+        return [u for u in self.node if u in hit and u in self.boxes]
+
+    # -- moving: place() returns a token; undo(token) puts everything back exactly, without rechecking anything
+    def place(self, uid, x, y):
+        nodes = [uid] + self.succ.get(uid, [])
+        tok = {"uid": uid, "box": self.boxes.get(uid), "total": self.total, "log": [],
+               "layout": {u: {k: self.node[u]["layout"].get(k) for k in ("x", "y", *_EDGE_KEYS)} for u in nodes}}
+        self.node[uid]["layout"]["x"], self.node[uid]["layout"]["y"] = x, y
+        self.boxes[uid] = self._box(uid)
+        for u in nodes:
+            if u in self.pred and u in self.boxes and self.pred[u] in self.boxes:
+                lay = self.node[u]["layout"]
+                lay["incomingEdgeSelfHandle"], lay["incomingEdgeSourceHandle"] = _handles(
+                    self.boxes[self.pred[u]], self.boxes[u], self._fan(u))
+        self._refresh(uid, tok["box"], tok["log"])
+        return tok
+
+    def undo(self, tok):
+        for d, k, v in reversed(tok["log"]):
+            d[k] = v
+        for u, ks in tok["layout"].items():
+            for k, v in ks.items():
+                if v is None:
+                    self.node[u]["layout"].pop(k, None)
+                else:
+                    self.node[u]["layout"][k] = v
+        self.boxes[tok["uid"]] = tok["box"]
+        self.total = tok["total"]
+
+    def _refresh(self, uid, old_box, log):
+        new_box = self.boxes.get(uid)
+        aff = [e for e in [uid] + self.succ.get(uid, []) if e in self.segs]
+        for e in aff:
+            log += [(self.segs, e, self.segs[e]), (self.ebox, e, self.ebox[e])]
+            self.segs[e], self.ebox[e] = self._segs(e)
+        recheck = set(aff)
+        for e in self.edges:
+            if e not in recheck and any(self._may_hit(e, b) and any(_hits(s, b) for s in self.segs[e])
+                                        for b in (old_box, new_box)):
+                recheck.add(e)
+        for e in recheck:
+            f = self._solo(e)
+            if f != self.solo[e]:
+                log.append((self.solo, e, self.solo[e]))
+                self.total += _cost(f) - _cost(self.solo[e])
+                self.solo[e] = f
+        affset = set(aff)
+        for a in aff:
+            for b in self.edges:
+                if b == a or (b in affset and self.idx[b] < self.idx[a]):
+                    continue
+                k = (a, b) if self.idx[a] < self.idx[b] else (b, a)
+                f = self._pair(*k)
+                if f != self.pair[k]:
+                    log.append((self.pair, k, self.pair[k]))
+                    self.total += _cost(f) - _cost(self.pair[k])
+                    self.pair[k] = f
+
+    def free_at(self, uid, x, y):
+        """A node placed at x, y would sit inside its lane and at least 20 units clear of every other node."""
+        me, lay = self._box(uid, x, y), self.node[uid]["layout"]
+        if me is None:
+            return False
+        lane = self.lanes.get(lay.get("swimlaneUid"))
+        if lane and not (0 <= y and y + NODE_H <= lane["height"] and 0 <= x and x + NODE_W <= lane.get("x", 0) + lane["width"]):
+            return False
+        return not any(me[0] < o[2] + 20 and me[2] > o[0] - 20 and me[1] < o[3] + 20 and me[3] > o[1] - 20
+                       for u, o in self.boxes.items() if u != uid)
+
+
 def _findings(proc):
     """[(severity, message)] for the connections, from the saved coordinates and the editor's elbow routing.
     "error": a connection runs through a node other than its two ends, or two connections run along the same stretch
     of line. "warning": two connections cross, or a connection leaves one node and doubles back through a node at
     one of its ends (for example out of the top handle into the left handle of a node straight above, a shape the
-    editor was seen redrawing back and forth)."""
-    boxes, names, out, edges = _boxes(proc), {}, [], []
-    for n, _, _ in _flow(proc):
-        names[n["uid"]] = (n.get("anchor") or {}).get("string") or n.get("commandName")
-    for n, pred, _ in _flow(proc):
-        if pred is None or n["uid"] not in boxes or pred["uid"] not in boxes:
-            continue
-        lay = n.get("layout", {})
-        segs = [s for s in _route(boxes[pred["uid"]], boxes[n["uid"]], lay.get("incomingEdgeSourceHandle"),
-                                  lay.get("incomingEdgeSelfHandle")) if s[0] != s[1]]
-        label = f"{names[pred['uid']]} -> {names[n['uid']]}"
-        edges.append((label, segs))
-        crossed = [names[u] for u, b in boxes.items()
-                   if u not in (n["uid"], pred["uid"]) and any(_hits(s, b) for s in segs)]
-        if crossed:
-            out.append(("error", f"The connection {label} runs through {crossed}."))
-        if len(segs) == 2:   # an L: its corner inside a node at either end means the line doubles back through it
-            corner = segs[0][1]
-            if _inside_box(corner, boxes[n["uid"]]) or _inside_box(corner, boxes[pred["uid"]]):
-                out.append(("warning", f"The connection {label} doubles back through one of its own nodes "
-                                       f"(handles {lay.get('incomingEdgeSourceHandle')} -> "
-                                       f"{lay.get('incomingEdgeSelfHandle')}); the editor may redraw it back and forth."))
-    for i, (la, sa) in enumerate(edges):
-        for lb, sb in edges[i + 1:]:
-            if any(_shared(a, b) for a in sa for b in sb):
-                out.append(("error", f"The connections {la} and {lb} run along the same line."))
-            elif any(_cross(a, b) for a in sa for b in sb):
-                out.append(("warning", f"The connections {la} and {lb} cross."))
-    return out
+    editor was seen redrawing back and forth). Parallel branches leaving one Split may share their first stretch."""
+    return [(s, m) for s, m, _ in _Layout(proc).findings()]
 
 
 def check_layout(proc):
-    """{"errors": [...], "warnings": [...]}. Errors must be fixed (a line through a node, two lines on one stretch);
-    warnings are reported but allowed (crossings, which swim lanes can make unavoidable, and doubled-back lines)."""
+    """{"errors": [...], "warnings": [...]}. Errors are worth fixing (a line through a node, two lines on one stretch);
+    warnings are allowed (crossings, which swim lanes can make unavoidable, and doubled-back lines). Both are worked out
+    from coordinates, so neither stops a save: `process_builder.warnings` reports them."""
     f = _findings(proc)
     return {"errors": [m for s, m in f if s == "error"], "warnings": [m for s, m in f if s == "warning"]}
 
@@ -355,116 +528,71 @@ def check_edge_overlaps(proc):
     return [m for _, m in _findings(proc)]
 
 
-_COST = {"error": 1000, "warning": 10}
-
-
-def _handles(pbox, box):
-    """Default incoming handles (self, source) for a node at `box` after a predecessor at `pbox`: same row goes
-    sideways, otherwise straight up or down."""
-    pcx, pcy = (pbox[0] + pbox[2]) / 2, (pbox[1] + pbox[3]) / 2
-    cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
-    if abs(cy - pcy) < NODE_H / 2:
-        return ("HANDLELEFT", "HANDLERIGHT") if cx >= pcx else ("HANDLERIGHT", "HANDLELEFT")
-    return ("HANDLETOP", "HANDLEBOTTOM") if cy > pcy else ("HANDLEBOTTOM", "HANDLETOP")
-
-
 def auto_layout(proc, max_passes=30):
     """Move nodes until no connection runs through a node or shares a line, and as few connections as possible cross.
-    Greedy: for each node named in a finding, try nearby grid spots (whole columns and rows, inside its own lane,
-    clear of other nodes) with the handles recomputed for it and the nodes after it, and keep the spot that lowers
-    the score most. Lanes are never changed. Then nodes a little off the row or column of the node before them are snapped onto it, and moved nodes (and the ones after them) within a quarter step of a whole number of row or column steps from the node before them are set to it. Candidate spots are a whole number of steps from the node before the one being moved. Crossings that remain (often unavoidable with lanes) are left for the
-    caller to report as warnings. Returns {"moved": [names], "errors": [...], "warnings": [...]}."""
-    flow = list(_flow(proc))
-    node = {n["uid"]: n for n, _, _ in flow}
-    pred_of = {n["uid"]: p["uid"] for n, p, _ in flow if p is not None}
-    succ = {}
-    for u, p in pred_of.items():
-        succ.setdefault(p, []).append(u)
-    names = {n["uid"]: (n.get("anchor") or {}).get("string") or n.get("commandName") for n, _, _ in flow}
-    lanes = {l["uid"]: l["layout"] for l in proc.get("swimlanes", [])}
+
+    Greedy: each pass tries, for every node named in a finding, the grid spots up to two columns and rows away (counted
+    from the node before it when that one is in the same lane), inside its own lane and clear of other nodes, with the
+    handles recomputed for it and the nodes after it, and keeps the one move that lowers the score most. Lanes are never
+    changed. Then a node a little off the row or column of the node before it is snapped onto it, and a moved node (or
+    one after a moved node) within a quarter step of a whole number of row or column steps from the node before it is
+    set to that number. Crossings that remain (often unavoidable with lanes) are left for the caller to report.
+    Returns {"moved": [names], "errors": [...], "warnings": [...]}."""
+    lo = _Layout(proc)
+    node, names = lo.node, lo.names
     moved, moved_uids = [], set()
 
-    def score():
-        return sum(_COST[s] for s, _ in _findings(proc))
-
-    def snapshot(uids):
-        return {u: {k: node[u]["layout"].get(k) for k in ("x", "y", *_EDGE_KEYS)} for u in uids}
-
-    def restore(snap):
-        for u, ks in snap.items():
-            for k, v in ks.items():
-                if v is None:
-                    node[u]["layout"].pop(k, None)
-                else:
-                    node[u]["layout"][k] = v
-
-    def place(uid, x, y):
-        node[uid]["layout"]["x"], node[uid]["layout"]["y"] = x, y
-        boxes = _boxes(proc)
-        for u in [uid] + succ.get(uid, []):
-            if u in pred_of and u in boxes and pred_of[u] in boxes:
-                lay = node[u]["layout"]
-                lay["incomingEdgeSelfHandle"], lay["incomingEdgeSourceHandle"] = _handles(boxes[pred_of[u]], boxes[u])
-
-    def free(uid):
-        boxes = _boxes(proc)
-        me, lay = boxes.get(uid), node[uid]["layout"]
-        lane = lanes.get(lay.get("swimlaneUid"))
-        if me is None or (lane and not (0 <= lay["y"] and lay["y"] + NODE_H <= lane["height"] and lay["x"] >= 0)):
-            return False
-        return not any(me[0] < o[2] + 20 and me[2] > o[0] - 20 and me[1] < o[3] + 20 and me[3] > o[1] - 20
-                       for u, o in boxes.items() if u != uid)
-
     for _ in range(max_passes):
-        base = score()
+        base = lo.total
         if base == 0:
             break
-        text = " ".join(m for _, m in _findings(proc))
-        touched = [u for u in node if names[u] and names[u] in text and "x" in node[u].get("layout", {})]
         best = None
-        for uid in touched:
-            x0, y0 = node[uid]["layout"]["x"], node[uid]["layout"]["y"]
-            pl = node[pred_of[uid]]["layout"] if uid in pred_of else {}
-            if "x" in pl and pl.get("swimlaneUid") == node[uid]["layout"].get("swimlaneUid"):
+        for uid in lo.involved():
+            lay = node[uid]["layout"]
+            x0, y0 = lay["x"], lay["y"]
+            pl = node[lo.pred[uid]]["layout"] if uid in lo.pred else {}
+            if "x" in pl and pl.get("swimlaneUid") == lay.get("swimlaneUid"):
                 x0, y0 = pl["x"], pl["y"]    # candidates sit a whole number of steps from the node before it
-            snap = snapshot([uid] + succ.get(uid, []))
             for dx in range(-2, 3):
                 for dy in range(-2, 3):
-                    if dx == dy == 0:
+                    x, y = x0 + dx * COL_X, y0 + dy * ROW_Y
+                    if dx == dy == 0 or not lo.free_at(uid, x, y):
                         continue
-                    place(uid, x0 + dx * COL_X, y0 + dy * ROW_Y)
-                    if free(uid):
-                        sc = score() + (abs(dx) + abs(dy)) * 0.1
-                        if sc < base and (best is None or sc < best[0]):
-                            best = (sc, uid, x0 + dx * COL_X, y0 + dy * ROW_Y)
-                    restore(snap)
+                    tok = lo.place(uid, x, y)
+                    sc = lo.total + (abs(dx) + abs(dy)) * 0.1
+                    if sc < base and (best is None or sc < best[0]):
+                        best = (sc, uid, x, y)
+                    lo.undo(tok)
         if best is None:
             break
-        place(best[1], best[2], best[3])
+        lo.place(best[1], best[2], best[3])
         moved.append(names[best[1]])
         moved_uids.add(best[1])
+
+    def try_move(uid, x, y):
+        if not lo.free_at(uid, x, y):
+            return
+        base = lo.total
+        tok = lo.place(uid, x, y)
+        if lo.total <= base:
+            moved.append(names[uid])
+            moved_uids.add(uid)
+        else:
+            lo.undo(tok)
+
     # Tidy: a node a little off the row (or column) of the node before it snaps onto it, so the line is straight.
     # Kept only when it does not add a finding and the spot is free.
-    for n, pred, _ in flow:
+    for n, pred, _ in lo.flow:
         lay = n.get("layout", {})
-        if pred is None or "x" not in lay or "x" not in pred.get("layout", {}):
+        if pred is None or n["uid"] not in lo.boxes or pred["uid"] not in lo.boxes:
             continue
         play = pred["layout"]
         if lay.get("swimlaneUid") != play.get("swimlaneUid"):
             continue
-        def try_move(x, y):
-            snap, base = snapshot([n["uid"]] + succ.get(n["uid"], [])), score()
-            place(n["uid"], x, y)
-            if free(n["uid"]) and score() <= base:
-                moved.append(names[n["uid"]])
-                moved_uids.add(n["uid"])
-            else:
-                restore(snap)
-
         for axis, span in (("y", NODE_H), ("x", NODE_W)):
             gap = lay[axis] - play[axis]
             if gap and abs(gap) < span:
-                try_move(*((lay["x"], play["y"]) if axis == "y" else (play["x"], lay["y"])))
+                try_move(n["uid"], *((lay["x"], play["y"]) if axis == "y" else (play["x"], lay["y"])))
         # Spacing: a node this run moved, or that follows one it moved, stacked below/above (or beside) the node
         # before it and within a quarter step of a whole number of row or column steps, is set to that number, for
         # even spacing. Layouts placed by hand or by the editor are otherwise left as they are.
@@ -475,5 +603,8 @@ def auto_layout(proc, max_passes=30):
                     k = max(1, round(abs(gap) / step))
                     target = play[axis] + (1 if gap > 0 else -1) * k * step
                     if target != lay[axis] and abs(target - lay[axis]) <= step / 4:
-                        try_move(*((lay["x"], target) if axis == "y" else (target, lay["y"])))
-    return {"moved": moved, **check_layout(proc)}
+                        try_move(n["uid"], *((lay["x"], target) if axis == "y" else (target, lay["y"])))
+    if moved_uids:
+        _sync_outgoing(lo.flow, only={lo.pred[u] for u in moved_uids if u in lo.pred})
+    f = lo.findings()
+    return {"moved": moved, "errors": [m for s, m, _ in f if s == "error"], "warnings": [m for s, m, _ in f if s == "warning"]}

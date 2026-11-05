@@ -266,5 +266,49 @@ def test_every_saved_process_can_be_laid_out_in_lanes(name):
     proc = json.loads((PROCESS_FIXTURES / name).read_text(encoding="utf-8"))
     sl.add_swimlanes(proc, ["First", "Second"], {})
     assert sl.check_swimlanes(proc) == []
-    sl.auto_layout(proc)
+    out = sl.auto_layout(proc)
     assert sl.check_swimlanes(proc) == []
+    assert out["errors"] == [] and sl.check_layout(proc)["errors"] == []
+
+
+def test_parallel_branches_fan_out_sideways_on_rows_of_their_own():
+    proc = json.loads((PROCESS_FIXTURES / "process_form_split_join_bots.json").read_text(encoding="utf-8"))
+    sl.add_swimlanes(proc, ["Only"], {})
+    starts = [n["layout"] for n, _, _ in sl._flow(proc) if n["commandName"] == "SplitBranchStart"]
+    assert len({s["y"] for s in starts}) == len(starts) and len({s["x"] for s in starts}) == 1
+    assert all(s["incomingEdgeSourceHandle"] == "HANDLERIGHT" and s["incomingEdgeSelfHandle"] == "HANDLELEFT" for s in starts)
+    assert sl.check_layout(proc)["errors"] == []
+
+
+def test_layout_findings_are_warnings_not_check_problems():
+    from scripts import process_builder as P
+    p = _plain()
+    sl.add_swimlanes(p, LANES, ASSIGN)
+    a = _by_anchor(p)
+    a["Get Doc Data"]["layout"].update(x=a["DocumentExtraction"]["layout"]["x"],
+                                       y=a["DocumentExtraction"]["layout"]["y"] + 2 * sl.ROW_Y)   # a line now runs through it
+    assert sl.check_layout(p)["errors"]
+    assert not any("connection" in m for m in P.check(p))
+    assert any(m.startswith("Layout: ") for m in P.warnings(p))
+
+
+def test_auto_layout_keeps_moved_nodes_inside_the_lane_width():
+    p = _plain()
+    sl.add_swimlanes(p, LANES, ASSIGN)
+    sl.auto_layout(p)
+    lanes = {l["uid"]: l["layout"] for l in p["swimlanes"]}
+    for n, _, _ in sl._flow(p):
+        lane = lanes[n["layout"]["swimlaneUid"]]
+        assert n["layout"]["x"] + sl.NODE_W <= lane["x"] + lane["width"]
+
+
+def test_incremental_score_matches_a_full_recount_after_moves():
+    p = _flicker_process()
+    lo = sl._Layout(p)
+    for uid, dx, dy in (("End1", sl.COL_X, 0), ("FinalNotice", 0, sl.ROW_Y), ("End1", -sl.COL_X, sl.ROW_Y)):
+        lay = lo.node[uid]["layout"]
+        lo.place(uid, lay["x"] + dx, lay["y"] + dy)
+        assert lo.total == sl._Layout(p).total
+    before = json.dumps(p, sort_keys=True)
+    lo.undo(lo.place("End1", 0, 0))
+    assert lo.total == sl._Layout(p).total and json.dumps(p, sort_keys=True) == before
