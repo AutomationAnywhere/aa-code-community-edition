@@ -295,13 +295,38 @@ def _return_type_problem(command: dict, variable_type, variable_subtype) -> str:
     return ""
 
 
+_LITERAL_HINT = (" (if the $ signs are meant literally, e.g. an Excel formula like =SUM($C$2:$C$4) or a price, store the text as "
+                 "{type STRING, string ...} -- bot_builder.Literal(...) -- instead of an expression)")
+
+
+def _literal_hint(value, message: str, known: set) -> str:
+    """An expression that names no known variable at all is most likely literal text with $ signs, which deploys only as a string."""
+    text = (value or {}).get("expression") if isinstance(value, dict) else None
+    if message != "Invalid expression" or not isinstance(text, str):
+        return ""
+    names = set(re.findall(r"\$([A-Za-z_][A-Za-z0-9_]*)", text))
+    return "" if names & known else _LITERAL_HINT
+
+
+def _default_value_problems(variables: list, known: set) -> list:
+    """A variable's default stored as an expression is scanned for $variable$ tokens at deploy, so text such as 'Pay $500 and $1,200.50'
+    fails the deploy with a generic preprocessing error (verified live for an API Task input default, 2026-11-04); one $ alone is fine."""
+    issues = []
+    for v in variables:
+        default = v.get("defaultValue") or {}
+        text = default.get("expression") if isinstance(default, dict) else None
+        if isinstance(text, str) and expression_problems(text, known):
+            issues.append(f"variable {v.get('name')} -- defaultValue: Invalid expression{_LITERAL_HINT}")
+    return issues
+
+
 def validate_bot(content: dict, catalog: dict) -> list:
     """Issues the editor would flag on `content` (a saved bot: nodes, variables ...), as 'line N Package: Command -- field: message'."""
     variables = {v["name"]: v.get("type") for v in content.get("variables", [])}
     subtypes = {v["name"]: v.get("subtype") for v in content.get("variables", [])}
     nodes = _lines(content.get("nodes"), [])
     known = set(variables) | _session_names(nodes)
-    issues = []
+    issues = _default_value_problems(content.get("variables", []), known)
 
     for line, node in enumerate(nodes, start=1):
         if node.get("disabled"):
@@ -318,7 +343,7 @@ def validate_bot(content: dict, catalog: dict) -> list:
                 continue
             covered.add(attr["name"])
             for message in _attribute_problems(attr, values.get(attr["name"]), variables, known):
-                issues.append(f"{where} -- {attr['name']}: {message}")
+                issues.append(f"{where} -- {attr['name']}: {message}{_literal_hint(values.get(attr['name']), message, known)}")
         # Expressions in attributes this does not model (conditions, iterators, list entries ...) still have to parse and name real variables.
         for name, value in values.items():
             if name in covered:
@@ -331,6 +356,10 @@ def validate_bot(content: dict, catalog: dict) -> list:
             for text in expressions:
                 issues += [f"{where} -- {name}: {m}" for m in expression_problems(text, known)]
         return_to = node.get("returnTo") or {}
+        # ANY is exempt: Recorder Capture says its output is required, yet editor-saved bots leave it unset for actions that return nothing.
+        if command.get("returnRequired") and command.get("returnType") != "ANY" and not return_to:
+            issues.append(f"{where} -- returnTo: this command's output must be assigned to a variable"
+                          + (f" of type {command['returnType']}" if command.get("returnType") else ""))
         if return_to.get("type") == "VARIABLE" and return_to.get("variableName") not in variables:
             issues.append(f"{where} -- returnTo: Variable not found")
         elif return_to.get("type") == "VARIABLE":

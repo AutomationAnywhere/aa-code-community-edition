@@ -594,14 +594,17 @@ class AAClient:
     def step_outputs(self, ref: str, file_id) -> list:
         """What each run of one API Task or TaskBot produced inside this request: [{id, automationName, status, outputs: {name: value}}]. The request's own
         steps carry no outputs; this reads the activity feed, filtered to ONE file (a filter on the request alone would touch other people's runs) and matched
-        to the request by its `ref-<ref>,` in the activity name, then reads each run's output variables. `len()` of the result is how many times the step ran."""
+        to the request by `ref-<ref>` in the activity name, then reads each run's output variables. `len()` of the result is how many times the step ran.
+        An API Task's activity name has text after the ref (`..., ref-2321-1, deployOwnerId-4500`); a TaskBot's ends with it (`AARI private requestId-..., ref-2336-1`),
+        so the ref must be followed by a comma or the end of the name (`ref-17-1` must not match `ref-17-10`). An AI Agent's tool runs carry the agent's own
+        request ref, not the Process request's (seen: tool runs under ref-2323-1 for Process request 2324-1), so they are not found here."""
         resp = requests.post(f"{self.base_url}/v3/activity/list", headers=self._headers(), timeout=_HTTP_TIMEOUT_SECONDS,
                              json={"filter": {"operator": "eq", "field": "fileId", "value": str(file_id)}, "page": {"length": 200}})
         _raise_for_status(resp)
-        needle = f"ref-{ref},"
+        needle = re.compile(rf"ref-{re.escape(str(ref))}(,|$)")
         runs = []
         for a in resp.json().get("list", []):
-            if needle not in (a.get("automationName") or ""):
+            if not needle.search((a.get("automationName") or "").strip()):
                 continue
             values = (self.get_execution_detail(a["id"]).get("botOutVariables") or {}).get("values", {})
             outputs = {k: next((v[f] for f in ("string", "number", "boolean") if v.get(f) not in (None, "")), "") for k, v in values.items()}
@@ -665,6 +668,13 @@ class AAClient:
             return good[0]
         candidates = ", ".join(f"{m['id']} ({m['path']})" for m in (good or matches)[:8]) or "none"
         if not good:
+            if workspace is None:
+                # The unscoped list can miss files that only exist in the private workspace (seen: a freshly built
+                # task invisible to it while workspaces/private/files/list found it at once); look there before giving up.
+                try:
+                    return self.find_file_by_path(path, workspace="private")
+                except PathNotFoundError:
+                    pass
             raise PathNotFoundError(
                 f"No file at path {path!r} (workspace={workspace or 'any'}). {len(matches)} other path(s) merely contain that text"
                 + (f": {candidates}" if matches else "") + ". Create it (ensure_folder) or fix the path."

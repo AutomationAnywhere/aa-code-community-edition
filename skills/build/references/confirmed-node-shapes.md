@@ -370,6 +370,17 @@ one raises `UnmappedAttributeTypeError` rather than guessing a shape;
 confirm this live (build one through the real Control Room editor, fetch
 it back) before it's needed.
 
+### The current date and time (verified live, 2026-11-05)
+
+* `$System:Date$` deploys only when the `System` package is in `packages[]` ("could not find variable Date in package System" otherwise).
+  `collect_packages_used` adds it.
+* Datetime **Assign** with the `constant` option and a source of `$System:Date$`, `$System:DateTime$` or `now` fails ("source expecting String
+  received ZonedDateTime" / "An exception occurred while parsing the date time"). With the `variable` option and `dateTime`
+  `{type DATETIME, expression $System:Date$}` it ran, in an API Task and in a TaskBot.
+* Simpler: a DATETIME variable left uninitialised (empty default) holds the current date-time at run time; `Datetime: To string` it
+  (seen in an API Task). A PythonAPITask step returning `time.strftime(...)` also works, and `LogToFile` with `appendTimestamp` true
+  stamps each line.
+
 ## AI Skills (`.prompt`) and AI Agents (`.aiagent`) are not node-graph automations
 
 They have no `nodes`/`triggers`; `compile_bot`/`make_node` don't apply. Both are now buildable and editable

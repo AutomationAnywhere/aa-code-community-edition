@@ -22,6 +22,8 @@ Each row was hit for real. Check here before debugging from scratch; add new one
 | `404` on an id used yesterday | Ids change after every check-in/check-out | Re-resolve by path (`find_file_by_path(path, workspace="private")`) |
 | `400 File clone cannot be changed` | Target is a read-only `CLONED` copy | Ask the user to check it out in Control Room, or hand them the content to paste |
 | Edited the wrong copy | Same path exists in public and private workspaces | Always pass `workspace=` to `find_file_by_path` |
+| `400 ... Validation failed for 'description' ... must match pattern [^<>]*` on create or update | `<` or `>` in a file description | Remove angle brackets from descriptions |
+| `400 repository.dependency.invalid.type` from `PUT /v2/repository/files/{id}/dependencies` | Manual dependencies are only for TaskBots and Processes | Skip `set_dependencies` for API Tasks |
 | `400 restricted.tags` | Tried to change a TaskBot's platform | Platform is create-time only; delete and recreate with the right target |
 | `403 cannot.create.public.file` | Creating files in the public workspace is disabled | Build in the private workspace |
 | Bot description or name needs changing | (an old note said there is no API) | `client.update_file_info(id, description=..., name=...)`; 404 "folder wasn't found" means `parentId` was left out |
@@ -31,7 +33,9 @@ Each row was hit for real. Check here before debugging from scratch; add new one
 |---|---|---|
 | `500 generic.server.exception` on `/v4/automations/deploy` | Stale/wrong id, wrong body field (`botId`, not `fileId`) | Confirm the id exists (`get_file_info`) |
 | `DEPLOY_FAILED ... preprocessing error` | A literal `$` in a field that also has a `$var$` token | Replace the `$` (use `chr(36)` in code, "dollars" in text) |
-| `DEPLOY_FAILED ... could not find the variable ...` | A `$Package:Variable$` token the package version doesn't provide | Use the package's action (e.g. Get System Variables) instead of the token |
+| `DEPLOY_FAILED ... preprocessing` on an Excel formula (`=SUM($C$2:$C$4)`) or an input default with two or more `$` (`Pay $500 and $1,200.50`) | Saved as an `expression`, so the `$..$` pair is read as a variable | Store it as a string: `bot_builder.Literal(text)` in `compile_steps` fields, or `{type STRING, string ...}` for a default. `validate_bot` flags both. One `$` alone is fine |
+| `DEPLOY_FAILED ... could not find variable Date in package System` | `$System:Date$` used, but `System` missing from `packages[]` | Fixed in `collect_packages_used` (adds the package a `$Package:Variable$` token names); for an older bot add System from the catalog |
+| `DEPLOY_FAILED ... could not find the variable ...` (package already listed) | A `$Package:Variable$` token the package version doesn't provide | Use the package's action (e.g. Get System Variables) instead of the token |
 | `RUN_FAILED ... Supported file extensions ... 'txt'` | TextFile "Get text" reads `.txt` only | Download/write to a `.txt` path |
 | `DEPLOY_FAILED ... could not find the action 'toString' in package 'Number'` | Package used only inside a `$x.Number:toString$` token was missing from `packages[]` | Fixed in `collect_packages_used`; for fractional numbers use the Number: To string action anyway |
 | `DEPLOY_FAILED ... returns DICTIONARY of STRING` | REST response variable has no subtype | Set `subtype: "STRING"` on the DICTIONARY |
@@ -42,6 +46,9 @@ Each row was hit for real. Check here before debugging from scratch; add new one
 | `DEPLOY_FAILED ... File not found` right after adding Excel steps | The Excel session was never named: `OpenSpreadsheet` takes its session from `returnTo` and the loop / close nodes must use the same name | See "Excel (Excel_MS)" in confirmed-node-shapes.md |
 | Excel row loop fails with "Unable to fetch values for range ..." (macOS) | Workbook opened `READ_ONLY` | Open with `fileAccessMode: EDIT` and close with `isSave: False` |
 | "matched N files, expected exactly 1" for a folder you thought existed | Substring search matched siblings; the folder doesn't exist | `PathNotFoundError` now says so; create it with `client.ensure_folder(path)` |
+| API Task `RUN_FAILED ... Unable to find any open session` and no outputs after a failed REST call | `Json: End session` in an ErrorHandler `finally`, and the session never started | Do not end the session in `finally`; end it on the path that opened it |
+| TextFile Read `RUN_FAILED` "unexpected error null" | `trimLeadingSpace`/`trimTrailingSpace` left out | `compile_steps` now fills both as false; for a hand-built node add them as BOOLEAN false |
+| Process step `BOT_FAILED` "Path can't be not be null" at line 0 while the request is `SUCCESS` | A text value (start-form field, STRING output) mapped into an API Task FILE input | Make the input STRING and pass the path; `process_builder.check` flags it |
 | Run `COMPLETED` but outputs empty/wrong | A swallowed exception in a try/catch | Build without the try/catch for the first run; surface the real error |
 | `sourceString is incorrect` / crash on `toNumber` | `$s.String:toNumber$` on an empty string | Initialize numeric-text variables to `"0"` |
 | `Dictionary: Get` throws on a boolean | Boolean in a dictionary | Read it with Json "Get node value" and compare text `true`/`false` |
@@ -58,6 +65,7 @@ Each row was hit for real. Check here before debugging from scratch; add new one
 | Skill call fails / "not authorized" for the model | The user's roles aren't allowed on that connection | `usable_model_connections(client)`; pick a usable one or ask an admin to add a role to the connection |
 | Skill prompt change ignored | Edited only one of the two prompt copies | `set_skill_prompt` writes both |
 | Agent uses a tool wrongly / skips it | Stale tool snapshot or prompt never names the tool | Rebuild the tool node from the live bot; name `[ToolName]` and each handoff in the prompt |
+| Agent step `ERROR` "Planner responded with error ... Failed to process tool arguments" while the Process request is `SUCCESS` | A tool's large output (about 50,000 characters failed, 520 worked; GPT-4.1) passed into another tool's arguments | Have the consuming tool fetch the data itself; read the agent step's `executionStatus`, not the request status |
 | Agent can't be run via `/v4/automations/deploy` | Agents start through AARI | See `control-room-api.md` -> "Running an AI Agent from outside Control Room" |
 
 ## Updating the plugin

@@ -140,6 +140,59 @@ def test_check_flags_an_if_that_starts_another_ifs_branch():
     assert any("first step" in p for p in P.check(_simple([P.if_("$a$", "EQ", "1", [inner], [P.end()])])))
 
 
+# An If that ends a Split branch (a review gate inside one branch). The three shapes were read in the Process editor on 2026-11-05.
+def _review_form():
+    return F.new_form("Review", [F.textbox("TextBox0", "Comment")])
+
+
+def _gate_split(then, otherwise):
+    route = [P.api("Route", f"{BASE}/Route", _interface()),
+             P.if_(P.ref("Route", "sResult"), "EQ", "REVIEW", then, otherwise, label="Needs review?")]
+    return P.split({"RouteBranch": route, "NotifyBranch": [P.api("Notify", f"{BASE}/Notify", _interface())]})
+
+
+def _cmds(nodes):
+    return [n["commandName"] for n in nodes]
+
+
+def test_an_if_ending_a_split_branch_gets_a_branch_exit_inside_each_path_and_passes_check():
+    # Valid in the editor: If [Form, SplitBranchEnd] Else [SplitBranchEnd]; an Else path that is only the exit is fine.
+    review = P.form_step("Review", f"{BASE}/Review", _review_form(), ["Done"])
+    proc = _simple([_gate_split([review], []), P.end()])
+    branch = proc["nodes"][1]["branches"][0]
+    gate = branch["children"][-1]
+    assert _cmds(branch["children"]) == ["Api", "If"]
+    assert _cmds(gate["children"]) == ["Form", "SplitBranchEnd"]
+    assert _cmds(gate["branches"][0]["children"]) == ["SplitBranchEnd"]
+    assert P.check(proc) == []
+
+
+def test_check_flags_an_if_whose_then_path_is_only_the_branch_exit():
+    # Invalid in the editor ("End node not allowed"): If [SplitBranchEnd] Else [Form, SplitBranchEnd].
+    review = P.form_step("Review", f"{BASE}/Review", _review_form(), ["Done"])
+    proc = _simple([_gate_split([], [review]), P.end()])
+    gate = proc["nodes"][1]["branches"][0]["children"][-1]
+    assert _cmds(gate["children"]) == ["SplitBranchEnd"] and _cmds(gate["branches"][0]["children"]) == ["Form", "SplitBranchEnd"]
+    problems = P.check(proc)
+    assert any("Then path needs at least one step before its Branch exit" in p and "swap the condition" in p for p in problems), problems
+
+
+def test_check_flags_a_branch_exit_placed_after_an_if_and_says_where_it_goes():
+    # Invalid in the editor: If [Form] Else [] followed by SplitBranchEnd, outside both paths.
+    review = P.form_step("Review", f"{BASE}/Review", _review_form(), ["Done"])
+    proc = _simple([_gate_split([review], []), P.end()])
+    branch = proc["nodes"][1]["branches"][0]
+    gate = branch["children"][-1]
+    gate["children"] = gate["children"][:-1]
+    gate["branches"][0]["children"] = []
+    branch["children"].append({"uid": P.uid(), "layout": {}, "commandName": "SplitBranchEnd",
+                               "packageName": "AutomationAnywhereWorkflowLogic", "disabled": False, "attributes": []})
+    problems = P.check(proc)
+    assert any("directly followed by SplitBranchEnd" in p and "inside each of its paths (Then and Else), not after the If" in p
+               for p in problems), problems
+    assert not any("Then path needs" in p for p in problems)
+
+
 def test_check_flags_a_path_that_does_not_end():
     assert any("end" in p.lower() for p in P.check(_simple([P.api("Validate", f"{BASE}/Validate", _interface())])))
 
@@ -422,3 +475,24 @@ def test_find_step_and_clone_step_make_a_changed_copy_of_an_existing_step():
     assert next(a["value"]["string"] for a in P.find_step(proc, "Commit")["attributes"] if a["name"] == "taskName") == "Commit"   # the original is untouched
     with pytest.raises(KeyError):
         P.find_step(proc, "Nope")
+
+
+def _file_task():
+    return [{"name": "fFile", "type": "FILE", "input": True}, {"name": "sPath", "type": "STRING", "input": True},
+            {"name": "sOut", "type": "STRING", "output": True}]
+
+
+def test_check_flags_a_start_form_field_passed_into_an_api_tasks_file_input():
+    """Verified live 2026-11-05: the task fails with "Path can't be not be null" while the request still ends SUCCESS."""
+    bad = _simple([P.api("Echo", f"{BASE}/Echo", _file_task(), {"fFile": P.ref("ProcessRequest", "TextBox0", "input")}), P.end()])
+    assert any("FILE input 'fFile'" in p and "make the input a STRING" in p for p in P.check(bad))
+    good = _simple([P.api("Echo", f"{BASE}/Echo", _file_task(), {"sPath": P.ref("ProcessRequest", "TextBox0", "input")}), P.end()])
+    assert P.check(good) == []
+
+
+def test_check_flags_a_string_output_passed_into_a_file_input_but_not_a_file_output():
+    first = P.api("Make", f"{BASE}/Make", [{"name": "sPath", "type": "STRING", "output": True}, {"name": "fOut", "type": "FILE", "output": True}])
+    bad = _simple([first, P.api("Echo", f"{BASE}/Echo", _file_task(), {"fFile": P.ref("Make", "sPath")}), P.end()])
+    assert any("FILE input" in p for p in P.check(bad))
+    untested = _simple([first, P.api("Echo", f"{BASE}/Echo", _file_task(), {"fFile": P.ref("Make", "fOut")}), P.end()])
+    assert not any("FILE input" in p for p in P.check(untested))
