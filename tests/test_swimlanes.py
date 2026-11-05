@@ -280,6 +280,23 @@ def test_parallel_branches_fan_out_sideways_on_rows_of_their_own():
     assert sl.check_layout(proc)["errors"] == []
 
 
+def test_a_split_branch_sits_in_the_lane_of_its_first_step_and_is_clear():
+    from scripts import forms as F, process_builder as P
+    base = "Automation Anywhere/Bots/Claude/Lanes"
+    fs = {n: F.new_form(n, [F.textbox("TextBox0", n)]) for n in ("Pay", "Sign", "Setup", "Tell")}
+    step = lambda n: P.form_step(n, f"{base}/{n}", fs[n], ["Done"])
+    steps = [P.split({"PayBranch": [step("Pay")], "SignBranch": [step("Sign")], "SetupBranch": [step("Setup")],
+                      "TellBranch": [step("Tell")]}), P.end()]
+    lanes = ["Coordinator", "Finance", "Legal"]
+    proc = P.build(P.root("Lanes", f"{base}/Start", F.new_form("Start", [F.textbox("TextBox0", "Item")])), steps,
+                   lanes=lanes, assign={"Pay": "Finance", "Sign": "Legal"})
+    assert sl.lane_of(proc, "PayBranch") == "Finance" and sl.lane_of(proc, "SignBranch") == "Legal"
+    assert sl.lane_of(proc, "SetupBranch") == "Coordinator"
+    starts = [n["layout"] for n, _, _ in sl._flow(proc) if n["commandName"] == "SplitBranchStart"]
+    assert all(s["incomingEdgeSourceHandle"] == "HANDLERIGHT" for s in starts)
+    assert sl.check_layout(proc) == {"errors": [], "warnings": []} and P.warnings(proc) == []
+
+
 def test_layout_findings_are_warnings_not_check_problems():
     from scripts import process_builder as P
     p = _plain()

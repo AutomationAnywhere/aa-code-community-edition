@@ -19,7 +19,8 @@ print(P.warnings(proc))           # layout findings, prefixed "Layout: ": tell t
 
 `ProcessRequest` is the start step. List only the steps that change participant: every other node joins the lane of the node
 before it, which puts an If with whoever produced the result it reads, a Go to and an End with the step before them, and an Else
-with its If. The start goes to the first lane unless listed. An unknown lane or step name raises `swimlanes.EditError`.
+with its If, unless the first step of a branch (Else, Elseif, a Split branch) is listed: then the branch start sits
+beside that step, in its lane, as the editor's own file does. The start goes to the first lane unless listed. An unknown lane or step name raises `swimlanes.EditError`.
 
 To put lanes on a Process you loaded (for example one you are changing, see `capabilities/process/ROLE.md`):
 
@@ -33,8 +34,8 @@ assert sl.check_swimlanes(proc) == []
 Re-running replaces the lanes and keeps their uids, so a layout can be redone after the Process changes. Do the layout
 last: rebuilding the Process with `build` without `lanes` loses it.
 
-**A Split** lays its branches out one column right of the Split, each on a row of its own (below everything already in that
-lane from that column rightwards), and every branch in the Split's lane leaves it sideways (`HANDLERIGHT` -> `HANDLELEFT`), so
+**A Split** lays its branches out one column right of the Split, each in the lane of its first step and on a row of its own
+(below everything already in that lane from that column rightwards), and every branch leaves it sideways (`HANDLERIGHT` -> `HANDLELEFT`), so
 the lines turn in the gap between the two columns, where no step sits. Branches fanning out of one Split may share that first
 stretch; it is not reported. The join (`SplitMerge`) goes one column right of the widest branch, in the lane and row where the
 last branch ends, and the steps after the join follow it. Only the last branch's line into the join is checked; the editor

@@ -137,6 +137,11 @@ def add_swimlanes(proc, lanes, assign=None, package_version=None):
     for n, pred, kind in flow:
         name = (n.get("anchor") or {}).get("string")
         want = assign.get(n["uid"], assign.get(name))
+        if want is None and kind == "branch" and n.get("children"):
+            # An unlisted branch start (Else, Elseif, a Split branch) sits beside its first step, as in the editor's own
+            # file, so the branch does not leave a node behind in the lane before it.
+            first = n["children"][0]
+            want = assign.get(first["uid"], assign.get((first.get("anchor") or {}).get("string")))
         if want is not None:
             lane = _find_lane(lane_idx, want, name or n["commandName"])
         elif pred is not None:
@@ -185,9 +190,9 @@ def add_swimlanes(proc, lanes, assign=None, package_version=None):
         lay.update({"x": X0 + col * COL_X, "y": Y0 + row * ROW_Y, "swimlaneUid": lane_uid[lane]})
         if pred is not None:
             p_lane, p_col, p_row = pos[pred["uid"]]
-            if p_lane == lane and (p_row == row or (_is_fan(n, pred) and col > p_col)):
-                # Same row: left to right. A parallel branch on a lower row of the same lane also leaves the Split sideways:
-                # the line turns in the gap between the two columns, where no step sits.
+            if (p_lane == lane and p_row == row) or (_is_fan(n, pred) and col > p_col):
+                # Same row: left to right. A parallel branch on another row or in another lane also leaves the Split
+                # sideways: the line turns in the gap between the two columns, where no step sits in any lane.
                 self_h, src_h = "HANDLELEFT", "HANDLERIGHT"
             elif abs_y(n["uid"]) > abs_y(pred["uid"]):
                 self_h, src_h = "HANDLETOP", "HANDLEBOTTOM"
@@ -372,8 +377,7 @@ class _Layout:
 
     def _fan(self, u):
         p = self.pred.get(u)
-        return (p is not None and _is_fan(self.node[u], self.node[p])
-                and self.node[u]["layout"].get("swimlaneUid") == self.node[p]["layout"].get("swimlaneUid"))
+        return p is not None and _is_fan(self.node[u], self.node[p])
 
     def _segs(self, u):
         """(segments, rectangle around them or None)."""
