@@ -119,8 +119,8 @@ def add_swimlanes(proc, lanes, assign=None, package_version=None):
     `p if add_swimlanes(p, ...) else None`. Replaces any swim lanes the Process already has."""
     assign = dict(assign or {})
     lanes = list(lanes)
-    if not lanes or len(set(lanes)) != len(lanes):
-        raise EditError("Give one or more distinct lane titles.")
+    if not lanes or len(set(lanes)) != len(lanes) or any(not str(t).strip() for t in lanes):
+        raise EditError("Give one or more distinct, non-blank lane titles.")
     lane_idx = {t: i for i, t in enumerate(lanes)}
     uids = {_title(l): l["uid"] for l in proc.get("swimlanes", []) if _title(l)}
     lane_uid = [uids.get(t) or str(uuid.uuid4()) for t in lanes]

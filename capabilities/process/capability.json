@@ -54,6 +54,7 @@
   "tests": [
     "tests/test_process_builder.py",
     "tests/test_swimlanes.py",
+    "tests/test_swimlanes_integration.py",
     "tests/test_forms.py"
   ],
   "examples": [
