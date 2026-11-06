@@ -909,3 +909,12 @@ def test_a_package_variable_brings_its_package_into_the_manifest():
     assert [p["name"] for p in collect_packages_used([node], catalog)] == ["String", "System"]
     node["attributes"][0]["value"] = {"type": "STRING", "string": "Pay $500: now"}
     assert [p["name"] for p in collect_packages_used([node], catalog)] == ["String"]
+
+
+def test_a_number_system_variable_in_text_brings_system_and_number():
+    """$System:Day$ is a NUMBER; in text it is converted inline ($System:Day.Number:toString$), as in a bot built in the editor."""
+    from scripts.bot_builder import collect_packages_used
+    catalog = {"MessageBox": {"packageVersion": "3.8.1"}, "Number": {"packageVersion": "3.11.5"}, "System": {"packageVersion": "3.18.2"}}
+    node = {"uid": "u", "commandName": "messageBox", "packageName": "MessageBox", "attributes": [
+        {"name": "content", "value": {"type": "STRING", "expression": "Day: $System:Day.Number:toString$"}}]}
+    assert [p["name"] for p in collect_packages_used([node], catalog)] == ["MessageBox", "Number", "System"]
