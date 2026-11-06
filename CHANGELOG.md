@@ -4,6 +4,9 @@ Every release gets an entry here (`scripts/review.py` enforces it). Write for th
 they can now do, what changed, what to watch for. Versions follow semantic versioning: patch = fixes, minor = new
 capability or behavior, major = something existing users must change.
 
+## 2.4.1
+- **Contributing guide.** New `CONTRIBUTING.md`: never push to `main`, one small PR at a time, check for overlap first, update from `main` before review, how to pick a version when PRs collide, and who merges in what order. Documentation only; no behavior change.
+
 ## 2.4.0
 - **Build from a PDD without hidden assumptions.** The requirements capability now starts from a PDD, spec or described process (the common case): it lists the assets the document describes, walks each against a checklist (endpoint, method and how the id is passed, authentication, request body, response fields with an example, fixed-width layouts, an AI Skill's output format, who a form goes to, a decision's rule and data type, what is safe to test), and records every needed detail as a fact with its source, an assumption or missing. The sheet is written to `requirements/<slug>-intake.md` in your project.
 - **Gaps become action items for you, before any live test.** The assistant asks about gaps one question at a time with no suggested answer, parks what you cannot answer with an owner, and gives you a numbered list instead of filling a gap with a guess.
