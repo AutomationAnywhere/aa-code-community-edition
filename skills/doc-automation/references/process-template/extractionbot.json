@@ -1,0 +1,162 @@
+{
+ "triggers": [],
+ "nodes": [
+  {
+   "uid": "ad6197d0-e81a-472f-972f-8bb85ae29988",
+   "commandName": "ExtractionCommand",
+   "packageName": "Document-Extraction",
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "inputFilePath",
+     "value": {
+      "type": "FILE",
+      "expression": "$InputFilePath$"
+     }
+    },
+    {
+     "name": "SelectLearningInstance",
+     "value": {
+      "type": "STRING",
+      "string": "FROM_TEXT"
+     }
+    },
+    {
+     "name": "learningInstanceFromText",
+     "value": {
+      "type": "STRING",
+      "expression": "$LearningInstanceName$"
+     }
+    },
+    {
+     "name": "outputMode",
+     "value": {
+      "type": "STRING",
+      "string": "OUTPUT_MODE_SERVER"
+     }
+    },
+    {
+     "name": "additionalSetting",
+     "value": {
+      "type": "STRING",
+      "string": "None"
+     }
+    },
+    {
+     "name": "learningInstanceFromTextVersion",
+     "value": {
+      "type": "STRING",
+      "expression": "$Version$"
+     }
+    },
+    {
+     "name": "aariRefId",
+     "value": {
+      "type": "STRING",
+      "expression": "$RefId$"
+     }
+    }
+   ],
+   "returnTo": {
+    "type": "VARIABLE",
+    "variableName": "ExtractionBotOutput"
+   }
+  }
+ ],
+ "variables": [
+  {
+   "name": "prompt-assignment",
+   "description": "A variable you can use for assignments",
+   "type": "STRING",
+   "subtype": "UNDEFINED",
+   "readOnly": false,
+   "input": false,
+   "output": false
+  },
+  {
+   "name": "LearningInstanceName",
+   "description": "",
+   "type": "STRING",
+   "readOnly": false,
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "ExtractionBotOutput",
+   "description": "",
+   "type": "RECORD",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "RECORD",
+    "record": {
+     "schema": [],
+     "values": []
+    }
+   }
+  },
+  {
+   "name": "InputFilePath",
+   "description": "",
+   "type": "FILE",
+   "readOnly": false,
+   "input": true,
+   "output": false
+  },
+  {
+   "name": "GroupLabel",
+   "description": "",
+   "type": "STRING",
+   "readOnly": false,
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "Version",
+   "description": "",
+   "type": "STRING",
+   "readOnly": false,
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "RefId",
+   "description": "",
+   "type": "STRING",
+   "readOnly": false,
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  }
+ ],
+ "breakpoints": [],
+ "packages": [
+  {
+   "name": "Document-Extraction",
+   "version": "3.39.13"
+  }
+ ],
+ "migrationJournalReviewIds": [],
+ "workItemTemplateName": null,
+ "properties": {
+  "improvedNumberSupport": true,
+  "automationPriority": "PRIORITY_MEDIUM",
+  "botCodeVersion": "5"
+ }
+}

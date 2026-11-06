@@ -1,6 +1,6 @@
 ---
 name: build
-description: Build Automation Anywhere solutions -- API Tasks, TaskBots, AI Skills (prompts), and AI Agents with their tools -- from a plain-language description, choosing the right automation type and Windows/macOS platform and publishing to Control Room or exporting an importable zip. Also edits and tests existing ones (patch a live bot, update a skill's prompt, add a tool to an agent, wire sub-tasks, self-test through the API). Use this whenever the user wants to build, create, change, test or generate an Automation Anywhere bot, automation, API Task, TaskBot, AI Skill, AI Agent or agent tool, or mentions Automation Anywhere, Control Room, or AA package/command names (e.g. Database, Rest, Excel, SAP) in the context of wanting something automated -- even if they don't use the word "automation" explicitly. Requires onboarding first (see the "onboarding" skill in this same plugin), once per machine, if ~/.aa-code-ce/ doesn't exist or is incomplete yet.
+description: Build Automation Anywhere solutions -- API Tasks, TaskBots, AI Skills (prompts), and AI Agents with their tools -- from a plain-language description, choosing the right automation type and Windows/macOS platform and publishing to Control Room or exporting an importable zip. Also edits and tests existing ones (patch a live bot, update a skill's prompt, add a tool to an agent, wire sub-tasks, self-test through the API). Use this whenever the user wants to build, create, change, test or generate an Automation Anywhere bot, automation, API Task, TaskBot, AI Skill, AI Agent or agent tool, or mentions Automation Anywhere, Control Room, or AA package/command names (e.g. Database, Rest, Excel, SAP) in the context of wanting something automated -- even if they don't use the word "automation" explicitly. Extraction from PDFs, invoices or scanned forms defaults to Document Automation (doc-automation skill). Requires onboarding once per machine if ~/.aa-code-ce/ is missing or incomplete.
 ---
 
 # AA Code CE
@@ -161,11 +161,19 @@ reference before touching each asset type -- they hold the confirmed shapes and 
 | AI Agent (+ tools) | `vnd.aa.aiagent` -- `ai_agent` | `references/ai-agents.md` |
 | **a capability no existing action covers** (new integration/package) | first decide **connector or package** (`references/connector-or-package.md`): a REST API called from several places is a **custom connector** (`references/custom-connectors.md`); anything beyond HTTP calls is a custom package JAR (Java SDK; SDK, samples and `scripts/new_package.py` are bundled) | `references/package-development.md` -- **only** if the user asks for it, or there's no out-of-the-box package for a platform they'll use repeatedly; an OOB package in the Control Room always wins. WINDOWS/MAC_OS targets only, so it runs in TaskBots on a device, never API Tasks |
 | **drive a web page or desktop app UI** (no API, forms, scraping, unknown layout) | TaskBot on a device: Recorder (SETTEXT, SELECT, CLICK, GETPROPERTY), BrowserAutomation JS, or UIAgent | `references/ui-automation.md` (which approach, verified recipes, `scripts/ui_nodes.py`) |
+| **extract data from documents** (PDFs, scans, images, paper or scanned forms, invoices, referrals) | Document Automation learning instance; importing it creates its Document Workspace Process, which becomes a step of the main Process (`process_builder.process_step`) | the **`doc-automation` skill** -- the default for any document extraction (below) |
 | how to run a session: questions to ask, plan, hand-off | -- | `references/playbook.md` |
 | something broke | -- | `references/troubleshooting.md`; cause not obvious -> **`references/debugging-with-logs.md`** (Log to Server works in API Tasks and TaskBots, Log to file in TaskBots; read them back with `wait_for_server_logs`) |
 | ideas / what users can ask for | -- | `references/example-prompts.md` |
 | whole-system design, descriptions, sub-tasks, enrichment | -- | `references/solution-design.md` |
 | editing live assets, file states, auth, known bugs | -- | `references/live-patching-and-gotchas.md` |
+
+**Document extraction defaults to Document Automation.** If any part reads, extracts or classifies data from
+documents (PDFs, scanned images, paper or scanned forms, invoices, referral packets), plan a Document Automation
+learning instance for it instead of the basic PDF package, and say so in one sentence. If the user prefers the PDF
+package after seeing the plan, switch. Load the `doc-automation` skill: it gathers samples, fields and settings,
+imports the instance (which creates its Document Workspace Process), and that process becomes a step of the main
+Process. Build it before the Process that calls it.
 
 **Non-negotiables for anything you build** (details in `references/solution-design.md`):
 1. **Describe everything.** A bot description (<=255 chars: what / needs / returns / when to use; only settable

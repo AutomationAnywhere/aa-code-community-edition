@@ -1,0 +1,2608 @@
+{
+ "nodes": [
+  {
+   "uid": "b06657ed-e201-4434-9aa5-4351ed651996",
+   "packageName": "HBCWorkflow",
+   "commandName": "InitialStep",
+   "attributes": [
+    {
+     "name": "stepInput",
+     "value": {
+      "type": "TASKBOT",
+      "taskbotFile": {
+       "type": "TASKBOT",
+       "string": "repository:///Automation%20Anywhere/Bots/Document%20Workspace%20Processes/{{NAME}}/{{NAME}}_initform"
+      }
+     }
+    },
+    {
+     "name": "caseTitle",
+     "value": {
+      "expression": "$input[LearningInstanceName]$"
+     }
+    },
+    {
+     "name": "stepTitle",
+     "value": {
+      "expression": "$input[InputFileName]$"
+     }
+    },
+    {
+     "name": "aaFileStorage",
+     "value": {
+      "string": "iqbot"
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "d1466b86-8440-4600-8ff5-d3dfff0e33e4",
+     "packageName": "HBCWorkflow",
+     "commandName": "schedule",
+     "attributes": [
+      {
+       "name": "stepId",
+       "value": {
+        "string": "6b378d85-fcfb-4e7d-8258-eb01f5167827"
+       }
+      }
+     ],
+     "children": []
+    }
+   ]
+  },
+  {
+   "uid": "6b378d85-fcfb-4e7d-8258-eb01f5167827",
+   "packageName": "HBCWorkflow",
+   "commandName": "DocumentExtractionStep",
+   "attributes": [
+    {
+     "name": "stepAlias",
+     "value": {
+      "string": "DocumentExtraction"
+     }
+    },
+    {
+     "name": "stepTitle",
+     "value": {
+      "expression": "Extraction - $input[InputFileName]$"
+     }
+    },
+    {
+     "name": "botpriority",
+     "value": {
+      "string": "PRIORITY_MEDIUM"
+     }
+    },
+    {
+     "name": "stepInput",
+     "value": {
+      "type": "TASKBOT",
+      "taskbotFile": {
+       "type": "TASKBOT",
+       "string": "repository:///Automation%20Anywhere/Bots/Document%20Workspace%20Processes/{{NAME}}/{{NAME}}_extractionbot"
+      },
+      "taskbotInput": {
+       "type": "DICTIONARY",
+       "dictionary": [
+        {
+         "key": "InputFilePath",
+         "value": {
+          "type": "FILE",
+          "expression": "$input[InputFile]$"
+         }
+        },
+        {
+         "key": "LearningInstanceName",
+         "value": {
+          "type": "STRING",
+          "expression": "$input[LearningInstanceName]$"
+         }
+        },
+        {
+         "key": "GroupLabel",
+         "value": {
+          "type": "STRING",
+          "expression": "$input[GroupLabel]$"
+         }
+        },
+        {
+         "key": "Version",
+         "value": {
+          "type": "STRING",
+          "expression": "$input[Version]$"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "inputSchema",
+     "value": {
+      "type": "RECORD",
+      "record": {
+       "schema": [
+        {
+         "name": "InputFilePath",
+         "type": "FILE"
+        },
+        {
+         "name": "LearningInstanceName",
+         "type": "STRING"
+        },
+        {
+         "name": "GroupLabel",
+         "type": "STRING"
+        },
+        {
+         "name": "Version",
+         "type": "STRING"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "outputSchema",
+     "value": {
+      "type": "RECORD",
+      "record": {
+       "schema": [
+        {
+         "name": "DocumentID",
+         "type": "STRING"
+        },
+        {
+         "name": "Status",
+         "type": "STRING"
+        },
+        {
+         "name": "StatusMessage",
+         "type": "STRING"
+        },
+        {
+         "name": "StatusCode",
+         "type": "STRING"
+        },
+        {
+         "name": "ErrorModule",
+         "type": "STRING"
+        },
+        {
+         "name": "ErrorMessage",
+         "type": "STRING"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "hidden",
+     "value": {
+      "type": "BOOLEAN",
+      "boolean": "false"
+     }
+    },
+    {
+     "name": "sub_type",
+     "value": {
+      "type": "STRING",
+      "string": "TASKBOT"
+     }
+    },
+    {
+     "name": "taskExpirationHours",
+     "value": {
+      "type": "NUMBER",
+      "string": "24"
+     }
+    },
+    {
+     "name": "taskExpirationMinutes",
+     "value": {
+      "type": "NUMBER",
+      "string": "0"
+     }
+    },
+    {
+     "name": "piiTag",
+     "value": {
+      "type": "STRING",
+      "string": ""
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "d06f3a1b-60c7-4f47-9a46-516ed12869f9",
+     "packageName": "If",
+     "commandName": "if",
+     "attributes": [
+      {
+       "name": "condition",
+       "value": {
+        "type": "CONDITIONAL",
+        "packageName": "String",
+        "conditionalName": "stringVariable"
+       },
+       "operatorAttribute": {
+        "name": "condition",
+        "operator": "AND",
+        "attributes": [
+         {
+          "name": "isMatch",
+          "value": {
+           "type": "BOOLEAN",
+           "boolean": "false"
+          }
+         },
+         {
+          "name": "variable",
+          "value": {
+           "type": "STRING",
+           "expression": "$DocumentExtraction.status$"
+          }
+         },
+         {
+          "name": "operator",
+          "value": {
+           "string": "EQ"
+          }
+         },
+         {
+          "name": "value",
+          "value": {
+           "type": "STRING",
+           "string": "SUCCESS"
+          }
+         }
+        ],
+        "value": {
+         "type": "CONDITIONAL",
+         "packageName": "String",
+         "conditionalName": "stringVariable"
+        }
+       },
+       "attributes": [
+        {
+         "name": "isMatch",
+         "value": {
+          "type": "BOOLEAN",
+          "boolean": "false"
+         }
+        },
+        {
+         "name": "variable",
+         "value": {
+          "type": "STRING",
+          "expression": "$DocumentExtraction.output[ExtractionBotOutput]{Status}$"
+         }
+        },
+        {
+         "name": "operator",
+         "value": {
+          "string": "EQ"
+         }
+        },
+        {
+         "name": "value",
+         "value": {
+          "type": "STRING",
+          "string": "DW_EXTRACT_VALIDATION"
+         }
+        }
+       ]
+      },
+      {
+       "name": "stepAlias",
+       "value": {
+        "string": "Check if bot execution is success and status (VALIDATION)"
+       }
+      },
+      {
+       "name": "stepStatus",
+       "value": {
+        "string": "EXTRACT_VALIDATION"
+       }
+      }
+     ],
+     "children": [
+      {
+       "uid": "e84333f3-9e08-402d-8a78-e985862461d5",
+       "packageName": "HBCWorkflow",
+       "commandName": "schedule",
+       "attributes": [
+        {
+         "name": "stepId",
+         "value": {
+          "string": "497706f2-e116-403e-9add-debf4ce92d49"
+         }
+        },
+        {
+         "name": "stepStatus",
+         "value": {
+          "string": "EXTRACT_VALIDATION"
+         }
+        }
+       ],
+       "children": []
+      }
+     ],
+     "branches": [
+      {
+       "uid": "03fbd802-7a71-4ee1-b3f4-1a6c0ffa0cc7",
+       "packageName": "If",
+       "commandName": "elseIf",
+       "attributes": [
+        {
+         "name": "condition",
+         "value": {
+          "type": "CONDITIONAL",
+          "packageName": "String",
+          "conditionalName": "stringVariable"
+         },
+         "operatorAttribute": {
+          "name": "condition",
+          "operator": "AND",
+          "attributes": [
+           {
+            "name": "isMatch",
+            "value": {
+             "type": "BOOLEAN",
+             "boolean": "false"
+            }
+           },
+           {
+            "name": "variable",
+            "value": {
+             "type": "STRING",
+             "expression": "$DocumentExtraction.status$"
+            }
+           },
+           {
+            "name": "operator",
+            "value": {
+             "string": "EQ"
+            }
+           },
+           {
+            "name": "value",
+            "value": {
+             "type": "STRING",
+             "string": "SUCCESS"
+            }
+           }
+          ],
+          "value": {
+           "type": "CONDITIONAL",
+           "packageName": "String",
+           "conditionalName": "stringVariable"
+          }
+         },
+         "attributes": [
+          {
+           "name": "isMatch",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": "false"
+           }
+          },
+          {
+           "name": "variable",
+           "value": {
+            "type": "STRING",
+            "expression": "$DocumentExtraction.output[ExtractionBotOutput]{Status}$"
+           }
+          },
+          {
+           "name": "operator",
+           "value": {
+            "string": "EQ"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "STRING",
+            "string": "DW_EXTRACT_SUCCESS"
+           }
+          }
+         ]
+        },
+        {
+         "name": "stepAlias",
+         "value": {
+          "string": "Check if bot execution is success and status(STP)"
+         }
+        },
+        {
+         "name": "stepStatus",
+         "value": {
+          "string": "EXTRACT_SUCCESS"
+         }
+        }
+       ],
+       "children": [
+        {
+         "uid": "daa532cf-2179-4104-956d-537f318e093a",
+         "packageName": "HBCWorkflow",
+         "commandName": "schedule",
+         "attributes": [
+          {
+           "name": "stepId",
+           "value": {
+            "string": "da09d78e-3730-4356-bf45-a156bdbd4801"
+           }
+          },
+          {
+           "name": "stepStatus",
+           "value": {
+            "string": "EXTRACT_SUCCESS"
+           }
+          }
+         ],
+         "children": []
+        }
+       ],
+       "_hovered": false
+      },
+      {
+       "uid": "669cc935-a6d7-4c7a-9deb-ec584f50973d",
+       "packageName": "If",
+       "commandName": "elseIf",
+       "attributes": [
+        {
+         "name": "condition",
+         "value": {
+          "type": "CONDITIONAL",
+          "packageName": "String",
+          "conditionalName": "stringVariable"
+         },
+         "operatorAttribute": {
+          "name": "condition",
+          "operator": "AND",
+          "attributes": [
+           {
+            "name": "isMatch",
+            "value": {
+             "type": "BOOLEAN",
+             "boolean": "false"
+            }
+           },
+           {
+            "name": "variable",
+            "value": {
+             "type": "STRING",
+             "expression": "$DocumentExtraction.status$"
+            }
+           },
+           {
+            "name": "operator",
+            "value": {
+             "string": "EQ"
+            }
+           },
+           {
+            "name": "value",
+            "value": {
+             "type": "STRING",
+             "string": "SUCCESS"
+            }
+           }
+          ],
+          "value": {
+           "type": "CONDITIONAL",
+           "packageName": "String",
+           "conditionalName": "stringVariable"
+          }
+         },
+         "attributes": [
+          {
+           "name": "isMatch",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": "false"
+           }
+          },
+          {
+           "name": "variable",
+           "value": {
+            "type": "STRING",
+            "expression": "$DocumentExtraction.output[ExtractionBotOutput]{Status}$"
+           }
+          },
+          {
+           "name": "operator",
+           "value": {
+            "string": "EQ"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "STRING",
+            "string": "DW_EXTRACT_FAILURE"
+           }
+          }
+         ]
+        },
+        {
+         "name": "stepAlias",
+         "value": {
+          "string": "Check if bot execution is success and status(FAILED)"
+         }
+        },
+        {
+         "name": "stepStatus",
+         "value": {
+          "expression": "EXTRACT_FAILED - [$DocumentExtraction.output[ExtractionBotOutput]{ErrorModule}$] : $DocumentExtraction.output[ExtractionBotOutput]{StatusCode}$ : $DocumentExtraction.output[ExtractionBotOutput]{StatusMessage}$ : $DocumentExtraction.output[ExtractionBotOutput]{ErrorMessage}$"
+         }
+        }
+       ],
+       "children": [
+        {
+         "uid": "8aa3530f-d997-43d6-a48f-7f328e287685",
+         "packageName": "HBCWorkflow",
+         "commandName": "schedule",
+         "attributes": [
+          {
+           "name": "stepId",
+           "value": {
+            "string": "618cbe9a-2369-472a-93d3-8f7b1a0e8d2d"
+           }
+          },
+          {
+           "name": "stepStatus",
+           "value": {
+            "expression": "EXTRACT_FAILED - [$DocumentExtraction.output[ExtractionBotOutput]{ErrorModule}$] : $DocumentExtraction.output[ExtractionBotOutput]{StatusCode}$ : $DocumentExtraction.output[ExtractionBotOutput]{StatusMessage}$ : $DocumentExtraction.output[ExtractionBotOutput]{ErrorMessage}$"
+           }
+          }
+         ],
+         "children": []
+        }
+       ],
+       "_hovered": false
+      },
+      {
+       "uid": "cb931f0a-8bde-45aa-b3b3-202fa5c66b8f",
+       "packageName": "If",
+       "commandName": "elseIf",
+       "attributes": [
+        {
+         "name": "condition",
+         "value": {
+          "type": "CONDITIONAL",
+          "packageName": "Number",
+          "conditionalName": "numberVariable"
+         },
+         "operatorAttribute": {
+          "name": "condition",
+          "operator": "AND",
+          "attributes": [
+           {
+            "name": "isMatch",
+            "value": {
+             "type": "BOOLEAN",
+             "boolean": "false"
+            }
+           },
+           {
+            "name": "variable",
+            "value": {
+             "type": "STRING",
+             "expression": "$DocumentExtraction.status$"
+            }
+           },
+           {
+            "name": "operator",
+            "value": {
+             "string": "NEQ"
+            }
+           },
+           {
+            "name": "value",
+            "value": {
+             "type": "STRING",
+             "string": "SUCCESS"
+            }
+           }
+          ],
+          "value": {
+           "type": "CONDITIONAL",
+           "packageName": "String",
+           "conditionalName": "stringVariable"
+          }
+         },
+         "attributes": [
+          {
+           "name": "variable",
+           "value": {
+            "type": "NUMBER",
+            "expression": "$DocumentExtraction.executionCount$"
+           }
+          },
+          {
+           "name": "operator",
+           "value": {
+            "string": "LTE"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "NUMBER",
+            "number": "2"
+           }
+          }
+         ]
+        },
+        {
+         "name": "stepAlias",
+         "value": {
+          "string": "Check if bot execution is failed and count <= 2"
+         }
+        },
+        {
+         "name": "stepStatus",
+         "value": {
+          "string": "Bot deployment / execution failed. Please check activity/audit logs for error details"
+         }
+        }
+       ],
+       "children": [
+        {
+         "uid": "7e6ece47-639f-49a1-8fe5-e876bc2cc53b",
+         "packageName": "HBCWorkflow",
+         "commandName": "schedule",
+         "editorMetadata": {
+          "isGoto": true
+         },
+         "attributes": [
+          {
+           "name": "stepId",
+           "value": {
+            "string": "6b378d85-fcfb-4e7d-8258-eb01f5167827"
+           }
+          },
+          {
+           "name": "stepStatus",
+           "value": {
+            "string": "Extraction bot failed. Please check activity/audit logs for more details."
+           }
+          }
+         ],
+         "children": []
+        }
+       ],
+       "_hovered": false
+      },
+      {
+       "uid": "a071e1dd-0a0e-4f9a-bd32-b069955bd1df",
+       "packageName": "If",
+       "commandName": "else",
+       "attributes": [],
+       "children": [
+        {
+         "uid": "8356c8b9-29bb-42c8-97df-054a2ad8ccdd",
+         "packageName": "HBCWorkflow",
+         "commandName": "exit",
+         "attributes": [
+          {
+           "name": "caseExit",
+           "value": {
+            "string": "ERROR"
+           }
+          },
+          {
+           "name": "caseStatus",
+           "value": {
+            "string": "Extraction bot failed. Please check activity/audit logs for more details."
+           }
+          }
+         ]
+        }
+       ],
+       "_hovered": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "da09d78e-3730-4356-bf45-a156bdbd4801",
+   "packageName": "HBCWorkflow",
+   "commandName": "BotStep",
+   "attributes": [
+    {
+     "name": "stepAlias",
+     "value": {
+      "string": "DownloadBot-ExtractionSuccess"
+     }
+    },
+    {
+     "name": "stepTitle",
+     "value": {
+      "expression": "Download CSV - $input[InputFileName]$, Extraction Success"
+     }
+    },
+    {
+     "name": "botpriority",
+     "value": {
+      "string": "PRIORITY_HIGH"
+     }
+    },
+    {
+     "name": "stepInput",
+     "value": {
+      "type": "TASKBOT",
+      "taskbotFile": {
+       "type": "TASKBOT",
+       "string": "repository:///Automation%20Anywhere/Bots/Document%20Workspace%20Processes/{{NAME}}/{{NAME}}_downloadbot"
+      },
+      "taskbotInput": {
+       "type": "DICTIONARY",
+       "dictionary": [
+        {
+         "key": "DocumentID",
+         "value": {
+          "type": "STRING",
+          "expression": "$DocumentExtraction.output[ExtractionBotOutput]{DocumentID}$"
+         }
+        },
+        {
+         "key": "OutputFolder",
+         "value": {
+          "type": "STRING",
+          "expression": "$input[OutputFolder]$/Success"
+         }
+        },
+        {
+         "key": "DocumentType",
+         "value": {
+          "type": "STRING",
+          "string": "OUTPUT_CSV"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "83e7cc70-dcd8-44a1-8f63-b6f0693f34dc",
+     "packageName": "If",
+     "commandName": "if",
+     "attributes": [
+      {
+       "name": "condition",
+       "value": {
+        "type": "CONDITIONAL",
+        "packageName": "String",
+        "conditionalName": "stringVariable"
+       },
+       "operatorAttribute": {
+        "name": "condition",
+        "operator": "OR",
+        "attributes": [
+         {
+          "name": "value",
+          "value": {
+           "type": "STRING",
+           "string": "DW_DELETE_FAILURE"
+          }
+         },
+         {
+          "name": "variable",
+          "value": {
+           "type": "STRING",
+           "expression": "$DownloadBot-ExtractionSuccess.output[DownloadOutputStatus]$"
+          }
+         },
+         {
+          "name": "isMatch",
+          "value": {
+           "type": "BOOLEAN",
+           "boolean": "false"
+          }
+         },
+         {
+          "name": "operator",
+          "value": {
+           "string": "EQ"
+          }
+         }
+        ],
+        "value": {
+         "type": "CONDITIONAL",
+         "packageName": "String",
+         "conditionalName": "stringVariable"
+        }
+       },
+       "attributes": [
+        {
+         "name": "isMatch",
+         "value": {
+          "type": "BOOLEAN",
+          "boolean": "false"
+         }
+        },
+        {
+         "name": "variable",
+         "value": {
+          "type": "STRING",
+          "expression": "$DownloadBot-ExtractionSuccess.output[DownloadOutputStatus]$"
+         }
+        },
+        {
+         "name": "operator",
+         "value": {
+          "string": "EQ"
+         }
+        },
+        {
+         "name": "value",
+         "value": {
+          "type": "STRING",
+          "string": "DW_DOWNLOAD_SUCCESS"
+         }
+        }
+       ]
+      },
+      {
+       "name": "stepAlias",
+       "value": {
+        "string": "Check if status is DW_DOWNLOAD_SUCCESS"
+       }
+      },
+      {
+       "name": "stepStatus",
+       "value": {
+        "string": "DW_DOWNLOAD_SUCCESS"
+       }
+      }
+     ],
+     "children": [
+      {
+       "uid": "350a3847-9e27-4eba-a19a-e58e335a99c4",
+       "packageName": "HBCWorkflow",
+       "commandName": "exit",
+       "attributes": [
+        {
+         "name": "caseExit",
+         "value": {
+          "string": "SUCCESS"
+         }
+        },
+        {
+         "name": "caseStatus",
+         "value": {
+          "expression": "$input[LearningInstanceName]$ - Extraction STP and download completed"
+         }
+        },
+        {
+         "name": "caseTitle",
+         "value": {
+          "expression": "$input[LearningInstanceName]$"
+         }
+        },
+        {
+         "name": "stepStatus",
+         "value": {
+          "string": "DW_DOWNLOAD_SUCCESS"
+         }
+        }
+       ],
+       "children": []
+      }
+     ],
+     "branches": [
+      {
+       "uid": "3f0cdb9c-17a7-4801-b77b-4a11877ce305",
+       "packageName": "If",
+       "commandName": "elseIf",
+       "attributes": [
+        {
+         "name": "condition",
+         "value": {
+          "type": "CONDITIONAL",
+          "packageName": "Number",
+          "conditionalName": "numberVariable"
+         },
+         "attributes": [
+          {
+           "name": "operator",
+           "value": {
+            "string": "LTE"
+           }
+          },
+          {
+           "name": "variable",
+           "value": {
+            "type": "NUMBER",
+            "expression": "$DownloadBot-ExtractionSuccess.executionCount$"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "NUMBER",
+            "number": "2"
+           }
+          }
+         ]
+        },
+        {
+         "name": "stepAlias",
+         "value": {
+          "string": "Check if bot download is failed and count <= 2"
+         }
+        },
+        {
+         "name": "stepStatus",
+         "value": {
+          "string": "DW_DOWNLOAD_FAILED - Bot deployment / download failed. Please check activity/audit logs for error details"
+         }
+        }
+       ],
+       "children": [
+        {
+         "uid": "46259afb-a39a-48d2-9372-93a87089bf3e",
+         "packageName": "HBCWorkflow",
+         "commandName": "schedule",
+         "editorMetadata": {
+          "isGoto": true
+         },
+         "attributes": [
+          {
+           "name": "stepId",
+           "value": {
+            "string": "da09d78e-3730-4356-bf45-a156bdbd4801"
+           }
+          },
+          {
+           "name": "stepStatus",
+           "value": {
+            "string": "DW_DOWNLOAD_FAILED - Bot deployment / download failed. Please check activity/audit logs for error details"
+           }
+          }
+         ],
+         "children": []
+        }
+       ],
+       "_hovered": false
+      },
+      {
+       "uid": "50ea4f69-6f2c-43d7-9f79-4607ee5288e4",
+       "packageName": "If",
+       "commandName": "else",
+       "attributes": [
+        {
+         "name": "stepStatus",
+         "value": {
+          "string": "CSV download failed"
+         }
+        }
+       ],
+       "children": [
+        {
+         "uid": "85e47452-1c20-4123-951c-72ff53cc2212",
+         "packageName": "HBCWorkflow",
+         "commandName": "schedule",
+         "attributes": [
+          {
+           "name": "stepId",
+           "value": {
+            "string": "8178e267-bd9a-4a28-ae65-66ba801b6bb0"
+           }
+          },
+          {
+           "name": "stepStatus",
+           "value": {
+            "string": "CSV download failed"
+           }
+          }
+         ],
+         "children": []
+        }
+       ],
+       "_hovered": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "618cbe9a-2369-472a-93d3-8f7b1a0e8d2d",
+   "packageName": "HBCWorkflow",
+   "commandName": "BotStep",
+   "attributes": [
+    {
+     "name": "stepAlias",
+     "value": {
+      "string": "DownloadBot-ExtractionFailed"
+     }
+    },
+    {
+     "name": "stepTitle",
+     "value": {
+      "expression": "Download Input - $input[InputFileName]$ Extraction Failed"
+     }
+    },
+    {
+     "name": "botpriority",
+     "value": {
+      "string": "PRIORITY_HIGH"
+     }
+    },
+    {
+     "name": "stepInput",
+     "value": {
+      "type": "TASKBOT",
+      "taskbotFile": {
+       "type": "TASKBOT",
+       "string": "repository:///Automation%20Anywhere/Bots/Document%20Workspace%20Processes/{{NAME}}/{{NAME}}_downloadbot"
+      },
+      "taskbotInput": {
+       "type": "DICTIONARY",
+       "dictionary": [
+        {
+         "key": "DocumentID",
+         "value": {
+          "type": "STRING",
+          "expression": "$DocumentExtraction.output[ExtractionBotOutput]{DocumentID}$"
+         }
+        },
+        {
+         "key": "OutputFolder",
+         "value": {
+          "type": "STRING",
+          "expression": "$input[OutputFolder]$/Failed"
+         }
+        },
+        {
+         "key": "DocumentType",
+         "value": {
+          "type": "STRING",
+          "string": "INPUT_FILE"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "7f8a4d42-8b28-4046-ab6e-6c831e737280",
+     "packageName": "If",
+     "commandName": "if",
+     "attributes": [
+      {
+       "name": "condition",
+       "value": {
+        "type": "CONDITIONAL",
+        "packageName": "String",
+        "conditionalName": "stringVariable"
+       },
+       "operatorAttribute": {
+        "name": "condition",
+        "operator": "OR",
+        "attributes": [
+         {
+          "name": "value",
+          "value": {
+           "type": "STRING",
+           "string": "DW_DELETE_FAILURE"
+          }
+         },
+         {
+          "name": "variable",
+          "value": {
+           "type": "STRING",
+           "expression": "$DownloadBot-ExtractionFailed.output[DownloadOutputStatus]$"
+          }
+         },
+         {
+          "name": "isMatch",
+          "value": {
+           "type": "BOOLEAN",
+           "boolean": "false"
+          }
+         },
+         {
+          "name": "operator",
+          "value": {
+           "string": "EQ"
+          }
+         }
+        ],
+        "value": {
+         "type": "CONDITIONAL",
+         "packageName": "String",
+         "conditionalName": "stringVariable"
+        }
+       },
+       "attributes": [
+        {
+         "name": "isMatch",
+         "value": {
+          "type": "BOOLEAN",
+          "boolean": "false"
+         }
+        },
+        {
+         "name": "variable",
+         "value": {
+          "type": "STRING",
+          "expression": "$DownloadBot-ExtractionFailed.output[DownloadOutputStatus]$"
+         }
+        },
+        {
+         "name": "operator",
+         "value": {
+          "string": "EQ"
+         }
+        },
+        {
+         "name": "value",
+         "value": {
+          "type": "STRING",
+          "string": "DW_DOWNLOAD_SUCCESS"
+         }
+        }
+       ]
+      },
+      {
+       "name": "stepAlias",
+       "value": {
+        "string": "Check if status is DW_DOWNLOAD_SUCCESS"
+       }
+      },
+      {
+       "name": "stepStatus",
+       "value": {
+        "string": "DW_DOWNLOAD_SUCCESS"
+       }
+      }
+     ],
+     "children": [
+      {
+       "uid": "44aa226b-1e80-4b5d-ba58-aaa0cdd43c35",
+       "packageName": "HBCWorkflow",
+       "commandName": "exit",
+       "attributes": [
+        {
+         "name": "caseExit",
+         "value": {
+          "string": "ERROR"
+         }
+        },
+        {
+         "name": "caseStatus",
+         "value": {
+          "expression": "$input[LearningInstanceName]$ - Extraction Failed and download completed"
+         }
+        },
+        {
+         "name": "caseTitle",
+         "value": {
+          "expression": "$input[LearningInstanceName]$"
+         }
+        },
+        {
+         "name": "stepStatus",
+         "value": {
+          "string": "DW_DOWNLOAD_SUCCESS"
+         }
+        }
+       ],
+       "children": []
+      }
+     ],
+     "branches": [
+      {
+       "uid": "57a725d8-60fa-4cde-9b52-562505ac9d7c",
+       "packageName": "If",
+       "commandName": "elseIf",
+       "attributes": [
+        {
+         "name": "stepAlias",
+         "value": {
+          "string": "Check if bot download is failed and count <= 2"
+         }
+        },
+        {
+         "name": "stepStatus",
+         "value": {
+          "string": "DW_DOWNLOAD_FAILED - Bot deployment / download failed. Please check activity/audit logs for error details"
+         }
+        },
+        {
+         "name": "condition",
+         "value": {
+          "type": "CONDITIONAL",
+          "packageName": "Number",
+          "conditionalName": "numberVariable"
+         },
+         "attributes": [
+          {
+           "name": "operator",
+           "value": {
+            "string": "LTE"
+           }
+          },
+          {
+           "name": "variable",
+           "value": {
+            "type": "NUMBER",
+            "expression": "$DownloadBot-ExtractionFailed.executionCount$"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "NUMBER",
+            "number": "2"
+           }
+          }
+         ]
+        }
+       ],
+       "children": [
+        {
+         "uid": "d406041e-2c34-4d3a-bfa6-3b9b21ca4456",
+         "packageName": "HBCWorkflow",
+         "commandName": "schedule",
+         "editorMetadata": {
+          "isGoto": true
+         },
+         "attributes": [
+          {
+           "name": "stepId",
+           "value": {
+            "string": "618cbe9a-2369-472a-93d3-8f7b1a0e8d2d"
+           }
+          }
+         ],
+         "children": []
+        }
+       ],
+       "_hovered": false
+      },
+      {
+       "uid": "31aead30-e405-489c-a7f4-c89e5690948c",
+       "packageName": "If",
+       "commandName": "else",
+       "attributes": [
+        {
+         "name": "stepStatus",
+         "value": {
+          "string": "Input file download failed"
+         }
+        }
+       ],
+       "children": [
+        {
+         "uid": "a4a2c3c2-f898-42d9-82f2-215db079bc34",
+         "packageName": "HBCWorkflow",
+         "commandName": "exit",
+         "attributes": [
+          {
+           "name": "caseExit",
+           "value": {
+            "string": "ERROR"
+           }
+          },
+          {
+           "name": "stepStatus",
+           "value": {
+            "string": "DW_DOWNLOAD_FAILED"
+           }
+          },
+          {
+           "name": "caseStatus",
+           "value": {
+            "expression": "$input[LearningInstanceName]$ - Extraction Failed and download failed"
+           }
+          },
+          {
+           "name": "caseTitle",
+           "value": {
+            "expression": "$input[LearningInstanceName]$"
+           }
+          }
+         ]
+        }
+       ],
+       "_hovered": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "d2bfe6c8-81fe-4333-8568-5b265f3b8a38",
+   "packageName": "HBCWorkflow",
+   "commandName": "BotStep",
+   "attributes": [
+    {
+     "name": "stepAlias",
+     "value": {
+      "string": "DownloadBot-ValidationSuccess"
+     }
+    },
+    {
+     "name": "stepTitle",
+     "value": {
+      "expression": "Download CSV - $input[InputFileName]$, Validation Success"
+     }
+    },
+    {
+     "name": "botpriority",
+     "value": {
+      "string": "PRIORITY_HIGH"
+     }
+    },
+    {
+     "name": "stepInput",
+     "value": {
+      "type": "TASKBOT",
+      "taskbotFile": {
+       "type": "TASKBOT",
+       "string": "repository:///Automation%20Anywhere/Bots/Document%20Workspace%20Processes/{{NAME}}/{{NAME}}_downloadbot"
+      },
+      "taskbotInput": {
+       "type": "DICTIONARY",
+       "dictionary": [
+        {
+         "key": "DocumentID",
+         "value": {
+          "type": "STRING",
+          "expression": "$DocumentExtraction.output[ExtractionBotOutput]{DocumentID}$"
+         }
+        },
+        {
+         "key": "OutputFolder",
+         "value": {
+          "type": "STRING",
+          "expression": "$input[OutputFolder]$/Success"
+         }
+        },
+        {
+         "key": "DocumentType",
+         "value": {
+          "type": "STRING",
+          "string": "OUTPUT_CSV"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "2ba5dc9e-b017-4212-878e-3c6577f6d3ee",
+     "packageName": "If",
+     "commandName": "if",
+     "attributes": [
+      {
+       "name": "condition",
+       "value": {
+        "type": "CONDITIONAL",
+        "packageName": "String",
+        "conditionalName": "stringVariable"
+       },
+       "operatorAttribute": {
+        "name": "condition",
+        "operator": "OR",
+        "attributes": [
+         {
+          "name": "variable",
+          "value": {
+           "type": "STRING",
+           "expression": "$DownloadBot-ValidationSuccess.output[DownloadOutputStatus]$"
+          }
+         },
+         {
+          "name": "isMatch",
+          "value": {
+           "type": "BOOLEAN",
+           "boolean": "false"
+          }
+         },
+         {
+          "name": "operator",
+          "value": {
+           "string": "EQ"
+          }
+         },
+         {
+          "name": "value",
+          "value": {
+           "type": "STRING",
+           "string": "DW_DELETE_FAILURE"
+          }
+         }
+        ],
+        "value": {
+         "type": "CONDITIONAL",
+         "packageName": "String",
+         "conditionalName": "stringVariable"
+        }
+       },
+       "attributes": [
+        {
+         "name": "isMatch",
+         "value": {
+          "type": "BOOLEAN",
+          "boolean": "false"
+         }
+        },
+        {
+         "name": "variable",
+         "value": {
+          "type": "STRING",
+          "expression": "$DownloadBot-ValidationSuccess.output[DownloadOutputStatus]$"
+         }
+        },
+        {
+         "name": "operator",
+         "value": {
+          "string": "EQ"
+         }
+        },
+        {
+         "name": "value",
+         "value": {
+          "type": "STRING",
+          "string": "DW_DOWNLOAD_SUCCESS"
+         }
+        }
+       ]
+      },
+      {
+       "name": "stepAlias",
+       "value": {
+        "string": "Check if status is DW_DOWNLOAD_SUCCESS"
+       }
+      },
+      {
+       "name": "stepStatus",
+       "value": {
+        "string": "DW_DOWNLOAD_SUCCESS"
+       }
+      }
+     ],
+     "children": [
+      {
+       "uid": "63a9fc48-94ed-4516-bb06-5dcb7948267c",
+       "packageName": "HBCWorkflow",
+       "commandName": "exit",
+       "attributes": [
+        {
+         "name": "caseExit",
+         "value": {
+          "string": "SUCCESS"
+         }
+        },
+        {
+         "name": "caseStatus",
+         "value": {
+          "expression": "$input[LearningInstanceName]$ - Validation and download completed"
+         }
+        },
+        {
+         "name": "caseTitle",
+         "value": {
+          "expression": "$input[LearningInstanceName]$"
+         }
+        },
+        {
+         "name": "stepStatus",
+         "value": {
+          "string": "DW_DOWNLOAD_SUCCESS"
+         }
+        }
+       ],
+       "children": []
+      }
+     ],
+     "branches": [
+      {
+       "uid": "605f6924-dcc3-4934-a4e3-b502fd39e572",
+       "packageName": "If",
+       "commandName": "elseIf",
+       "attributes": [
+        {
+         "name": "stepAlias",
+         "value": {
+          "string": "Check if bot download is failed and count <= 2"
+         }
+        },
+        {
+         "name": "stepStatus",
+         "value": {
+          "string": "DW_DOWNLOAD_FAILED - Bot deployment / download failed. Please check activity/audit logs for error details"
+         }
+        },
+        {
+         "name": "condition",
+         "value": {
+          "type": "CONDITIONAL",
+          "packageName": "Number",
+          "conditionalName": "numberVariable"
+         },
+         "attributes": [
+          {
+           "name": "operator",
+           "value": {
+            "string": "LTE"
+           }
+          },
+          {
+           "name": "variable",
+           "value": {
+            "type": "NUMBER",
+            "expression": "$DownloadBot-ValidationSuccess.executionCount$"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "NUMBER",
+            "number": "2"
+           }
+          }
+         ]
+        }
+       ],
+       "children": [
+        {
+         "uid": "4f44fef6-96fa-4c8a-b8c3-4ef7bbd93f1e",
+         "packageName": "HBCWorkflow",
+         "commandName": "schedule",
+         "editorMetadata": {
+          "isGoto": true
+         },
+         "attributes": [
+          {
+           "name": "stepId",
+           "value": {
+            "string": "d2bfe6c8-81fe-4333-8568-5b265f3b8a38"
+           }
+          },
+          {
+           "name": "stepStatus",
+           "value": {
+            "string": "DW_DOWNLOAD_FAILED - Bot deployment / download failed. Please check activity/audit logs for error details"
+           }
+          }
+         ],
+         "children": []
+        }
+       ],
+       "_hovered": false
+      },
+      {
+       "uid": "41010248-3c8f-4093-b89b-7969ff8924d2",
+       "packageName": "If",
+       "commandName": "else",
+       "attributes": [
+        {
+         "name": "stepStatus",
+         "value": {
+          "string": "CSV download failed"
+         }
+        }
+       ],
+       "children": [
+        {
+         "uid": "e87d70fc-9277-4d56-b4aa-76937dac5ac3",
+         "packageName": "HBCWorkflow",
+         "commandName": "schedule",
+         "attributes": [
+          {
+           "name": "stepId",
+           "value": {
+            "string": "faff2ef8-3a25-4373-ba8c-3fec1c8a6fb7"
+           }
+          },
+          {
+           "name": "stepStatus",
+           "value": {
+            "string": "CSV download failed"
+           }
+          }
+         ],
+         "children": []
+        }
+       ],
+       "_hovered": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "497706f2-e116-403e-9add-debf4ce92d49",
+   "packageName": "HBCWorkflow",
+   "commandName": "IFrameStep",
+   "attributes": [
+    {
+     "name": "sub_type",
+     "value": {
+      "type": "STRING",
+      "string": "IQBOT"
+     }
+    },
+    {
+     "name": "stepInput",
+     "value": {
+      "type": "TASKBOT",
+      "taskbotFile": {
+       "type": "FILE",
+       "string": "crdata://cognitive/validator/#/navigations/dw/pages/validator"
+      },
+      "taskbotInput": {
+       "type": "DICTIONARY",
+       "dictionary": [
+        {
+         "key": "documentId",
+         "value": {
+          "type": "STRING",
+          "expression": "$DocumentExtraction.output[ExtractionBotOutput]{DocumentID}$"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "sub_type",
+     "value": {
+      "string": "IQBOT"
+     }
+    },
+    {
+     "name": "stepAlias",
+     "value": {
+      "string": "ValidatorUI"
+     }
+    },
+    {
+     "name": "stepTitle",
+     "value": {
+      "expression": "Validation - $input[InputFileName]$"
+     }
+    },
+    {
+     "name": "inputSchema",
+     "value": {
+      "type": "RECORD",
+      "record": {
+       "schema": [
+        {
+         "name": "documentId",
+         "type": "STRING"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "outputSchema",
+     "value": {
+      "type": "RECORD",
+      "record": {
+       "schema": [
+        {
+         "name": "outputFileID",
+         "type": "STRING"
+        },
+        {
+         "name": "reason",
+         "type": "STRING"
+        },
+        {
+         "name": "version",
+         "type": "STRING"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "autoAssign",
+     "value": {
+      "string": "ASSIGN_ON_VIEW"
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "8cb32010-0f42-47f6-af81-a1571e75eed4",
+     "packageName": "If",
+     "commandName": "if",
+     "attributes": [
+      {
+       "name": "condition",
+       "value": {
+        "type": "CONDITIONAL",
+        "packageName": "String",
+        "conditionalName": "stringVariable"
+       },
+       "attributes": [
+        {
+         "name": "isMatch",
+         "value": {
+          "type": "BOOLEAN",
+          "boolean": "false"
+         }
+        },
+        {
+         "name": "variable",
+         "value": {
+          "type": "STRING",
+          "expression": "$ValidatorUI.status$"
+         }
+        },
+        {
+         "name": "operator",
+         "value": {
+          "string": "EQ"
+         }
+        },
+        {
+         "name": "value",
+         "value": {
+          "type": "STRING",
+          "string": "VALIDATION_SUCCESS"
+         }
+        }
+       ]
+      },
+      {
+       "name": "stepAlias",
+       "value": {
+        "string": "Check if status is VALIDATION_SUCCESS"
+       }
+      },
+      {
+       "name": "stepStatus",
+       "value": {
+        "string": "VALIDATION_SUCCESS"
+       }
+      }
+     ],
+     "children": [
+      {
+       "uid": "b9c9654e-0cf9-4500-b8b1-e69eb8009e0a",
+       "packageName": "HBCWorkflow",
+       "commandName": "schedule",
+       "attributes": [
+        {
+         "name": "stepId",
+         "value": {
+          "string": "d2bfe6c8-81fe-4333-8568-5b265f3b8a38"
+         }
+        },
+        {
+         "name": "stepStatus",
+         "value": {
+          "string": "VALIDATION_SUCCESS"
+         }
+        }
+       ],
+       "children": []
+      }
+     ],
+     "branches": [
+      {
+       "uid": "1123f2e1-8620-4f72-812a-579c243438d2",
+       "packageName": "If",
+       "commandName": "elseIf",
+       "attributes": [
+        {
+         "name": "condition",
+         "value": {
+          "type": "CONDITIONAL",
+          "packageName": "String",
+          "conditionalName": "stringVariable"
+         },
+         "attributes": [
+          {
+           "name": "isMatch",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": "false"
+           }
+          },
+          {
+           "name": "variable",
+           "value": {
+            "type": "STRING",
+            "expression": "$ValidatorUI.status$"
+           }
+          },
+          {
+           "name": "operator",
+           "value": {
+            "string": "EQ"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "STRING",
+            "string": "VALIDATION_INVALID"
+           }
+          }
+         ]
+        },
+        {
+         "name": "stepAlias",
+         "value": {
+          "string": "Check if status is VALIDATION_INVALID"
+         }
+        },
+        {
+         "name": "stepStatus",
+         "value": {
+          "expression": "VALIDATION_INVALID - $ValidatorUI.output[reason]$"
+         }
+        }
+       ],
+       "children": [
+        {
+         "uid": "79ca3f59-829c-4632-9be6-7c533985e9e9",
+         "packageName": "HBCWorkflow",
+         "commandName": "schedule",
+         "attributes": [
+          {
+           "name": "stepId",
+           "value": {
+            "string": "da238f42-7ac5-4c4f-b5dd-5fcd89dd2957"
+           }
+          },
+          {
+           "name": "stepStatus",
+           "value": {
+            "expression": "VALIDATION_INVALID - $ValidatorUI.output[reason]$"
+           }
+          }
+         ],
+         "children": []
+        }
+       ],
+       "_hovered": false
+      },
+      {
+       "uid": "dd712820-198e-424e-8501-35ee401816e1",
+       "packageName": "If",
+       "commandName": "elseIf",
+       "attributes": [
+        {
+         "name": "condition",
+         "value": {
+          "type": "CONDITIONAL",
+          "packageName": "String",
+          "conditionalName": "stringVariable"
+         },
+         "attributes": [
+          {
+           "name": "isMatch",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": "false"
+           }
+          },
+          {
+           "name": "variable",
+           "value": {
+            "type": "STRING",
+            "expression": "$ValidatorUI.status$"
+           }
+          },
+          {
+           "name": "operator",
+           "value": {
+            "string": "EQ"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "STRING",
+            "string": "VALIDATION_REPROCESS"
+           }
+          }
+         ]
+        },
+        {
+         "name": "stepAlias",
+         "value": {
+          "string": "Check if status is VALIDATION_REPROCESS"
+         }
+        },
+        {
+         "name": "stepStatus",
+         "value": {
+          "string": "VALIDATION_REPROCESS"
+         }
+        }
+       ],
+       "children": [
+        {
+         "uid": "150bb626-2309-4bc5-bc55-82e70fa4058f",
+         "packageName": "HBCWorkflow",
+         "commandName": "schedule",
+         "editorMetadata": {
+          "dynamicFormSchemaInput": {
+           "GroupLabel": {
+            "elementType": "STRING",
+            "key": "Version",
+            "value": {
+             "expression": "$ValidatorUI.output[version]$",
+             "type": "STRING"
+            }
+           }
+          },
+          "isGoto": true
+         },
+         "attributes": [
+          {
+           "name": "stepId",
+           "value": {
+            "string": "6b378d85-fcfb-4e7d-8258-eb01f5167827"
+           }
+          },
+          {
+           "name": "stepStatus",
+           "value": {
+            "string": "VALIDATION_REPROCESS"
+           }
+          },
+          {
+           "name": "stepOverride",
+           "value": {
+            "dictionary": [
+             {
+              "key": "Version",
+              "value": {
+               "expression": "$ValidatorUI.output[version]$",
+               "type": "STRING"
+              }
+             }
+            ],
+            "type": "DICTIONARY"
+           }
+          },
+          {
+           "name": "allowLocalRun",
+           "value": {
+            "boolean": false,
+            "type": "BOOLEAN"
+           }
+          },
+          {
+           "name": "runInChildWindow",
+           "value": {
+            "boolean": false,
+            "type": "BOOLEAN"
+           }
+          }
+         ],
+         "children": []
+        }
+       ],
+       "_hovered": false
+      },
+      {
+       "uid": "1fc2a4dc-a99a-4c86-93e4-5a306ca780e8",
+       "packageName": "If",
+       "commandName": "else",
+       "attributes": [],
+       "children": [
+        {
+         "uid": "c9ad431e-8af3-4fec-a997-db94bddefafa",
+         "packageName": "HBCWorkflow",
+         "commandName": "exit",
+         "attributes": [
+          {
+           "name": "caseExit",
+           "value": {
+            "string": "SUCCESS"
+           }
+          }
+         ]
+        }
+       ],
+       "_hovered": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "da238f42-7ac5-4c4f-b5dd-5fcd89dd2957",
+   "packageName": "HBCWorkflow",
+   "commandName": "BotStep",
+   "attributes": [
+    {
+     "name": "stepAlias",
+     "value": {
+      "string": "DownloadBot-ValidationInvalid"
+     }
+    },
+    {
+     "name": "stepTitle",
+     "value": {
+      "expression": "Download Input- $input[InputFileName]$, Validation Invalid"
+     }
+    },
+    {
+     "name": "botpriority",
+     "value": {
+      "string": "PRIORITY_HIGH"
+     }
+    },
+    {
+     "name": "stepInput",
+     "value": {
+      "type": "TASKBOT",
+      "taskbotFile": {
+       "type": "TASKBOT",
+       "string": "repository:///Automation%20Anywhere/Bots/Document%20Workspace%20Processes/{{NAME}}/{{NAME}}_downloadbot"
+      },
+      "taskbotInput": {
+       "type": "DICTIONARY",
+       "dictionary": [
+        {
+         "key": "DocumentType",
+         "value": {
+          "type": "STRING",
+          "string": "INPUT_FILE"
+         }
+        },
+        {
+         "key": "DocumentID",
+         "value": {
+          "type": "STRING",
+          "expression": "$DocumentExtraction.output[ExtractionBotOutput]{DocumentID}$"
+         }
+        },
+        {
+         "key": "OutputFolder",
+         "value": {
+          "type": "STRING",
+          "expression": "$input[OutputFolder]$/Invalid"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "bf79e873-35f1-4624-9da1-ba82caed7558",
+     "packageName": "If",
+     "commandName": "if",
+     "attributes": [
+      {
+       "name": "condition",
+       "value": {
+        "type": "CONDITIONAL",
+        "packageName": "String",
+        "conditionalName": "stringVariable"
+       },
+       "operatorAttribute": {
+        "name": "condition",
+        "operator": "OR",
+        "attributes": [
+         {
+          "name": "value",
+          "value": {
+           "type": "STRING",
+           "string": "DW_DELETE_FAILURE"
+          }
+         },
+         {
+          "name": "variable",
+          "value": {
+           "type": "STRING",
+           "expression": "$DownloadBot-ValidationInvalid.output[DownloadOutputStatus]$"
+          }
+         },
+         {
+          "name": "isMatch",
+          "value": {
+           "type": "BOOLEAN",
+           "boolean": "false"
+          }
+         },
+         {
+          "name": "operator",
+          "value": {
+           "string": "EQ"
+          }
+         }
+        ],
+        "value": {
+         "type": "CONDITIONAL",
+         "packageName": "String",
+         "conditionalName": "stringVariable"
+        }
+       },
+       "attributes": [
+        {
+         "name": "isMatch",
+         "value": {
+          "type": "BOOLEAN",
+          "boolean": "false"
+         }
+        },
+        {
+         "name": "value",
+         "value": {
+          "type": "STRING",
+          "string": "DW_DOWNLOAD_SUCCESS"
+         }
+        },
+        {
+         "name": "operator",
+         "value": {
+          "string": "EQ"
+         }
+        },
+        {
+         "name": "variable",
+         "value": {
+          "type": "STRING",
+          "expression": "$DownloadBot-ValidationInvalid.output[DownloadOutputStatus]$"
+         }
+        }
+       ]
+      },
+      {
+       "name": "stepAlias",
+       "value": {
+        "string": "Check if status is DW_DOWNLOAD_SUCCESS"
+       }
+      },
+      {
+       "name": "stepStatus",
+       "value": {
+        "string": "DW_DOWNLOAD_SUCCESS"
+       }
+      }
+     ],
+     "children": [
+      {
+       "uid": "ee8f427e-291b-407c-8c28-2aa1a4c5e6dd",
+       "packageName": "HBCWorkflow",
+       "commandName": "exit",
+       "attributes": [
+        {
+         "name": "caseExit",
+         "value": {
+          "string": "SUCCESS"
+         }
+        },
+        {
+         "name": "caseStatus",
+         "value": {
+          "expression": "Invalid - $ValidatorUI.output[reason]$"
+         }
+        },
+        {
+         "name": "stepStatus",
+         "value": {
+          "string": "DW_DOWNLOAD_SUCCESS"
+         }
+        }
+       ],
+       "children": []
+      }
+     ],
+     "branches": [
+      {
+       "uid": "64a5757d-98d7-4092-aa1c-9cf80407683c",
+       "packageName": "If",
+       "commandName": "elseIf",
+       "attributes": [
+        {
+         "name": "condition",
+         "value": {
+          "type": "CONDITIONAL",
+          "packageName": "Number",
+          "conditionalName": "numberVariable"
+         },
+         "attributes": [
+          {
+           "name": "operator",
+           "value": {
+            "string": "LTE"
+           }
+          },
+          {
+           "name": "variable",
+           "value": {
+            "type": "NUMBER",
+            "expression": "$DownloadBot-ValidationInvalid.executionCount$"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "NUMBER",
+            "number": "2"
+           }
+          }
+         ]
+        },
+        {
+         "name": "stepAlias",
+         "value": {
+          "string": "Check if bot download is failed and count <= 2"
+         }
+        },
+        {
+         "name": "stepStatus",
+         "value": {
+          "string": "DW_DOWNLOAD_FAILED - Bot deployment / download failed. Please check activity/audit logs for error details"
+         }
+        }
+       ],
+       "children": [
+        {
+         "uid": "965d4de9-a0f2-476d-9180-21b710554729",
+         "packageName": "HBCWorkflow",
+         "commandName": "schedule",
+         "editorMetadata": {
+          "isGoto": true
+         },
+         "attributes": [
+          {
+           "name": "stepId",
+           "value": {
+            "string": "da238f42-7ac5-4c4f-b5dd-5fcd89dd2957"
+           }
+          },
+          {
+           "name": "stepStatus",
+           "value": {
+            "string": "DW_DOWNLOAD_FAILED - Bot deployment / download failed. Please check activity/audit logs for error details"
+           }
+          }
+         ],
+         "children": []
+        }
+       ],
+       "_hovered": false
+      },
+      {
+       "uid": "d845efb6-56c7-4e0f-80ea-fa2acee72b0b",
+       "packageName": "If",
+       "commandName": "else",
+       "attributes": [
+        {
+         "name": "stepStatus",
+         "value": {
+          "string": "DW_DOWNLOAD_FAILED"
+         }
+        }
+       ],
+       "children": [
+        {
+         "uid": "6ca8209a-ab7d-41b9-ade9-3d34fc21e41d",
+         "packageName": "HBCWorkflow",
+         "commandName": "exit",
+         "attributes": [
+          {
+           "name": "caseExit",
+           "value": {
+            "string": "ERROR"
+           }
+          },
+          {
+           "name": "stepStatus",
+           "value": {
+            "string": "DW_DOWNLOAD_FAILED"
+           }
+          },
+          {
+           "name": "caseStatus",
+           "value": {
+            "expression": "Invalid - $ValidatorUI.output[reason]$ - Download failed"
+           }
+          },
+          {
+           "name": "caseTitle",
+           "value": {
+            "expression": "$input[LearningInstanceName]$"
+           }
+          }
+         ]
+        }
+       ],
+       "_hovered": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "8178e267-bd9a-4a28-ae65-66ba801b6bb0",
+   "packageName": "HBCWorkflow",
+   "commandName": "BotStep",
+   "attributes": [
+    {
+     "name": "stepAlias",
+     "value": {
+      "string": "DownloadBot-ExtractionSuccessDownloadFailed"
+     }
+    },
+    {
+     "name": "stepTitle",
+     "value": {
+      "expression": "Download Input - $input[InputFileName]$, Extraction Success"
+     }
+    },
+    {
+     "name": "botpriority",
+     "value": {
+      "string": "PRIORITY_HIGH"
+     }
+    },
+    {
+     "name": "stepInput",
+     "value": {
+      "type": "TASKBOT",
+      "taskbotFile": {
+       "type": "TASKBOT",
+       "string": "repository:///Automation%20Anywhere/Bots/Document%20Workspace%20Processes/{{NAME}}/{{NAME}}_downloadbot"
+      },
+      "taskbotInput": {
+       "type": "DICTIONARY",
+       "dictionary": [
+        {
+         "key": "DocumentID",
+         "value": {
+          "type": "STRING",
+          "expression": "$DocumentExtraction.output[ExtractionBotOutput]{DocumentID}$"
+         }
+        },
+        {
+         "key": "OutputFolder",
+         "value": {
+          "type": "STRING",
+          "expression": "$input[OutputFolder]$/Failed"
+         }
+        },
+        {
+         "key": "DocumentType",
+         "value": {
+          "type": "STRING",
+          "string": "INPUT_FILE"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "85c9d1a1-5566-40b4-8c79-079c30f06a4f",
+     "packageName": "HBCWorkflow",
+     "commandName": "exit",
+     "attributes": [
+      {
+       "name": "caseExit",
+       "value": {
+        "string": "ERROR"
+       }
+      },
+      {
+       "name": "stepStatus",
+       "value": {
+        "string": "DW_DOWNLOAD_FAILED"
+       }
+      },
+      {
+       "name": "caseTitle",
+       "value": {
+        "expression": "$input[LearningInstanceName]$"
+       }
+      },
+      {
+       "name": "caseStatus",
+       "value": {
+        "expression": "$input[LearningInstanceName]$ - Extraction STP and download failed"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "uid": "faff2ef8-3a25-4373-ba8c-3fec1c8a6fb7",
+   "packageName": "HBCWorkflow",
+   "commandName": "BotStep",
+   "attributes": [
+    {
+     "name": "stepAlias",
+     "value": {
+      "string": "DownloadBot-ValidationSuccessDownloadFailed"
+     }
+    },
+    {
+     "name": "stepTitle",
+     "value": {
+      "expression": "Download Input - $input[InputFileName]$, Validation Success"
+     }
+    },
+    {
+     "name": "botpriority",
+     "value": {
+      "string": "PRIORITY_HIGH"
+     }
+    },
+    {
+     "name": "stepInput",
+     "value": {
+      "type": "TASKBOT",
+      "taskbotFile": {
+       "type": "TASKBOT",
+       "string": "repository:///Automation%20Anywhere/Bots/Document%20Workspace%20Processes/{{NAME}}/{{NAME}}_downloadbot"
+      },
+      "taskbotInput": {
+       "type": "DICTIONARY",
+       "dictionary": [
+        {
+         "key": "DocumentID",
+         "value": {
+          "type": "STRING",
+          "expression": "$DocumentExtraction.output[ExtractionBotOutput]{DocumentID}$"
+         }
+        },
+        {
+         "key": "OutputFolder",
+         "value": {
+          "type": "STRING",
+          "expression": "$input[OutputFolder]$/Failed"
+         }
+        },
+        {
+         "key": "DocumentType",
+         "value": {
+          "type": "STRING",
+          "string": "INPUT_FILE"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "901d9ccb-ca2c-4536-855c-7909d3bf4beb",
+     "packageName": "HBCWorkflow",
+     "commandName": "exit",
+     "attributes": [
+      {
+       "name": "caseExit",
+       "value": {
+        "string": "ERROR"
+       }
+      },
+      {
+       "name": "stepStatus",
+       "value": {
+        "string": "DW_DOWNLOAD_FAILED"
+       }
+      },
+      {
+       "name": "caseTitle",
+       "value": {
+        "expression": "$input[LearningInstanceName]$"
+       }
+      },
+      {
+       "name": "caseStatus",
+       "value": {
+        "expression": "$input[LearningInstanceName]$ - Validation and download (CSV) failed"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "variables": [
+  {
+   "type": "STRING",
+   "name": "LearningInstanceName",
+   "subType": "ANY",
+   "readOnly": false,
+   "aariLabel": "LearningInstanceName",
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "type": "FILE",
+   "name": "InputFile",
+   "subType": "ANY",
+   "readOnly": false,
+   "aariLabel": "InputFile",
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "FILE",
+    "string": ""
+   }
+  },
+  {
+   "type": "STRING",
+   "name": "InputFileName",
+   "subType": "ANY",
+   "readOnly": false,
+   "aariLabel": "InputFileName",
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "type": "STRING",
+   "name": "OutputFolder",
+   "subType": "ANY",
+   "readOnly": false,
+   "aariLabel": "OutputFolder",
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "type": "STRING",
+   "name": "GroupLabel",
+   "subType": "ANY",
+   "readOnly": false,
+   "aariLabel": "GroupLabel",
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "type": "STRING",
+   "name": "Version",
+   "subType": "ANY",
+   "readOnly": false,
+   "aariLabel": "Version",
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  }
+ ],
+ "childProcesses": []
+}

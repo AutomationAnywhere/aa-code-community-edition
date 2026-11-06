@@ -1,0 +1,66 @@
+{
+  "id": "document-automation",
+  "name": "Document Automation (learning instances)",
+  "version": "1.0.0",
+  "min_core": "2.3.0",
+  "kind": "specialist",
+  "status": "experimental",
+  "summary": "The default for extracting data from documents: builds a Document Automation learning instance (.dw) from the domain catalog, imports it (which creates its Document Workspace Process, extraction and download bots and init form), runs sample documents, builds truth data and tunes the instance against it. The generated process becomes a step of the main Process. The basic PDF package is the alternative only when the user prefers it.",
+  "triggers": [
+    "document automation",
+    "learning instance",
+    "extract from pdf",
+    "extract fields",
+    "read the pdf",
+    "pdf",
+    "invoice",
+    "invoices",
+    "scanned",
+    "scanned form",
+    "paper form",
+    "receipt",
+    "bill of lading",
+    "waybill",
+    "utility bill",
+    "referral",
+    "truth data",
+    "extraction accuracy",
+    "validator",
+    "unstructured document",
+    "contract"
+  ],
+  "docs": [
+    "skills/doc-automation/SKILL.md",
+    "skills/doc-automation/references/li-reference.md",
+    "skills/doc-automation/references/tuning-playbook.md",
+    "skills/doc-automation/references/field-notes.md",
+    "skills/doc-automation/references/truth-data-guide.md"
+  ],
+  "entrypoints": {
+    "module": "scripts/doc_automation.py",
+    "functions": [
+      "main"
+    ]
+  },
+  "requires": {
+    "features": [
+      "Document Automation license in the Control Room",
+      "connected device for task bot extraction and document runs"
+    ]
+  },
+  "alternatives": [
+    "taskbot"
+  ],
+  "tests": [
+    "tests/test_doc_automation.py",
+    "tests/test_aa_client.py"
+  ],
+  "maintainers": [
+    "Chris Stewart"
+  ],
+  "examples": [
+    "Pull the vendor, invoice number, date, total and line items from the invoice PDFs in this folder and post them to our ERP.",
+    "Read referral forms (some scanned, some handwritten), check the eligibility criteria and send the incomplete ones to a person.",
+    "Improve the extraction accuracy of my existing invoice learning instance against these five sample documents."
+  ]
+}
