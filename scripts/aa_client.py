@@ -219,6 +219,28 @@ class AAClient:
     def _headers(self) -> dict:
         return {"X-Authorization": self.authenticate()}
 
+    def request(self, method: str, url: str, **kwargs):
+        """One call to the Control Room for scripts that have no named method: adds the auth header and a bounded
+        timeout, expands a path ("/v2/...") to the full URL, and on a 401 signs in again once and retries (an expired
+        or revoked token in the cache). Returns the response; the caller checks the status. An upload (`files=`) is not
+        retried, because its file handle has already been read."""
+        if url.startswith("/"):
+            url = self.base_url + url
+        kwargs.setdefault("timeout", _HTTP_TIMEOUT_SECONDS)
+        headers = dict(kwargs.pop("headers", None) or {})
+        headers.setdefault("X-Authorization", self.authenticate())
+        send = getattr(requests, method.lower())
+        resp = send(url, headers=headers, **kwargs)
+        if getattr(resp, "status_code", None) == 401 and kwargs.get("files") is None:
+            self._token, self._expires_at = None, 0
+            try:
+                os.remove(self.token_cache_path)          # or authenticate() would read the same stale token back
+            except OSError:
+                pass
+            headers["X-Authorization"] = self.authenticate()
+            resp = send(url, headers=headers, **kwargs)
+        return resp
+
     def create_folder(self, folder_name: str, parent_folder_id: str) -> str:
         """POST /v2/repository/folders/{parentFolderId} -- creates a real,
         immediately-usable folder (confirmed live: the response's "folder"

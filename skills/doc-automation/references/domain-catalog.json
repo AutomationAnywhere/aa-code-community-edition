@@ -1583,6 +1583,21 @@
           ]
         }
       ]
+    },
+    "unstructured": {
+      "domainId": "8cfac775-8dea-4cf0-85db-6683d90d6f73",
+      "domainLanguageProviderId": "6c847b8d-9a9d-4c4a-98aa-7426f8fe3486",
+      "providerId": "c9c9a577-ee89-4dbd-9ed3-22da484ee4e8",
+      "domainType": "Unstructured document",
+      "domainDescription": "Unstructured domain like contracts",
+      "heuristicFeedback": false,
+      "totalFields": 0,
+      "totalColumns": 0,
+      "defaultEnabledFields": [],
+      "defaultEnabledColumns": [],
+      "fields": [],
+      "tableColumns": [],
+      "notes": "Captured from the Control Room wizard. No built-in fields or columns: every field is custom and carries its own question (searchQuery). The provider is 'Automation Anywhere (User-defined)'. Validator feedback learning is off for this domain. Provider limits seen: 50 MB, 100 pages, PDF/JPEG/PNG/TIFF."
     }
   }
 }

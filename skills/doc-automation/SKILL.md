@@ -81,12 +81,15 @@ extracted data").
 3. Lint: `doc_automation.py check <file>`. It enforces the 1000-character prompt limit, unique display names and alias
    rules.
 4. Validate: `doc_automation.py validate <file>`. Creates nothing; shows whether it would CREATE or UPDATE.
-5. **Confirm with the user**: state the Control Room, the learning instance name and that import also creates a folder
-   `Bots\Document Workspace Processes\<name>\` with the process, two bots and a form. Then
-   `doc_automation.py import <file> --yes`.
+5. **Confirm with the user**: state the Control Room, the learning instance name and that creating it also makes a folder
+   `Bots\Document Workspace Processes\<name>\` with the process, two bots and a form, plus a `Test Mode-<name>` copy.
+   For a **new** instance use `doc_automation.py create <file> --yes`: it calls the same API the Control Room's own wizard
+   calls (no upload, no waiting on an import) and builds the whole set, Test Mode included. Use `doc_automation.py import
+   <file> --yes` to **update** an existing instance from a newer export (it merges), or for a domain the bundled
+   catalog does not cover. `create` refuses a name that is already taken (field-notes section 6).
 6. `doc_automation.py status <name>` shows the learning instance id and the generated process path and URI.
 
-Importing creates the whole Document Workspace Process set automatically (confirmed). Do not build it by hand. The
+Creating or importing makes the whole Document Workspace Process set automatically (confirmed). Do not build it by hand. The
 folder `references/process-template/` documents what it contains, for reading and for rebuilding in a Control Room
 that lacks it.
 
@@ -120,6 +123,16 @@ the generated process already exists in a Control Room: check with `status` and 
 another process only one level deep; the generated process calls none. The step shape matches a Process step saved
 by the Control Room editor; a real run with a document has not been exercised end to end yet.
 
+**Looping over a folder of documents.** The nested-Process step above calls the generated process once. To fire one
+request per file in a folder, a TaskBot can instead loop natively (`Loop` with `loop.iterators.files`) and call
+`Process.CreateRequestV2` for each file against the generated process (confirmed live): `procDict.automation` needs a
+`filePath` key (STRING, the bare `repository://...` path, not `file`/FILE), and only two `inputVariables` are required,
+`LearningInstanceName` and `InputFile`. It needs two one-time, tenant-side Control Room settings this plugin cannot make:
+the target process's own "Request creation: by bot" toggle (Control Room refuses to save it until the process also has a
+default user group, so set that first), and a device pool or default device for the role that creates the requests;
+without one the generated process's download step fails with `DW_DOWNLOAD_FAILED` even though extraction succeeds. The
+process must also be checked in to the public workspace (`status` finds it there).
+
 ## Path B: truth data, then tuning
 
 Follow `references/truth-data-guide.md` exactly; its two checkpoints are mandatory (confirm the field list, formats
@@ -130,6 +143,8 @@ document by default.
 
 Then iterate (tuning-playbook section 8; field-notes for failure modes):
 
+0. **The generated bots run only on a Windows Bot Agent device** (field-notes section 6). Before starting a run, confirm
+   the user has a connected Windows device; a Mac default device cannot run them.
 1. Import the instance (Path A) and run the samples:
    `doc_automation.py process --li <name> --documents <folder> --output-folder <path on the run device> --yes`.
    This starts one live run per document on the user's own Bot Agent device; `output-folder` is a path on that machine.
@@ -170,6 +185,10 @@ Then iterate (tuning-playbook section 8; field-notes for failure modes):
 - Credits and other judgment calls go in a separate aliasless field, combined in post-processing.
 
 ## Other domains
+
+**Unstructured documents (contracts, leases, anything with no built-in fields):** `build-li --domain unstructured` with
+`custom_fields` in the spec, each with a `prompt` written as a sentence about the document (field-notes section 7). It is
+created through the same `create` call; validator feedback learning is off for this type.
 
 The bundled catalog covers Invoice fully. For Waybill, Bill of Lading, or any other domain, ask the user to export one
 instance of that domain from the Control Room (or use an existing one) and pass it as `--base file.dw`; the domain

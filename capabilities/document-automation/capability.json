@@ -25,7 +25,9 @@
     "referral",
     "truth data",
     "extraction accuracy",
-    "validator"
+    "validator",
+    "unstructured document",
+    "contract"
   ],
   "docs": [
     "skills/doc-automation/SKILL.md",
@@ -50,7 +52,8 @@
     "taskbot"
   ],
   "tests": [
-    "tests/test_doc_automation.py"
+    "tests/test_doc_automation.py",
+    "tests/test_aa_client.py"
   ],
   "maintainers": [
     "Chris Stewart"

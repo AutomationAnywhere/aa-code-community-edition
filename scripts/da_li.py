@@ -38,7 +38,8 @@ OCR_ENGINES = {
 }
 GENAI_PROVIDERS = ("Open_AI", "Gemini", "Anthropic", "NA")
 DOMAIN_ALIASES = {"invoice": "invoice", "invoices": "invoice", "waybill": "waybill", "bol": "bol",
-                  "bill of lading": "bol", "bills of lading": "bol"}
+                  "bill of lading": "bol", "bills of lading": "bol", "unstructured": "unstructured",
+                  "unstructured document": "unstructured", "contract": "unstructured", "contracts": "unstructured"}
 
 
 class LIError(Exception):
@@ -76,7 +77,7 @@ def _from_catalog(entry: dict, feature_type: str) -> dict:
     }
 
 
-def custom_item(spec: dict, feature_type: str = "KEY_VALUE") -> dict:
+def custom_item(spec: dict, feature_type: str = "KEY_VALUE", feedback: bool = True) -> dict:
     """spec keys: name, displayName (default name), dataType (TEXT/NUMBER/DATE/ADDRESS), prompt, aliases,
     required (default False), normalize (True for NUMBER/DATE), dateFormat."""
     data_type = spec.get("dataType", "TEXT")
@@ -88,8 +89,9 @@ def custom_item(spec: dict, feature_type: str = "KEY_VALUE") -> dict:
         "customAliases": list(spec.get("aliases", [])), "fieldRules": [], "providerFieldName": "",
         "isNormalizationEnabled": normalize, "normalizationFormat": spec.get("dateFormat", "") if normalize else "",
         "useForExtraction": False, "regexForExtraction": "", "rules": [],
-        "searchQuery": {"useSearchQuery": True, "searchQueryValue": spec.get("prompt", f"What is the {spec['name']}?")},
-        "isFieldHeuristicFeedbackEnabled": True,
+        "searchQuery": {"useSearchQuery": True,
+                        "searchQueryValue": spec.get("prompt") or f"What is the {spec.get('displayName', spec['name'])}?"},
+        "isFieldHeuristicFeedbackEnabled": feedback,
     }
 
 
@@ -137,16 +139,20 @@ def build_li(name: str, domain: str = "invoice", description: str = "", genai: s
     if missing:
         raise LIError(f"not in the {domain} catalog: {missing}")
     li_fields = [_from_catalog(by_name[n], "KEY_VALUE") for n in want_fields]
-    li_fields += [custom_item(s, "KEY_VALUE") for s in (custom_fields or [])]
+    feedback = dom.get("heuristicFeedback", True)
+    if dom.get("domainType") == "Unstructured document" and not custom_fields:
+        raise LIError("an Unstructured document type has no built-in fields: give custom_fields, each with the question "
+                      "that should find its value (`prompt`)")
+    li_fields += [custom_item(s, "KEY_VALUE", feedback) for s in (custom_fields or [])]
     headers = [_from_catalog(by_col[n], "TABLE_HEADER") for n in want_cols]
-    headers += [custom_item(s, "TABLE_HEADER") for s in (custom_columns or [])]
+    headers += [custom_item(s, "TABLE_HEADER", feedback) for s in (custom_columns or [])]
     li = {
         "id": _uuid(), "name": name, "description": description, "domainId": const["domainId"],
         "domainLanguageId": const["domainLanguageId"], "fields": li_fields,
         "tables": [{"id": _uuid(), "name": "table", "description": "", "tableHeaders": headers,
                     "tablePrompt": table_prompt}],
         "domainLanguageProviderId": const["domainLanguageProviderId"], "classicLearningInstanceId": "",
-        "isHeuristicFeedbackEnabled": True, "ocrEngineId": ocr_id, "modelId": "", "modelApiVersion": "",
+        "isHeuristicFeedbackEnabled": feedback, "ocrEngineId": ocr_id, "modelId": "", "modelApiVersion": "",
         "locale": locale, "rules": [], "domainLanguageProviderParserId": "", "useGenai": True,
         "providerId": const["providerId"], "isHeuristicFeedbackLockEnabled": False, "genaiProvider": genai,
         "learningInstanceVersion": 1, "isDefault": True, "isTestModeEnabled": False, "isImportRequest": False,
@@ -195,6 +201,52 @@ def read_dw(path) -> tuple:
     return li, meta, clusters
 
 
+# ---------------------------------------------------------------- creating directly
+
+#: Settings the Control Room wizard sends along with the fields (the rest of an instance's file is not part of a create).
+_CREATE_SETTINGS = ("domainLanguageId", "domainLanguageProviderId", "providerId", "ocrEngineId", "locale", "useGenai",
+                    "genaiProvider", "learningInstanceVersion", "isCloudExtraction", "isHeuristicFeedbackEnabled",
+                    "isTestModeEnabled", "isDefault", "rules", "modelId", "modelApiVersion",
+                    "domainLanguageProviderParserId", "classicLearningInstanceId", "modelConnectionId",
+                    "modelConnectionName", "modelConnectionVendorName", "modelConnectionModelName")
+
+
+def to_create_body(li: dict) -> dict:
+    """The body of `POST /cognitive/v3/learninginstances`, which is what the Control Room's own wizard sends (confirmed by
+    capturing it), built from a learningInstance dict. The wizard sends EVERY built-in field and column of the domain,
+    the ones not in use switched off, so a later "Show unused fields" works; so does this. Only domains in the bundled
+    catalog can be created this way; anything else goes through a `.dw` import."""
+    dom = next((d for d in load_catalog()["domains"].values() if d.get("domainId") == li.get("domainId")), None)
+    if dom is None:
+        raise LIError("this domain is not in the bundled catalog, so it cannot be created directly; "
+                      "use `doc_automation.py import FILE.dw` instead")
+    body = {"id": li.get("id") or _uuid(), "domainVersion": 1, "name": li["name"], "description": li.get("description", ""),
+            "domain": {"id": li["domainId"], "version": 1, "name": dom["domainType"],
+                       "description": dom.get("domainDescription") or f"{dom['domainType']} domain", "systemDomain": True},
+            "domainId": li["domainId"], "status": "PRIVATE"}
+    for key in _CREATE_SETTINGS:
+        if key in li:
+            body[key] = copy.deepcopy(li[key])
+
+    def with_unused(items: list, catalog_items: list, feature_type: str) -> list:
+        have = {i["name"] for i in items}
+        out = copy.deepcopy(items)
+        for entry in catalog_items:
+            if entry["name"] not in have:
+                off = _from_catalog(entry, feature_type)
+                off["isEnabled"], off["isRequired"] = False, True
+                out.append(off)
+        return out
+
+    body["fields"] = with_unused(li.get("fields", []), dom["fields"], "KEY_VALUE")
+    body["tables"] = []
+    for t in li.get("tables", []):
+        t = copy.deepcopy(t)
+        t["tableHeaders"] = with_unused(t.get("tableHeaders", []), dom["tableColumns"], "TABLE")
+        body["tables"].append(t)
+    return body
+
+
 # ---------------------------------------------------------------- checks
 
 def _prompts(li: dict, clusters: dict | None):
@@ -225,6 +277,20 @@ def check_li(li: dict, clusters: dict | None = None) -> list:
     names = [f["displayName"] for f in li.get("fields", [])]
     for n in {n for n in names if names.count(n) > 1}:
         out.append(f"duplicate field displayName {n!r}")
+    # The server keeps every built-in field of the domain in the instance (unused ones with isEnabled false) and refuses
+    # duplicate display names (IQLI114), so a custom field may not reuse the label of a built-in field that is not in
+    # this file, in any letter case.
+    try:
+        domains = load_catalog().get("domains", {})
+    except (OSError, ValueError):
+        domains = {}
+    built_in = next((d["fields"] for d in domains.values() if d.get("domainId") == li.get("domainId")), [])
+    unused = {f["displayName"].lower(): f["displayName"] for f in built_in} if built_in else {}
+    for f in li.get("fields", []):
+        if f.get("isCustom") and f["displayName"].lower() in unused:
+            out.append(f"custom field {f['name']!r}: its label {f['displayName']!r} is the label of the unused built-in field "
+                       f"{unused[f['displayName'].lower()]!r}; the server refuses duplicate labels. Use another label "
+                       "(for example 'Vendor Company') or enable the built-in field instead.")
     # alias uniqueness: AA's own defaultAliases lists contain duplicates and cross-field overlaps and import fine, so only
     # the aliases a user adds (customAliases) are checked: no repeats within a field (case-sensitive), and none that
     # match another field's alias (case-insensitive).

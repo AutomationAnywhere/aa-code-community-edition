@@ -123,6 +123,21 @@ def import_dw(client, validated: dict, is_cloud: bool | None = None, feedback: s
                          timeout=120), "import")
 
 
+def name_available(client, name: str) -> bool:
+    """Whether no learning instance already has this name (what the wizard asks before it creates one)."""
+    r = _check(client.request("get", client.base_url + "/cognitive/v3/learninginstances/checkavailability/"
+                              + urllib.parse.quote(name, safe=""), timeout=TIMEOUT), "name check")
+    return bool(r.json().get("available"))
+
+
+def create_li(client, body: dict) -> dict:
+    """Create a learning instance from JSON, exactly as the Control Room wizard does (`da_li.to_create_body` makes the body).
+    This also makes its Document Workspace Process set and the `Test Mode-<name>` set. Always confirm with the user first."""
+    r = _check(client.request("post", client.base_url + "/cognitive/v3/learninginstances", json=body, timeout=TIMEOUT),
+               "create")
+    return r.json()
+
+
 def delete_li(client, li_id: str) -> None:
     """Delete a learning instance and its generated process folder. Irreversible; confirm first."""
     _check(client.request("delete", f"{client.base_url}/cognitive/v3/learninginstances/{li_id}",
@@ -149,10 +164,18 @@ def process_uri(li_name: str) -> str:
 
 
 def find_process(client, li_name: str) -> dict | None:
-    """The generated Process file info (id, path, uri) or None if the LI has no process yet."""
+    """The generated Process file info (id, path, uri) or None if the LI has no process yet. Checks the private
+    workspace first (where import/create leaves it, and where the rest of this module's publish/run flow expects
+    it); a process a person has since checked in to the public workspace themselves (needed, for example, for a
+    Process.CreateRequestV2 call from another bot to reference it -- see the doc_automation learnings) is still
+    found, just reported from the other workspace."""
     try:
-        return client.find_file_by_path(process_path(li_name))
+        return client.find_file_by_path(process_path(li_name), workspace="private")
     except Exception:  # find_file_by_path raises when nothing matches
+        pass
+    try:
+        return client.find_file_by_path(process_path(li_name), workspace="public")
+    except Exception:
         return None
 
 

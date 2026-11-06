@@ -67,3 +67,59 @@ Some scanner compression formats break AA's batch renderer even though test mode
 Symptom: batch extraction returns mostly empty fields, the Validator shows a washed-out page, and test mode works. Fix: flatten before processing. Render each page with `pdftoppm -r 300 -png` and bundle with `img2pdf`. File size grows (6x to 40x), and the flat file fingerprints differently, which also forces a new cluster. `scripts/doc_automation.py check-docs` runs both detection checks.
 
 Diagnostic order when extraction is mostly empty: own cluster or wrong cluster match; page renders normally in the Validator; MRC or JBIG2; then prompts.
+
+## 6. What creating an instance does (confirmed live on a CE tenant, compared UI against `.dw` import)
+
+- **Both routes make the same assets.** In the user's private workspace, under `Bots\Document Workspace Processes\<name>\`: the process
+  (`<name>`, a workflow), `<name>_extractionbot`, `<name>_downloadbot` (TaskBots) and `<name>_initform` (a form). Sizes match to within the
+  length of the name. The parent `Document Workspace Processes` folder is created on first use, and each user has their own, because the
+  workspace is private. Another user's folder answers 403.
+- **A direct create also makes a `Test Mode-<name>` set; an import does not.** Inside the instance's folder, `Test Mode-<name>\` holds a
+  second workflow, extraction bot and init form (no download bot; it reuses the main one). The `.dw` import path makes only the main set.
+  Whether anything needs the Test Mode set (the instance's Test mode switch in the UI) is not yet checked.
+- **The UI creates an instance with JSON, not a file.** The wizard calls `GET /cognitive/v3/learninginstances/checkavailability/<name>`
+  (answers `{"available": true}`), `GET /cognitive/v3/domains/<domainId>?language=<id>&provider=<id>` (the domain's 50 objects), then one
+  `POST /cognitive/v3/learninginstances`. `doc_automation.py create` makes the same call (confirmed live, including a custom field), and the
+  server stores exactly what is sent. The body needs a flat `domainId` (without it: `IQLI200 Domain ID cannot be null or empty`) and, like
+  the wizard's, carries **every** built-in field of the domain (38 for Invoices) with the unused ones `isEnabled: false`, and every table column
+  (12) the same way. `import` stays for updating an instance from a newer export (it merges) and for domains the catalog does not cover.
+- **A custom field's label must differ from every built-in label, used or not.** `IQLI114` "duplicate field display names Vendor Name"
+  comes back when a custom field reuses the label of an unused built-in field (Vendor Name is one in Invoices). `da_li.check_li` and
+  `build_li` now refuse it with that explanation. A user-defined (custom) document type has no built-in fields, so it does not collide.
+- **What the wizard lets you set per field** (the Form fields and Table fields tabs): name, label, confidence 0-100, data type, required or
+  optional, "Extract field using pattern" (`regexForExtraction`), validation feedback, the Generative AI search query (the prompt; default
+  "What is the <Label>?") with an optional prompt tag, custom aliases beside the read-only defaults, and per-field **Field Rules** and
+  **Document Rules** (an "Add Rule" button on each; both start empty). A field rule is stored in the field's `rules[]` as
+  `{id, name, expression: "COND-<n>", conditions: [{id, name, operator: "AND", value: {domainFieldName, ruleType: "IS_EMPTY",
+  ruleValue: ["true"]}}], actions: [{id, value: {domainFieldNames: [..], actionType: "SHOW_ERROR", value: "<message>"}}]}`. The builder
+  does not write rules yet.
+- **The generated bots are Windows only.** Both use the `Document-Extraction` package and carry `INTENDED_TARGET`/`COMPATIBLE_TARGET` =
+  `WINDOWS`, even for cloud extraction. Running the generated process needs a connected **Windows** Bot Agent device for the download step; a
+  macOS default device cannot run them.
+- **The generated process is not a normal Process.** Its steps are `InitialStep`, `DocumentExtractionStep`, `BotStep`, `IFrameStep` (the
+  Validator, `sub_type IQBOT`) and `schedule` / `exit` steps from the `HBCWorkflow` package. It takes six inputs: `LearningInstanceName`,
+  `InputFile` (FILE), `InputFileName`, `OutputFolder`, `GroupLabel`, `Version`.
+- **Looking the process up by path needs the private workspace.** An unscoped repository file search returns nothing for these assets.
+
+## 7. The Unstructured document type (captured from the wizard, created and read back live)
+
+- **What it is.** A document type with **no built-in fields or columns**: every field is custom and the question you give it is the whole
+  extraction. Domain `8cfac775-8dea-4cf0-85db-6683d90d6f73` ("Unstructured document", "Unstructured domain like contracts"), provider
+  `c9c9a577-ee89-4dbd-9ed3-22da484ee4e8` ("Automation Anywhere (User-defined)"), `domainLanguageProviderId`
+  `6c847b8d-9a9d-4c4a-98aa-7426f8fe3486`. `GET /cognitive/v3/domains/<id>` answers with `domainObjects: []` and
+  `genaiFeature.tableFieldSupported: true`. Build it with `doc_automation.py build-li --domain unstructured --spec spec.json`; it needs at
+  least one custom field, so no clash with a built-in label can happen.
+- **Validator feedback learning is off** for it (`isHeuristicFeedbackEnabled` and every field's `isFieldHeuristicFeedbackEnabled` are false),
+  unlike Invoices. The question is therefore the only thing that steers a value.
+- **Write each question as a sentence about the document, not the field name.** The wizard's default is "What is the <Label>?"; a person who
+  tuned these wrote "What is the name of the renter in this lease document?" and "What is the address of the rental property?" instead, because
+  naming the document and the role removes ambiguity (renter against landlord, property against mailing address). `build_li` now defaults to
+  the label, never the internal name, when no question is given.
+- **Dates and amounts can stay TEXT** (the captured lease fields all are). Add normalization only when the output must be one format.
+- **Cloud extraction** (`isCloudExtraction: true`, the default here) runs the model on Automation Anywhere's side with an AAI-hosted model.
+  Provider limits seen in the response: 50 MB per file, 100 pages, PDF/JPEG/PNG/TIFF. The generated process still has a Windows-only download
+  bot, so running that generated process needs a Windows device even with cloud extraction (section 6). A Process with a native
+  `DocumentExtraction` step set to `subType: CLOUD_EXTRACTION` (the editor saves one: `learningInstanceName`, `inputFilePath` from a file
+  field, output `$&DocumentExtraction{output}{ExtractionBotOutput}{DocumentID}$`) has no bot in it. The Process builder does not write that
+  step yet.
+

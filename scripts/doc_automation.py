@@ -11,7 +11,8 @@ need `--yes` (or an interactive y); the build skill gets the user's go-ahead in 
   python3 scripts/doc_automation.py model-connection FILE.dw [--name NAME [--task-bot] | --clear --genai VENDOR]  # optional
   python3 scripts/doc_automation.py check FILE.dw              # lint before import (no network)
   python3 scripts/doc_automation.py validate FILE.dw           # upload for validation, creates nothing
-  python3 scripts/doc_automation.py import FILE.dw --yes       # create or update the LI; also creates its process
+  python3 scripts/doc_automation.py create FILE.dw --yes       # NEW LI via the wizard's own API call (also makes Test Mode)
+  python3 scripts/doc_automation.py import FILE.dw --yes       # create or update the LI from a file; also creates its process
   python3 scripts/doc_automation.py status NAME                # LI exists? process exists? ids and paths
   python3 scripts/doc_automation.py check-docs FOLDER          # find MRC / JBIG2 scans that break batch extraction
   python3 scripts/doc_automation.py flatten FILE.pdf OUT.pdf   # re-render pages as plain images (pdftoppm + img2pdf)
@@ -196,6 +197,33 @@ def cmd_import(a):
     return 0
 
 
+def cmd_create(a):
+    """Create a NEW learning instance from a built file by calling the same API the Control Room wizard calls. Nothing is
+    uploaded and nothing is polled; it also makes the Test Mode process set, which an import does not."""
+    li_doc, _meta, li_clusters = da_li.read_dw(a.file)
+    problems = da_li.check_li(li_doc, li_clusters)
+    if problems:
+        print("Fix before creating:\n  " + "\n  ".join(problems))
+        return 1
+    body = da_li.to_create_body(li_doc)
+    c = client()
+    if not da_api.name_available(c, body["name"]):
+        print(f"A learning instance named {body['name']!r} already exists. Pick another name, or update it with: import {a.file}",
+              file=sys.stderr)
+        return 2
+    confirm(c, f"CREATE a new learning instance (and its Document Workspace Process, bots, form and Test Mode copy): {body['name']}", a.yes)
+    made = da_api.create_li(c, body)
+    print(f"created {made.get('name', body['name'])} (id {made.get('id', '?')})")
+    p = None
+    for _ in range(int(a.wait / 5) + 1):
+        p = da_api.find_process(c, body["name"])
+        if p:
+            break
+        time.sleep(5)
+    print(f"process: {p['path'] if p else 'not found yet (give it a few seconds, then run: status ' + body['name'] + ')'}")
+    return 0
+
+
 def cmd_status(a):
     c = client()
     li = da_api.find_li(c, a.name)
@@ -283,6 +311,11 @@ def main(argv=None) -> int:
     i.add_argument("--yes", action="store_true")
     i.add_argument("--wait", type=int, default=90, help="seconds to wait for a new instance to appear (default 90; working imports appear within seconds)")
     i.set_defaults(fn=cmd_import)
+    cr = sub.add_parser("create", help="create a NEW learning instance from a built .dw (the wizard's own API call, no upload)")
+    cr.add_argument("file")
+    cr.add_argument("--yes", action="store_true", help="the user has approved creating it in this Control Room")
+    cr.add_argument("--wait", type=int, default=30, help="seconds to wait for the generated process to appear")
+    cr.set_defaults(fn=cmd_create)
     s = sub.add_parser("status")
     s.add_argument("name")
     s.set_defaults(fn=cmd_status)
