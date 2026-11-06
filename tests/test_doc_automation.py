@@ -245,6 +245,23 @@ def test_the_generated_process_is_looked_up_in_the_private_workspace():
     assert seen["workspace"] == "private" and seen["path"].endswith("\\my_li\\my_li")
 
 
+def test_the_generated_process_falls_back_to_the_public_workspace():
+    """A person can check the generated process in to the public workspace themselves (for example so another bot's
+    Process.CreateRequestV2 can reference it) -- it must still be found, from the other workspace, not reported missing."""
+    seen = []
+
+    class Client:
+        def find_file_by_path(self, path, workspace=None):
+            seen.append(workspace)
+            if workspace == "private":
+                raise ValueError("no file at that path")
+            return {"id": "9", "path": path}
+
+    result = da_api.find_process(Client(), "my_li")
+    assert result["id"] == "9"
+    assert seen == ["private", "public"]
+
+
 def test_a_custom_field_may_not_reuse_the_label_of_an_unused_built_in_field():
     """The API holds every built-in field of the domain (unused ones with isEnabled false) and refuses duplicate display
     names (IQLI114), so a custom 'Vendor Name' fails on the server even though the file lists only the enabled fields."""

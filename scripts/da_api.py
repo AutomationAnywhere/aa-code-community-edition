@@ -164,10 +164,18 @@ def process_uri(li_name: str) -> str:
 
 
 def find_process(client, li_name: str) -> dict | None:
-    """The generated Process file info (id, path, uri) or None if the LI has no process yet."""
+    """The generated Process file info (id, path, uri) or None if the LI has no process yet. Checks the private
+    workspace first (where import/create leaves it, and where the rest of this module's publish/run flow expects
+    it); a process a person has since checked in to the public workspace themselves (needed, for example, for a
+    Process.CreateRequestV2 call from another bot to reference it -- see the doc_automation learnings) is still
+    found, just reported from the other workspace."""
     try:
         return client.find_file_by_path(process_path(li_name), workspace="private")
     except Exception:  # find_file_by_path raises when nothing matches
+        pass
+    try:
+        return client.find_file_by_path(process_path(li_name), workspace="public")
+    except Exception:
         return None
 
 
