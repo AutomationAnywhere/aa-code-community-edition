@@ -1,0 +1,79 @@
+{
+  "description": "Smoke-test LI: shed parts order forms -- extracts requester/order header fields and the requested parts line-item table, for inventory validation and invoice generation steps downstream.",
+  "custom_fields": [
+    {
+      "name": "order_number",
+      "displayName": "Order Number",
+      "dataType": "TEXT",
+      "prompt": "What is the order number or reference number for this order form? It may be labeled 'Order #', 'Order No.', 'PO Number', or 'Reference'. Return just the alphanumeric value, e.g. 'ORD-10452'. If there is no order number on the document, return nothing."
+    },
+    {
+      "name": "order_date",
+      "displayName": "Order Date",
+      "dataType": "DATE",
+      "normalize": true,
+      "dateFormat": "MM/DD/YYYY",
+      "prompt": "What is the date this order form was created or submitted? It may be labeled 'Order Date', 'Date', or 'Date Submitted'. Return the date, e.g. '03/14/2026'. If no date is present, return nothing."
+    },
+    {
+      "name": "requester_name",
+      "displayName": "Requester Name",
+      "dataType": "TEXT",
+      "prompt": "What is the full name of the person who is placing this order (the customer or requester)? It is usually near the top of the form under a label like 'Name', 'Customer Name', or 'Ordered By'. Return the name as written, e.g. 'John Carter'. Do not return a company name here."
+    },
+    {
+      "name": "company_name",
+      "displayName": "Company Name",
+      "dataType": "TEXT",
+      "prompt": "What is the company or business name of the customer placing the order, if one is given? It may appear under 'Company' or 'Business Name'. Return the company name as written, e.g. 'Carter Builders LLC'. If the order was placed by an individual with no company listed, return nothing."
+    },
+    {
+      "name": "ship_to_address",
+      "displayName": "Ship To Address",
+      "dataType": "ADDRESS",
+      "prompt": "What is the shipping address where the shed parts should be delivered? It may be labeled 'Ship To', 'Delivery Address', or 'Shipping Address'. Return the full street address including city, state and zip, e.g. '142 Birch Lane, Dayton, OH 45402'. If no shipping address is given, return nothing."
+    },
+    {
+      "name": "requested_ship_date",
+      "displayName": "Requested Ship Date",
+      "dataType": "DATE",
+      "normalize": true,
+      "dateFormat": "MM/DD/YYYY",
+      "prompt": "What date does the customer want the order shipped or delivered by? It may be labeled 'Requested Ship Date', 'Needed By', or 'Delivery Date'. Return the date, e.g. '04/01/2026'. If no requested date is given, return nothing."
+    },
+    {
+      "name": "special_instructions",
+      "displayName": "Special Instructions",
+      "dataType": "TEXT",
+      "prompt": "Are there any special instructions, notes, or comments written on the order form, such as delivery notes or substitution preferences? Return the text as written, e.g. 'Leave at side gate if no one home.' If there are none, return nothing."
+    }
+  ],
+  "custom_columns": [
+    {
+      "name": "part_number",
+      "displayName": "Part Number",
+      "dataType": "TEXT",
+      "prompt": "What is the part number or SKU for this line item? Return it as written, e.g. 'SHD-2x4-08'. If this row has no part number printed, return nothing."
+    },
+    {
+      "name": "part_description",
+      "displayName": "Part Description",
+      "dataType": "TEXT",
+      "prompt": "What is the description of the part being ordered on this line, for example '2x4x8 pressure-treated lumber' or 'shed door hinge kit'? Return the description as written on the row."
+    },
+    {
+      "name": "quantity",
+      "displayName": "Quantity",
+      "dataType": "NUMBER",
+      "normalize": true,
+      "prompt": "What quantity of this part is being requested on this line? Return just the number, e.g. '12'. If no quantity is given for this row, return nothing."
+    },
+    {
+      "name": "unit_of_measure",
+      "displayName": "Unit of Measure",
+      "dataType": "TEXT",
+      "prompt": "What is the unit of measure for this line item's quantity, such as 'each', 'box', 'ft', or 'sheet'? If none is printed on the row, return 'each'."
+    }
+  ],
+  "table_prompt": "This document is a shed parts order form. Find the table or itemized list of parts being ordered. Each row is one part: a part number or SKU, a description of the part, the quantity being requested, and the unit of measure. Extract every row in the table, in the order it appears, including rows where some cells are blank."
+}

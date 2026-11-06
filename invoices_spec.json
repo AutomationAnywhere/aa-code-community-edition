@@ -1,0 +1,18 @@
+{
+  "description": "Invoice extraction for C:\\airgap\\Invoices (9 distinct vendor layouts): header fields common to all invoices, fields present on only some, and the line-item table. Built from the bundled Invoice domain catalog plus two custom fields the catalog doesn't cover.",
+  "custom_fields": [
+    {
+      "name": "vendor_email",
+      "displayName": "Vendor Email",
+      "dataType": "TEXT",
+      "prompt": "What is the vendor's (the company sending this invoice, not the customer being billed) contact email address? It is usually near the vendor's name, address or phone number at the top of the invoice. Return it as written, e.g. 'billing@example.com'. If no vendor email is printed anywhere on the document, return nothing."
+    },
+    {
+      "name": "balance_due",
+      "displayName": "Balance Due",
+      "dataType": "NUMBER",
+      "normalize": true,
+      "prompt": "What is the final balance due or amount still owed on this invoice, after any payments already received are subtracted? Look for a label like 'Balance Due', 'Total Due', or 'Amount Due' near the bottom of the invoice, separate from the 'Total' or 'Subtotal' lines. Return just the number, e.g. '129.00'. If the invoice has no separate balance-due line (only a Total), return nothing -- do not copy the Total value here."
+    }
+  ]
+}

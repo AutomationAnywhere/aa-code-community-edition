@@ -1,0 +1,407 @@
+{
+  "id": "c7cb61ac-156e-4701-b296-31190bfff142",
+  "domainVersion": 1,
+  "name": "ShedPartsOrderForm",
+  "description": "Smoke-test LI: shed parts order forms -- extracts requester/order header fields and the requested parts line-item table, for inventory validation and invoice generation steps downstream.",
+  "domain": {
+    "id": "8cfac775-8dea-4cf0-85db-6683d90d6f73",
+    "version": 1,
+    "name": "Unstructured document",
+    "description": "Unstructured domain like contracts",
+    "systemDomain": true
+  },
+  "status": "PRIVATE",
+  "fields": [
+    {
+      "id": "25515128-62c0-4545-96e9-b706fba7a173",
+      "domainObjectId": "",
+      "name": "order_number",
+      "displayName": "Order Number",
+      "dataType": "TEXT",
+      "featureType": "KEY_VALUE",
+      "confidenceThreshold": 0.0,
+      "isCustom": true,
+      "isRequired": false,
+      "isEnabled": true,
+      "defaultAliases": [],
+      "customAliases": [],
+      "fieldRules": [],
+      "providerFieldName": "",
+      "isNormalizationEnabled": false,
+      "normalizationFormat": "",
+      "useForExtraction": false,
+      "regexForExtraction": "",
+      "rules": [],
+      "searchQuery": {
+        "useSearchQuery": true,
+        "searchQueryValue": "What is the order number or reference number for this order form? It may be labeled 'Order #', 'Order No.', 'PO Number', or 'Reference'. Return just the alphanumeric value, e.g. 'ORD-10452'. If there is no order number on the document, return nothing."
+      },
+      "isFieldHeuristicFeedbackEnabled": false
+    },
+    {
+      "id": "b97db577-1fe5-493a-b815-bf9b55dd2a5f",
+      "domainObjectId": "",
+      "name": "order_date",
+      "displayName": "Order Date",
+      "dataType": "DATE",
+      "featureType": "KEY_VALUE",
+      "confidenceThreshold": 0.0,
+      "isCustom": true,
+      "isRequired": false,
+      "isEnabled": true,
+      "defaultAliases": [],
+      "customAliases": [],
+      "fieldRules": [],
+      "providerFieldName": "",
+      "isNormalizationEnabled": true,
+      "normalizationFormat": "MM/DD/YYYY",
+      "useForExtraction": false,
+      "regexForExtraction": "",
+      "rules": [],
+      "searchQuery": {
+        "useSearchQuery": true,
+        "searchQueryValue": "What is the date this order form was created or submitted? It may be labeled 'Order Date', 'Date', or 'Date Submitted'. Return the date, e.g. '03/14/2026'. If no date is present, return nothing."
+      },
+      "isFieldHeuristicFeedbackEnabled": false
+    },
+    {
+      "id": "384ecd6e-6ba8-49db-bf29-d5dd7556d6f9",
+      "domainObjectId": "",
+      "name": "requester_name",
+      "displayName": "Requester Name",
+      "dataType": "TEXT",
+      "featureType": "KEY_VALUE",
+      "confidenceThreshold": 0.0,
+      "isCustom": true,
+      "isRequired": false,
+      "isEnabled": true,
+      "defaultAliases": [],
+      "customAliases": [],
+      "fieldRules": [],
+      "providerFieldName": "",
+      "isNormalizationEnabled": false,
+      "normalizationFormat": "",
+      "useForExtraction": false,
+      "regexForExtraction": "",
+      "rules": [],
+      "searchQuery": {
+        "useSearchQuery": true,
+        "searchQueryValue": "What is the full name of the person who is placing this order (the customer or requester)? It is usually near the top of the form under a label like 'Name', 'Customer Name', or 'Ordered By'. Return the name as written, e.g. 'John Carter'. Do not return a company name here."
+      },
+      "isFieldHeuristicFeedbackEnabled": false
+    },
+    {
+      "id": "47560075-29e4-4a04-866c-e8a874a47c7d",
+      "domainObjectId": "",
+      "name": "company_name",
+      "displayName": "Company Name",
+      "dataType": "TEXT",
+      "featureType": "KEY_VALUE",
+      "confidenceThreshold": 0.0,
+      "isCustom": true,
+      "isRequired": false,
+      "isEnabled": true,
+      "defaultAliases": [],
+      "customAliases": [],
+      "fieldRules": [],
+      "providerFieldName": "",
+      "isNormalizationEnabled": false,
+      "normalizationFormat": "",
+      "useForExtraction": false,
+      "regexForExtraction": "",
+      "rules": [],
+      "searchQuery": {
+        "useSearchQuery": true,
+        "searchQueryValue": "What is the company or business name of the customer who is PLACING this order, if one is given? It may appear near 'Ordered By' under a label like 'Company' or 'Business Name'. Do NOT return the vendor's own name printed in the letterhead or title at the top of the form (for example 'Shedworks Supply Co.') -- that is who is selling the parts, not the customer. Return the customer's company as written, e.g. 'Carter Builders LLC'. If the order was placed by an individual with no customer company listed, return nothing."
+      },
+      "isFieldHeuristicFeedbackEnabled": false
+    },
+    {
+      "id": "996333c5-f75b-48c5-9bff-3b97607e154e",
+      "domainObjectId": "",
+      "name": "ship_to_address",
+      "displayName": "Ship To Address",
+      "dataType": "ADDRESS",
+      "featureType": "KEY_VALUE",
+      "confidenceThreshold": 0.0,
+      "isCustom": true,
+      "isRequired": false,
+      "isEnabled": true,
+      "defaultAliases": [],
+      "customAliases": [],
+      "fieldRules": [],
+      "providerFieldName": "",
+      "isNormalizationEnabled": false,
+      "normalizationFormat": "",
+      "useForExtraction": false,
+      "regexForExtraction": "",
+      "rules": [],
+      "searchQuery": {
+        "useSearchQuery": true,
+        "searchQueryValue": "What is the shipping address where the shed parts should be delivered? It may be labeled 'Ship To', 'Delivery Address', or 'Shipping Address'. Return the full street address including city, state and zip, e.g. '142 Birch Lane, Dayton, OH 45402'. If no shipping address is given, return nothing."
+      },
+      "isFieldHeuristicFeedbackEnabled": false
+    },
+    {
+      "id": "6dcbbacd-f9b0-462f-87c3-ed73a1c2ad79",
+      "domainObjectId": "",
+      "name": "requested_ship_date",
+      "displayName": "Requested Ship Date",
+      "dataType": "DATE",
+      "featureType": "KEY_VALUE",
+      "confidenceThreshold": 0.0,
+      "isCustom": true,
+      "isRequired": false,
+      "isEnabled": true,
+      "defaultAliases": [],
+      "customAliases": [],
+      "fieldRules": [],
+      "providerFieldName": "",
+      "isNormalizationEnabled": true,
+      "normalizationFormat": "MM/DD/YYYY",
+      "useForExtraction": false,
+      "regexForExtraction": "",
+      "rules": [],
+      "searchQuery": {
+        "useSearchQuery": true,
+        "searchQueryValue": "What date does the customer want the order shipped or delivered by? It may be labeled 'Requested Ship Date', 'Needed By', or 'Delivery Date'. Return the date, e.g. '04/01/2026'. If no requested date is given, return nothing."
+      },
+      "isFieldHeuristicFeedbackEnabled": false
+    },
+    {
+      "id": "e1d55496-e79b-44ae-abb0-597f5c11f547",
+      "domainObjectId": "",
+      "name": "special_instructions",
+      "displayName": "Special Instructions",
+      "dataType": "TEXT",
+      "featureType": "KEY_VALUE",
+      "confidenceThreshold": 0.0,
+      "isCustom": true,
+      "isRequired": false,
+      "isEnabled": true,
+      "defaultAliases": [],
+      "customAliases": [],
+      "fieldRules": [],
+      "providerFieldName": "",
+      "isNormalizationEnabled": false,
+      "normalizationFormat": "",
+      "useForExtraction": false,
+      "regexForExtraction": "",
+      "rules": [],
+      "searchQuery": {
+        "useSearchQuery": true,
+        "searchQueryValue": "Are there any special instructions, notes, or comments written on the order form, such as delivery notes or substitution preferences? Return the text as written, e.g. 'Leave at side gate if no one home.' If there are none, return nothing."
+      },
+      "isFieldHeuristicFeedbackEnabled": false
+    },
+    {
+      "id": "c1d1dfd7-5f26-45bd-9a17-73fed930aea9",
+      "domainObjectId": "",
+      "name": "contains_tabl",
+      "displayName": "contains table",
+      "dataType": "TEXT",
+      "featureType": "KEY_VALUE",
+      "confidenceThreshold": 0.0,
+      "isCustom": true,
+      "isRequired": true,
+      "isEnabled": true,
+      "defaultAliases": [],
+      "customAliases": [],
+      "fieldRules": [],
+      "providerFieldName": "",
+      "isNormalizationEnabled": false,
+      "normalizationFormat": "",
+      "useForExtraction": false,
+      "regexForExtraction": "",
+      "rules": [],
+      "searchQuery": {
+        "useSearchQuery": true,
+        "searchQueryValue": "Does this document contain a table?[@GenAIVision]"
+      },
+      "isFieldHeuristicFeedbackEnabled": false
+    }
+  ],
+  "tables": [
+    {
+      "id": "525eeb40-1470-49ba-9a1a-c17a14ae1ebb",
+      "name": "table",
+      "description": "",
+      "tableHeaders": [
+        {
+          "id": "a6b549eb-63c3-4539-9932-d3cd46b42f72",
+          "domainObjectId": "",
+          "name": "part_number",
+          "displayName": "Part Number",
+          "dataType": "TEXT",
+          "featureType": "TABLE_HEADER",
+          "confidenceThreshold": 0.0,
+          "isCustom": true,
+          "isRequired": false,
+          "isEnabled": true,
+          "defaultAliases": [],
+          "customAliases": [],
+          "fieldRules": [],
+          "providerFieldName": "",
+          "isNormalizationEnabled": false,
+          "normalizationFormat": "",
+          "useForExtraction": false,
+          "regexForExtraction": "",
+          "rules": [],
+          "searchQuery": {
+            "useSearchQuery": true,
+            "searchQueryValue": "What is the part number or SKU for this line item? Return it as written, e.g. 'SHD-2x4-08'. If this row has no part number printed, return nothing."
+          },
+          "isFieldHeuristicFeedbackEnabled": false
+        },
+        {
+          "id": "708bbe7b-e6e4-48d6-9ee2-5e1e1375824c",
+          "domainObjectId": "",
+          "name": "part_description",
+          "displayName": "Part Description",
+          "dataType": "TEXT",
+          "featureType": "TABLE_HEADER",
+          "confidenceThreshold": 0.0,
+          "isCustom": true,
+          "isRequired": false,
+          "isEnabled": true,
+          "defaultAliases": [],
+          "customAliases": [],
+          "fieldRules": [],
+          "providerFieldName": "",
+          "isNormalizationEnabled": false,
+          "normalizationFormat": "",
+          "useForExtraction": false,
+          "regexForExtraction": "",
+          "rules": [],
+          "searchQuery": {
+            "useSearchQuery": true,
+            "searchQueryValue": "What is the description of the part being ordered on this line, for example '2x4x8 pressure-treated lumber' or 'shed door hinge kit'? Return the description as written on the row."
+          },
+          "isFieldHeuristicFeedbackEnabled": false
+        },
+        {
+          "id": "f8bfcd01-f31e-4c6c-9dcb-8fe56a86a0f9",
+          "domainObjectId": "",
+          "name": "quantity",
+          "displayName": "Quantity",
+          "dataType": "NUMBER",
+          "featureType": "TABLE_HEADER",
+          "confidenceThreshold": 0.0,
+          "isCustom": true,
+          "isRequired": false,
+          "isEnabled": true,
+          "defaultAliases": [],
+          "customAliases": [],
+          "fieldRules": [],
+          "providerFieldName": "",
+          "isNormalizationEnabled": true,
+          "normalizationFormat": "",
+          "useForExtraction": false,
+          "regexForExtraction": "",
+          "rules": [],
+          "searchQuery": {
+            "useSearchQuery": true,
+            "searchQueryValue": "What quantity of this part is being requested on this line? Return just the number, e.g. '12'. If no quantity is given for this row, return nothing."
+          },
+          "isFieldHeuristicFeedbackEnabled": false
+        },
+        {
+          "id": "7fd66607-82c3-4f98-8260-bce126805227",
+          "domainObjectId": "",
+          "name": "unit_of_measure",
+          "displayName": "Unit of Measure",
+          "dataType": "TEXT",
+          "featureType": "TABLE_HEADER",
+          "confidenceThreshold": 0.0,
+          "isCustom": true,
+          "isRequired": false,
+          "isEnabled": true,
+          "defaultAliases": [],
+          "customAliases": [],
+          "fieldRules": [],
+          "providerFieldName": "",
+          "isNormalizationEnabled": false,
+          "normalizationFormat": "",
+          "useForExtraction": false,
+          "regexForExtraction": "",
+          "rules": [],
+          "searchQuery": {
+            "useSearchQuery": true,
+            "searchQueryValue": "What is the unit of measure for this line item's quantity, such as 'each', 'box', 'ft', or 'sheet'? If none is printed on the row, return 'each'."
+          },
+          "isFieldHeuristicFeedbackEnabled": false
+        }
+      ],
+      "tablePrompt": "This document is a shed parts order form. Find the table or itemized list of parts being ordered. Each row is one part: a part number or SKU, a description of the part, the quantity being requested, and the unit of measure. Extract every row in the table, in the order it appears, including rows where some cells are blank."
+    }
+  ],
+  "languages": [
+    {
+      "languageId": "b62efa19-3592-4d2b-910a-e9c1c7dae1a9",
+      "name": "English",
+      "code": "EN"
+    }
+  ],
+  "processes": [
+    {
+      "id": 101642828,
+      "path": "repository:///Automation%20Anywhere/Bots/Document%20Workspace%20Processes/ShedPartsOrderForm/ShedPartsOrderForm",
+      "processStatus": "PRIVATE",
+      "createdBy": 100023640,
+      "isTestModeEnabled": false
+    },
+    {
+      "id": 101642827,
+      "path": "repository:///Automation%20Anywhere/Bots/Document%20Workspace%20Processes/ShedPartsOrderForm/Test%20Mode-ShedPartsOrderForm/Test%20Mode-ShedPartsOrderForm",
+      "processStatus": "PRIVATE",
+      "createdBy": 100023640,
+      "isTestModeEnabled": true
+    }
+  ],
+  "provider": {
+    "id": "C9C9A577-EE89-4DBD-9ED3-22DA484EE4E8",
+    "name": "Automation Anywhere (User-defined)",
+    "isExternal": false,
+    "config": {
+      "maxFileSizeName": "50MB",
+      "maxFileSizeBytes": 52428800,
+      "maxPages": 100,
+      "maxPagesAsync": 100,
+      "fileTypes": [
+        "JPEG",
+        "PNG",
+        "PDF",
+        "TIFF"
+      ],
+      "note": "true"
+    },
+    "isHeuristicFeedbackEnabled": true
+  },
+  "classicLearningInstanceId": "",
+  "isHeuristicFeedbackEnabled": false,
+  "ocrEngine": {
+    "id": "5a43bd9c-62ee-4726-b343-1c85c20cb9fd",
+    "name": "ABBYY",
+    "description": "ABBYY OCR Engine"
+  },
+  "modelId": "",
+  "modelApiVersion": "",
+  "modelMajorVersion": "",
+  "locale": "en-US",
+  "rules": [],
+  "messages": [],
+  "useGenai": true,
+  "genaiFeature": {
+    "tableFieldSupported": true
+  },
+  "isHeuristicFeedbackLockEnabled": false,
+  "isAdvancedTrainingPersistenceSupported": true,
+  "genaiProvider": "Anthropic",
+  "learningInstanceVersion": 1,
+  "isDefault": true,
+  "isTestModeEnabled": false,
+  "baseLearningInstanceId": "c7cb61ac-156e-4701-b296-31190bfff142",
+  "isCloudExtraction": true,
+  "modelConnectionId": "",
+  "modelConnectionName": ""
+}
