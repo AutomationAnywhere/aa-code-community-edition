@@ -1,0 +1,69 @@
+# Document Automation field notes (general lessons)
+
+Empirical lessons from tuning real learning instances (LIs). Customer and vendor names are removed; the lessons stand. Read the section that matches the symptom. Companion docs: `tuning-playbook.md` (what to do) and `li-reference.md` (file format).
+
+## 1. Prompts, aliases and fields
+
+**1.1 Alias match bypasses the prompt (check this first).** If any `defaultAliases` or `customAliases` entry matches a label on the document, AA does a plain OCR key/value extraction and never runs the GenAI prompt (or the ASQ). Only when no alias matches does the prompt run. When a prompt is "ignored", ask which alias is matching before rewriting anything. The earlier theory that aliases are injected into the prompt was wrong; pruning the matching alias fixes both cases, which is why the error survived.
+
+**1.2 `defaultAliases` are effectively immutable.** Removing built-in default aliases in a `.dw` is silently reverted on the next export. Disabling a built-in field does not help either: disabled fields still count in the cross-field alias uniqueness check. What works:
+1. Delete the whole built-in field entry from `fields`, then add a custom field with a different `name` and `displayName` and exactly the aliases you want. AA accepts the deletion and does not re-inject the field. Update any ASQ or rule that referenced the old name.
+2. Add a separate aliasless auxiliary field for GenAI-only logic.
+3. Validator-UI heuristic feedback for a single document (last resort, section 4.6).
+`customAliases` removals do persist.
+
+**1.3 Bare generic aliases are a footgun on aggregate-amount fields.** `total`, `tax`, `amount` and `balance` match every subtotal label (`TOTAL INSURANCE`, `TOTAL REAL ESTATE TAX`) on reconciliation-style documents. Audit built-in aliases on `total_amount` and `tax_amount` when starting a new LI. Pruning is not always enough, so combine with 1.2.
+
+**1.4 Credits need a separate aliasless field.** Prompt rewrites on the primary amount field did nothing across several iterations because aliases matched on every document. Add a custom field such as `Is Credit` with empty aliases and `@GenAIVision`, asking for Yes/No, and negate the amount in post-processing.
+
+**1.5 Multi-amount-column tables.** "The amount column" defaults to the leftmost or most prominent column. List the actual column-name pairs seen (`Total / Tenant Share`, `Projected / Actual`) and say which one is wanted. The same applies to form-field amounts when documents show gross/net or projected/actual pairs.
+
+**1.6 Description columns are the most vendor-specific column.** Exclusion lists ("do not include codes") cause truncation. Inclusion lists ("include ALL text") cause contamination from adjacent columns. Keep the global prompt neutral ("return the text from the Description column; do not include data from other columns") and fix individual vendors with column-only ASQs.
+
+**1.7 Geographic date logic regresses.** A global hint like "APAC invoices use DD/MM" got applied to every vendor and cost double-digit accuracy. Global date guidance should cover only unambiguous separators (periods are DD.MM). Leave slash dates to normalization, and to ASQs where the format is known.
+
+**1.8 "Return nothing" can suppress real values.** Use "Do NOT return the word 'null'" and "if the field is truly not present, leave it blank". A blunt "return nothing if not found" made the model give up on ambiguous cases.
+
+**1.9 Currency symbols.** If truth expects `USD` and the document shows `US$`, no prompt can reconcile that. Flag inconsistent truth data to the user instead of engineering around it.
+
+**1.10 Bank account fields are ASQ-first.** Each vendor wants a different format. Set a sane baseline and move to per-vendor ASQs quickly.
+
+## 2. ASQ patterns
+
+- **Column-only table ASQ is the default** for table issues (`adaptiveTablePrompt: ""`, `isDefaultPromptProvided: true`). Use a full table ASQ only when the structure is unusual (multiple tables, nested tables, wrong table targeted).
+- **Single-line tables** confuse the model into extracting summary rows. Name both the one line item to keep and the summary rows to skip.
+- **Stacked or supporting-document PDFs** (primary invoice followed by sub-invoices, certificates, ledgers) contaminate table extraction. A per-cluster ASQ naming the page or section is mandatory.
+- **ASQ requires the cluster to exist.** A document that fingerprint-matches an existing cluster has no cluster of its own. The user must retrain it in the Validator UI (or flatten the PDF, which changes its fingerprint) before an ASQ can target it. Check the latest export for the document's own cluster before proposing an ASQ.
+- **Same vendor, different truth expectations** need separate ASQs per cluster.
+- **ASQs that merely state the right interpretation often do not fire.** Be directive, but first look at the document: the model may already be right.
+- **An ASQ can destabilize other fields on its cluster.** After adding ASQs to a cluster, check every field for that cluster in the next run.
+
+## 3. Fingerprints and import
+
+- **Always build from a fresh export.** Fingerprints drift on every export/import cycle, and carrying cluster files forward orphans ASQs. Expect roughly 10 to 15 percent ASQ loss per import. Verify retention in the next export and re-inject.
+- **Use Merge, not Replace,** when importing feedback.
+- **Some clusters never stabilize.** After two consecutive losses, mark a cluster as persistent drift and prefer a global fix.
+- **Clusters can merge unrelated documents.** A sparse single-line invoice fingerprint-matched a different vendor's cluster and inherited ASQs that did not fit. If a document returns mostly empty fields, suspect a wrong cluster match first, then retrain it in the Validator UI.
+- **Importing a modified copy with a new id fails.** Use the UI's Copy function to duplicate an LI.
+- **Update mode:** `name` must match and `learningInstanceVersion` must increase. Create mode works for LIs built from scratch.
+
+## 4. Workflow
+
+**4.1 Ask Required vs Optional before the first build.** Optional for everything is almost always right during tuning.
+**4.2 Ask for a fresh LI export with every set of results.** Without cluster files there is nothing to inject ASQs into. The export API call is asynchronous: it queues the export and the Control Room notifies the user with a download link, so the user supplies the file.
+**4.3 Global prompts first, then ASQs.** Get global prompts stable in two or three iterations before layering ASQs, otherwise you cannot tell global from local failures.
+**4.4 Review the source PDF before writing any prompt.** The comparison shows what went wrong; only the document shows why. Several rounds of ever-stronger ASQ language failed because the model was already right.
+**4.5 Check truth data format against normalization output.** Truth must be in the post-normalization format. DD/MM dates in truth against MM/DD normalized output produced "swap errors" that were really format mismatches and cost two iterations.
+**4.6 Validator-UI heuristic feedback is the last resort.** Correct the value in the Validator and save; AA stores it as cluster feedback that bypasses OCR and GenAI for that field on that layout. It is per document, per field, and does not generalize.
+**4.7 Add an always-trip field during testing.** With every field optional, clean documents skip the Validator queue. A dummy custom field that always raises a validation issue routes every document there for bulk review. Remove it before production.
+**4.8 Cosmetic differences are not failures.** Leading zeros in dates, equivalent numbers (`169.6` vs `169.60`) and whitespace around separators should be tolerated by the comparer and never get an ASQ. Watch for Excel mangling long numbers in truth data (scientific notation).
+
+## 5. Document quality
+
+Some scanner compression formats break AA's batch renderer even though test mode handles them:
+- **MRC** (HP multifunction scans with a mask layer). Detect: `pdfimages -list doc.pdf | awk '$3=="mask"' | wc -l` is non-zero.
+- **JBIG2** (many Xerox scans). Detect: `pdfimages -list doc.pdf | awk '$5=="jbig2"' | wc -l` is non-zero. JBIG2 also has a history of silently swapping digits.
+
+Symptom: batch extraction returns mostly empty fields, the Validator shows a washed-out page, and test mode works. Fix: flatten before processing. Render each page with `pdftoppm -r 300 -png` and bundle with `img2pdf`. File size grows (6x to 40x), and the flat file fingerprints differently, which also forces a new cluster. `scripts/doc_automation.py check-docs` runs both detection checks.
+
+Diagnostic order when extraction is mostly empty: own cluster or wrong cluster match; page renders normally in the Validator; MRC or JBIG2; then prompts.

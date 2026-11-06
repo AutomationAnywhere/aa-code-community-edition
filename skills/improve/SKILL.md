@@ -36,6 +36,12 @@ customer's data.
 3. Show the user the candidate list in plain language ("Here's what I think we learned -- anything wrong or private?"), drop
    anything they object to, then record each:
    `python3 "$PROJECT_ROOT/scripts/learnings.py" add --area <api_task|taskbot|ai_skill|ai_agent|rest|json|database|testing|platform|control_room_api|onboarding|prompting|other> --summary "<what is true>" --detail "symptom -> cause -> fix" --evidence "<the run or response that proved it>"`
+   **Document Automation** learnings (the learning instance, .dw format, import, extraction, tuning, truth data, the
+   generated process itself) go in their own domain: add `--domain da` with
+   `--area <li_format|import|extraction|tuning|truth_data|generated_process|other>`, read them with `show --domain da`
+   and `skills/doc-automation/references/community-learnings.md`, and share them with `submit --domain da`. Never put
+   document values, file names, customer or patient details in one. Wiring the generated process into a main Process is
+   a build learning (no `--domain`).
 4. If a learning contradicts a reference file, say so -- the reference may be wrong for this tenant/version.
 
 ## 2. Share them (optional, user's choice; one command, no files)

@@ -1,0 +1,121 @@
+{
+ "triggers": [],
+ "nodes": [
+  {
+   "uid": "c862aad6-7841-4e60-af30-f772b9cff20c",
+   "commandName": "DownloadCommand",
+   "packageName": "Document-Extraction",
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "documentID",
+     "value": {
+      "type": "STRING",
+      "expression": "$DocumentID$"
+     }
+    },
+    {
+     "name": "DocumentTypeSelection",
+     "value": {
+      "type": "STRING",
+      "string": "FromVariable"
+     }
+    },
+    {
+     "name": "documentTypeFromVariable",
+     "value": {
+      "type": "STRING",
+      "expression": "$DocumentType$"
+     }
+    },
+    {
+     "name": "outputFolderPath",
+     "value": {
+      "type": "STRING",
+      "expression": "$OutputFolder$"
+     }
+    },
+    {
+     "name": "deleteDocumentAfterDownload",
+     "value": {
+      "type": "BOOLEAN",
+      "boolean": true
+     }
+    }
+   ],
+   "returnTo": {
+    "type": "VARIABLE",
+    "variableName": "DownloadOutputStatus"
+   }
+  }
+ ],
+ "variables": [
+  {
+   "name": "prompt-assignment",
+   "description": "A variable you can use for assignments",
+   "type": "STRING",
+   "subtype": "UNDEFINED",
+   "readOnly": false,
+   "input": false,
+   "output": false
+  },
+  {
+   "name": "DocumentID",
+   "description": "",
+   "type": "STRING",
+   "readOnly": false,
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "DownloadOutputStatus",
+   "description": "",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "OutputFolder",
+   "description": "",
+   "type": "STRING",
+   "readOnly": false,
+   "input": true,
+   "output": false
+  },
+  {
+   "name": "DocumentType",
+   "description": "",
+   "type": "STRING",
+   "readOnly": false,
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  }
+ ],
+ "breakpoints": [],
+ "packages": [
+  {
+   "name": "Document-Extraction",
+   "version": "3.39.13"
+  }
+ ],
+ "migrationJournalReviewIds": [],
+ "workItemTemplateName": null,
+ "properties": {
+  "improvedNumberSupport": true,
+  "automationPriority": "PRIORITY_HIGH",
+  "botCodeVersion": "2"
+ }
+}

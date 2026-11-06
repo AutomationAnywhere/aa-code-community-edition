@@ -66,6 +66,7 @@ that fails. More ideas: [`skills/build/references/example-prompts.md`](skills/bu
 | "have an AI write/classify/summarize..." | an **AI Skill** (prompt + model) called from an API Task |
 | "an approval workflow: validate, a person decides, then write it once" | a native **Process**: a start form, API Task / TaskBot / AI-agent steps, If / Else if / Else, a parallel Split, forms midway for people, and a **Go to** so a step both paths need exists once. It is checked against the editor's rules, run for real (forms answered through the API) and its step outputs read back |
 | "explain / document this process" | a full **Process Design Document** written from the saved code alone, ending with recommendations (fixes, where an AI Skill or Agent would help, what comes before and after) |
+| "pull the fields from these invoices / read these scanned forms" | a **Document Automation** learning instance (the default over the basic PDF package), imported with its Document Workspace Process, which becomes a step of your Process; optionally truth data and tuning against your sample documents |
 | "an assistant that decides what to do" | an **AI Agent** whose tools are your automations, with tool descriptions and a system prompt that names every handoff |
 | "fix / improve / review my bot at <path>" | reads the live bot, reproduces the problem, patches it in place, re-tests |
 | "add a tool to my agent" | builds + tests the tool, refreshes the agent's tool snapshot and prompt |
@@ -125,17 +126,19 @@ usable only when its parent is.
 | `custom-package` | experimental | extends the catalog TaskBots build from |
 | `custom-connector` | experimental | wrap a REST API from an OpenAPI file as a package, with logo and API-key/Bearer authentication (create, test, publish, call) |
 | `process` | stable | native Processes: forms, API Task / TaskBot / AI Agent steps, If, Split, Go to; checked, run and explained |
+| `document-automation` | experimental | learning instances for document extraction: build, import, run samples, truth data, tuning; the generated process is a `process` step |
 | `scheduling` | experimental | run a checked-in bot on a schedule on a machine you choose; odd patterns become the several schedules they need |
 | `requirements`, `tester` | experimental | roles in the build team: brief before design, independent verification after |
 
 ---
 
-## The four skills
+## The five skills
 
 | Command | Use it to |
 |---|---|
 | `/aa-code-ce:onboarding` | one-time setup per machine (or when your API key / tenant changes) |
 | `/aa-code-ce:build` | build, edit, test automations (also triggers when you just describe what you want) |
+| `/aa-code-ce:doc-automation` | extract data from documents with a Document Automation learning instance, build truth data, tune accuracy (also triggers from build) |
 | `/aa-code-ce:explain` | write a full design document (PDD) for a Process or bot from its code alone |
 | `/aa-code-ce:improve` | review what the plugin learned from your session, share it, update the plugin |
 
@@ -258,6 +261,8 @@ skills/
   build/SKILL.md       the main skill
   build/references/    playbook, troubleshooting, example prompts, confirmed node shapes, Control Room API index,
                        self-testing, AI skills, AI agents, solution design, live-patching gotchas, community learnings
+  doc-automation/      Document Automation: SKILL.md + references (.dw format, domain catalog, tuning playbook,
+                       field notes, truth data guide, generated process template, DA community learnings)
   explain/SKILL.md     design document (PDD) written from the saved code alone
   improve/SKILL.md     record / share learnings, update, maintainers' merge
 scripts/
@@ -265,6 +270,8 @@ scripts/
   aa_package_api.py    CLI: list / upload / set-default custom package versions
   ui_nodes.py          Recorder / Keystrokes / browser open + close nodes for web UI TaskBots (cloned from real captured nodes)
   uwa_nodes.py         step builders for the Universal Web Automation package (sessions, FSD, close-on-every-path shape)
+  doc_automation.py    Document Automation CLI (build-li, check, validate, import, process, compare, tuning helpers
+                       in da_li.py, API calls in da_api.py, truth comparison in da_compare.py)
   capabilities.py      finds and routes the capability packs
   review.py            the pre-release gate (capabilities, credentials, changelog, version bump, tests)
   new_package.py       scaffold a new custom package project (SDK jars + working template)
@@ -280,7 +287,7 @@ package-sdk/           bundled A360 package SDK jars + javadoc, AA samples, a fu
   package_release.py   build a shareable zip (maintainers)
 install.sh / install.ps1   one-command install from an unzipped folder
 tests/                 offline unit tests + tests/e2e (the live proof suite)
-~/.aa-code-ce/   (NOT in the repo) config.json, profile.json, catalog/, learnings.jsonl, token cache, venv
+~/.aa-code-ce/   (NOT in the repo) config.json, profile.json, catalog/, learnings.jsonl, learnings-da.jsonl, token cache, venv
 ```
 
 ## Status and known limits

@@ -3,7 +3,7 @@
 Node shapes were read from Processes the Control Room editor saved (`tests/fixtures/process/process_form_split_join_bots.json`, and public
 sample Processes with If/Else, Form and Approval steps) and the builders are checked against them in `tests/test_process_builder.py`.
 A Process is a list of steps. The start is a form (`root`); then API Task steps (`api`), TaskBot steps (`bot`), Form steps that send a person
-a screen midway (`form_step`), decisions (`if_`, always with an else), parallel sections (`split`, which joins on its own) and `end`.
+a screen midway (`form_step`), steps that call another Process (`process_step`), decisions (`if_`, always with an else), parallel sections (`split`, which joins on its own) and `end`.
 
     form  = forms.new_form("Invoice", [forms.textbox("TextBox0", "Vendor")])
     steps = [
@@ -134,6 +134,20 @@ def bot(anchor: str, path: str, interface: list, inputs: dict | None = None, exe
                                 {"name": "automation", "value": _automation(path, _interface_variables(interface), inputs)},
                                 _s("executionMode", execution_mode), {"name": "queueTimeout", "value": {"type": "DURATION", "string": "86400s"}},
                                 _s("piiTag", "")], anchor)
+
+
+def process_step(anchor: str, path: str, interface: list, inputs: dict | None = None, task_name: str = "",
+                 target_roles: list | None = None) -> dict:
+    """A step that calls another Process (for example the Document Workspace Process a learning instance import creates).
+    `interface` is the called process's `variables`. A process may call another only one level deep. `target_roles`
+    (role names) fills `targetUsers` as the editor does; leave it out to let the platform default apply."""
+    attrs = [_s("taskName", task_name or anchor),
+             {"name": "automation", "value": _automation(path, _interface_variables(interface), inputs)}]
+    if target_roles:
+        attrs.append({"name": "targetUsers", "value": {"type": "USERGROUP",
+                                                       "userGroup": {"type": "ROLE", "names": list(target_roles)}}})
+    attrs.append({"name": "hideTask", "value": {"type": "BOOLEAN", "boolean": False}})
+    return _node(_TASK, "Process", attrs, anchor)
 
 
 def form_step(anchor: str, path: str, form: dict, buttons: list, inputs: dict | None = None, contributor: str = "CREATOR",

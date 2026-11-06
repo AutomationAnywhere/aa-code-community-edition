@@ -29,6 +29,8 @@ ERROR_MARKERS = ("Traceback (most recent call last)", "SelfTestExecutionError", 
                  "HTTPError", "FileCloneReadOnlyError", "UnsupportedForTargetError", "UnknownFieldError",
                  "MissingRequiredFieldError", "repository.exception", "restricted.tags")
 RECORDED = re.compile(r"learnings\.py\"?\s+add\b")
+#: Document Automation work (scripts/doc_automation.py commands); its learnings go to the separate "da" domain.
+DA_COMMAND = re.compile(r'doc_automation\.py"?\s+(?:import|build-li|process|compare)')
 MIN_WORK_CALLS_WITHOUT_ERRORS = 10
 MIN_ERRORS_TO_NUDGE_DURING_ONBOARDING = 5
 MAX_ERROR_RESULT_CHARS = 3000
@@ -75,7 +77,8 @@ def analyze(transcript_text: str) -> dict:
     if not calls and not results:                      # not a parseable transcript: fall back to raw text
         calls, results = [transcript_text], [transcript_text]
     call_text = "\n".join(calls)
-    return {"work": sum(call_text.count(m) for m in WORK_MARKERS),
+    da = len(DA_COMMAND.findall(call_text))
+    return {"work": sum(call_text.count(m) for m in WORK_MARKERS) + da, "da_work": da,
             "errors": sum("\n".join(results).count(m) for m in ERROR_MARKERS),
             "recorded": bool(RECORDED.search(call_text)), "onboarding": onboarding}
 
@@ -100,7 +103,10 @@ def decide_stop(hook_input: dict, transcript_text: str, state: dict):
         "behavior, a node/field shape, a platform quirk, a better way to do a step. For each, run:\n"
         f"python3 \"{PLUGIN_ROOT / 'scripts' / 'learnings.py'}\" add --area <api_task|taskbot|ai_skill|ai_agent|rest|json|database|testing|platform|control_room_api|onboarding|prompting|other> "
         "--summary \"<one standalone sentence>\" --detail \"symptom -> cause -> fix\" --evidence \"<the run or response that proved it>\"\n"
-        "Skip anything unverified, guessed, or specific to this user's data. If there is genuinely nothing new, say so in one "
+        + ("For Document Automation learnings (the learning instance, .dw format, import, extraction, tuning, truth data) add "
+           "--domain da with --area <li_format|import|extraction|tuning|truth_data|generated_process|other>, and never include "
+           "document values or file names.\n" if a.get("da_work") else "")
+        + "Skip anything unverified, guessed, or specific to this user's data. If there is genuinely nothing new, say so in one "
         "line. Then tell the user in one sentence that /aa-code-ce:improve lets them review and share these. "
         "Do not redo any work or start anything new."
     )
@@ -141,12 +147,13 @@ def stop() -> None:
 def session_start() -> None:
     from scripts import learnings as L
 
-    rows = L.read_log()
+    rows = L.read_log()                          # general build learnings only; DA ones are read by the doc-automation skill
     if not rows:
         return
     lines = [f"- [{r['area']}] {r['summary']}" + (f" ({r['detail']})" if r.get("detail") else "") for r in rows[-25:]]
     text = ("AA Code CE: this machine has recorded learnings from earlier sessions -- apply them when building "
-            "Automation Anywhere assets (details: scripts/learnings.py show):\n" + "\n".join(lines))
+            "Automation Anywhere assets (details: scripts/learnings.py show; Document Automation learnings: "
+            "scripts/learnings.py show --domain da):\n" + "\n".join(lines))
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": text[:6000]}}))
 
 

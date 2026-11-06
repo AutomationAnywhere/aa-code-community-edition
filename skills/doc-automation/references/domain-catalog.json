@@ -1,0 +1,1588 @@
+{
+  "_meta": {
+    "description": "Domain library catalogs for Automation Anywhere Document Automation",
+    "notes": "All domainObjectId and providerFieldName values are global constants identical across CRs. Field id values must be generated fresh per LI. All built-in fields share: isCustom=false, confidenceThreshold=0.0, isRequired=true, fieldRules=[], customAliases=[], rules=[], isNormalizationEnabled=false, normalizationFormat='', useForExtraction=false, regexForExtraction='', isFieldHeuristicFeedbackEnabled=true, useSearchQuery=true.",
+    "domainLanguageId": "b62efa19-3592-4d2b-910a-e9c1c7dae1a9",
+    "domainLanguageIdNote": "Same across all domains (per-language constant)"
+  },
+  "domains": {
+    "invoice": {
+      "domainId": "33ded827-3dc4-4201-b478-7c15b94af522",
+      "domainLanguageProviderId": "d6cca488-207a-4fca-94e0-74e2fca38b40",
+      "providerId": "b4dbacba-5c86-4e32-a522-f668d48cc74b",
+      "providerIdNote": "Shared with Waybill and BoL — confirmed same UUID across all three. User-Defined unconfirmed.",
+      "domainType": "Invoices",
+      "totalFields": 38,
+      "totalColumns": 12,
+      "defaultEnabledFields": [
+        "invoice_number",
+        "invoice_date",
+        "po_number",
+        "receiver_address",
+        "ship_to_address",
+        "total_amount"
+      ],
+      "defaultEnabledColumns": [
+        "description",
+        "quantity",
+        "unit_price",
+        "total_price"
+      ],
+      "providerFieldNameExceptions": {
+        "receiver_address": "billing_address",
+        "ship_to_address": "shipping_address",
+        "total_amount": "total",
+        "vendor_iban": "iban",
+        "remit_to_address": "remit_address",
+        "vendor_tax_id": "tax_registration_number",
+        "product_code": "product_info_number"
+      },
+      "fields": [
+        {
+          "name": "invoice_number",
+          "domainObjectId": "df559b75-80e3-4b8e-a4a5-f983e5e37c13",
+          "displayName": "Invoice Number",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "invoice_number",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Invoice Number?[@GenAIVision]",
+          "defaultAliases": [
+            "invoice no.",
+            "statement no:",
+            "sales invoice no.:",
+            "customs invoice",
+            "document number:",
+            "ref#;",
+            "invoice:",
+            "inv no.:",
+            "doc no:",
+            "maintenance invoice:",
+            "billing no:",
+            "no.",
+            "invoice number:",
+            "document no.:",
+            "reference no:",
+            "number:",
+            "ihv no.",
+            "invoice no:",
+            "reference #",
+            "bd document no.",
+            "manifest number",
+            "document no:",
+            "Transaction Number",
+            "number",
+            "ihv no",
+            "doc. no.",
+            "ref no",
+            "billing number",
+            "no:",
+            "inv #:",
+            "commercial invoice number",
+            "reference number",
+            "statement number",
+            "invoice #:",
+            "invoice no.:",
+            "statement no.",
+            "sales invoice no:",
+            "manifest number:",
+            "document no.:",
+            "rcf#;",
+            "invoice n*",
+            "inv no:",
+            "doc no.:",
+            "ref #",
+            "billing no.:",
+            "no.:",
+            "inv #",
+            "commercial invoice no.",
+            "reference no.:",
+            "shipping invoice #",
+            "invoice #",
+            "doc no",
+            "reference#",
+            "billing no",
+            "invoice",
+            "invoice number",
+            "document no",
+            "reference no",
+            "number/numero",
+            "ihv no:",
+            "document number",
+            "ref#:",
+            "billing number:",
+            "reference",
+            "inv no",
+            "Supplier invoice number:",
+            "reference number:",
+            "statement no",
+            "invoice no"
+          ]
+        },
+        {
+          "name": "invoice_date",
+          "domainObjectId": "a1dfb8cf-ac7d-4463-8347-a553759f1cc0",
+          "displayName": "Invoice Date",
+          "dataType": "DATE",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "invoice_date",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Invoice Date?",
+          "defaultAliases": [
+            "statement w/",
+            "inv date:",
+            "dale",
+            "posting date",
+            "date billed:",
+            "issue date:",
+            "bill date:",
+            "date",
+            "print date:",
+            "item date:",
+            "inv. date:",
+            "dal'e:",
+            "date i fecha",
+            "document date:",
+            "date of this report",
+            "billing date:",
+            "invoice date:",
+            "bate",
+            "statement date:",
+            "item date",
+            "inv. date",
+            "dale:",
+            "posting date:",
+            "document date",
+            "issue date :",
+            "billing date",
+            "invoice date",
+            "date:",
+            "statement date",
+            "issue date",
+            "bill date",
+            "date/fecha",
+            "print date",
+            "date of this report:",
+            "date billed",
+            "inv date",
+            "bate:",
+            "statement w/ invoice"
+          ]
+        },
+        {
+          "name": "po_number",
+          "domainObjectId": "487ea34d-8009-43fd-9cd7-875c38621d09",
+          "displayName": "PO Number",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "po_number",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the PO Number?",
+          "defaultAliases": [
+            "po number",
+            "customer po:",
+            "customer order no:",
+            "cust po",
+            "p.o. #",
+            "order no",
+            "client po",
+            "your order no",
+            "customer p/o:",
+            "ro. number:",
+            "po #",
+            "po#",
+            "purchase ord:",
+            "customer p.o. number:",
+            "cust po:",
+            "p.o.no",
+            "customer order no",
+            "cust order",
+            "p.o#",
+            "customer po no",
+            "r.o. number:",
+            "po no.",
+            "po number:",
+            "purchase ord",
+            "customer p.o. number",
+            "cust po#",
+            "p.o. #:",
+            "client po:",
+            "your order no:",
+            "customer po",
+            "r.o. number",
+            "po no",
+            "po.nc",
+            "purchase order #",
+            "customer p/o",
+            "ro. number",
+            "p.o.no:",
+            "customer order no.",
+            "cust order:",
+            "p.o#:",
+            "customer po no:",
+            "po no:"
+          ]
+        },
+        {
+          "name": "receiver_address",
+          "domainObjectId": "4d964b43-3e78-4220-8cd7-36765e72f972",
+          "displayName": "Receiver Address",
+          "dataType": "ADDRESS",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "billing_address",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Receiver Address?",
+          "defaultAliases": [
+            "bill to f payment due from",
+            "soldt",
+            "bie o",
+            "direct billing inquiries to",
+            "sold-to party address",
+            "bill-to",
+            "bill-to-address",
+            "sold to address",
+            "bill fo",
+            "sold attn",
+            "bill to (name / number iaddress)",
+            "bill o",
+            "sold t 0",
+            "bile to",
+            "invoice to i",
+            "bill to attn",
+            "billing address",
+            "sold-to",
+            "billto to",
+            "sold to;",
+            "bill to address",
+            "bill to2",
+            "sold (account no.",
+            "bil o",
+            "invoice addressee",
+            "sold to",
+            "bill",
+            "billto",
+            "sold lio",
+            "bill to;",
+            "sold to#",
+            "bill to /payment due from",
+            "bill to cust #",
+            "sold to #",
+            "bill - to",
+            "mail invoice to",
+            "bill to & licensee",
+            "billing invoice from",
+            "bili to",
+            "sold' to",
+            "bill to party",
+            "bill to.",
+            "soldto",
+            "biii to",
+            "for billing inquiries contact",
+            "invoice to;",
+            "bil[ to",
+            "bill-to/payer#",
+            "sold tox",
+            "bill to",
+            "sold to customer number",
+            "bill to / payment due from",
+            "bill to cust",
+            "sold t o",
+            "bileto",
+            "invoice address",
+            "bill ta",
+            "billing information",
+            "sold-to address",
+            "bili o",
+            "sold to",
+            "bill to name",
+            "bill tot",
+            "bil to",
+            "invoice to",
+            "bill te",
+            "billing",
+            "sold lo",
+            "bill-to-party",
+            "sold to/buyer",
+            "bill to account",
+            "bill't to",
+            "sold to -",
+            "bill b o",
+            "sold",
+            "bill to (accounts payable)",
+            "billing invoice to",
+            "sold-to-party",
+            "bil to;",
+            "sold-to party",
+            "bill to payment due from"
+          ]
+        },
+        {
+          "name": "ship_to_address",
+          "domainObjectId": "223c6d11-be78-4c17-87ea-8b7281af972d",
+          "displayName": "Ship To Address",
+          "dataType": "ADDRESS",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "shipping_address",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Ship To Address?",
+          "defaultAliases": [
+            "ship tor",
+            "invoice address customer",
+            "shipping to",
+            "ship-to same",
+            "ship to",
+            "account ship to",
+            "ship te",
+            "ship-to party",
+            "shiip to",
+            "shipped",
+            "ship io",
+            "shipped to -",
+            "ship tos",
+            "deliver to",
+            "ship to:",
+            "ship-t no",
+            "shi to",
+            "u.s.a. ship-to",
+            "shipt to",
+            "ship.to party address",
+            "ship to;",
+            "customer inforaton",
+            "ship to/consignee",
+            "ship-to attn",
+            "ship attn",
+            "ship to address",
+            "shipped h d t o",
+            "shipped to",
+            "delivery to",
+            "ship to account#",
+            "ship-(to",
+            "shp to",
+            "shipping address",
+            "ship-to tel",
+            "ship to primary",
+            "ship to.",
+            "ship-to-party",
+            "ship",
+            "shipped to;",
+            "ship same to",
+            "ship. to",
+            "delivery address",
+            "ship from/remit to",
+            "ship-to no",
+            "shie to",
+            "ship address",
+            "shinto-party",
+            "shipto",
+            "ship toe",
+            "ship to/job site",
+            "ship-to customer #",
+            "* ship order complete to",
+            "ship ta;",
+            "shipped o",
+            "shipped to unless otherwise",
+            "direct customer invoice inquiries to",
+            "ship to i"
+          ]
+        },
+        {
+          "name": "total_amount",
+          "domainObjectId": "3c654e88-d9f8-4aa7-9883-c3ad4e0b725d",
+          "displayName": "Total Amount",
+          "dataType": "NUMBER",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "total",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Total Amount?",
+          "defaultAliases": [
+            "total due:",
+            "amount payable gbp",
+            "usd",
+            "total amount of this invoice:",
+            "invoice amount",
+            "payment total",
+            "total usd:",
+            "gbp total",
+            "pay this amount:",
+            "total to be paid:",
+            "invoice total:",
+            "total",
+            "total net due:",
+            "balance due",
+            "*please pay this amount",
+            "total to be paid",
+            "invoice balance:",
+            "please pay this amount",
+            "total amount due:",
+            "grand total:",
+            "payment due",
+            "total amount",
+            "invoice total in usd",
+            "amount due",
+            "total =",
+            "total net due",
+            "amount due in usd funds",
+            "balance",
+            "total invoiced",
+            "invoice balance",
+            "payment total:",
+            "total amount due",
+            "grand total",
+            "pay this total",
+            "total:",
+            "invoice total in usd $$$",
+            "'please pay this amount",
+            "total (usd)",
+            "total usd",
+            "current period total",
+            "pay this amount",
+            "total to be paid (gbp)",
+            "invoice total",
+            "total(usd):",
+            "total amount of this invoice",
+            "gross total",
+            "payment due:",
+            "us$",
+            "amount due:",
+            "total due"
+          ]
+        },
+        {
+          "name": "account_balance",
+          "domainObjectId": "2fe6adc6-9e5c-4cae-be0f-fe30862d531e",
+          "displayName": "Account Balance",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "account_balance",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Account Balance?",
+          "defaultAliases": [
+            "account balance"
+          ]
+        },
+        {
+          "name": "account_number",
+          "domainObjectId": "ad84f4b2-bd13-411d-8be3-a4933f65d98f",
+          "displayName": "Account Number",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "account_number",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Account Number?",
+          "defaultAliases": [
+            "account number"
+          ]
+        },
+        {
+          "name": "air_waybill_number",
+          "domainObjectId": "5f6a3428-9987-47aa-9299-833efa3d5834",
+          "displayName": "Air Waybill Number",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "airway_bill",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Air Waybill Number?",
+          "defaultAliases": []
+        },
+        {
+          "name": "bank_account_number",
+          "domainObjectId": "d71d99cc-d020-4156-b2d7-b08df7b80de8",
+          "displayName": "Bank Account Number",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "bank_account_number",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Bank Account Number?",
+          "defaultAliases": [
+            "bank account number",
+            "bank account"
+          ]
+        },
+        {
+          "name": "bank_name",
+          "domainObjectId": "2879dc16-58e4-4816-8604-808e3e8276d6",
+          "displayName": "Bank Name",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "bank_name",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Bank Name?",
+          "defaultAliases": [
+            "bank name",
+            "bank"
+          ]
+        },
+        {
+          "name": "consignor",
+          "domainObjectId": "70812430-993e-4c4b-8335-05f863ca9105",
+          "displayName": "Consignor",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "consignor",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Consignor?",
+          "defaultAliases": [
+            "consignor"
+          ]
+        },
+        {
+          "name": "container_number",
+          "domainObjectId": "b666bf27-8f3f-4c96-8eee-53f2d9912896",
+          "displayName": "Container Number",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "container_number",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Container Number?",
+          "defaultAliases": [
+            "container number",
+            "container n.",
+            "container #",
+            "container no."
+          ]
+        },
+        {
+          "name": "currency",
+          "domainObjectId": "ccf04850-d37a-11eb-b8bc-0242ac130003",
+          "displayName": "Currency",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "currency",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Currency?",
+          "defaultAliases": [
+            "printed currency",
+            "account currency",
+            "invoice currency",
+            "document currency",
+            "currency",
+            "currency code",
+            "curr",
+            "billing currency",
+            "currency type",
+            "printed currency:",
+            "account currency:",
+            "invoice currency:",
+            "document currency:",
+            "currency:",
+            "currency code:",
+            "curr:",
+            "billing currency:",
+            "currency type:"
+          ]
+        },
+        {
+          "name": "customer_number",
+          "domainObjectId": "442b9e34-a5a2-48dc-a0be-a2536cbc04f8",
+          "displayName": "Customer Number",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "customer_number",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Customer Number?",
+          "defaultAliases": [
+            "customer number",
+            "customer no."
+          ]
+        },
+        {
+          "name": "due_date",
+          "domainObjectId": "401c9796-bc12-4f6d-a4bb-39bf58d2f795",
+          "displayName": "Due Date",
+          "dataType": "DATE",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "due_date",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Due Date?",
+          "defaultAliases": [
+            "due by",
+            "net due date",
+            "due date",
+            "invoice due",
+            "payment due date",
+            "date due",
+            "due by:",
+            "net due date:",
+            "due date:",
+            "invoice due:",
+            "payment due date:",
+            "date due:"
+          ]
+        },
+        {
+          "name": "fob",
+          "domainObjectId": "e4086b66-74d4-498a-8260-6d09041a69dc",
+          "displayName": "FOB",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "fob",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the FOB?",
+          "defaultAliases": [
+            "fob"
+          ]
+        },
+        {
+          "name": "freight",
+          "domainObjectId": "c22320d0-6405-4f12-80af-d5ba67e877cd",
+          "displayName": "Freight",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "freight",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Freight?",
+          "defaultAliases": [
+            "freight amount",
+            "freight",
+            "freight total"
+          ]
+        },
+        {
+          "name": "order_date",
+          "domainObjectId": "7945be31-225b-4e23-9bac-7094383cfccf",
+          "displayName": "Sales Order Date",
+          "dataType": "DATE",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "order_date",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Sales Order Date?",
+          "defaultAliases": [
+            "order date"
+          ]
+        },
+        {
+          "name": "page_num",
+          "domainObjectId": "a9f1776c-1ff0-40c3-85ba-4025fb3935cf",
+          "displayName": "Page Number",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "page_num",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Page Number?",
+          "defaultAliases": [
+            "page num"
+          ]
+        },
+        {
+          "name": "payment_terms",
+          "domainObjectId": "ea509aad-c090-46ea-bbc2-c772d73b7105",
+          "displayName": "Payment Terms",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "payment_terms",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Payment Terms?",
+          "defaultAliases": [
+            "payment terms",
+            "pay terms",
+            "payment terms:",
+            "pay terms:"
+          ]
+        },
+        {
+          "name": "po_date",
+          "domainObjectId": "d0d5fa58-3b1d-4d0a-b38d-ca4885372b47",
+          "displayName": "PO Date",
+          "dataType": "DATE",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "po_date",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the PO Date?",
+          "defaultAliases": [
+            "purchase order date",
+            "po date",
+            "p.o. date",
+            "purchase order date:",
+            "po date:",
+            "p.o. date:"
+          ]
+        },
+        {
+          "name": "receiver_phone",
+          "domainObjectId": "8b5b5d62-9c60-471a-adc8-dfca63b984f1",
+          "displayName": "Phone",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "phone",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Phone?",
+          "defaultAliases": [
+            "phone"
+          ]
+        },
+        {
+          "name": "remit_to_address",
+          "domainObjectId": "0548c042-544f-49e7-8a3e-1e2ac5303b0c",
+          "displayName": "Remit To Address",
+          "dataType": "ADDRESS",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "remit_address",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Remit To Address?",
+          "defaultAliases": [
+            "remit to",
+            "please remit payment to",
+            "remittance address",
+            "send payment to",
+            "mail payment to",
+            "remit to:",
+            "remit payment to",
+            "remit",
+            "please remit to",
+            "remit address",
+            "remittance",
+            "remit to address"
+          ]
+        },
+        {
+          "name": "sales_order_number",
+          "domainObjectId": "550be662-effc-44c0-ac94-15fd11b2e941",
+          "displayName": "Sales Order Number",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "sales_order_number",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Sales Order Number?",
+          "defaultAliases": [
+            "sales order number"
+          ]
+        },
+        {
+          "name": "sales_rep",
+          "domainObjectId": "f4f4b92f-09ca-4746-a636-77e36193ca19",
+          "displayName": "Sales Representative",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "sales_rep",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Sales Representative?",
+          "defaultAliases": [
+            "sales rep"
+          ]
+        },
+        {
+          "name": "ship_date",
+          "domainObjectId": "dded2209-6521-4185-9a6b-d256bae636e8",
+          "displayName": "Shipping Date",
+          "dataType": "DATE",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "ship_date",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Shipping Date?",
+          "defaultAliases": [
+            "Ship Date",
+            "ship date"
+          ]
+        },
+        {
+          "name": "ship_via",
+          "domainObjectId": "16355e5d-bcaa-4f00-8bb4-b17faea758cf",
+          "displayName": "Ship Via",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "ship_via",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Ship Via?",
+          "defaultAliases": [
+            "ship via"
+          ]
+        },
+        {
+          "name": "subtotal",
+          "domainObjectId": "f1ad2066-05ad-423b-ad5c-92980f59d5a7",
+          "displayName": "Subtotal",
+          "dataType": "NUMBER",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "subtotal",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Subtotal?",
+          "defaultAliases": [
+            "subtotal"
+          ]
+        },
+        {
+          "name": "swift_code",
+          "domainObjectId": "5fd7274a-f111-403d-b01f-f74f2ccbc845",
+          "displayName": "Swift Code",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "swift_code",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Swift Code?",
+          "defaultAliases": [
+            "swift"
+          ]
+        },
+        {
+          "name": "tax_amount",
+          "domainObjectId": "aeb21064-da41-4690-b234-1897de95b5d4",
+          "displayName": "Tax Amount",
+          "dataType": "NUMBER",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "tax_amount",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Tax Amount?",
+          "defaultAliases": [
+            "tax amount"
+          ]
+        },
+        {
+          "name": "tax_rate",
+          "domainObjectId": "c31f89e7-fa55-45c8-a52e-4b74c08b8a10",
+          "displayName": "Tax Rate",
+          "dataType": "NUMBER",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "tax_rate",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Tax Rate?",
+          "defaultAliases": [
+            "tax rate"
+          ]
+        },
+        {
+          "name": "tracking_info",
+          "domainObjectId": "062d1857-40b8-4da2-ba45-80a4fc3ffaad",
+          "displayName": "Tracking Information",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "tracking_info",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Tracking Information?",
+          "defaultAliases": [
+            "tracking info"
+          ]
+        },
+        {
+          "name": "vendor_address",
+          "domainObjectId": "cac213a6-20b6-494d-be5d-9b7a816eef22",
+          "displayName": "Vendor Address",
+          "dataType": "ADDRESS",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "vendor_address",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Vendor Address?",
+          "defaultAliases": [
+            "shipped from"
+          ]
+        },
+        {
+          "name": "vendor_iban",
+          "domainObjectId": "1416183d-ba6e-4d9d-aca2-d9777841b182",
+          "displayName": "IBAN",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "iban",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the IBAN?",
+          "defaultAliases": [
+            "iban"
+          ]
+        },
+        {
+          "name": "vendor_name",
+          "domainObjectId": "629a6493-2d4e-441d-af3f-77060574763c",
+          "displayName": "Vendor Name",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "vendor_name",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Vendor Name?",
+          "defaultAliases": [
+            "vendor name",
+            "vendor"
+          ]
+        },
+        {
+          "name": "vendor_phone",
+          "domainObjectId": "a978bbf5-30d2-4a6e-aac1-ebe18872461e",
+          "displayName": "Vendor Phone",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "vendor_phone",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Vendor Phone?",
+          "defaultAliases": [
+            "vendor phone number",
+            "vendor phone"
+          ]
+        },
+        {
+          "name": "vendor_tax_id",
+          "domainObjectId": "c812562f-704f-4430-b25b-b66af85995ea",
+          "displayName": "Vendor Tax ID",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "tax_registration_number",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Vendor Tax ID?",
+          "defaultAliases": [
+            "tax id#",
+            "vat no.:",
+            "g.s.t./t.p.s.:",
+            "vat number:",
+            "gst/hst#",
+            "vat reg no:",
+            "company registration number",
+            "fein.",
+            "hst #",
+            "vat registration number",
+            "business #:",
+            "e.i.n.:",
+            "gst/hst number",
+            "company vat reg",
+            "fid number:",
+            "tax id:",
+            "vat registration no:",
+            "hst/gst/tvh/tps reg#",
+            "ein",
+            "gst/hst no.:",
+            "vat reg no.",
+            "company gst no:",
+            "federal id #",
+            "gst no.",
+            "vat id",
+            "gst reg no.",
+            "ein #",
+            "gst/hst/tps",
+            "vat reg number",
+            "vat no.",
+            "ein number",
+            "tax id",
+            "vat registration no",
+            "gst/hst registration no.:",
+            "fed tax id#",
+            "gst/hst no.",
+            "vat reg. no:",
+            "company registration no.",
+            "federal id:",
+            "gst #",
+            "vat:",
+            "bn#",
+            "ein.",
+            "gst/hst registration #",
+            "company vat reg.",
+            "vat no",
+            "fein #",
+            "tax id number (ein)",
+            "v.a.t registration no.",
+            "business no.:",
+            "ein:",
+            "gst/hst id",
+            "vat reg. no.",
+            "gstin:",
+            "fid number",
+            "gst no:",
+            "vat id:",
+            "registration no.",
+            "fein:",
+            "g.s.t./t.p.s. reg.#",
+            "vat number",
+            "vat no:",
+            "ein number:"
+          ]
+        }
+      ],
+      "tableColumns": [
+        {
+          "name": "description",
+          "domainObjectId": "9bb5e711-6b8b-4b4d-809b-856d6788e359",
+          "displayName": "Description",
+          "dataType": "TEXT",
+          "featureType": "TABLE_HEADER",
+          "providerFieldName": "description",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Description?[@LinkingField,@GenAIVision]",
+          "defaultAliases": [
+            "description"
+          ]
+        },
+        {
+          "name": "quantity",
+          "domainObjectId": "ae50a99c-281c-4a83-a3c8-b1c40a038896",
+          "displayName": "Quantity",
+          "dataType": "NUMBER",
+          "featureType": "TABLE_HEADER",
+          "providerFieldName": "quantity",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Quantity?",
+          "defaultAliases": [
+            "quantity",
+            "no. of pieces",
+            "qty",
+            "number of pieces",
+            "quantity of items"
+          ]
+        },
+        {
+          "name": "unit_price",
+          "domainObjectId": "d43ad130-607f-45f8-8e09-7f0b672b4c59",
+          "displayName": "Unit Price",
+          "dataType": "NUMBER",
+          "featureType": "TABLE_HEADER",
+          "providerFieldName": "unit_price",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Unit Price?",
+          "defaultAliases": [
+            "unit price"
+          ]
+        },
+        {
+          "name": "total_price",
+          "domainObjectId": "eea8ea0c-7ccc-4f00-bbc5-051b0fc101f2",
+          "displayName": "Total Price",
+          "dataType": "NUMBER",
+          "featureType": "TABLE_HEADER",
+          "providerFieldName": "total_price",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Total Price?",
+          "defaultAliases": [
+            "total price"
+          ]
+        },
+        {
+          "name": "line_number",
+          "domainObjectId": "cb00ff9c-fda1-4314-985c-f934386baa20",
+          "displayName": "Line Number",
+          "dataType": "TEXT",
+          "featureType": "TABLE_HEADER",
+          "providerFieldName": "line_number",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Line Number?",
+          "defaultAliases": [
+            "line number"
+          ]
+        },
+        {
+          "name": "product_code",
+          "domainObjectId": "d6e5c425-fb34-4442-8ae2-2baf3ce56cb9",
+          "displayName": "Product Code",
+          "dataType": "TEXT",
+          "featureType": "TABLE_HEADER",
+          "providerFieldName": "product_info_number",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Product Code?",
+          "defaultAliases": [
+            "product info number"
+          ]
+        },
+        {
+          "name": "quantity_backordered",
+          "domainObjectId": "f4eab173-d9ce-4a9d-9413-7af59aa49ec5",
+          "displayName": "Quantity Backordered",
+          "dataType": "TEXT",
+          "featureType": "TABLE_HEADER",
+          "providerFieldName": "quantity_backordered",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Quantity Backordered?",
+          "defaultAliases": [
+            "quantity backordered"
+          ]
+        },
+        {
+          "name": "quantity_ordered",
+          "domainObjectId": "0ae1eb89-a2a7-4d62-aa56-7c12bf823be6",
+          "displayName": "Quantity Ordered",
+          "dataType": "TEXT",
+          "featureType": "TABLE_HEADER",
+          "providerFieldName": "quantity_ordered",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Quantity Ordered?",
+          "defaultAliases": [
+            "quantity ordered"
+          ]
+        },
+        {
+          "name": "quantity_shipped",
+          "domainObjectId": "a2131bd2-83a9-47c9-b5af-af01fb1e8d27",
+          "displayName": "Quantity Shipped",
+          "dataType": "TEXT",
+          "featureType": "TABLE_HEADER",
+          "providerFieldName": "quantity_shipped",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Quantity Shipped?",
+          "defaultAliases": [
+            "quantity shipped"
+          ]
+        },
+        {
+          "name": "tax_column",
+          "domainObjectId": "d88ad0fa-e924-4100-b0fe-a498a72004bc",
+          "displayName": "Tax",
+          "dataType": "TEXT",
+          "featureType": "TABLE_HEADER",
+          "providerFieldName": "tax_column",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Tax?",
+          "defaultAliases": [
+            "tax amount",
+            "tax",
+            "taxes"
+          ]
+        },
+        {
+          "name": "unit_of_measure",
+          "domainObjectId": "ef1e866f-a0ef-4354-885c-d04b9662f4cc",
+          "displayName": "Unit Of Measure",
+          "dataType": "TEXT",
+          "featureType": "TABLE_HEADER",
+          "providerFieldName": "unit_of_measure",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Unit Of Measure?",
+          "defaultAliases": [
+            "unit of measure",
+            "um",
+            "unit_of_measure",
+            "u/m",
+            "uom"
+          ]
+        },
+        {
+          "name": "weight",
+          "domainObjectId": "85786987-5d94-4886-bac8-396c15dd0ddb",
+          "displayName": "Weight",
+          "dataType": "TEXT",
+          "featureType": "TABLE_HEADER",
+          "providerFieldName": "weight",
+          "defaultEnabled": false,
+          "searchQueryValue": "What is the Weight?",
+          "defaultAliases": [
+            "weight"
+          ]
+        }
+      ]
+    },
+    "waybill": {
+      "domainId": "e2bf8486-cf32-482b-84b8-d2cfa4c4dd8b",
+      "domainType": "Waybills",
+      "totalFields": 11,
+      "totalColumns": 3,
+      "defaultEnabledFields": [
+        "shipper_name",
+        "shipper_address",
+        "consignee_name",
+        "consignee_address",
+        "bill_to_name",
+        "billing_address",
+        "place_of_origination",
+        "bol_number",
+        "order_number",
+        "shipment_date",
+        "carrier_name"
+      ],
+      "defaultEnabledColumns": [
+        "description",
+        "quantity",
+        "weight"
+      ],
+      "notes": "All fields/columns enabled by default. Same field names as BoL but different domainObjectIds and defaultAliases.",
+      "fields": [
+        {
+          "name": "shipper_name",
+          "domainObjectId": "99109F23-096D-47E2-95EE-3A84033C6293",
+          "displayName": "Shipper Name",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "shipper_name",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Shipper Name?",
+          "defaultAliases": [
+            "shipper name"
+          ]
+        },
+        {
+          "name": "shipper_address",
+          "domainObjectId": "2B22D9B9-4DDB-4104-AA89-AA5487939F44",
+          "displayName": "Shipper Address",
+          "dataType": "ADDRESS",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "shipper_address",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Shipper Address?",
+          "defaultAliases": [
+            "shipper address"
+          ]
+        },
+        {
+          "name": "consignee_name",
+          "domainObjectId": "A187F69D-1ADF-40FB-B93C-D7EA1494491B",
+          "displayName": "Consignee Name",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "consignee_name",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Consignee Name?",
+          "defaultAliases": [
+            "consignee name"
+          ]
+        },
+        {
+          "name": "consignee_address",
+          "domainObjectId": "25BEE478-AEC7-44DE-9681-251E23472B4B",
+          "displayName": "Consignee Address",
+          "dataType": "ADDRESS",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "consignee_address",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Consignee Address?",
+          "defaultAliases": [
+            "consignee address"
+          ]
+        },
+        {
+          "name": "bill_to_name",
+          "domainObjectId": "BC262C77-4091-40BE-ACF9-AB0BCAAD78EF",
+          "displayName": "Bill To Name",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "bill_to_name",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Bill To Name?",
+          "defaultAliases": [
+            "bill to name"
+          ]
+        },
+        {
+          "name": "billing_address",
+          "domainObjectId": "9E13BCA8-3C42-4A01-B224-FEF35A8C00FB",
+          "displayName": "Billing Address",
+          "dataType": "ADDRESS",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "billing_address",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Billing Address?",
+          "defaultAliases": [
+            "billing address"
+          ]
+        },
+        {
+          "name": "place_of_origination",
+          "domainObjectId": "560D67D0-A9A4-4FBC-8C8B-1CC28D5EEEAF",
+          "displayName": "Place of Origination",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "place_of_origination",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Place of Origination?",
+          "defaultAliases": [
+            "place of origination"
+          ]
+        },
+        {
+          "name": "bol_number",
+          "domainObjectId": "269BE3FC-CC21-4BA3-8C67-023A658F7457",
+          "displayName": "Bill of Lading Number",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "bol_number",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Bill of Lading Number?",
+          "defaultAliases": [
+            "bill of lading number"
+          ]
+        },
+        {
+          "name": "order_number",
+          "domainObjectId": "6E4C2BA7-88E3-43F5-9E2D-6FC6E88C4A24",
+          "displayName": "Order Number",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "order_number",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Order Number?",
+          "defaultAliases": [
+            "order:"
+          ]
+        },
+        {
+          "name": "shipment_date",
+          "domainObjectId": "565E389B-4C3A-4FE0-9BF5-E5C1C02082A6",
+          "displayName": "Shipment Date",
+          "dataType": "DATE",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "shipment_date",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Shipment Date?",
+          "defaultAliases": [
+            "shipment date"
+          ]
+        },
+        {
+          "name": "carrier_name",
+          "domainObjectId": "21ADEF32-8ECE-481E-8594-EECD6AC40020",
+          "displayName": "Carrier Name",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "carrier_name",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Carrier Name?",
+          "defaultAliases": [
+            "carrier name"
+          ]
+        }
+      ],
+      "tableColumns": [
+        {
+          "name": "description",
+          "domainObjectId": "E0D1012A-0097-424E-BB12-F6DC46ECE666",
+          "displayName": "Description",
+          "dataType": "TEXT",
+          "featureType": "TABLE_HEADER",
+          "providerFieldName": "description",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Description?",
+          "defaultAliases": [
+            "description"
+          ]
+        },
+        {
+          "name": "quantity",
+          "domainObjectId": "5CF28B83-CCFE-4958-863A-2B69A5ACA639",
+          "displayName": "Quantity",
+          "dataType": "TEXT",
+          "featureType": "TABLE_HEADER",
+          "providerFieldName": "quantity",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Quantity?",
+          "defaultAliases": [
+            "quantity"
+          ]
+        },
+        {
+          "name": "weight",
+          "domainObjectId": "2AA65814-F822-4285-A8FE-5ADEFDED6444",
+          "displayName": "Weight",
+          "dataType": "TEXT",
+          "featureType": "TABLE_HEADER",
+          "providerFieldName": "weight",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Weight?",
+          "defaultAliases": [
+            "weight"
+          ]
+        }
+      ]
+    },
+    "bol": {
+      "domainId": "f19df05b-2157-4cd1-85ec-b505d6e17dc3",
+      "domainType": "Bills of Lading",
+      "totalFields": 11,
+      "totalColumns": 3,
+      "defaultEnabledFields": [
+        "shipper_name",
+        "shipper_address",
+        "consignee_name",
+        "consignee_address",
+        "bill_to_name",
+        "billing_address",
+        "place_of_origination",
+        "bol_number",
+        "order_number",
+        "shipment_date",
+        "carrier_name"
+      ],
+      "defaultEnabledColumns": [
+        "description",
+        "quantity",
+        "weight"
+      ],
+      "notes": "All fields/columns enabled by default. Same field names as Waybill but different domainObjectIds. Richer defaultAliases than Waybill.",
+      "fields": [
+        {
+          "name": "shipper_name",
+          "domainObjectId": "4CC46C3B-06AA-460A-8CFD-F5042CB57021",
+          "displayName": "Shipper Name",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "shipper_name",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Shipper Name?",
+          "defaultAliases": [
+            "shipper (from)"
+          ]
+        },
+        {
+          "name": "shipper_address",
+          "domainObjectId": "5EF3F0CB-2448-44E8-A72A-4D5D976BC5EF",
+          "displayName": "Shipper Address",
+          "dataType": "ADDRESS",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "shipper_address",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Shipper Address?",
+          "defaultAliases": [
+            "ship from"
+          ]
+        },
+        {
+          "name": "consignee_name",
+          "domainObjectId": "50444F7B-50E9-4F07-B413-A59776842ED2",
+          "displayName": "Consignee Name",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "consignee_name",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Consignee Name?",
+          "defaultAliases": [
+            "consignee (to)"
+          ]
+        },
+        {
+          "name": "consignee_address",
+          "domainObjectId": "4EB84BF0-A1B0-4954-8798-56C0D55E6EAB",
+          "displayName": "Consignee Address",
+          "dataType": "ADDRESS",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "consignee_address",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Consignee Address?",
+          "defaultAliases": [
+            "consignee",
+            "ship to"
+          ]
+        },
+        {
+          "name": "bill_to_name",
+          "domainObjectId": "B9A157B2-7197-4E63-AA91-C9EA3B250DD5",
+          "displayName": "Bill To Name",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "bill_to_name",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Bill To Name?",
+          "defaultAliases": [
+            "bill to name"
+          ]
+        },
+        {
+          "name": "billing_address",
+          "domainObjectId": "77767049-1858-4519-8563-4E10C22E0585",
+          "displayName": "Billing Address",
+          "dataType": "ADDRESS",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "billing_address",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Billing Address?",
+          "defaultAliases": [
+            "sold to",
+            "sold to:",
+            "bill to"
+          ]
+        },
+        {
+          "name": "place_of_origination",
+          "domainObjectId": "36B5B45D-4407-4E9E-BDB2-01E86DF1660B",
+          "displayName": "Place of Origination",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "place_of_origination",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Place of Origination?",
+          "defaultAliases": [
+            "place of origination"
+          ]
+        },
+        {
+          "name": "bol_number",
+          "domainObjectId": "A435A9D3-476C-494F-9999-05EF1EB6DC9C",
+          "displayName": "Bill of Lading Number",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "bol_number",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Bill of Lading Number?",
+          "defaultAliases": [
+            "bill of lading number",
+            "bol no"
+          ]
+        },
+        {
+          "name": "order_number",
+          "domainObjectId": "A6297853-A8DD-475B-90D4-7B47874866D2",
+          "displayName": "Order Number",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "order_number",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Order Number?",
+          "defaultAliases": [
+            "Order:"
+          ]
+        },
+        {
+          "name": "shipment_date",
+          "domainObjectId": "2440BC86-4B2E-4E7D-99AB-4D4E2913867D",
+          "displayName": "Shipment Date",
+          "dataType": "DATE",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "shipment_date",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Shipment Date?",
+          "defaultAliases": [
+            "ship date"
+          ]
+        },
+        {
+          "name": "carrier_name",
+          "domainObjectId": "F6EC8F62-E822-4396-A3BE-89514970DCC4",
+          "displayName": "Carrier Name",
+          "dataType": "TEXT",
+          "featureType": "KEY_VALUE",
+          "providerFieldName": "carrier_name",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Carrier Name?",
+          "defaultAliases": [
+            "carrier name",
+            "carrier:"
+          ]
+        }
+      ],
+      "tableColumns": [
+        {
+          "name": "description",
+          "domainObjectId": "536B2885-135F-4633-A38D-A0D05A503966",
+          "displayName": "Description",
+          "dataType": "TEXT",
+          "featureType": "TABLE_HEADER",
+          "providerFieldName": "description",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Description?",
+          "defaultAliases": [
+            "item name",
+            "commodity description",
+            "item description"
+          ]
+        },
+        {
+          "name": "quantity",
+          "domainObjectId": "3AE227DC-15BD-4DB6-B2FC-BCC7C30A4BB8",
+          "displayName": "Quantity",
+          "dataType": "TEXT",
+          "featureType": "TABLE_HEADER",
+          "providerFieldName": "quantity",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Quantity?",
+          "defaultAliases": [
+            "quantity",
+            "qty ordered",
+            "number shipping units"
+          ]
+        },
+        {
+          "name": "weight",
+          "domainObjectId": "55DF06A8-9960-43CD-B937-39BC4F88ACF4",
+          "displayName": "Weight",
+          "dataType": "TEXT",
+          "featureType": "TABLE_HEADER",
+          "providerFieldName": "weight",
+          "defaultEnabled": true,
+          "searchQueryValue": "What is the Weight?",
+          "defaultAliases": [
+            "weight",
+            "weight (lb)",
+            "weight(kg)"
+          ]
+        }
+      ]
+    }
+  }
+}
