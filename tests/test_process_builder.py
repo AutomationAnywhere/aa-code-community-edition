@@ -422,3 +422,42 @@ def test_find_step_and_clone_step_make_a_changed_copy_of_an_existing_step():
     assert next(a["value"]["string"] for a in P.find_step(proc, "Commit")["attributes"] if a["name"] == "taskName") == "Commit"   # the original is untouched
     with pytest.raises(KeyError):
         P.find_step(proc, "Nope")
+
+
+# ---------------------------------------------------------------- Boolean conditions (shape read back from an If the editor accepted)
+def _cond(node):
+    return next(a for a in node["attributes"] if a["name"] == "conditional")
+
+
+def test_if_with_a_python_bool_target_builds_a_boolean_condition():
+    n = P.if_(P.ref("GetNextAlert", "bSuccess"), "EQ", True, [P.end()], [P.end("FAIL")])
+    c = _cond(n)
+    assert c["value"] == {"type": "CONDITIONAL", "conditionalName": "Boolean", "packageName": "AutomationAnywhereWorkflowLogic"}
+    parts = {a["name"]: a["value"] for a in c["attributes"]}
+    assert parts["source"] == {"type": "BOOLEAN", "expression": "$&GetNextAlert{output}{bSuccess}$"}
+    assert parts["operator"] == {"type": "STRING", "string": "EQ"}
+    assert parts["target"] == {"type": "BOOLEAN", "boolean": True}
+    assert "caseSensitive" not in parts
+
+
+def test_boolean_condition_rejects_other_operators_and_plain_text_sources():
+    import pytest
+    with pytest.raises(ValueError):
+        P.if_(P.ref("A", "bOk"), "GT", True, [P.end()], [P.end()])
+    with pytest.raises(ValueError):
+        P.if_("bOk", "EQ", True, [P.end()], [P.end()])
+
+
+def test_a_process_with_a_boolean_if_passes_check():
+    proc = _simple([P.api("Validate", f"{BASE}/Validate", _interface()),
+                    P.if_(P.ref("Validate", "sResult"), "EQ", False, [P.end("FAIL")], [P.end()])])
+    assert P.check(proc) == []
+
+
+def test_warnings_flag_a_text_compare_of_a_reference_with_true():
+    text = _simple([P.api("Validate", f"{BASE}/Validate", _interface()),
+                    P.if_(P.ref("Validate", "sResult"), "EQ", "true", [P.end("FAIL")], [P.end()])])
+    assert any("Boolean condition" in w for w in P.warnings(text))
+    boolean = _simple([P.api("Validate", f"{BASE}/Validate", _interface()),
+                       P.if_(P.ref("Validate", "sResult"), "EQ", True, [P.end("FAIL")], [P.end()])])
+    assert not any("Boolean condition" in w for w in P.warnings(boolean))
