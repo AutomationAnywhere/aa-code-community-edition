@@ -38,7 +38,7 @@ COMMUNITY = ROOT / "skills" / "build" / "references" / "community-learnings.md"
 SUBMITTED = AA_HOME / "submitted.json"
 REPO = "AutomationAnywhere/aa-code-community-edition"
 AREAS = ("api_task", "taskbot", "ai_skill", "ai_agent", "rest", "json", "database", "testing", "platform",
-         "control_room_api", "onboarding", "prompting", "other")
+         "control_room_api", "onboarding", "prompting", "doc_automation", "other")
 
 
 def _norm(text: str) -> str:

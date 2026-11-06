@@ -1255,3 +1255,68 @@ def test_client_refuses_a_control_room_url_that_is_not_https(url):
 @pytest.mark.parametrize("url", ["https://cr.example.com/", "http://localhost:8080", "http://127.0.0.1:9000", "http://[::1]:9000"])
 def test_client_accepts_https_and_local_test_servers(url):
     assert AAClient(url, "me", "key").base_url == url.rstrip("/")
+
+
+# ------------------------------------------------------------------ request(): the one call scripts without a named method use
+def _signed_in(client, token="tok1"):
+    client._token, client._expires_at = token, time.time() + 3600
+    return client
+
+
+@patch("scripts.aa_client.requests.get")
+def test_request_adds_the_auth_header_a_timeout_and_expands_a_path(mock_get, client):
+    mock_get.return_value = MagicMock(status_code=200)
+    _signed_in(client).request("get", "/cognitive/v3/domains")
+    url = mock_get.call_args[0][0]
+    assert url == client.base_url + "/cognitive/v3/domains"
+    assert mock_get.call_args[1]["headers"]["X-Authorization"] == "tok1" and mock_get.call_args[1]["timeout"] == 30
+
+
+@patch("scripts.aa_client.requests.post")
+def test_request_keeps_a_full_url_and_the_callers_own_timeout_and_headers(mock_post, client):
+    mock_post.return_value = MagicMock(status_code=200)
+    _signed_in(client).request("POST", "https://other.example/x", json={"a": 1}, timeout=99, headers={"X-Extra": "1"})
+    kw = mock_post.call_args[1]
+    assert mock_post.call_args[0][0] == "https://other.example/x" and kw["timeout"] == 99 and kw["json"] == {"a": 1}
+    assert kw["headers"]["X-Extra"] == "1" and kw["headers"]["X-Authorization"] == "tok1"
+
+
+@patch("scripts.aa_client.requests.post")
+@patch("scripts.aa_client.requests.get")
+def test_request_signs_in_again_once_after_a_401_and_retries(mock_get, mock_post, client):
+    mock_get.side_effect = [MagicMock(status_code=401), MagicMock(status_code=200)]
+    mock_post.return_value = MagicMock(status_code=200)
+    mock_post.return_value.json.return_value = {"token": "tok2", "ttlSeconds": 3600}
+    resp = _signed_in(client).request("get", "/v2/x")
+    assert resp.status_code == 200 and mock_get.call_count == 2
+    assert mock_get.call_args_list[1][1]["headers"]["X-Authorization"] == "tok2"
+
+
+@patch("scripts.aa_client.requests.post")
+@patch("scripts.aa_client.requests.get")
+def test_request_gives_up_after_one_retry(mock_get, mock_post, client):
+    mock_get.return_value = MagicMock(status_code=401)
+    mock_post.return_value = MagicMock(status_code=200)
+    mock_post.return_value.json.return_value = {"token": "tok2", "ttlSeconds": 3600}
+    assert _signed_in(client).request("get", "/v2/x").status_code == 401 and mock_get.call_count == 2
+
+
+@patch("scripts.aa_client.requests.post")
+def test_request_does_not_retry_an_upload_because_the_file_was_already_read(mock_post, client):
+    mock_post.return_value = MagicMock(status_code=401)
+    _signed_in(client).request("post", "/v2/x", files={"f": b"data"})
+    assert mock_post.call_count == 1
+
+
+@patch("scripts.aa_client.requests.post")
+@patch("scripts.aa_client.requests.get")
+def test_request_after_a_401_does_not_reuse_the_stale_token_saved_in_the_cache_file(mock_get, mock_post, client):
+    with open(client.token_cache_path, "w") as f:
+        json.dump({"token": "stale", "expires_at": time.time() + 3600}, f)
+    client._load_cached_token()
+    mock_get.side_effect = [MagicMock(status_code=401), MagicMock(status_code=200)]
+    mock_post.return_value = MagicMock(status_code=200)
+    mock_post.return_value.json.return_value = {"token": "fresh", "ttlSeconds": 3600}
+    client.request("get", "/v2/x")
+    assert mock_get.call_args_list[1][1]["headers"]["X-Authorization"] == "fresh"
+    assert json.load(open(client.token_cache_path))["token"] == "fresh"

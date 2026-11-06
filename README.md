@@ -65,6 +65,7 @@ that fails. More ideas: [`skills/build/references/example-prompts.md`](skills/bu
 | "a bot for my Mac/PC that downloads a file and updates it" | a **TaskBot** for the right platform, run on your own connected device |
 | "have an AI write/classify/summarize..." | an **AI Skill** (prompt + model) called from an API Task |
 | "an approval workflow: validate, a person decides, then write it once" | a native **Process**: a start form, API Task / TaskBot / AI-agent steps, If / Else if / Else, a parallel Split, forms midway for people, and a **Go to** so a step both paths need exists once. It is checked against the editor's rules, run for real (forms answered through the API) and its step outputs read back |
+| "read these invoices / scans and pull out the fields and line items" | a **Document Automation** learning instance (experimental), built, imported and tuned against your sample documents |
 | "explain / document this process" | a full **Process Design Document** written from the saved code alone, ending with recommendations (fixes, where an AI Skill or Agent would help, what comes before and after) |
 | "an assistant that decides what to do" | an **AI Agent** whose tools are your automations, with tool descriptions and a system prompt that names every handoff |
 | "fix / improve / review my bot at <path>" | reads the live bot, reproduces the problem, patches it in place, re-tests |
@@ -120,6 +121,7 @@ usable only when its parent is.
 | Capability | Status | Relationship |
 |---|---|---|
 | `api-task`, `ai-skill`, `ai-agent`, `taskbot` | stable | the four asset types above |
+| `docauto` | experimental | Document Automation learning instances: build, check, import, run on samples, compare to truth data (`skills/doc-automation`) |
 | `ui-automation` | stable | part of `taskbot` (Recorder, Browser JavaScript, UIAgent) |
 | `universal-web-automation` | stable | part of `taskbot` (optional custom package) |
 | `custom-package` | experimental | extends the catalog TaskBots build from |

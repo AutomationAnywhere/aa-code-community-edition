@@ -1,0 +1,59 @@
+{
+  "id": "docauto",
+  "name": "Document Automation",
+  "version": "0.1.0",
+  "min_core": "2.1.0",
+  "kind": "asset",
+  "status": "experimental",
+  "summary": "Learning instances for extracting fields and tables from invoices, forms, receipts and other documents: build, check, import, run on sample documents and compare to truth data.",
+  "triggers": [
+    "document automation",
+    "learning instance",
+    "extract from documents",
+    "extract from invoices",
+    "invoice extraction",
+    "read the pdf",
+    "scanned documents",
+    "bill of lading",
+    "ocr",
+    "truth data"
+  ],
+  "docs": [
+    "skills/doc-automation/SKILL.md",
+    "skills/doc-automation/references/li-reference.md",
+    "skills/doc-automation/references/tuning-playbook.md",
+    "skills/doc-automation/references/truth-data-guide.md",
+    "skills/doc-automation/references/field-notes.md",
+    "skills/doc-automation/references/community-learnings.md",
+    "skills/doc-automation/references/process-template/README.md"
+  ],
+  "entrypoints": {
+    "module": "scripts/doc_automation.py",
+    "functions": [
+      "main"
+    ]
+  },
+  "requires": {
+    "features": [
+      "Document Automation licence",
+      "Bot Agent device for running documents"
+    ],
+    "packages": [
+      "Document-Extraction"
+    ]
+  },
+  "alternatives": [
+    "ai-skill"
+  ],
+  "tests": [
+    "tests/test_doc_automation.py",
+    "tests/test_docauto_capability.py"
+  ],
+  "maintainers": [
+    "Micah Smith"
+  ],
+  "examples": [
+    "Read the vendor invoices that land in the shared mailbox, pull out the invoice number, date, PO number, total and every line item, and send anything uncertain to a person to check.",
+    "Tune the extraction for our freight bills of lading against 20 documents we have already keyed, and show which fields still miss."
+  ]
+}
