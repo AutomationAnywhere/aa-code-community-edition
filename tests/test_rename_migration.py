@@ -38,7 +38,7 @@ def test_the_data_folder_and_keychain_service_use_the_new_name():
 def test_the_old_name_survives_only_in_the_places_that_must_know_it():
     allowed = {"CHANGELOG.md", "ARCHITECTURE.md", "INSTALL.md", "README.md", "install.sh", "install.ps1",
                "scripts/config.py", "scripts/secret_store.py", "scripts/hooks/secret_guard.py", "scripts/setup.py",
-               "tests/test_rename_migration.py", "tests/test_secret_guard.py"}
+               "tests/test_rename_migration.py", "tests/test_secret_guard.py", "tests/test_docauto_capability.py"}
     tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
     offenders = []
     for rel in tracked:
