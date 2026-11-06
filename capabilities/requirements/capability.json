@@ -1,17 +1,22 @@
 {
   "id": "requirements",
   "name": "Requirements specialist",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "min_core": "1.12.5",
   "kind": "specialist",
   "status": "experimental",
-  "summary": "Turns a vague request into a requirements brief (goal, inputs, outputs, systems, data sensitivity, who runs it, success test, build/no-build) before design starts.",
+  "summary": "Turns a vague request, or a PDD, into a requirements brief with no hidden assumptions: every needed detail is a fact, an assumption or missing, gaps become numbered action items for the user, and live tests wait until they are resolved.",
   "triggers": [
     "requirements",
     "what do you need",
     "scope this",
     "not sure what i need",
-    "help me define"
+    "help me define",
+    "pdd",
+    "process design document",
+    "build from this pdd",
+    "spec",
+    "make no assumptions"
   ],
   "docs": [
     "capabilities/requirements/ROLE.md"
@@ -22,6 +27,7 @@
     "Micah Smith"
   ],
   "examples": [
-    "I want to cut down the time our team spends on onboarding paperwork. Help me work out what is worth automating before we build."
+    "I want to cut down the time our team spends on onboarding paperwork. Help me work out what is worth automating before we build.",
+    "Here is our PDD. Build it, but first tell me what the document does not say."
   ]
 }

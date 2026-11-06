@@ -135,11 +135,20 @@ say. Answer from that, in plain language, and:
    onboarding skill (`/aa-code-ce:onboarding`) before building.
 2. **Read what this machine has already learned**: `python3 "$PROJECT_ROOT/scripts/learnings.py" show`, and skim
    `references/community-learnings.md`. Apply it; don't rediscover it.
-3. **Follow `references/playbook.md`**: understand the request (ask only what's missing), plan out loud, build -> run ->
+3. **Building from a PDD, spec or described process? Run the intake gate first** (`capabilities/requirements/ROLE.md`, "PDD intake"
+   and "The build gate"). Make no assumptions: walk every asset the document describes against the checklist, write each needed
+   detail as a fact (with its source), an assumption or missing, and write the sheet to `requirements/<slug>-intake.md`. Anything
+   the document does not state (a skill's output format, an endpoint path or request body, a record layout, who a form goes to, what
+   a decision's rule is) is an **action item for the human**, listed and numbered, before any live test. Ask about gaps one question
+   at a time, with no suggested answer. Design may start once nothing is blocked and nothing the design depends on is missing. A
+   **live test** of an asset (one that calls a real system, assigns, writes or sends) waits until every item for it is resolved, or
+   the user states in writing which named gaps they accept for that test. Tests with a fake key or fake data touch nothing real and
+   may run earlier. Never fill a gap with a plausible guess and mention it only at the end.
+4. **Follow `references/playbook.md`**: understand the request (ask only what's missing), plan out loud, build -> run ->
    read -> fix, hand off with a summary, clean up scaffolding.
-4. **Hit an error?** Check `references/troubleshooting.md` first. If the cause is still unclear after reading the whole error, do not guess and
+5. **Hit an error?** Check `references/troubleshooting.md` first. If the cause is still unclear after reading the whole error, do not guess and
    re-run: add logging (`references/debugging-with-logs.md`) and read what the run says.
-5. **Before you finish** (a stop hook will remind you once if you forget): if you confirmed something new by running it, record it
+6. **Before you finish** (a stop hook will remind you once if you forget): if you confirmed something new by running it, record it
    (`scripts/learnings.py add ...`) and mention `/aa-code-ce:improve` to the user. This is how the plugin gets
    better for everyone.
 
