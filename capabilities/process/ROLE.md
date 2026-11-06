@@ -77,6 +77,31 @@ Never edit the original: copy it, change the copy, run the copy.
 ## Split branch names are anchors
 A `split({"Name": [...]})` branch name is a step anchor like any other: it must not equal a step's name (a branch `Welcome` holding a step `Welcome` fails with `step name 'Welcome' is used twice`). Name branches `WelcomeBranch`.
 
+## A decision at the end of a Split branch (a review gate inside one branch)
+To send one branch's result to a person while the other branches carry on, end that branch with an If; do not move the gate after the join, because
+then it waits for every branch. Each path of the If needs its own Branch exit (`SplitBranchEnd`), and the Then path needs a step before its exit.
+Confirmed in the Process editor on 2026-11-05 (shapes inside a Split branch; a Process with the valid shape published privately and ran to SUCCESS with and without the Form):
+
+| Shape inside the branch | Editor |
+|---|---|
+| `If [Form, SplitBranchEnd]  Else [SplitBranchEnd]` | valid (an Else path that is only the exit is fine) |
+| `If [SplitBranchEnd]  Else [Form, SplitBranchEnd]` | invalid: "End node not allowed" and "Invalid end node" on the If. Swap the condition so the step is on Then |
+| `If [Form]  Else []`, then `SplitBranchEnd` after the If | invalid: the exit must be inside each path, not after the If |
+
+`split({...})` places the exits for you when a branch's last step is an If: `split({"RouteBranch": [api(...), if_(cond, [form_step(...)], [])], ...})`.
+`check` flags both invalid shapes. Not tested: Elseif paths, and whether an empty Then path is also rejected when the path ends in an End or a Go to
+outside a Split, so the rule is not applied there.
+
+## Waiting for work that needs the same runner
+When a Process must wait for work that itself runs on a TaskBot runner (e.g. Document Automation extraction bots) and you have one runner, put
+the wait in its own headless API Task step, not in a TaskBot. A waiting TaskBot holds the runner, so the bots it waits for queue behind it and the
+two deadlock until timeouts break it. Split it into a TaskBot that starts the job and returns, an API Task that waits (Delay or polling), and a
+TaskBot that reads the result. If the work can run inside the same bot instead, do that; no separate wait step is needed. A TaskBot waiting on
+a cloud service (REST, an AI Skill) blocks nothing; it only occupies the runner.
+* Evidence: user-reported POC with Document Automation and one runner. A waiting bot made it take 10-23 min; after the split it took about
+  2 min. Retest 2026-11-05: headless API Task waits ran side by side without the device. Whether one TaskBot blocks another was not settled,
+  because start-up delay on the device was 45-84 s (see `skills/build/references/self-testing.md`).
+
 ## A step both paths reach (Go to), and data only one path has
 `goto("CommitStep")` jumps to a step another branch owns, so the step exists once. When the review branch has values the clean branch does not (a corrected employer, a manager's comment), let the shared step read them from the review step:
 a reference to a step that did not run on the way in is an **empty text at run time** (confirmed live; the editor accepts it). So the shared step should take "the corrected value if it is not empty, otherwise the original" (do this in the bot: `if sEmployerCorrected` is empty, use `sEmployer`).
@@ -86,5 +111,8 @@ It works in both directions (confirmed live by two fresh agents): the shared ste
 * The request's own steps carry no outputs. `client.step_outputs(ref, file_id)` reads the activity feed for one API Task or TaskBot in that request: each item is one execution with `outputs` ({name: value}); `len(...)` is how many times the step ran (use it to prove a shared step ran once).
 * A request whose last step is `End` with status CANCEL finishes as **`CANCELLED`**; SUCCESS finishes as `SUCCESS` (FAIL was not run).
 * In a request, a step's `name` is its **task name** (`task_name=`, default the step's name), not the anchor used in references.
+* **A text value into a FILE input fails.** An API Task FILE input mapped from a start-form field fails the task with "Path can't be not be null"
+  (line 0) while the request still ends SUCCESS; a STRING input with the same path ran (2026-11-05). `check` flags a start-form field or STRING
+  output mapped into a FILE input of an Api step. Bot steps, and a FILE output passed on from an earlier step, were not tested.
 * Start-form fields are all STRING. To use one as a number, take it as text into the API Task and convert there (`$sAmount.String:toNumber$`); feeding a text field to a NUMBER input was not tested.
 * The editor reads the process's dependencies; a private run works without them, but `client.set_dependencies(file_id, [child ids])` is what the editor writes on save if you want them recorded.

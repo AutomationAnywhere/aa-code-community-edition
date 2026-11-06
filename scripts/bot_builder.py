@@ -126,6 +126,16 @@ class Var:
         self.name = name
 
 
+class Literal:
+    """Marks a STRING field value as literal text that must NOT be read as an expression, though it contains `$` signs: an Excel formula
+    with absolute references (`=SUM($C$2:$C$4)`), a price list (`Pay $500 and $1,200.50`). A plain str with a `$..$` pair is saved as an
+    expression, and the deploy then fails with a generic preprocessing error because the pair is parsed as a variable (verified live,
+    2026-11-04, for Excel Set cell formulas and API Task input defaults). Saved as {"type": "STRING", "string": text}."""
+
+    def __init__(self, text: str):
+        self.text = text
+
+
 class CredentialRef:
     """Marks a CREDENTIAL-typed field value as a reference to a Credential
     Vault attribute -- e.g. Basic Auth's basicUserName/basicPassword, or
@@ -324,6 +334,11 @@ def make_attribute_value(attribute_type: str, value) -> dict:
 
     if isinstance(value, Var):
         return {"type": data_type, "expression": f"${value.name}$"}
+
+    if isinstance(value, Literal):
+        if data_type != "STRING":
+            raise ValueError("Literal(...) is only for STRING-typed fields.")
+        return {"type": "STRING", "string": value.text}
 
     # SESSION is a compound value type: confirmed against real bot JSON
     # (tests/fixtures/real_bots/UpsertListings.json, Database
@@ -843,7 +858,9 @@ def collect_packages_used(nodes: list, catalog: dict) -> list:
     # A package can be used ONLY through a token method, e.g. "$nLat.Number:toString$" or "$s.String:toNumber$": no node has
     # packageName "Number", so the walk above misses it and the run fails at compile time with "could not find the action
     # 'toString' in package 'Number'". Scan every string/expression in the tree for "<Pkg>:<method>" and add those too.
-    for pkg in _token_method_packages(nodes):
+    # Likewise a package variable such as "$System:Date$": without "System" in the manifest the deploy fails with "could not find variable
+    # Date in package System"; adding System 3.18.2 by hand fixed it (verified live, 2026-11-05).
+    for pkg in _token_method_packages(nodes) | _package_variable_packages(nodes):
         if pkg in catalog:
             names.add(pkg)
     return [
@@ -861,6 +878,14 @@ def _token_method_packages(nodes: list) -> set:
     for m in _TOKEN_METHOD.finditer(blob.replace('\\"', '"')):
         found.add(m.group(1))
     return found
+
+
+_PACKAGE_VARIABLE = re.compile(r"\$([A-Za-z]\w*):\w+")
+
+
+def _package_variable_packages(nodes: list) -> set:
+    """Packages named by a package variable at the start of a token: `$System:Date$`, `$System:Date.DateTime:toString(...)$`."""
+    return {m.group(1) for m in _PACKAGE_VARIABLE.finditer(json.dumps(nodes).replace('\\"', '"'))}
 
 
 def find_lossy_number_conversions(nodes: list) -> list[str]:
@@ -891,8 +916,14 @@ def repository_file_url(backslash_path: str) -> str:
     built by hand): "Automation Anywhere\\Bots\\EVScout\\Tools\\
     EbayListingsFetch" -> "repository:///Automation%20Anywhere/Bots/
     EVScout/Tools/EbayListingsFetch" -- backslashes become forward
-    slashes, then the whole thing is percent-encoded except "/"."""
+    slashes, then the whole thing is percent-encoded except "/".
+    Idempotent: an already-encoded path or a full "repository:///..." URL
+    (e.g. read back from an existing node) is decoded first, and any
+    "?fileId=..." suffix is dropped, so nothing is encoded twice."""
     forward = backslash_path.replace("\\", "/")
+    if forward.startswith("repository:///"):
+        forward = forward[len("repository:///"):]
+    forward = urllib.parse.unquote(forward.split("?")[0])
     return "repository:///" + urllib.parse.quote(forward, safe="/")
 
 
@@ -1144,6 +1175,13 @@ def unwrap_aa_value(value: dict):
     return value
 
 
+# Optional fields the catalog does not require, but whose absence fails the RUN (not the save or deploy). Filled in only when the step leaves them out.
+# TextFile ReadFile without trimLeadingSpace/trimTrailingSpace: RUN_FAILED "unexpected error null"; with both as false it ran (verified live 2026-11-04).
+_RUN_TIME_DEFAULTS = {
+    "textfile#readfile": {"trimLeadingSpace": False, "trimTrailingSpace": False},
+}
+
+
 def compile_steps(target: str, catalog: dict, steps: list) -> list:
     """Compiles a list of step dicts into catalog-validated AA node dicts
     -- the same logic compile_bot uses for a bot's top-level nodes,
@@ -1188,6 +1226,9 @@ def compile_steps(target: str, catalog: dict, steps: list) -> list:
         package_name = step["package"]
         command_key = step["command_key"]
         entry = validate_command_for_target(catalog, package_name, command_key, target)
+        defaults = _RUN_TIME_DEFAULTS.get(command_key.strip().lower(), {})
+        if defaults:
+            step = dict(step, fields={**step["fields"], **{k: v for k, v in defaults.items() if k not in step["fields"]}})
 
         # Resolved via _flatten_attribute_specs (the same RADIO/GROUP-aware
         # walk validate_step_fields uses), NOT entry["attributes"] directly

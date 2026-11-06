@@ -48,6 +48,12 @@ a generated SETTEXT + GETPROPERTY pair (id-anchored, wildcard window `*Shane's S
 real build, run it on the device and read the page back. Needs the **Automation Anywhere browser extension** in Chrome on the device.
 Add Browser, Recorder (and Keystrokes, Excel_MS...) to `packages[]` with the catalog's versions.
 
+**Keep a recording's WINDOW variables.** A user-recorded capture stores its window as `uiObject.uiObjectWindow` (expression `$Window1$`), which a
+print of the node's attributes does not show. Deleting the recording's window variables made the whole bot fail with `DEPLOY_FAILED`
+"preprocessing" and no line detail; restoring them fixed it. Rename them if you like (replace the expression in the nodes too) and give the
+window name a wildcard such as `*eBay*` so it survives a changing page title. To find which node breaks, bisect with temporary bots: a compile
+failure reports `DEPLOY_FAILED`, a run failure `RUN_FAILED`.
+
 ### Web engine: Recorder or Universal Web Automation (propose it, don't mix)
 
 There are two separate engines for web automation, and one bot uses **one of them, never both**:
@@ -142,6 +148,9 @@ Skeleton (see `RPAChallenge_Solver.json`): `StartSessionWebAutomation` (CHROME) 
 * `openurl` `selectMethod` accepts `maximized`, `dimensions`, `fullscreen`, `minimized` (not "current"). The `headless` option on
   Start Session is a BOOLEAN attribute (the compiler maps it like a checkbox).
 * For framework inputs set `.value` **and dispatch a bubbling `input` event**, as the solver does: `e.value=v; e.dispatchEvent(new Event('input',{bubbles:true}));` -- all seven fields and the submit click go in one script, with the row's `$variables$` embedded in the script text.
+* **Browser > Run JavaScript needs a BROWSER window variable.** On a NATIVE-type window variable (as a recording can create) it fails with
+  "Run JavaScript action is supported only for web applications". With a `BROWSER_CHROME` window it ran, but on one heavy site it
+  timed out ("Could not execute chrome request within the supplied timeout"), so do not depend on it to scroll a page.
 * Probe first: a one-step bot returning `document.title` or `document.querySelector(...)!==null` proves the selector before the loop.
 
 ## 4. UIAgent (verified on macOS; use when structure is unknown)

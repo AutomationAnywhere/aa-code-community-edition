@@ -44,7 +44,7 @@ LOG = AA_HOME / "learnings.jsonl"
 COMMUNITY = ROOT / "skills" / "build" / "references" / "community-learnings.md"
 SUBMITTED = AA_HOME / "submitted.json"
 REPO = "AutomationAnywhere/aa-code-community-edition"
-AREAS = ("api_task", "taskbot", "ai_skill", "ai_agent", "rest", "json", "database", "testing", "platform",
+AREAS = ("api_task", "taskbot", "ai_skill", "ai_agent", "process", "rest", "json", "database", "testing", "platform",
          "control_room_api", "onboarding", "prompting", "other")
 DA_AREAS = ("li_format", "import", "extraction", "tuning", "truth_data", "generated_process", "other")
 DOMAINS = {

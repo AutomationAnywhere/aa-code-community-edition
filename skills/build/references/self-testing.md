@@ -241,6 +241,20 @@ spec the whole time; nobody had checked it. Only the debugger WebSocket in
 this file is confirmed genuinely absent from every spec `/swagger/` lists.
 
 
+## Testing Processes: what a step really received, fixtures, and test scope
+
+* **What each step received.** The request record's `inputs` shows the values sent, even when no step could read them.
+  `GET /aari/v2/tasks/ref/<request ref>-<step n>` (e.g. `2243-1-2`) lists in `inputs` only the mappings that resolved, plus `outputs`; an
+  unresolved mapping is missing, not empty. It answered for Form, Bot and Agent steps. Check it first when a Process returns default-looking values.
+* **A fixture first step.** Test the Process logic apart from its inputs with a test copy whose first step is an API Task that returns
+  constant values (a request text, a forced status such as `unavailable`, a bad model reply); downstream `$&Step{output}{x}$` references
+  bind to it. Use the same pattern to force failure branches. Keep fixtures and test copies in a test folder; never promote them.
+* **Component tests hold only what the component can run.** A forced timeout, a mocked HTTP 500 or a fake model reply cannot run
+  against an AI Skill or API Task through its own inputs, and a Form cannot run on its own. Mark such cases as Process-level (fixture or
+  stub step) instead of failing the component, or the build loop keeps rebuilding a component that is not broken.
+* **Timing TaskBot steps.** A private TaskBot step took 45-84 s from request to start on one device even with nothing else running, so a
+  short Delay cannot show whether one bot is queued behind another. Two headless API Task waits ran side by side (2026-11-05).
+
 ## Not runnable with `run_and_capture_output`
 
 AI Agents (`aiagent`) and TaskBots/UI Agents cannot be run headlessly with the helper above. Agents: use the AARI

@@ -235,12 +235,33 @@ def if_(source: str, operator: str, target: str, then: list, otherwise: list, la
     return n
 
 
+def _branch_exit(steps: list) -> list:
+    """A Split branch's steps with its Branch exit (SplitBranchEnd) in place. Normally the exit goes last. When the branch ends with an If, the
+    editor wants an exit inside each of the If's paths instead (an exit after the If is flagged; confirmed in the editor, 2026-11-05), so it is
+    put at the end of each path. A path that already ends in an exit, an End or a Go to is left as it is."""
+    steps = list(steps)
+    if steps and steps[-1]["commandName"] == "If":
+        last = steps[-1]
+        for path in [last] + list(last.get("branches", []) or []):
+            kids = list(path.get("children", []) or [])
+            if not (kids and kids[-1]["commandName"] in ("SplitBranchEnd", "End", "Goto")):
+                kids.append(_node(_LOGIC, "SplitBranchEnd", []))
+            path["children"] = kids
+        return steps
+    if steps and steps[-1]["commandName"] == "SplitBranchEnd":
+        return steps
+    return steps + [_node(_LOGIC, "SplitBranchEnd", [])]
+
+
 def split(branches: dict) -> dict:
     """Parallel branches that join again (`{"Name": [steps], ...}`). Steps listed after the split in the Process run after the join.
-    A branch name is a step anchor: it must not equal the name of any step (`Welcome` branch holding a `Welcome` step is refused as a duplicate)."""
+    A branch name is a step anchor: it must not equal the name of any step (`Welcome` branch holding a `Welcome` step is refused as a duplicate).
+    A branch may end with a decision, e.g. a review gate: `{"Route": [api(...), if_(cond, [form_step(...)], [])]}`. Its Branch exit is then put
+    inside each path of the If. The Then path needs a step of its own (the editor rejects a Then path that is only the exit); the Else path may
+    be empty. If the step belongs on the Else side, swap the condition."""
     n = _node(_LOGIC, "Split", [], children=[_node(_LOGIC, "SplitMerge", [])])
-    n["branches"] = [_node(_LOGIC, "SplitBranchStart", [_s("type", "ALWAYS_RUN")], name,
-                           children=list(steps) + [_node(_LOGIC, "SplitBranchEnd", [])]) for name, steps in branches.items()]
+    n["branches"] = [_node(_LOGIC, "SplitBranchStart", [_s("type", "ALWAYS_RUN")], name, children=_branch_exit(steps))
+                     for name, steps in branches.items()]
     return n
 
 
@@ -429,6 +450,21 @@ def _attr(node, name):
     return {}
 
 
+def _is_string_reference(nodes, expression: str) -> bool:
+    """Whether a step input is a single reference to a value known to be text: a start-form field (all STRING) or a STRING output of a step."""
+    m = re.fullmatch(r"\$&([A-Za-z_][A-Za-z0-9_]*)\{(input|output)\}\{([^}]+)\}\$", expression.strip())
+    if not m:
+        return False
+    anchor, kind, name = m.groups()
+    if anchor == ROOT_ANCHOR:
+        return kind == "input"
+    for n in walk(nodes):
+        if _anchor(n) == anchor:
+            declared = {v["name"]: v.get("type") for v in _attr(n, "automation").get("automation", {}).get("variables", [])}
+            return declared.get(name) == "STRING"
+    return False
+
+
 def _editor_rule_problems(nodes):
     """The rules the Control Room editor applies before it will call a Process error-free (read from the editor's own rule catalog: required
     attributes, tree rules and limits). A Process the editor flags is saved with hasErrors=true."""
@@ -448,6 +484,13 @@ def _editor_rule_problems(nodes):
             auto = _attr(n, "automation").get("automation", {})
             if not auto.get("file", {}).get("string"):
                 problems.append(f"{_anchor(n)} names no automation: the editor requires one")
+        if cmd == "Api":
+            # Verified live 2026-11-05: an API Task FILE input mapped from a STRING expression (e.g. a start-form field) fails the task with
+            # "Path can't be not be null" at line 0, while the request still ends SUCCESS. A STRING input with the same path ran. (Bot steps not tested.)
+            for iv in _attr(n, "automation").get("automation", {}).get("inputVariables", []):
+                if iv.get("value", {}).get("type") == "FILE" and _is_string_reference(nodes, iv["value"].get("expression") or ""):
+                    problems.append(f"{_anchor(n)} passes {iv['value']['expression']!r} into the FILE input {iv['key']!r}: the task fails with "
+                                    "\"Path can't be not be null\" while the request still shows SUCCESS; make the input a STRING and pass the path as text")
         if cmd == "Agent" and not _attr(n, "targetUsers"):
             problems.append(f"{_anchor(n)} has nobody to assign the agent task to: the editor requires a task assignment")
         if cmd == "Goto":
@@ -482,16 +525,30 @@ def _editor_rule_problems(nodes):
     return problems
 
 
+def _if_label(n):
+    """The note an If shows in the request (its `message`), for naming it in a problem."""
+    return _attr(n, "message").get("string", "")
+
+
 def check(proc: dict) -> list:
     """Problems that make publish answer only "Process validation failed", or make a run misbehave. Empty means none found."""
     problems, nodes = [], proc["nodes"]
     for seq in _lists(nodes):
         for a, b in zip(seq, seq[1:]):
             if a["commandName"] == "If":
-                problems.append(f"If {a.get('attributes', [{}])[0]['value'].get('string')!r} is directly followed by {b['commandName']}: "
-                                "steps after a decision belong inside its branches" if b["commandName"] != "If" else
-                                "an If is directly followed by another If; put a step between them")
+                if b["commandName"] == "If":
+                    problems.append("an If is directly followed by another If; put a step between them")
+                elif b["commandName"] == "SplitBranchEnd":
+                    problems.append(f"If {_if_label(a)!r} is directly followed by SplitBranchEnd: an If that ends a Split branch needs a "
+                                    "SplitBranchEnd inside each of its paths (Then and Else), not after the If")
+                else:
+                    problems.append(f"If {_if_label(a)!r} is directly followed by {b['commandName']}: steps after a decision belong inside its branches")
     for n in walk(nodes):
+        if n["commandName"] == "If" and (n.get("children") or [{}])[0].get("commandName") == "SplitBranchEnd":
+            # Confirmed in the editor (2026-11-05) for If/Else inside a Split branch: a Then path that is only the Branch exit is flagged
+            # ("End node not allowed"); an Else path that is only the Branch exit is fine. Elseif paths and End/Goto paths were not tested.
+            problems.append(f"If {_if_label(n)!r}: the If's Then path needs at least one step before its Branch exit; swap the condition so "
+                            "the step is on Then, or add a step")
         if n["commandName"] == "If":
             for label, kids in [("then", n.get("children", []))] + [(b["commandName"], b.get("children", [])) for b in n.get("branches", [])]:
                 if kids and kids[0]["commandName"] == "If":
