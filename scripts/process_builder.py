@@ -190,7 +190,24 @@ def end(status: str = "SUCCESS") -> dict:
     return _node(_EVENT, "End", [_s("status", status)])
 
 
+def _boolean_conditional(source, operator, target):
+    """A decision on a BOOLEAN value (a step's `bSuccess` output, say). Shape read back from an If the editor accepted: conditionalName
+    `Boolean`, the source a BOOLEAN reference, the operator `EQ`/`NEQ`, the target a BOOLEAN `true`/`false`, and no `caseSensitive`. A text
+    compare of a boolean output (`EQ "true"`) is what the editor flags."""
+    if operator not in ("EQ", "NEQ"):
+        raise ValueError(f"a Boolean condition takes EQ or NEQ, not {operator!r}")
+    if "$" not in source:
+        raise ValueError("a Boolean condition tests a reference to a step output, e.g. ref('GetNextAlert', 'bSuccess')")
+    return {"attributes": [{"name": "source", "value": {"type": "BOOLEAN", "expression": source}},
+                           {"name": "operator", "value": {"type": "STRING", "string": operator}},
+                           {"name": "target", "value": {"type": "BOOLEAN", "boolean": bool(target)}}],
+            "name": "conditional", "value": {"type": "CONDITIONAL", "conditionalName": "Boolean", "packageName": _LOGIC}}
+
+
 def _conditional(source, operator, target, case_sensitive=True):
+    if isinstance(target, bool):
+        return _boolean_conditional(source, operator, target)
+
     def val(x):
         # The editor saves a reference as an `expression` and plain text as `string`. (A reference stored as `string` is compared as literal
         # text, so the If silently always takes its else branch.)
@@ -201,7 +218,8 @@ def _conditional(source, operator, target, case_sensitive=True):
 
 
 def if_(source: str, operator: str, target: str, then: list, otherwise: list, label: str = "", elifs: list | None = None) -> dict:
-    """A decision: if `source` <operator> `target` do `then`, else do `otherwise` (an else is required). `elifs` are (source, operator, target,
+    """A decision: if `source` <operator> `target` do `then`, else do `otherwise` (an else is required). Pass the target as a Python `True`/`False`
+    to test a BOOLEAN output (`if_(ref("GetNextAlert", "bSuccess"), "EQ", True, ...)`); a text target makes a String condition. `elifs` are (source, operator, target,
     steps[, label]) tuples tried in order. `label` is the note shown in the request when the branch is taken (the editor leaves the request title blank). Steps that follow the decision belong inside each branch, never after the If. An If must not be
     the first step inside another If's branch, or directly after another If."""
     branches = []
@@ -507,6 +525,17 @@ def warnings(proc: dict) -> list:
     tell the user and ask them to look at the canvas."""
     notes = []
     _reference_problems(proc["nodes"], set(), notes)
+    for n in walk(proc["nodes"]):
+        if n["commandName"] not in ("If", "Elseif"):
+            continue
+        cond = next((x for x in n.get("attributes", []) if x["name"] == "conditional"), None)
+        if not cond or cond["value"].get("conditionalName") != "String":
+            continue
+        parts = {x["name"]: x["value"] for x in cond.get("attributes", [])}
+        src, tgt = parts.get("source", {}).get("expression", ""), parts.get("target", {}).get("string", "")
+        if src.startswith("$&") and tgt.lower() in ("true", "false"):
+            notes.append(f"{_anchor(n) or 'An If'} compares {src} with the text {tgt!r}. If that output is a boolean, the editor flags a text compare: "
+                         "pass True or False as the target to build a Boolean condition.")
     if proc.get("swimlanes"):
         from scripts import swimlanes
         layout = swimlanes.check_layout(proc)
