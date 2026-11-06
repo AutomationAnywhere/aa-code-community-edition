@@ -474,7 +474,7 @@ class AAClient:
         with the file's own `uri` (workspace PRIVATE) and gets back {processId, processInfoId}. Returns `processInfoId`, the id `run_process` takes
         (`GET /aari/v2/processes/{id}` reads the wrapper; `processId` is something else and answers 404). Recorded from the editor and replayed:
         a private process with two API Task and two TaskBot steps ran to SUCCESS on the user's default device. Publishing the same file again returns
-        the same wrapper (no orphans). For a private file only; a checked-in one is started through `find_process` / `check_in`. Works with an AI Agent step in the process (confirmed 2026-11-01: no check-in, the agent is assigned to a team in the step)."""
+        the same wrapper (no orphans), even after the file was edited: processId changes, processInfoId does not (verified 2026-11-06). For a private file only; a checked-in one is started through `find_process` / `check_in`. Works with an AI Agent step in the process (confirmed 2026-11-01: no check-in, the agent is assigned to a team in the step)."""
         info = self.get_file_info(str(file_id))
         if info.get("workspaceType") != "PRIVATE":
             raise ValueError("publish_private_process is for a private file; a checked-in one already has a wrapper (find_process)")
