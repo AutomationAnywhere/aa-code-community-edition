@@ -4,6 +4,9 @@ Every release gets an entry here (`scripts/review.py` enforces it). Write for th
 they can now do, what changed, what to watch for. Versions follow semantic versioning: patch = fixes, minor = new
 capability or behavior, major = something existing users must change.
 
+## 2.5.1
+- Maintenance: the GitHub workflows (checks, secret scan, release) now use `actions/checkout` v7.0.1 and `actions/setup-python` v7.1.0 (were v4.3.1 and v5.6.0), still pinned to full commit SHAs. This combines the two Dependabot pull requests (#1, #2) into one. No change to the plugin itself.
+
 ## 2.5.0
 - **A decision at the end of a Split branch.** `split({...})` now puts the Branch exit (`SplitBranchEnd`) inside each path of an If that ends a branch, instead of after the If, which the Process editor rejects. This is how you put a review gate inside one branch while the other branches carry on (moving the gate after the join would make it wait for every branch).
 - `check` says how to fix a Branch exit placed after an If ("needs a SplitBranchEnd inside each of its paths (Then and Else), not after the If"), and newly flags an If whose Then path is only the Branch exit ("swap the condition so the step is on Then, or add a step"). An Else path that is only the exit is fine. Both shapes were confirmed in the Process editor; Elseif paths and End/Go to paths were not tested, so the rule is not applied there. Problems now name the If by its note instead of an empty title.
