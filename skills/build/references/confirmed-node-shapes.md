@@ -370,6 +370,29 @@ one raises `UnmappedAttributeTypeError` rather than guessing a shape;
 confirm this live (build one through the real Control Room editor, fetch
 it back) before it's needed.
 
+### The current date and time (verified live, 2026-11-05 and 2026-11-06)
+
+`$System:Date$` is the current date and time. It is a **DATETIME** system variable, not a string. `System:Day`, `System:Hour`,
+`System:Minute`, `System:Month` and `System:Year` are **NUMBER** system variables. Both errors people hit come from misusing them, not from
+a missing clock:
+
+* "could not find variable Date in package System" means the `System` package is missing from `packages[]`. `collect_packages_used` adds it.
+* "source expecting String received ZonedDateTime" means a DATETIME was given where a string was expected (for example a Datetime
+  **Assign** with the `constant` option, or `$System:Date$` dropped straight into text).
+
+The working shapes (from a bot built in the editor and fetched back):
+
+* Text: `Datetime: To string` with `source` `{type DATETIME, expression $System:Date$}` and a pattern (`selectPattern` `PREBUILT`,
+  `preBuiltPattern` e.g. `RFC_1123_DATE_TIME`, or a custom pattern), `returnTo` a STRING variable.
+* One part as a number: `Datetime: Get` with `source` `{type DATETIME, expression $System:Date$}` and `getOptions` (e.g. `DAYOFMONTH`),
+  `returnTo` a NUMBER variable. Or read `$System:Day$` (and the others) directly.
+* A NUMBER part inside text: convert it inline, `$System:Day.Number:toString$` (the `Number` package goes in `packages[]` too).
+* A DATETIME variable: Datetime **Assign** with the `variable` option and `dateTime` `{type DATETIME, expression $System:Date$}`. It ran in
+  an API Task and in a TaskBot.
+
+Use one step to read the time and pass the value on to later steps. Tests check the format of a time value, not its exact value. Older
+workarounds (a PythonAPITask `time.strftime`, an uninitialised DATETIME variable, `LogToFile` with `appendTimestamp`) are not needed.
+
 ## AI Skills (`.prompt`) and AI Agents (`.aiagent`) are not node-graph automations
 
 They have no `nodes`/`triggers`; `compile_bot`/`make_node` don't apply. Both are now buildable and editable

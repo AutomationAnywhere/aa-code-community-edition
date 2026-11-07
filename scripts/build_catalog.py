@@ -130,12 +130,14 @@ def _package_key_of(command_key: str) -> str:
 
 
 def _return_types(entry: dict) -> dict:
-    """What a command hands back to the variable it returns to (`returnType`, `returnSubtype`), when it says so. The editor lists only variables of a
+    """What a command hands back to the variable it returns to (`returnType`, `returnSubtype`, and `returnRequired` when the output must be assigned), when it says so. The editor lists only variables of a
     matching type for a command's return value; UNDEFINED means the command does not fix one."""
     out = {}
     for key in ("returnType", "returnSubtype"):
         if entry.get(key) not in (None, "", "UNDEFINED"):
             out[key] = entry[key]
+    if entry.get("returnRequired") is True:      # the editor will not save the command without a variable for its output
+        out["returnRequired"] = True
     return out
 
 

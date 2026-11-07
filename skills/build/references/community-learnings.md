@@ -53,3 +53,52 @@ references (`confirmed-node-shapes.md`, `live-patching-and-gotchas.md`, `self-te
 ### [taskbot] EXCEPTION, not the rule (SETTEXT is the default and normally works): On an Angular form, Recorder SETTEXT/APPENDTEXT on HTML textboxes scored 0 of 70 fields on rpachallenge.com; clicking the field with Recorder and then typing with the Keystrokes package scored 100%.
 - Symptom: the bot finished with bSuccess true and no error but the site reported 0 of 70 fields -> cause: Recorder text actions set the value without the input events the page's form model listens for (variants SETTEXT, CLICK then SETTEXT, CLICK then APPENDTEXT all scored 0%) -> fix: Recorder CLICK on the textbox, then Keystrokes 'Simulate keystrokes' (windowValue expression $Browser1$, typeOfInputStringToType VALUE, stringToType the variable, delay 1). To read page text back, use a Recorder capture with buttonAction GETPROPERTY, value 'HTML InnerText' and a returnTo STRING variable; this returned the site's result message.
 - evidence: Same bot, same Excel data, three Recorder-only variants returned 'Your success rate is 0% ( 0 out of 70 fields)'; the click+Keystrokes variant returned 'Your success rate is 100% ( 70 out of 70 fields) in 33197 milliseconds'.
+
+### [control_room_api] Republishing a private Process keeps its processInfoId; only processId changes, and only when the content changed, so a front end (Appsmith or other) can store processInfoId and start runs with it.
+- symptom -> unclear whether stored ids break after republish -> processId is new after an edit and requests/create rejects it (404 Invalid Process id) -> store and start with processInfoId; republish after edits so runs pick them up
+- evidence: verified 2026-11-06: publish twice unchanged gave identical ids; after an edit processId changed and processInfoId did not; runs on the old and new processInfoId both SUCCESS; the new processId answered 404. Replaces a shared report that said to publish before each batch.
+
+### [testing] Appsmith REST queries default to a 10 second timeout and an awaited Query.run() can return an error object without throwing, so a failed start looked like a running job.
+- symptom -> UI showed Running but no request existed in Control Room -> timeout and unchecked response -> raise the query timeout (Appsmith documents a 10000 ms default and a 60000 ms maximum, so about 90 s is not settable; poll instead of one long call) and throw when token, processInfoId or ref are missing from the responses
+- evidence: No new activity in Control Room after the click; checks added to the page script
+- status: 10 s default verified in Appsmith's query-settings docs (2026-11-06); whether an awaited run() rejects or resolves on failure is not documented, so check the response either way
+
+### [process] A Document Automation sub-process step in a Process cannot take a file path produced by an earlier step; it fails with an extraction error.
+- symptom -> extraction error at the DA step -> the step expects a file chosen when the request is created -> start the learning instance's generated process directly per document (register and upload the file, then requests/create) and read the output CSV it writes
+- evidence: Helper-driven runs produced output CSVs that the Process consumed
+- status: verified 2026-11-06: a start-form path string mapped to the generated process's FILE input InputFile ended the step ERROR 'Extraction bot failed' (PROCESS_FINISH_ERROR) in about 1 s while the request reported SUCCESS; the same document started directly on the generated process extracted fine; a start-form File field fails the same way. Inside a Process, a Windows TaskBot with the Document-Extraction Extract data action on the local file works instead.
+
+### [testing] Document Automation output files are named <guid>_<input name>.csv and the GUID can contain the input id text, so a loose glob picks the wrong file.
+- symptom -> wrong CSV read for one input -> glob matched the GUID part -> match on *_<input id>*.csv and take the newest
+- evidence: Wrong data returned for one input until the glob was anchored
+- status: verified 2026-11-06 against real outputs: <guid>_<input name without its extension>.csv in Success; a re-run of the same document leaves a second file, so take the newest. The TaskBot Extract data action writes <name>.csv with no guid.
+
+### [process] process-builder output for a multi-step Process with a Document Automation step was unusable (duplicated steps, wrong dependency paths, missing input mappings); generating the Process JSON by script from a working node template was faster and clean.
+- symptom -> garbled nodes after builder run -> builder timeouts and repeated attempts -> copy node shapes from a deployed Process and build the tree in code
+- evidence: Process rebuilt by script published and ran end to end
+- status: single report, not reproduced (checked 2026-11-06)
+
+### [process] In Process JSON an If node keeps its then-branch in children and the else-branch in branches=[Else]; inside an API task a string condition is packageName String, conditionalName stringVariable, operator EQ.
+- symptom -> unclear shapes when building nodes by hand -> shapes confirmed by saving and running the bots
+- evidence: String If inserted into an API task saved and ran; Process branches routed correctly
+- status: verified 2026-11-06 against saved fixtures: Process If uses branches [Else]; TaskBot/API Task if uses lowercase else (and elseIf); String conditions are packageName String, conditionalName stringVariable, operator EQ (aa_node_helpers.string_eq).
+
+### [prompting] A prompt rule such as 'return MATCHED only when payments is non-empty' was ignored twice by GPT-4.1; enforce such rules with a deterministic check after the skill, not wording alone.
+- symptom -> skill still returned MATCHED against a wrong source line -> model does not honour the guard reliably -> add a downstream validation (here the posting system's total check) and a post-check in the API task
+- evidence: Same wrong match returned after two prompt tightenings
+- status: single report, not reproduced (checked 2026-11-06)
+
+### [testing] Starting several Process runs at once that call Document Automation and API tasks caused connection resets; staggering starts by about 6 seconds avoided it.
+- symptom -> connection reset errors on parallel starts -> burst load on the device and API tasks -> start runs with a few seconds between them
+- evidence: Batch of staggered runs completed
+- status: single report, not reproduced (checked 2026-11-06)
+
+### [taskbot] A TaskBot REST GET to a long-running local helper needs timeOut above the helper's runtime (295000 ms worked for a call of about 5 minutes).
+- symptom -> step ended before the helper returned -> default timeout -> set timeOut explicitly on the Rest node
+- evidence: Long call completed once timeOut was raised
+- status: Rest package timeOut is a required NUMBER attribute (catalog, 2026-11-06); the 295000 ms figure is from one report
+
+### [platform] python3 on Windows can be the Microsoft Store alias stub when no real Python is installed; if python3 prints a Store prompt, call python.exe by its full path.
+- symptom -> python3 prints a Store prompt or fails -> alias stub -> use the real interpreter path
+- evidence: Scripts ran with full path
+- status: on a machine with Python installed the WindowsApps python3 alias ran the real interpreter (checked 2026-11-06), so this only bites where Python is missing

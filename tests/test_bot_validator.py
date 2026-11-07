@@ -146,6 +146,31 @@ def test_open_types_and_commands_that_fix_no_type_are_not_judged():
     assert _returns_into("BOOLEAN", CATALOG) == []
 
 
+def _required_catalog(return_type):
+    catalog = _typed_catalog(return_type)
+    catalog["Demo"]["commands"]["demo#run"]["returnRequired"] = True
+    return catalog
+
+
+def test_a_required_output_must_be_assigned():
+    """Excel FindNextEmptyCell returns a required STRING; a builder-made node without returnTo is refused by the editor."""
+    out = validate_bot(_bot(OK), _required_catalog("STRING"))
+    assert len(out) == 1 and "must be assigned" in out[0] and "STRING" in out[0] and "line 2" in out[0]
+    assert validate_bot(_bot(OK, return_to={"type": "VARIABLE", "variableName": "sName"}), _required_catalog("STRING")) == []
+    assert validate_bot(_bot(OK), _typed_catalog("STRING")) == []          # an optional output may be left unset
+
+
+def test_a_required_output_of_type_any_is_not_judged():
+    """Recorder Capture marks its output required with type ANY, and editor-saved bots leave it unset for actions that return nothing."""
+    assert validate_bot(_bot(OK), _required_catalog("ANY")) == []
+
+
+def test_the_catalog_keeps_a_required_output_flag():
+    from scripts.build_catalog import _return_types
+    assert _return_types({"returnType": "STRING", "returnRequired": True}) == {"returnType": "STRING", "returnRequired": True}
+    assert _return_types({"returnType": "STRING", "returnRequired": False}) == {"returnType": "STRING"}
+
+
 def test_unknown_commands_and_disabled_nodes_are_left_alone():
     bot = _bot(OK); bot["nodes"][0]["children"][0]["commandName"] = "mystery"
     assert validate_bot(bot, CATALOG) == []
@@ -185,3 +210,20 @@ def test_cli_reports_and_sets_the_exit_code(tmp_path, monkeypatch, capsys):
     assert bot_validator.main([str(f)]) == 1 and "Cannot be empty" in capsys.readouterr().out
     f.write_text(json.dumps(_bot(OK)))
     assert bot_validator.main([str(f)]) == 0
+
+
+def test_dollar_text_that_names_no_variable_gets_the_literal_hint():
+    """An Excel formula with absolute references, saved as an expression, fails the deploy; the fix is to store it as a string."""
+    out = _issues({**OK, "title": {"type": "STRING", "expression": "=SUM($C$2:$C$4)"}})
+    assert out and all("Invalid expression" in o for o in out) and "Literal(" in out[0]
+    assert _issues({**OK, "title": {"type": "STRING", "string": "=SUM($C$2:$C$4)"}}) == []
+    typo = _issues({**OK, "title": {"type": "STRING", "expression": "$sName$ and $sNope$"}})
+    assert typo and "Literal(" not in typo[0]                      # it names a real variable: a typo, not literal text
+
+
+def test_a_variable_default_with_dollar_text_stored_as_an_expression_is_flagged():
+    variables = VARS + [{"name": "sNote", "type": "STRING", "defaultValue": {"type": "STRING", "expression": "Pay $500 and $1,200.50"}}]
+    out = validate_bot(_bot(OK, variables=variables), CATALOG)
+    assert len(out) == 1 and "sNote" in out[0] and "defaultValue" in out[0]
+    variables[-1]["defaultValue"] = {"type": "STRING", "string": "Pay $500 and $1,200.50"}
+    assert validate_bot(_bot(OK, variables=variables), CATALOG) == []

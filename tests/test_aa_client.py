@@ -1320,3 +1320,31 @@ def test_request_after_a_401_does_not_reuse_the_stale_token_saved_in_the_cache_f
     client.request("get", "/v2/x")
     assert mock_get.call_args_list[1][1]["headers"]["X-Authorization"] == "fresh"
     assert json.load(open(client.token_cache_path))["token"] == "fresh"
+
+@patch("scripts.aa_client.requests.post")
+def test_find_file_by_path_unscoped_miss_falls_back_to_private_workspace(mock_post, client):
+    """Field report: the unscoped /file/list can miss a file that only the private-workspace list returns."""
+    def fake_post(url, **kwargs):
+        resp = MagicMock(status_code=200)
+        resp.raise_for_status = MagicMock()
+        hit = "/workspaces/private/files/list" in url
+        resp.json.return_value = {"list": [{"id": "555", "path": "Automation Anywhere\Bots\A\Foo"}] if hit else []}
+        return resp
+    mock_post.side_effect = fake_post
+    client._token = "tok"
+    client._expires_at = time.time() + 1000
+    assert client.find_file_by_path("Bots/A/Foo")["id"] == "555"
+    with pytest.raises(PathNotFoundError, match="No file at path"):     # an explicit public scope does not fall back
+        client.find_file_by_path("Bots/A/Foo", workspace="public")
+
+
+@patch("scripts.aa_client.requests.get")
+@patch("scripts.aa_client.requests.post")
+def test_step_outputs_finds_taskbot_runs_whose_name_ends_with_the_ref(mock_post, mock_get, client):
+    """Seen live 2026-11-05: a TaskBot's activity name ends with the ref (no comma after it), an API Task's does not."""
+    _ready(client)
+    mock_post.return_value = _resp({"list": [
+        {"id": "b1", "fileId": "42", "automationName": "AARI private requestId-5, ref-17-1"},
+        {"id": "b2", "fileId": "42", "automationName": "AARI private requestId-6, ref-17-10"}]})
+    mock_get.side_effect = lambda url, **kw: _resp({"botOutVariables": {"values": {}}})
+    assert [r["id"] for r in client.step_outputs("17-1", 42)] == ["b1"]

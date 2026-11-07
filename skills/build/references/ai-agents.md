@@ -143,6 +143,16 @@ trace plus the agent's final summary with `GET /aari/v2/requests/ref/{ref}`. Ful
 (a request waits at `OPENED` for a person), and the input-validation advice are in
 `control-room-api.md` -> "Running an AI Agent from outside Control Room".
 
+**Large tool outputs do not pass between tools.** An agent could not relay a ~50,000-character tool output into another tool's
+arguments ("Failed to process tool arguments"; 520 characters worked; GPT-4.1, verified 2026-11-04). The agent step ended `ERROR` while
+the Process request still ended `SUCCESS`, so read the agent step's `executionStatus`. Design the consuming tool to fetch the data itself
+(by id, path or query) instead of receiving it.
+
+**Agent and tool variables may share names.** An agent input `sText` and output `sReply`, the same names as its API Task tool's, worked
+(three variants, GPT-4.1, 2026-11-05), so no renaming is needed. A tool run inside an agent carries the agent's own request ref, not the
+Process request's, so `client.step_outputs(process_ref, tool_id)` does not find it; list the tool's runs with `POST /v3/activity/list`
+filtered on its `fileId`.
+
 Design consequences: (1) validate/normalize every input *before* creating the request, because an agent with HITL
 enabled turns missing data into an open human task that nothing can cancel by API; (2) the agent's tool snapshots
 (the `tools[].node...automation` entries) are what the model reads, so after changing a tool's interface re-patch

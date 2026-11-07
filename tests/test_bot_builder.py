@@ -864,3 +864,57 @@ def test_insecure_string_in_a_credential_field_is_clean_and_children_are_walked(
     assert find_credential_field_issues([ok], [{"name": "sToken", "type": "STRING"}]) == []
     nested = _node_with({"type": "STRING", "string": "x"}, children=[_node_with({"type": "CREDENTIAL", "string": "y"})])
     assert len(find_credential_field_issues([nested], [])) == 1
+
+
+@pytest.mark.parametrize("given", [
+    "Automation Anywhere\Bots\X\T",
+    "Automation Anywhere/Bots/X/T",
+    "Automation%20Anywhere/Bots/X/T",
+    "repository:///Automation%20Anywhere/Bots/X/T",
+    "repository:///Automation%20Anywhere/Bots/X/T?fileId=123",
+])
+def test_repository_file_url_is_idempotent(given):
+    """A path read back from an existing node is already encoded; encoding it again broke skill, API Task and Bot nodes."""
+    assert repository_file_url(given) == "repository:///Automation%20Anywhere/Bots/X/T"
+
+
+def test_literal_keeps_dollar_text_as_a_string():
+    from scripts.bot_builder import Literal, make_attribute_value
+    assert make_attribute_value("TEXT", "=SUM($C$2:$C$4)") == {"type": "STRING", "expression": "=SUM($C$2:$C$4)"}
+    assert make_attribute_value("TEXT", Literal("=SUM($C$2:$C$4)")) == {"type": "STRING", "string": "=SUM($C$2:$C$4)"}
+
+
+def test_read_file_gets_both_trim_flags_unless_given():
+    """Verified live: TextFile ReadFile without the two trim checkboxes fails the run with 'unexpected error null'."""
+    from scripts.bot_builder import compile_steps
+    catalog = {"TextFile": {"packageKey": "textfile", "packageVersion": "1.0.0", "commands": {"textfile#readfile": {
+        "commandName": "readFile", "label": "Read", "allowedAgentTargets": ["WINDOWS", "HEADLESS", "MAC_OS"], "attributes": [
+            {"name": "filePath", "type": "FILE", "required": True, "attributes": [], "options": []},
+            {"name": "trimLeadingSpace", "type": "CHECKBOX", "required": False, "attributes": [], "options": []},
+            {"name": "trimTrailingSpace", "type": "CHECKBOX", "required": False, "attributes": [], "options": []}]}}}}
+    def attrs(fields):
+        node = compile_steps("taskbot_windows", catalog, [{"package": "TextFile", "command_key": "textfile#readfile", "fields": fields}])[0]
+        return {a["name"]: a["value"] for a in node["attributes"]}
+    got = attrs({"filePath": "C:/Temp/a.txt"})
+    assert got["trimLeadingSpace"] == {"type": "BOOLEAN", "boolean": False} and got["trimTrailingSpace"] == {"type": "BOOLEAN", "boolean": False}
+    assert attrs({"filePath": "C:/Temp/a.txt", "trimLeadingSpace": True})["trimLeadingSpace"] == {"type": "BOOLEAN", "boolean": True}
+
+
+def test_a_package_variable_brings_its_package_into_the_manifest():
+    """Verified live: $System:Date$ deployed only once System was in the packages list ('could not find variable Date in package System')."""
+    from scripts.bot_builder import collect_packages_used
+    catalog = {"String": {"packageVersion": "1"}, "System": {"packageVersion": "3.18.2"}, "Step": {"packageVersion": "1"}}
+    node = {"uid": "u", "commandName": "assign", "packageName": "String", "attributes": [
+        {"name": "sourceString", "value": {"type": "STRING", "expression": "$System:Date.DateTime:toString(\"yyyyMMdd\")$"}}]}
+    assert [p["name"] for p in collect_packages_used([node], catalog)] == ["String", "System"]
+    node["attributes"][0]["value"] = {"type": "STRING", "string": "Pay $500: now"}
+    assert [p["name"] for p in collect_packages_used([node], catalog)] == ["String"]
+
+
+def test_a_number_system_variable_in_text_brings_system_and_number():
+    """$System:Day$ is a NUMBER; in text it is converted inline ($System:Day.Number:toString$), as in a bot built in the editor."""
+    from scripts.bot_builder import collect_packages_used
+    catalog = {"MessageBox": {"packageVersion": "3.8.1"}, "Number": {"packageVersion": "3.11.5"}, "System": {"packageVersion": "3.18.2"}}
+    node = {"uid": "u", "commandName": "messageBox", "packageName": "MessageBox", "attributes": [
+        {"name": "content", "value": {"type": "STRING", "expression": "Day: $System:Day.Number:toString$"}}]}
+    assert [p["name"] for p in collect_packages_used([node], catalog)] == ["MessageBox", "Number", "System"]
