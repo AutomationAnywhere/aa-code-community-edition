@@ -4,6 +4,10 @@ Every release gets an entry here (`scripts/review.py` enforces it). Write for th
 they can now do, what changed, what to watch for. Versions follow semantic versioning: patch = fixes, minor = new
 capability or behavior, major = something existing users must change.
 
+## 2.6.1
+- Docs only: the README now has a section near the top, **Updating an existing install**, with the steps for a GitHub install (two commands) and a zip install, how to check your version and what changed (`claude plugin list`, the Releases page), that you restart Claude Code afterwards, and that no re-onboarding is needed. It is also linked from Quick start. The older update paragraph further down points to it.
+- README: "The five skills" is now "The four skills" (`doc-automation` became a capability of `build` in 2.6.0).
+
 ## 2.6.0
 - **Document Automation is a capability of the build skill, not its own skill.** The separate `doc-automation` skill and its `/aa-code-ce:doc-automation` command are gone (the skill was never in a release, so nobody loses a command that shipped). Ask for what you want as before ("read the PDF invoices and post the totals", "improve my invoice learning instance") and `build` routes to Document Automation and reads `capabilities/document-automation/ROLE.md`, like every other capability. The plugin now has one skill fewer for Claude to choose between.
 - Moved with `git mv`, so history is kept: the guide is `capabilities/document-automation/ROLE.md`, and its references (the .dw format, domain catalog, tuning playbook, field notes, truth data guide, generated process template and the Document Automation community learnings) are in `capabilities/document-automation/references/`. The manifest is now `kind: asset` (it builds Control Room assets), version 1.1.0.
