@@ -6,7 +6,8 @@ session_hooks.py -- Claude Code hooks that make the plugin learn.
                 capture verified discoveries with scripts/learnings.py before stopping. Never loops (honors
                 stop_hook_active), never blocks twice, never fails loudly (always exits 0).
   session-start Injects this machine's recorded learnings (and a one-line pointer to the playbook) into the new session
-                so they are applied even before the build skill is invoked.
+                so they are applied even before the build skill is invoked. Every 14 days, when 3 or more learnings are unshared,
+                it also tells Claude to ASK the user once whether to look at sharing them (ask mode; nothing is ever sent without a yes).
 
 Wired up in hooks/hooks.json. Pure decision logic lives in decide_stop() so it is unit-tested.
 """
@@ -144,17 +145,42 @@ def stop() -> None:
         print(json.dumps({"decision": "block", "reason": reason}))
 
 
+def share_prompt() -> str:
+    """The once-every-14-days reminder (ask mode). It only tells Claude to ASK the user; nothing is sent without their yes. Marks itself
+    asked, so resuming or clearing a session does not repeat it."""
+    from scripts import learnings as L
+
+    due = L.share_due()
+    if not due["due"]:
+        return ""
+    L.mark_asked()
+    cli = f'python3 "{PLUGIN_ROOT}/scripts/learnings.py"'
+    return (f"AA Code CE sharing reminder: this machine has {due['unsent']} learnings from earlier work that have not been shared. Sharing is optional "
+            "and NOTHING is sent without the user's yes. Do not interrupt what the user asked for. After you have answered their first request, "
+            "say ONCE, in a sentence or two: the plugin learned some things from their work, and you can show them exactly what would be shared "
+            "(already scrubbed of their tenant and personal details) so it improves for everyone; do they want to look (yes / not now / never)? "
+            f"YES: follow section 2 of the improve skill (and its GitHub setup steps if `{cli} share --github` says GitHub is not ready). "
+            f"NOT NOW: do nothing; it asks again in {L.ASK_EVERY_DAYS} days. NEVER: run `{cli} share --off`. Never share on your own.")
+
+
 def session_start() -> None:
     from scripts import learnings as L
 
-    rows = L.read_log()                          # general build learnings only; DA ones are read by the document-automation capability
-    if not rows:
-        return
-    lines = [f"- [{r['area']}] {r['summary']}" + (f" ({r['detail']})" if r.get("detail") else "") for r in rows[-25:]]
-    text = ("AA Code CE: this machine has recorded learnings from earlier sessions -- apply them when building "
-            "Automation Anywhere assets (details: scripts/learnings.py show; Document Automation learnings: "
-            "scripts/learnings.py show --domain da):\n" + "\n".join(lines))
-    print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": text[:6000]}}))
+    parts = []
+    rows = L.read_log(L.DOMAINS["build"]["log"])  # general build learnings only; DA ones are read by the document-automation capability
+    if rows:
+        lines = [f"- [{r['area']}] {r['summary']}" + (f" ({r['detail']})" if r.get("detail") else "") for r in rows[-25:]]
+        parts.append(("AA Code CE: this machine has recorded learnings from earlier sessions -- apply them when building "
+                      "Automation Anywhere assets (details: scripts/learnings.py show; Document Automation learnings: "
+                      "scripts/learnings.py show --domain da):\n" + "\n".join(lines))[:6000])
+    try:
+        ask = share_prompt()
+    except Exception:
+        ask = ""                                  # the reminder must never break a session
+    if ask:
+        parts.append(ask)
+    if parts:
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": "\n\n".join(parts)}}))
 
 
 if __name__ == "__main__":

@@ -32,6 +32,7 @@ anything else is written but unverified. Started 2026-11-01 from a review of wha
 - [ ] Learning/sharing for a published plugin: name the destination for shared learnings, keep sharing opt-in, hide the maintainer merge from ordinary users.
 
 ## Project housekeeping
+- [ ] Automatic sharing (not built, by design): needs Automation Anywhere privacy and legal sign-off (consent basis under GDPR for a free community tool), an intake that is not GitHub issues (a private store with retention and deletion by install id), structured-only fields by default, a second scan on the server, and a company-wide lock. The repository must not go public while `submit` opens issues. The scrub is a pattern denylist and cannot be perfect.
 - [ ] Version collisions: CI requires a version bump and changelog heading on every PR, so concurrent PRs collide. Proposed (not built): a `## Unreleased` heading that a maintainer numbers at release time.
 - [ ] Releases: tags (`v*`) publish a GitHub release from the changelog, but only that version's section. For a release that skips versions, edit the release notes afterwards to cover every version since the last release. Consider a release-notes step that rolls up the skipped sections.
 - [ ] The release workflow runs on a tag only, so `actions/checkout` v7.0.1 and `actions/setup-python` v7.1.0 (2.5.1) have not run there yet; the next release is their first run.
@@ -39,6 +40,7 @@ anything else is written but unverified. Started 2026-11-01 from a review of wha
 - [ ] Tighten the loose `spec` and `pdd` triggers on the `requirements` capability (they can steal prompts from other capabilities).
 
 ## Done
+- [x] Sharing learnings, ask mode (2.8.0): a reminder every 14 days (3+ unsent) asks the user whether to look; GitHub setup is checked and explained; `share --off` stops it. Never sends by itself. Not yet exercised with a real GitHub account that lacks repository access.
 - [x] Shared learnings filed per capability (2.7.0): `learning_areas` in each manifest, `learnings.py routes`, `submit`/`export` show the destination of each learning, `merge`/`pull`/`contribute` route by area. Not yet run end to end against GitHub (`submit --yes` then `pull`).
 - [x] Document Automation moved from its own skill into the build skill as a capability (2.6.0): `capabilities/document-automation/ROLE.md` plus `references/`; routing unchanged on 11 sample requests, offline suite 967 passed, both live smoke tests green (27/27 and 13/13).
 - [x] Document Automation, 2.3.0 to 2.5.2: consolidated from two branches; `tests/smoke/da_smoke.py` 27/27 live (create/import, Test Mode only after create, label-clash refusal, cleanup).

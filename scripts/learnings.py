@@ -27,6 +27,7 @@ learning will go; `merge`, `pull` and `contribute` file each learning where its 
   python3 scripts/learnings.py pull [--close]                       # MAINTAINER: fold the open `learning` issues into the right community-learnings.md files
   python3 scripts/learnings.py contribute                           # CONTRIBUTOR with a git clone: add your scrubbed learnings (both domains) to the repo, then open a PR
   python3 scripts/learnings.py move --id ID --to da|build           # an entry recorded in the wrong domain
+  python3 scripts/learnings.py share [--off|--on|--github|--mark-asked]  # the every-2-weeks "want to share?" prompt: status, switch off/on, GitHub setup check
 
 Local logs live in ~/.aa-code-ce/ (survive plugin updates). Nothing is sent anywhere automatically: `submit` shows exactly what
 would go and sends only with --yes, and it never sends the same learning twice.
@@ -38,6 +39,7 @@ import datetime
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import sys
 import urllib.parse
@@ -369,6 +371,7 @@ def submit(repo: str = REPO, path: Path | None = None, submitted_path: Path = SU
         if done.returncode == 0:
             submitted_path.parent.mkdir(parents=True, exist_ok=True)
             submitted_path.write_text(json.dumps(sorted(sent_before | {r["id"] for r in rows})))
+            mark_sent(home=submitted_path.parent)
             return {**result, "sent": True, "url": done.stdout.strip().splitlines()[-1] if done.stdout.strip() else ""}
         result["message"] = "GitHub refused the issue (" + (done.stderr.strip() or done.stdout.strip())[:300] + "). You may need access to the repository: ask whoever shared the plugin."
     else:
@@ -441,6 +444,108 @@ def contribute(path: Path | None = None, community: Path | None = None) -> dict:
     return {"added": added, "capabilities": sorted(caps), "files": files, "file": ", ".join(files)}
 
 
+# ---------------------------------------------------------------- the every-2-weeks "ask" (ask mode: never sends by itself)
+ASK_EVERY_DAYS = 14        # at most one prompt per this many days
+MIN_TO_ASK = 3             # not worth interrupting anyone for fewer unsent learnings than this
+
+
+def _share_file(home: Path | None = None) -> Path:
+    return (home or AA_HOME) / "share.json"
+
+
+def _load_share(home: Path | None = None) -> dict:
+    try:
+        return json.loads(_share_file(home).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _save_share(state: dict, home: Path | None = None) -> None:
+    f = _share_file(home)
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(state, indent=1), encoding="utf-8")
+
+
+def share_mode(home: Path | None = None) -> str:
+    """`ask` (the default: remind every 14 days, send only on a yes) or `off` (never remind)."""
+    return "off" if _load_share(home).get("mode") == "off" else "ask"
+
+
+def set_share_mode(mode: str, home: Path | None = None) -> str:
+    if mode not in ("ask", "off"):
+        raise ValueError("mode must be 'ask' or 'off'")
+    state = _load_share(home)
+    state["mode"] = mode
+    _save_share(state, home)
+    return mode
+
+
+def mark_asked(now: datetime.datetime | None = None, home: Path | None = None) -> None:
+    state = _load_share(home)
+    state["last_asked"] = (now or datetime.datetime.now()).isoformat(timespec="seconds")
+    _save_share(state, home)
+
+
+def mark_sent(now: datetime.datetime | None = None, home: Path | None = None) -> None:
+    state = _load_share(home)
+    state["last_sent"] = (now or datetime.datetime.now()).isoformat(timespec="seconds")
+    _save_share(state, home)
+
+
+def unsent_count(home: Path | None = None) -> int:
+    """Learnings recorded on this machine (both domains) that `submit` has not sent yet."""
+    sent = _read_submitted((home or AA_HOME) / "submitted.json")
+    return sum(1 for d in DOMAINS.values() for r in read_log(d["log"]) if r["id"] not in sent)
+
+
+def share_due(now: datetime.datetime | None = None, home: Path | None = None) -> dict:
+    """Is it time to ask the user whether to share? Due when sharing is not switched off, at least MIN_TO_ASK learnings are unsent,
+    and it is the first time or ASK_EVERY_DAYS have passed since the last prompt or send. Asking never sends anything."""
+    now = now or datetime.datetime.now()
+    state, n = _load_share(home), unsent_count(home)
+    out = {"due": False, "unsent": n, "mode": share_mode(home)}
+    if out["mode"] == "off":
+        return {**out, "reason": "switched off"}
+    if n < MIN_TO_ASK:
+        return {**out, "reason": f"fewer than {MIN_TO_ASK} unsent learnings"}
+    last = [datetime.datetime.fromisoformat(state[k]) for k in ("last_asked", "last_sent") if state.get(k)]
+    if last and (now - max(last)).days < ASK_EVERY_DAYS:
+        return {**out, "reason": f"asked or sent within the last {ASK_EVERY_DAYS} days"}
+    return {**out, "due": True, "reason": "first ask" if not last else f"{ASK_EVERY_DAYS} days since the last ask"}
+
+
+def github_status(repo: str = REPO, runner=subprocess.run, which=shutil.which, platform: str | None = None) -> dict:
+    """Is this machine ready for `submit` to open an issue? Checks, in order: the GitHub CLI is installed, it is signed in, and the
+    signed-in account can see the repository. Returns {ready, stage, message, steps}; the steps are what to tell the user, one at a time."""
+    plat = platform or sys.platform
+    if which("gh") is None:
+        install = ("brew install gh   (or download it from https://cli.github.com)" if plat == "darwin"
+                   else "winget install --id GitHub.cli   (or download it from https://cli.github.com)" if plat.startswith("win")
+                   else "see https://cli.github.com for your system")
+        return {"ready": False, "stage": "install", "message": "The GitHub CLI (gh) is not installed.",
+                "steps": [f"Install it: {install}", "Open a NEW terminal and check: gh --version",
+                          "Then sign in: gh auth login (GitHub.com, HTTPS, log in with the browser)"]}
+    try:
+        signed_in = runner(["gh", "auth", "status"], capture_output=True, text=True).returncode == 0
+    except OSError:
+        signed_in = False
+    if not signed_in:
+        return {"ready": False, "stage": "login", "message": "The GitHub CLI is installed but not signed in.",
+                "steps": ["In your own terminal run: gh auth login",
+                          "Choose GitHub.com, then HTTPS, then 'Login with a web browser', and approve in the browser. You need a free GitHub account.",
+                          "Check it worked: gh auth status"]}
+    try:
+        access = runner(["gh", "repo", "view", repo, "--json", "viewerPermission"], capture_output=True, text=True).returncode == 0
+    except OSError:
+        access = False
+    if not access:
+        return {"ready": False, "stage": "access", "message": f"You are signed in to GitHub, but this account cannot see {repo}.",
+                "steps": ["Find your GitHub username: gh api user --jq .login",
+                          "Send it to the person who shared the plugin with you and ask them to add you to the repository.",
+                          "Accept the invitation (GitHub emails it, or open https://github.com/notifications), then check: gh repo view " + repo]}
+    return {"ready": True, "stage": "ready", "message": "GitHub is set up: sharing can open an issue.", "steps": []}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -453,6 +558,11 @@ def main(argv=None):
     mv.add_argument("--area")
     m = sub.add_parser("merge"); m.add_argument("files", nargs="+")
     sub.add_parser("contribute"); sub.add_parser("routes")
+    sh = sub.add_parser("share", help="the every-2-weeks 'want to share?' prompt")
+    g = sh.add_mutually_exclusive_group()
+    g.add_argument("--off", action="store_true", help="never remind me"); g.add_argument("--on", action="store_true", help="remind me every 14 days (default)")
+    g.add_argument("--github", action="store_true", help="check the GitHub CLI is ready and print the next setup step")
+    g.add_argument("--mark-asked", action="store_true", help="record that the user was asked now")
     u = sub.add_parser("submit"); u.add_argument("--domain", **dom); u.add_argument("--yes", action="store_true", help="really send it (without this, only a preview is shown)")
     u.add_argument("--note", default="", help="a sentence or two on what you built and how it went (scrubbed before sending)"); u.add_argument("--repo", default=REPO)
     pl = sub.add_parser("pull"); pl.add_argument("--close", action="store_true"); pl.add_argument("--repo", default=REPO)
@@ -473,6 +583,21 @@ def main(argv=None):
             print(f"wrote {args.out} ({len(read_log(DOMAINS[args.domain]['log']))} entries) -- review it, then send it to the plugin maintainer")
         else:
             print(md)
+    elif args.cmd == "share":
+        if args.off or args.on:
+            print(f"sharing reminders: {set_share_mode('off' if args.off else 'ask')}"
+                  + (" (the plugin will not remind you; `learnings.py submit` still works any time)" if args.off else f" (at most one reminder every {ASK_EVERY_DAYS} days; nothing is sent without your yes)"))
+        elif args.mark_asked:
+            mark_asked()
+            print("noted")
+        elif args.github:
+            r = github_status()
+            print(r["message"])
+            for i, step in enumerate(r["steps"], 1):
+                print(f"  {i}. {step}")
+        else:
+            d = share_due()
+            print(json.dumps({**d, "github_ready": github_status()["ready"]}, indent=1))
     elif args.cmd == "routes":
         routes = area_routes()
         for area in AREAS:

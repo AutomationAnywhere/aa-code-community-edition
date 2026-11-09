@@ -332,7 +332,7 @@ plain words what they can do now:
   available (it is in the macOS Keychain / Windows protected store / Linux keyring); the doctor's "API key kept in" line
   says which. Still never copy or share that folder.
 * **It stays current**: the catalog refreshes itself when packages change; update the plugin with the two commands in the
-  README ("Updating"); and `/aa-code-ce:improve` records and shares what the plugin learns from their work.
+  README ("Updating"); and `/aa-code-ce:improve` records and shares what the plugin learns from their work. Sharing is always their choice: about every two weeks the plugin asks once whether they want to look at what it learned (they can say "not now" or "never"), and nothing is sent without their yes.
 * A heads-up on Control Room quirks they may meet: files must be checked out for the API to edit them; ids change after a
   check-in/check-out; a TaskBot's platform is fixed when it's created.
 
