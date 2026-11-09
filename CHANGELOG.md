@@ -5,6 +5,7 @@ they can now do, what changed, what to watch for. Versions follow semantic versi
 capability or behavior, major = something existing users must change.
 
 ## 2.8.1
+- **Fixed: switching the saved connection to another user kept acting as the previous user.** The cached login token was not tied to a user, so after `connect.py` saved a different user, calls kept using the old user's token until it expired (found when a connection changed to `micah_bc` still reported `micah_macmini`'s id and devices). A cached token is now reused only for the same Control Room, user and sign-in method; an older cache that does not say whose it is gets ignored. Two new tests.
 - Fixed the live end-to-end suite (`AA_LIVE=1 pytest tests/e2e`): its "find the bot in the folder" helper treated only the old "matched 0" wording as "not found", so on a fresh tenant 12 live tests errored at setup instead of creating the bots. It now catches `PathNotFoundError` by type. No change to the plugin itself.
 - Windows proof: on a Control Room whose profile run-as user's default device is a Windows PC, the suite (`AA_WIN_RUN_AS_USER_ID=<that user's id>`) ran `FileRoundTrip_Windows` unattended on that PC to COMPLETED (21 passed, 1 skipped: the macOS run, which needs a Mac user). The same live run showed a Document Automation process request cannot be sent to that PC by an API user whose own default device is a Mac: extraction succeeded, then the Windows-only download bots failed (`DW_DOWNLOAD_FAILED`). See `TODO.md`.
 
