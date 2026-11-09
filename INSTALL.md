@@ -317,7 +317,7 @@ claude --version                                                   # should now 
 
 After a build session, run `/aa-code-ce:improve`. It lists what Claude learned (errors and their real causes), strips
 anything tenant- or person-specific, shows you exactly what would be sent, and on your yes opens one issue on the plugin's GitHub repo (it needs
-`gh auth login` once, and access to the repository; without them it saves the text and gives you a link instead). Nothing is sent automatically.
+`gh auth login` once, and access to the repository; without them it saves the text and gives you a link instead). Nothing is sent automatically: about every two weeks the plugin only *asks* whether you want to look at what it learned, and Claude helps you set up `gh` and repository access if they are missing. Turn the reminder off with `python3 scripts/learnings.py share --off`.
 First time testing? Follow [`TESTING.md`](TESTING.md).
 
 *Questions or feedback: send them to whoever shared this with you.*

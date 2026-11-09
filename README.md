@@ -224,7 +224,7 @@ end**, Claude is asked once to capture what it verified before finishing. So mis
 no extra steps from you. `/aa-code-ce:improve` reviews a session for new learnings, shows you exactly what would go (tenant host, usernames, emails, keys and
 ids are removed first) and, when you say yes, opens **one issue on this repo** with them (`python3 scripts/learnings.py submit`; needs the GitHub CLI
 signed in, otherwise it gives you a prefilled link). The maintainer folds the issues into the next release (`learnings.py pull`). No files to send,
-and nothing is ever sent without your yes. Trying it for the first time? [`TESTING.md`](TESTING.md) is a 30-minute guide.
+and nothing is ever sent without your yes. About every two weeks (once 3 or more learnings are unshared) the plugin asks, at the start of a session, whether you want to look at them; "not now" waits another two weeks and "never" (`python3 scripts/learnings.py share --off`) stops the reminders. Sharing needs the GitHub CLI signed in and access to the repository; Claude walks you through that the first time. Trying it for the first time? [`TESTING.md`](TESTING.md) is a 30-minute guide.
 
 ---
 

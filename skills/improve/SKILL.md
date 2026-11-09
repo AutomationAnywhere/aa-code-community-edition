@@ -8,7 +8,8 @@ description: Review, record and share what the AA Code CE has learned from your 
 This plugin learns from use. Every confirmed discovery is written to a per-machine log
 (`~/.aa-code-ce/learnings.jsonl`) that the build skill reads at the start of every session, so the same
 mistake is never made twice on this machine. Learnings can also be shared (scrubbed of tenant and personal data) so
-everyone's plugin improves in the next release. **Nothing is ever sent without the user's yes.**
+everyone's plugin improves in the next release. **Nothing is ever sent without the user's yes.** About every two weeks (when 3 or more learnings are
+unshared) a session-start reminder asks Claude to offer a look at them -- see "The every-2-weeks ask" below.
 
 `PROJECT_ROOT` is two directories above this skill's folder (the plugin root); scripts are in `$PROJECT_ROOT/scripts/`.
 
@@ -50,6 +51,16 @@ customer's data.
 4. If a learning contradicts a reference file, say so -- the reference may be wrong for this tenant/version.
 
 ## 2. Share them (optional, user's choice; one command, no files)
+0. **Is GitHub ready?** Sharing opens an issue with the GitHub CLI (`gh`), so run `python3 "$PROJECT_ROOT/scripts/learnings.py" share --github`. If it says it is
+   ready, go to step 1. If not, walk the user through it **one step at a time**, and re-run the same command after each step to see the next:
+   * *Not installed:* give the install command it prints (`brew install gh` on a Mac, `winget install --id GitHub.cli` on Windows, or https://cli.github.com),
+     then ask them to open a NEW terminal and run `gh --version`.
+   * *Not signed in:* they run `gh auth login` in their own terminal (GitHub.com, HTTPS, "Login with a web browser", approve in the browser; a free GitHub
+     account is enough). You cannot do this for them: it is interactive and signs in as them. Then `gh auth status` should say "Logged in".
+   * *No access to the repository:* the repository is not public, so their GitHub account must be added. They find their username with
+     `gh api user --jq .login`, send it to whoever shared the plugin with them, accept the invitation GitHub emails them, and then it works.
+   Never ask them to paste a token or password into the chat. If they would rather not set up GitHub, `learnings.py export --out ~/Desktop/aa-learnings.md`
+   writes the same scrubbed text to a file they can send to whoever shared the plugin; or skip sharing: the learnings keep helping this machine either way.
 1. Preview: `python3 "$PROJECT_ROOT/scripts/learnings.py" submit --note "<one or two sentences on what they built and how it went>"`.
    It prints exactly what would be sent (already scrubbed of Control Room host, usernames, emails, keys and long ids) and sends nothing. It starts
    with **"Where these go when a maintainer folds them in"**: the learnings grouped by the capability file they will be filed in, and each one
@@ -62,6 +73,14 @@ customer's data.
 4. If it says the GitHub CLI is not signed in or the repository refused, tell the user (`gh auth login`, or ask whoever shared the plugin to give them
    access). It saves a copy to `~/Desktop/aa-learnings.md` and prints a prefilled link they can open in a browser instead. If they have neither,
    `python3 "$PROJECT_ROOT/scripts/learnings.py" export --out ~/Desktop/aa-learnings.md` still produces the file to send.
+
+## 2a. The every-2-weeks ask
+At the start of a session, if 3 or more learnings are unshared and it has been 14 days since the last ask or send, the session-start hook adds a
+"sharing reminder" to your context. **It only tells you to ask; it never sends.** Answer the user's first request first, then ask once, in a sentence:
+"I learned a few things from your work. Want to see exactly what would be shared (scrubbed of your tenant and personal details) so the plugin improves
+for everyone? (yes / not now / never)". Yes: do section 2 (preview with the grouping, their edits, only then `--yes`). Not now: do nothing; it asks again
+in 14 days. Never: `python3 "$PROJECT_ROOT/scripts/learnings.py" share --off` (`share --on` turns it back on; `share` alone shows the status). Do not ask more
+than once per reminder, and never share without the user's yes in this conversation.
 
 ## 2b. Contributors with a git clone: turn learnings into a pull request
 `python3 "$PROJECT_ROOT/scripts/learnings.py" contribute` adds your scrubbed, de-duplicated learnings to the community-learnings.md of the capability
