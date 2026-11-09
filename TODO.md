@@ -24,7 +24,7 @@ anything else is written but unverified. Started 2026-11-01 from a review of wha
 - [ ] Orphan Co-Pilot wrappers cannot be deleted by API (405); each agent check-in creates a new one.
 
 ## Evidence gaps
-- [ ] **Windows depth**: one probe bot on one machine. Needs a real build on Excel, a desktop application and a scheduled run, on a clean machine.
+- [~] **Windows depth**: `FileRoundTrip_Windows` (download, read, parse, write, read back) ran live to COMPLETED on a Windows PC (2.8.1); still one machine, no Excel or desktop application, no scheduled run, no clean machine. **Document Automation on Windows is not proven**: a request created by an API user whose default device is a Mac extracts in the cloud but the Windows-only download bots fail. Needs the plugin connected as a user whose default device is the Windows PC (or a device pool on the generated process), then `tests/smoke` for a full extraction run. Old note: one probe bot on one machine. Needs a real build on Excel, a desktop application and a scheduled run, on a clean machine.
 - [ ] Other tenants: on-prem versus cloud, SSO-only users, other package versions, proxies. Everything so far ran on one sandbox tenant.
 - [ ] Chris's findings (2.5.0) not covered by the live run: runner-timing guidance (one runner, Process waiting on extraction), the agent variable-name retest, the `returnRequired` validator check (needs a catalog refresh first), `step_outputs` for TaskBot runs, and the `find_file_by_path` private-workspace fallback (only exercised indirectly).
 - [ ] `Process.CreateRequestV2` (folder loop over documents): the node shape is not yet in `confirmed-node-shapes.md`; the target process needs "Request creation: by bot" and a device pool or default device.
