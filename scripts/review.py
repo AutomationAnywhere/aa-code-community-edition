@@ -32,7 +32,7 @@ from scripts import capabilities, package_release  # noqa: E402
 FORBIDDEN_SUFFIXES = (".env", ".har", ".pem", ".p12", ".pfx", ".key")
 ZIP_ALLOWLIST_PREFIXES = ("package-sdk/javadoc/",)   # javadoc search indexes are zips
 SKIP_AUDIT_PARTS = {"__pycache__", ".git"}
-TEXT_SUFFIXES = {".py", ".md", ".json", ".yml", ".yaml", ".txt", ".sh", ".ps1", ".java", ".gradle", ".xml", ".properties", ""}
+TEXT_SUFFIXES = {".py", ".md", ".json", ".yml", ".yaml", ".txt", ".sh", ".ps1", ".java", ".gradle", ".xml", ".properties", ".jsonl", ""}
 
 
 def tracked_files() -> list:

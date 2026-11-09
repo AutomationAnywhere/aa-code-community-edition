@@ -84,6 +84,12 @@ If you only have something the plugin learned (an error and its true cause, an A
 PR: run `/aa-code-ce:improve`. It scrubs the text, shows it to you, and opens one issue on your yes. Maintainers fold those
 issues into the next release.
 
+The shared `community-learnings.md` files (one per capability under `capabilities/<id>/references/`, plus the general one in
+`skills/build/references/`) are **generated** from the `community-learnings.jsonl` beside each. Do not edit the markdown by hand:
+add learnings with `python3 scripts/learnings.py contribute` (or `merge`), move one with `refile`, and correct or delete an entry by
+editing its record in the `.jsonl` and running `python3 scripts/learnings.py render`. The tests fail when a markdown file differs from
+its store, so a hand edit is caught before review.
+
 ## Review
 
 Every change is reviewed by the owner of what it touches (`.github/CODEOWNERS`). Expect questions about anything surprising;

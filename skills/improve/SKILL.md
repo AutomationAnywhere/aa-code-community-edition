@@ -92,7 +92,7 @@ should use `export` (section 2) instead.
 Only when the user says they maintain this plugin. Submitted learnings arrive as open `learning` issues: `python3 "$PROJECT_ROOT/scripts/learnings.py" pull` folds them in (add `--close` after release). Files people sent still work:
 1. `python3 "$PROJECT_ROOT/scripts/learnings.py" merge file1.md file2.md ...` (deduplicates against every community-learnings.md and files each
    learning by its area: one file per capability under `capabilities/<id>/references/`, the rest in `skills/build/references/`; it prints the files
-   it touched). A learning filed in the wrong place is moved by cutting its `### [area]` block into the right file and fixing the area.
+   it touched). Every `community-learnings.md` is **generated** from the `community-learnings.jsonl` beside it, so never edit the markdown by hand (`merge` refuses a file that was). A learning filed in the wrong place is moved with `python3 "$PROJECT_ROOT/scripts/learnings.py" refile --id <id> --area <area>` (ids are in the `.jsonl`); to correct or delete an entry, edit its record in the `.jsonl`, then run `python3 "$PROJECT_ROOT/scripts/learnings.py" render`. `render --check` and the test suite fail when a markdown file differs from its store.
 2. Review the diff -- these are other people's claims. Verify anything surprising against a real Control Room, move
    confirmed items into the proper reference (`confirmed-node-shapes.md`, `troubleshooting.md`, ...) and fix the code or
    skill text they imply.

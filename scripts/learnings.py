@@ -17,6 +17,8 @@ What ships is one community-learnings.md PER CAPABILITY, so a request only reads
   skills/build/references/community-learnings.md         the general file: areas no capability claims (rest, json, platform, testing, ...)
 A learning's AREA decides where it lands, so pick it for what the lesson is about. `routes` prints the map; `submit`/`export` show where each
 learning will go; `merge`, `pull` and `contribute` file each learning where its area belongs.
+Each shared community-learnings.md is GENERATED from a community-learnings.jsonl beside it (scripts/learnings_store.py): never edit the markdown
+by hand. `merge`, `pull`, `contribute` and `refile` change the store and regenerate the markdown, and a test fails when the two differ.
 
   python3 scripts/learnings.py add [--domain da] --area taskbot --summary "..." --detail "symptom -> cause -> fix" --evidence "..."
   python3 scripts/learnings.py show [--domain da] [--area X] [--search TERM]     # read before building
@@ -26,6 +28,8 @@ learning will go; `merge`, `pull` and `contribute` file each learning where its 
   python3 scripts/learnings.py submit [--domain da] [--note "..."]  # preview what would be sent; add --yes to open ONE issue on the plugin's GitHub repo
   python3 scripts/learnings.py pull [--close]                       # MAINTAINER: fold the open `learning` issues into the right community-learnings.md files
   python3 scripts/learnings.py contribute                           # CONTRIBUTOR with a git clone: add your scrubbed learnings (both domains) to the repo, then open a PR
+  python3 scripts/learnings.py render [--check]                     # MAINTAINER: regenerate the shared .md files from their stores (--check: only report)
+  python3 scripts/learnings.py refile --id ID --area AREA           # MAINTAINER: give a shared learning another area (moves it to that area's file)
   python3 scripts/learnings.py move --id ID --to da|build           # an entry recorded in the wrong domain
   python3 scripts/learnings.py share [--off|--on|--github|--mark-asked]  # the every-2-weeks "want to share?" prompt: status, switch off/on, GitHub setup check
 
@@ -36,7 +40,6 @@ would go and sends only with --yes, and it never sends the same learning twice.
 from __future__ import annotations
 import argparse
 import datetime
-import hashlib
 import json
 import re
 import shutil
@@ -49,6 +52,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from scripts import learnings_store as store  # noqa: E402
 from scripts.config import AA_HOME, load_config  # noqa: E402
 
 LOG = AA_HOME / "learnings.jsonl"
@@ -138,12 +142,8 @@ def _domain(domain: str) -> dict:
     return DOMAINS[domain]
 
 
-def _norm(text: str) -> str:
-    return re.sub(r"\W+", " ", text.lower()).strip()
-
-
-def entry_id(summary: str) -> str:
-    return hashlib.sha1(_norm(summary).encode()).hexdigest()[:10]
+_norm = store.norm
+entry_id = store.entry_id
 
 
 def scrub(text: str, extra_secrets=(), domain: str = "build") -> str:
@@ -284,11 +284,15 @@ def parse_export(text: str) -> list:
 def _merge(files: list, community: Path | None = None) -> tuple:
     routes = area_routes()
     sources = [Path(community)] if community else all_community_files(routes)
+    drift = [p for src in sources if store.store_path(src).exists() for p in store.problems(src)]
+    if drift:   # a hand edit would be lost when the markdown is regenerated, so stop and say so
+        raise ValueError("a shared learnings file was edited by hand; they are generated from their stores:\n  " + "\n  ".join(drift))
     known = set()
     for src in sources:
-        if src.exists():
-            known |= {_norm(m) for m in re.findall(r"(?m)^### \[\w+\] (.*)$", src.read_text(encoding="utf-8"))}
-    texts: dict = {}
+        got = store.read_store(src)
+        if got:
+            known |= {_norm(r["summary"]) for r in got[1]}
+    stores: dict = {}
     added = 0
     for f in files:
         raw = Path(f).read_text(encoding="utf-8")
@@ -298,22 +302,67 @@ def _merge(files: list, community: Path | None = None) -> tuple:
                 continue
             known.add(_norm(e["summary"]))
             dest = Path(community) if community else destination(e["area"], dom, routes)
-            if dest not in texts:
-                texts[dest] = dest.read_text(encoding="utf-8") if dest.exists() else _new_file_header(dest, dom)
-            texts[dest] += f"\n### [{e['area']}] {e['summary']}\n- {e['detail']}\n- evidence: {e['evidence']}\n"
+            if dest not in stores:
+                stores[dest] = store.read_store(dest) or (_new_file_header(dest, dom), [])
+            stores[dest][1].append({"id": entry_id(e["summary"]), "area": e["area"], "summary": e["summary"],
+                                    "detail": [e["detail"]], "evidence": e["evidence"]})
             added += 1
-    for dest, text in texts.items():
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        with open(dest, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(text)
-    return added, [_rel(d) for d in texts]
+    for dest, (header, records) in stores.items():
+        store.write_store(dest, header, records)
+    return added, [_rel(d) for d in stores]
 
 
 def merge(files: list, community: Path | None = None) -> int:
-    """MAINTAINER: fold exported files into the shipped community-learnings.md each learning's area belongs in (see the module docstring),
-    de-duplicated on the summary against every community file. `community` overrides the destination for everything. Returns the number of NEW
-    entries. Review the diff before releasing -- these are other people's claims."""
+    """MAINTAINER: fold exported files into the store of the community-learnings.md each learning's area belongs in (see the module docstring),
+    de-duplicated on the summary against every community file, and regenerate that markdown. `community` overrides the destination for
+    everything. Returns the number of NEW entries. Review the diff before releasing -- these are other people's claims."""
     return _merge(files, community)[0]
+
+
+def render_all(check: bool = False) -> dict:
+    """MAINTAINER: regenerate every shipped community-learnings.md from its store (creating the store from an existing markdown file the first
+    time). With check=True change nothing and return what is out of sync, as the tests do."""
+    files = [f for f in all_community_files() if f.exists() or store.store_path(f).exists()]
+    if check:
+        issues = [p for f in files for p in store.problems(f)] + store.duplicate_ids(files)
+        return {"ok": not issues, "problems": issues, "files": [_rel(f) for f in files]}
+    changed = []
+    for f in files:
+        header, records = store.read_store(f)
+        before = f.read_text(encoding="utf-8") if f.exists() else None
+        had_store = store.store_path(f).exists()
+        store.write_store(f, header, records)
+        if not had_store or before != f.read_text(encoding="utf-8"):
+            changed.append(_rel(f))
+    return {"ok": True, "problems": store.duplicate_ids(files), "files": [_rel(f) for f in files], "changed": changed}
+
+
+def refile(entry_id_: str, area: str) -> dict:
+    """MAINTAINER: give a shared learning another area, which moves it to the file that area ships in (the record moves between stores and
+    both markdown files are regenerated). Replaces cutting an entry's block out of one markdown file and pasting it into another."""
+    routes = area_routes()
+    src = got = rec = None
+    for f in all_community_files(routes):
+        got = store.read_store(f)
+        rec = next((r for r in (got[1] if got else []) if r["id"] == entry_id_), None)
+        if rec:
+            src = f
+            break
+    if rec is None:
+        raise ValueError(f"no shared learning with id {entry_id_}")
+    dom = "da" if src == DOMAINS["da"]["community"] else "build"
+    if area not in DOMAINS[dom]["areas"]:
+        raise ValueError(f"area for domain {dom!r} must be one of {DOMAINS[dom]['areas']}")
+    dest = destination(area, dom, routes)
+    header, records = got
+    if dest == src:
+        rec["area"] = area
+        store.write_store(src, header, records)
+    else:
+        store.write_store(src, header, [r for r in records if r["id"] != entry_id_])
+        dheader, drecords = store.read_store(dest) or (_new_file_header(dest, dom), [])
+        store.write_store(dest, dheader, drecords + [{**rec, "area": area}])
+    return {"id": entry_id_, "area": area, "from": _rel(src), "to": _rel(dest)}
 
 
 def build_issue_body(rows: list, note: str = "", domain: str = "build") -> str:
@@ -558,6 +607,10 @@ def main(argv=None):
     mv.add_argument("--area")
     m = sub.add_parser("merge"); m.add_argument("files", nargs="+")
     sub.add_parser("contribute"); sub.add_parser("routes")
+    rn = sub.add_parser("render", help="MAINTAINER: regenerate the shared community-learnings.md files from their stores")
+    rn.add_argument("--check", action="store_true", help="change nothing; exit 1 when a markdown file differs from its store")
+    rf = sub.add_parser("refile", help="MAINTAINER: give a shared learning another area (moves it to that area's file)")
+    rf.add_argument("--id", required=True); rf.add_argument("--area", required=True)
     sh = sub.add_parser("share", help="the every-2-weeks 'want to share?' prompt")
     g = sh.add_mutually_exclusive_group()
     g.add_argument("--off", action="store_true", help="never remind me"); g.add_argument("--on", action="store_true", help="remind me every 14 days (default)")
@@ -606,6 +659,21 @@ def main(argv=None):
     elif args.cmd == "merge":
         n, touched = _merge(args.files)
         print(f"merged {n} new entries into: {', '.join(touched) or 'nothing (all already known)'}")
+    elif args.cmd == "render":
+        r = render_all(check=args.check)
+        for p in r["problems"]:
+            print("problem: " + p)
+        if args.check:
+            print("shared learnings are in sync with their stores" if r["ok"] else "out of sync: run `python3 scripts/learnings.py render`")
+            sys.exit(0 if r["ok"] else 1)
+        print(f"rendered {len(r['files'])} file(s); changed: {', '.join(r['changed']) or 'none'}")
+        sys.exit(1 if r["problems"] else 0)
+    elif args.cmd == "refile":
+        try:
+            r = refile(args.id, args.area)
+        except ValueError as exc:
+            ap.error(str(exc))
+        print(f"{r['id']} is now [{r['area']}]: {r['from']} -> {r['to']}" if r["from"] != r["to"] else f"{r['id']} is now [{r['area']}] (stays in {r['to']})")
     elif args.cmd == "submit":
         r = submit(repo=args.repo, confirmed=args.yes, note=args.note, domain=args.domain)
         if r.get("sent"):
