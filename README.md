@@ -16,6 +16,8 @@ outputs, fix what's wrong and re-run. It tests API Tasks itself and runs TaskBot
 
 ## Quick start (about 5 minutes)
 
+*Already installed? Jump to [Updating an existing install](#updating-an-existing-install).*
+
 **You need:** [Claude Code](https://claude.com/claude-code), Python 3.9+, and an Automation Anywhere Control Room where you
 can create an API key (profile menu -> API key; ask an admin if you don't see it).
 
@@ -54,6 +56,33 @@ your machines to use for TaskBots, a safe email for tests, which AI model connec
 
 Claude tells you what it will build, builds it in your private workspace, runs it, shows the real output, and fixes anything
 that fails. More ideas: [`skills/build/references/example-prompts.md`](skills/build/references/example-prompts.md).
+
+---
+
+## Updating an existing install
+
+Already installed? Updating takes about a minute and you do **not** onboard again: your Control Room connection, API key, preferences,
+command catalog and learnings live in `~/.aa-code-ce/` and are kept.
+
+**1. See what you have, and what is new.** Run `claude plugin list` for your version; the newest is on the
+[Releases page](https://github.com/AutomationAnywhere/aa-code-community-edition/releases), which lists what changed since the last release.
+
+**2. Update.** Pick the way you installed:
+
+* **From GitHub** (two commands; `marketplace update` alone does *not* update the plugin):
+  ```bash
+  claude plugin marketplace update aa-code-ce-marketplace
+  claude plugin update aa-code-ce@aa-code-ce-marketplace
+  ```
+* **From a zip:** download the newest zip from the Releases page, replace the old `aa-code-ce` folder with the new one in the same place, and run
+  the installer again (`bash install.sh` on Mac or Linux, `.\install.ps1` on Windows). It ends with "This was an UPDATE ... kept."
+  Exact commands for Mac and Windows: [`INSTALL.md`](INSTALL.md#update-you-already-have-it-installed).
+
+**3. Restart Claude Code.** An update only takes effect after a restart. Then run `claude plugin list` again to confirm the new version.
+
+If the version did not change, there is no newer release yet (an update only applies when the plugin's `version` goes up). Read the release notes
+for anything that needs you to act; most updates need nothing. Something odd after an update? `python3 scripts/setup.py check` reports your
+Python, connection, login and catalog, and the clean-slate steps are in [Installing, updating, uninstalling](#installing-updating-uninstalling).
 
 ---
 
@@ -132,7 +161,7 @@ usable only when its parent is.
 
 ---
 
-## The five skills
+## The four skills
 
 | Command | Use it to |
 |---|---|
@@ -200,6 +229,8 @@ and nothing is ever sent without your yes. Trying it for the first time? [`TESTI
 ---
 
 ## Installing, updating, uninstalling
+
+(Updating has its own section near the top: [Updating an existing install](#updating-an-existing-install).)
 
 **Update (GitHub install)** -- two commands, then restart Claude Code (`marketplace update` alone does *not* update the plugin):
 ```bash
