@@ -4,6 +4,9 @@ Every release gets an entry here (`scripts/review.py` enforces it). Write for th
 they can now do, what changed, what to watch for. Versions follow semantic versioning: patch = fixes, minor = new
 capability or behavior, major = something existing users must change.
 
+## 2.5.3
+- Docs only: `TODO.md` brought up to date (Document Automation and the hybrid learnings moved to Done with their live proof; open proofs from the live runs added; a housekeeping section covering version collisions, releases and the untested release workflow). `ARCHITECTURE.md` no longer calls Document Automation "not yet run end to end" (build, validate, create and import are smoke-tested live; extraction is not). `CONTRIBUTING.md` explains how maintainers run the two live smoke tests.
+
 ## 2.5.2
 - Maintenance: the live smoke test `tests/smoke/hybrid_smoke.py` now finds your own machine by its macOS local host name as well as the network host name (a network can rename a Mac, e.g. to "Mac"), so the TextFile Read check no longer skips when the connected Bot Agent is on the same Mac. Smoke run on the final 2.5.1 build: Document Automation 27/27 and hybrid learnings 13/13 on a live Control Room, all scratch assets deleted. No change to the plugin itself.
 

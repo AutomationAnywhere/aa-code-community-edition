@@ -64,6 +64,20 @@ A maintainer merges, one PR at a time. After each merge, the other open PRs upda
 merged. Merging uses a merge commit, so the author's commits stay in the history. When a PR is replaced by another (for
 example, two PRs build the same capability), the maintainer says which one wins and closes the other with a note.
 
+## Live smoke tests (maintainers)
+
+Two scripts run the plugin against a real Control Room. They are not part of CI (CI has no tenant) and they create and delete
+their own scratch assets (`zz_` names). Run them after merging anything that touches Document Automation, the Process or bot
+builders, or the Control Room client, and before cutting a release. Onboarding must be done (`python3 scripts/setup.py check`).
+
+```bash
+python3 tests/smoke/da_smoke.py --cleanup       # Document Automation: build, validate, create/import, assets (27 checks)
+python3 tests/smoke/hybrid_smoke.py --cleanup   # builders: $System, Literal, Split/If, FILE input, TextFile Read (13 checks)
+```
+
+`hybrid_smoke.py` needs a connected Bot Agent on the same Mac for its last check (otherwise it says SKIP). Each check that
+guards a fix also runs a control without the fix, so a pass means the fix matters.
+
 ## Learnings from real use
 
 If you only have something the plugin learned (an error and its true cause, an API behavior, a node shape), you do not need a
