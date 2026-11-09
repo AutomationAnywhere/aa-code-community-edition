@@ -4,18 +4,27 @@ cause, an API behavior, a node shape, a platform quirk) is appended to a per-mac
 the start of every session, so mistakes are not repeated. Users can export a scrubbed copy to send to the plugin's
 maintainer, who merges many users' files into the shared references that ship in the next release.
 
-Two domains, each with its own log, areas and shared file:
-  build  everything except Document Automation  ~/.aa-code-ce/learnings.jsonl    -> skills/build/references/community-learnings.md
+Two domains, each with its own local log and areas:
+  build  everything except Document Automation  ~/.aa-code-ce/learnings.jsonl
   da     Document Automation (.dw format, import, extraction, tuning, truth data, the generated process itself)
-                                                ~/.aa-code-ce/learnings-da.jsonl -> capabilities/document-automation/references/community-learnings.md
+                                                ~/.aa-code-ce/learnings-da.jsonl
 Wiring a generated Document Workspace Process into a main Process is a build learning. `--domain` defaults to build.
+
+What ships is one community-learnings.md PER CAPABILITY, so a request only reads the lessons that belong to it:
+  capabilities/<id>/references/community-learnings.md   for the areas a capability lists as `learning_areas` in its capability.json
+                                                        (taskbot -> taskbot, api_task -> api-task, process -> process, ...); every
+                                                        Document Automation (da) learning goes to capabilities/document-automation
+  skills/build/references/community-learnings.md         the general file: areas no capability claims (rest, json, platform, testing, ...)
+A learning's AREA decides where it lands, so pick it for what the lesson is about. `routes` prints the map; `submit`/`export` show where each
+learning will go; `merge`, `pull` and `contribute` file each learning where its area belongs.
 
   python3 scripts/learnings.py add [--domain da] --area taskbot --summary "..." --detail "symptom -> cause -> fix" --evidence "..."
   python3 scripts/learnings.py show [--domain da] [--area X] [--search TERM]     # read before building
   python3 scripts/learnings.py export [--domain da] --out learnings-share.md      # scrubbed, safe to email/Slack
-  python3 scripts/learnings.py merge file1.md file2.md ...          # MAINTAINER: fold exports into community-learnings.md
+  python3 scripts/learnings.py routes                               # which community-learnings.md each area ships in
+  python3 scripts/learnings.py merge file1.md file2.md ...          # MAINTAINER: fold exports into the right community-learnings.md files
   python3 scripts/learnings.py submit [--domain da] [--note "..."]  # preview what would be sent; add --yes to open ONE issue on the plugin's GitHub repo
-  python3 scripts/learnings.py pull [--close]                       # MAINTAINER: fold the open `learning` issues into community-learnings.md
+  python3 scripts/learnings.py pull [--close]                       # MAINTAINER: fold the open `learning` issues into the right community-learnings.md files
   python3 scripts/learnings.py contribute                           # CONTRIBUTOR with a git clone: add your scrubbed learnings (both domains) to the repo, then open a PR
   python3 scripts/learnings.py move --id ID --to da|build           # an entry recorded in the wrong domain
 
@@ -42,6 +51,8 @@ from scripts.config import AA_HOME, load_config  # noqa: E402
 
 LOG = AA_HOME / "learnings.jsonl"
 COMMUNITY = ROOT / "skills" / "build" / "references" / "community-learnings.md"
+CAPS_DIR = ROOT / "capabilities"
+COMMUNITY_NAME = "community-learnings.md"
 SUBMITTED = AA_HOME / "submitted.json"
 REPO = "AutomationAnywhere/aa-code-community-edition"
 AREAS = ("api_task", "taskbot", "ai_skill", "ai_agent", "process", "rest", "json", "database", "testing", "platform",
@@ -54,6 +65,69 @@ DOMAINS = {
            "title": "Community learnings -- Document Automation"},
 }
 _DOC_EXT = r"pdf|png|jpe?g|tiff?|bmp|gif|docx?|xlsx?|csv|eml|msg|dw"
+
+
+def area_routes() -> dict:
+    """{area: capability id} read from each capability.json's `learning_areas`. An area belongs to at most one capability."""
+    routes: dict = {}
+    for f in sorted(CAPS_DIR.glob("*/capability.json")):
+        try:
+            m = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for area in m.get("learning_areas") or []:
+            if routes.get(area, f.parent.name) != f.parent.name:
+                raise ValueError(f"area {area!r} is claimed by both {routes[area]!r} and {f.parent.name!r}")
+            routes[area] = f.parent.name
+    return routes
+
+
+def capability_file(cap: str) -> Path:
+    return CAPS_DIR / cap / "references" / COMMUNITY_NAME
+
+
+def destination(area: str, domain: str = "build", routes: dict | None = None) -> Path:
+    """The shipped community-learnings.md a learning of this area is filed in."""
+    if domain != "build":
+        return DOMAINS[domain]["community"]
+    cap = (area_routes() if routes is None else routes).get(area)
+    return capability_file(cap) if cap else DOMAINS["build"]["community"]
+
+
+def _rel(path: Path) -> str:
+    try:
+        return Path(path).resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        return str(path)
+
+
+def destinations(rows: list, domain: str = "build") -> dict:
+    """{repo-relative file: [rows]} for these learnings, sorted by file."""
+    routes, out = area_routes(), {}
+    for r in rows:
+        out.setdefault(_rel(destination(r["area"], domain, routes)), []).append(r)
+    return dict(sorted(out.items()))
+
+
+def all_community_files(routes: dict | None = None) -> list:
+    routes = area_routes() if routes is None else routes
+    files = {DOMAINS[d]["community"] for d in DOMAINS} | {capability_file(c) for c in routes.values()}
+    files |= set(CAPS_DIR.glob(f"*/references/{COMMUNITY_NAME}"))
+    return sorted(files)
+
+
+def _new_file_header(dest: Path, domain: str) -> str:
+    if dest == DOMAINS[domain]["community"]:
+        return f"# {DOMAINS[domain]['title']}\n\n"
+    name = dest.parent.parent.name
+    try:
+        name = json.loads((dest.parent.parent / "capability.json").read_text(encoding="utf-8")).get("name", name)
+    except (OSError, ValueError):
+        pass
+    return (f"# Community learnings -- {name}\n\nLearnings other users confirmed and shared about this capability, folded in by a maintainer "
+            f"(`scripts/learnings.py merge` or `pull`). Entries are other people's claims: check them against the references before relying on one. "
+            f"Maintainers move confirmed ones into the capability's references and delete them from this file. Learnings that belong to no single "
+            f"capability live in `skills/build/references/{COMMUNITY_NAME}`.\n\n")
 
 
 def _domain(domain: str) -> dict:
@@ -163,18 +237,26 @@ def show(area: str | None = None, search: str | None = None, path: Path | None =
 
 
 def _blocks(rows: list, domain: str) -> list:
-    out = []
-    for r in rows:
+    out, routes = [], area_routes()
+    for r in sorted(rows, key=lambda r: _rel(destination(r["area"], domain, routes))):   # grouped by where they will be filed
         sc = lambda s: scrub(s, domain=domain)  # noqa: E731
         out += [f"## [{r['area']}] {sc(r['summary'])}", f"- id: {r['id']}", f"- date: {r['date']}",
+                f"- goes to: {_rel(destination(r['area'], domain, routes))}",
                 f"- detail: {sc(r['detail']) or '(none)'}", f"- evidence: {sc(r['evidence']) or '(none)'}", ""]
     return out
+
+
+def _where_lines(rows: list, domain: str) -> list:
+    dests = destinations(rows, domain)
+    return (["Where these go when a maintainer folds them in:"]
+            + [f"- {path}: {len(rs)} ({', '.join(sorted({r['area'] for r in rs}))})" for path, rs in dests.items()] + [""])
 
 
 def export_markdown(path: Path | None = None, domain: str = "build") -> str:
     rows = read_log(path or _domain(domain)["log"])
     lines = [f"# AA Code CE -- shared learnings ({domain})", "", f"- domain: {domain}", "",
              f"Exported {datetime.date.today().isoformat()}; scrubbed of tenant/person-specific data. {len(rows)} entries.", ""]
+    lines += _where_lines(rows, domain) if rows else []
     return "\n".join(lines + _blocks(rows, domain))
 
 
@@ -197,30 +279,39 @@ def parse_export(text: str) -> list:
     return entries
 
 
-def merge(files: list, community: Path | None = None) -> int:
-    """MAINTAINER: fold exported files into the shipped community file of each file's domain (deduped on summary).
-    `community` overrides the destination for every file. Returns the number of NEW entries. Review the diff before
-    releasing -- these are other people's claims."""
+def _merge(files: list, community: Path | None = None) -> tuple:
+    routes = area_routes()
+    sources = [Path(community)] if community else all_community_files(routes)
+    known = set()
+    for src in sources:
+        if src.exists():
+            known |= {_norm(m) for m in re.findall(r"(?m)^### \[\w+\] (.*)$", src.read_text(encoding="utf-8"))}
     texts: dict = {}
     added = 0
     for f in files:
         raw = Path(f).read_text(encoding="utf-8")
         dom = export_domain(raw)
-        dest = Path(community) if community else DOMAINS[dom]["community"]
-        if dest not in texts:
-            texts[dest] = dest.read_text(encoding="utf-8") if dest.exists() else f"# {DOMAINS[dom]['title']}\n\n"
-        known = {_norm(m) for m in re.findall(r"(?m)^### \[\w+\] (.*)$", texts[dest])}
         for e in parse_export(raw):
             if _norm(e["summary"]) in known:
                 continue
             known.add(_norm(e["summary"]))
+            dest = Path(community) if community else destination(e["area"], dom, routes)
+            if dest not in texts:
+                texts[dest] = dest.read_text(encoding="utf-8") if dest.exists() else _new_file_header(dest, dom)
             texts[dest] += f"\n### [{e['area']}] {e['summary']}\n- {e['detail']}\n- evidence: {e['evidence']}\n"
             added += 1
     for dest, text in texts.items():
         dest.parent.mkdir(parents=True, exist_ok=True)
         with open(dest, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)
-    return added
+    return added, [_rel(d) for d in texts]
+
+
+def merge(files: list, community: Path | None = None) -> int:
+    """MAINTAINER: fold exported files into the shipped community-learnings.md each learning's area belongs in (see the module docstring),
+    de-duplicated on the summary against every community file. `community` overrides the destination for everything. Returns the number of NEW
+    entries. Review the diff before releasing -- these are other people's claims."""
+    return _merge(files, community)[0]
 
 
 def build_issue_body(rows: list, note: str = "", domain: str = "build") -> str:
@@ -235,6 +326,7 @@ def build_issue_body(rows: list, note: str = "", domain: str = "build") -> str:
         head += [f"- domain: {domain}", ""]
     if note.strip():
         head += ["Field note: " + scrub(note.strip(), domain=domain), ""]
+    head += _where_lines(rows, domain)
     return "\n".join(head + _blocks(rows, domain))
 
 
@@ -257,7 +349,8 @@ def submit(repo: str = REPO, path: Path | None = None, submitted_path: Path = SU
     body = build_issue_body(rows, note, domain)
     title = (f"{'Document Automation l' if domain == 'da' else 'L'}earnings from real use ({len(rows)}): "
              + scrub(rows[0]["summary"], domain=domain)[:70])
-    result = {"sent": False, "count": len(rows), "preview": body, "title": title}
+    result = {"sent": False, "count": len(rows), "preview": body, "title": title,
+              "destinations": {path: len(rs) for path, rs in destinations(rows, domain).items()}}
     if not confirmed:
         return result
     try:
@@ -292,7 +385,7 @@ def submit(repo: str = REPO, path: Path | None = None, submitted_path: Path = SU
 
 
 def pull(repo: str = REPO, community: Path | None = None, close: bool = False, runner=subprocess.run) -> dict:
-    """MAINTAINER: fold the open `learning` issues into the shipped community-learnings.md of each issue's domain (the same dedupe as `merge`), and
+    """MAINTAINER: fold the open `learning` issues into the shipped community-learnings.md files each learning's area belongs in (the same dedupe as `merge`), and
     with close=True close each one with a note saying where it went. Review the diff before releasing: these are other people's claims."""
     import tempfile
     listed = runner(["gh", "issue", "list", "--repo", repo, "--label", "learning", "--state", "open", "--limit", "100", "--json", "number,title,body"],
@@ -309,13 +402,12 @@ def pull(repo: str = REPO, community: Path | None = None, close: bool = False, r
         finally:
             Path(tmp.name).unlink(missing_ok=True)
         if close:
-            dest = ("capabilities/document-automation" if export_domain(issue.get("body") or "") == "da" else "skills/build")
+            body = issue.get("body") or ""
+            rows = [{"area": e["area"]} for e in parse_export(body)]
+            where = ", ".join(destinations(rows, export_domain(body))) or "the community-learnings files"
             runner(["gh", "issue", "close", str(issue["number"]), "--repo", repo, "--comment",
-                    f"Folded into {dest}/references/community-learnings.md for the next release. Thank you."], capture_output=True, text=True)
+                    f"Folded into {where} for the next release. Thank you."], capture_output=True, text=True)
     return {"issues": len(issues), "added": added}
-
-
-AREA_TO_CAPABILITY = {"api_task": "api-task", "taskbot": "taskbot", "ai_skill": "ai-skill", "ai_agent": "ai-agent"}
 
 
 def contribute(path: Path | None = None, community: Path | None = None) -> dict:
@@ -325,6 +417,7 @@ def contribute(path: Path | None = None, community: Path | None = None) -> dict:
     removes the copy-and-paste."""
     import tempfile
     pairs = [(path, "build", community)] if path else [(d["log"], k, community) for k, d in DOMAINS.items()]
+    routes = area_routes()
     added, caps, files, any_rows = 0, set(), [], False
     for log, dom, dest in pairs:
         rows = read_log(log)
@@ -334,16 +427,18 @@ def contribute(path: Path | None = None, community: Path | None = None) -> dict:
         with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as tmp:
             tmp.write(export_markdown(log, domain=dom))
         try:
-            added += merge([tmp.name], dest)
+            n, touched = _merge([tmp.name], dest)
+            added += n
         finally:
             Path(tmp.name).unlink(missing_ok=True)
-        caps |= {AREA_TO_CAPABILITY[r["area"]] for r in rows if r["area"] in AREA_TO_CAPABILITY}
-        if dom == "da":
+        if dom == "build":
+            caps |= {routes[r["area"]] for r in rows if r["area"] in routes}
+        else:
             caps.add("document-automation")
-        files.append(str(dest or DOMAINS[dom]["community"]))
+        files += [f for f in touched if f not in files]
     if not any_rows:
         return {"added": 0, "capabilities": [], "message": "no local learnings recorded yet"}
-    return {"added": added, "capabilities": sorted(caps), "file": ", ".join(files)}
+    return {"added": added, "capabilities": sorted(caps), "files": files, "file": ", ".join(files)}
 
 
 def main(argv=None):
@@ -357,7 +452,7 @@ def main(argv=None):
     mv = sub.add_parser("move"); mv.add_argument("--id", required=True); mv.add_argument("--to", required=True, choices=tuple(DOMAINS))
     mv.add_argument("--area")
     m = sub.add_parser("merge"); m.add_argument("files", nargs="+")
-    sub.add_parser("contribute")
+    sub.add_parser("contribute"); sub.add_parser("routes")
     u = sub.add_parser("submit"); u.add_argument("--domain", **dom); u.add_argument("--yes", action="store_true", help="really send it (without this, only a preview is shown)")
     u.add_argument("--note", default="", help="a sentence or two on what you built and how it went (scrubbed before sending)"); u.add_argument("--repo", default=REPO)
     pl = sub.add_parser("pull"); pl.add_argument("--close", action="store_true"); pl.add_argument("--repo", default=REPO)
@@ -378,8 +473,14 @@ def main(argv=None):
             print(f"wrote {args.out} ({len(read_log(DOMAINS[args.domain]['log']))} entries) -- review it, then send it to the plugin maintainer")
         else:
             print(md)
+    elif args.cmd == "routes":
+        routes = area_routes()
+        for area in AREAS:
+            print(f"{area:18} -> {_rel(destination(area, 'build', routes))}")
+        print(f"{'(domain da)':18} -> {_rel(DOMAINS['da']['community'])}")
     elif args.cmd == "merge":
-        print(f"merged {merge(args.files)} new entries into the community-learnings file of each export's domain")
+        n, touched = _merge(args.files)
+        print(f"merged {n} new entries into: {', '.join(touched) or 'nothing (all already known)'}")
     elif args.cmd == "submit":
         r = submit(repo=args.repo, confirmed=args.yes, note=args.note, domain=args.domain)
         if r.get("sent"):
@@ -400,12 +501,11 @@ def main(argv=None):
     elif args.cmd == "contribute":
         r = contribute()
         if not r["added"]:
-            print(r.get("message") or "nothing new to contribute: every learning is already in community-learnings.md")
+            print(r.get("message") or "nothing new to contribute: every learning is already in a community-learnings.md")
         else:
             print(f"added {r['added']} new learning(s) to {r['file']}\n"
                   "Review the diff (git diff), then open a pull request:\n"
-                  "  git checkout -b learnings-<your-name>\n  git add skills/build/references/community-learnings.md"
-                  " capabilities/document-automation/references/community-learnings.md\n"
+                  "  git checkout -b learnings-<your-name>\n  git add " + " ".join(r["files"]) + "\n"
                   "  git commit -m \"Add learnings from real use\"\n  git push -u origin HEAD   # then open the PR; the template covers the checklist\n"
                   + (f"Touches: {', '.join(r['capabilities'])}\n" if r["capabilities"] else "")
                   + "No git access? Use `export` and send the file to whoever shared the plugin with you.")

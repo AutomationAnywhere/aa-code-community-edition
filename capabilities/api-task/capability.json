@@ -45,5 +45,8 @@
   "examples": [
     "When a new support ticket is created in our ticketing system, classify its urgency with an AI skill and write the category back to the ticket.",
     "Take the daily payments file from the SFTP drop, validate every row against the vendor master, and post the clean rows to our ERP through its REST API."
+  ],
+  "learning_areas": [
+    "api_task"
   ]
 }

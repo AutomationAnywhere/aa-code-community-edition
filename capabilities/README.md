@@ -23,6 +23,7 @@ capabilities/<id>/
 | `status` | `stable` (has tests) or `experimental` (works as far as verified; flagged to users) |
 | `triggers` | phrases the router matches against a request |
 | `examples` | things a person could say, written for real enterprise work. "What can you do?" is answered from these (`scripts/capabilities.py examples`), so a capability with none is not mentioned. Required for asset and integration capabilities and for scheduling |
+| `learning_areas` | optional. The learning areas whose shared learnings ship with this capability, in `capabilities/<id>/references/community-learnings.md` (an area belongs to at most one capability; the rest go to the general file in `skills/build/references/`). `scripts/learnings.py routes` prints the map |
 | `docs` | reference files the build skill reads when this capability is chosen. Must exist |
 | `entrypoints` | `module` and `functions` the build skill calls |
 | `requires` | `features` / `packages` the tenant must have; the router degrades gracefully when missing |

@@ -335,8 +335,9 @@ Licensed under the [Apache License 2.0](LICENSE) (see [NOTICE](NOTICE)); the Aut
 
 ## For maintainers
 
-1. Collect learnings: `python3 scripts/learnings.py pull` folds the open `learning` issues people submitted into
-   `community-learnings.md` (`--close` closes them once released; `merge file.md ...` still takes exported files). Review the diff and move confirmed
+1. Collect learnings: `python3 scripts/learnings.py pull` folds the open `learning` issues people submitted into the right
+   `community-learnings.md` files, one per capability (`capabilities/<id>/references/`) plus a general one in `skills/build/references/`,
+   chosen by each learning's area (`python3 scripts/learnings.py routes`; `--close` closes the issues once released; `merge file.md ...` still takes exported files). Review the diff and move confirmed
    items into the references.
 2. `python3 -m pytest -q` (and `AA_LIVE=1 pytest tests/e2e` against a real tenant).
 3. Bump `version` in `.claude-plugin/plugin.json` (updates only apply when it increases) and add a `## <version>` entry to `CHANGELOG.md`

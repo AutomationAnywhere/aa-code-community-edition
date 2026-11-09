@@ -134,7 +134,9 @@ say. Answer from that, in plain language, and:
 1. **Check the machine**: `python3 "$PROJECT_ROOT/scripts/setup.py" check`. Anything other than `ready` -> run the
    onboarding skill (`/aa-code-ce:onboarding`) before building.
 2. **Read what this machine has already learned**: `python3 "$PROJECT_ROOT/scripts/learnings.py" show`, and skim
-   `references/community-learnings.md`. Apply it; don't rediscover it.
+   `references/community-learnings.md` (the lessons that belong to no one capability). When you choose a capability, also read its own
+   `capabilities/<id>/references/community-learnings.md` if it exists (taskbot, api-task, process, ai-skill, ai-agent, document-automation);
+   `python3 "$PROJECT_ROOT/scripts/learnings.py" routes` lists which file each kind of learning is in. Apply it; don't rediscover it.
 3. **Building from a PDD, spec or described process? Run the intake gate first** (`capabilities/requirements/ROLE.md`, "PDD intake"
    and "The build gate"). Make no assumptions: walk every asset the document describes against the checklist, write each needed
    detail as a fact (with its source), an assumption or missing, and write the sheet to `requirements/<slug>-intake.md`. Anything

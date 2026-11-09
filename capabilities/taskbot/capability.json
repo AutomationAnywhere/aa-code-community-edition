@@ -44,5 +44,8 @@
   "examples": [
     "On Windows, open the month-end workbook, reconcile the GL export against the bank statement, and add a sheet listing every mismatch.",
     "On my Mac, read the new rows from the vendor spreadsheet, look up each vendor's status, and write the result back into the same workbook."
+  ],
+  "learning_areas": [
+    "taskbot"
   ]
 }

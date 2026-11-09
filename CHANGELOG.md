@@ -4,6 +4,13 @@ Every release gets an entry here (`scripts/review.py` enforces it). Write for th
 they can now do, what changed, what to watch for. Versions follow semantic versioning: patch = fixes, minor = new
 capability or behavior, major = something existing users must change.
 
+## 2.7.0
+- **Shared learnings are filed per capability.** What other users confirm used to pile into one `skills/build/references/community-learnings.md`. Now each capability keeps its own, beside it: `capabilities/taskbot/references/community-learnings.md`, `api-task`, `process`, `ai-skill`, `ai-agent`, and (as before) `document-automation`. A request only reads the lessons for the capability it chose, plus the short general file for what belongs to no single capability (`rest`, `json`, `database`, `testing`, `platform`, `control_room_api`, `onboarding`, `prompting`, `other`). The 22 existing entries were moved by area (taskbot 6, process 3, api-task 2; 11 stay general).
+- **The area decides where a learning goes.** A capability lists its areas as `learning_areas` in its `capability.json`; an area belongs to at most one capability. `learnings.py routes` prints the map. Adding a capability with its own learnings is adding a folder and a line.
+- **`/aa-code-ce:improve` shows where each learning will land.** `submit` and `export` group the learnings by destination ("Where these go when a maintainer folds them in", and a `goes to:` line on each) so you can check that a lesson is filed where it belongs before you send it. `merge`, `pull` and `contribute` file each learning in its capability's file (creating it the first time), de-duplicate against every community file, and say which files they touched; `pull --close` names them in its comment. Old exports and open issues still work, since the area is in every entry.
+- The build skill reads the chosen capability's `community-learnings.md` when it picks the capability. Nothing about your local logs or the session-start hook changes.
+- Checked: all 977 offline tests pass, routing of 11 sample requests is unchanged, and both live smoke tests are green (Document Automation 27/27, hybrid 13/13).
+
 ## 2.6.1
 - Docs only: the README now has a section near the top, **Updating an existing install**, with the steps for a GitHub install (two commands) and a zip install, how to check your version and what changed (`claude plugin list`, the Releases page), that you restart Claude Code afterwards, and that no re-onboarding is needed. It is also linked from Quick start. The older update paragraph further down points to it.
 - README: "The five skills" is now "The four skills" (`doc-automation` became a capability of `build` in 2.6.0).

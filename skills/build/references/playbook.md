@@ -8,7 +8,7 @@ you're doing in one sentence at each step.
 1. `python3 "$PROJECT_ROOT/scripts/setup.py" check` -- if it says anything other than `ready`, run the onboarding skill
    first. Don't try to build on a half-configured machine.
 2. `python3 "$PROJECT_ROOT/scripts/learnings.py" show` -- read what earlier sessions on this machine confirmed (errors
-   and their real causes). Also skim `references/community-learnings.md`. Apply them; don't rediscover them.
+   and their real causes). Also skim `references/community-learnings.md` and the `community-learnings.md` beside the capability you choose (`capabilities/<id>/references/`). Apply them; don't rediscover them.
 3. Load the user's profile (`scripts.config.load_profile()`): default build folder, their own device / run-as user id,
    a safe test email address. If a field you need is missing, ask once and save it.
 

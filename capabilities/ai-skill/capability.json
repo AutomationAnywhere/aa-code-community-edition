@@ -43,5 +43,8 @@
   "examples": [
     "A skill that reads a customer complaint and returns the category, the sentiment and a draft reply in our tone-of-voice guide.",
     "A skill that extracts vendor, invoice number, amount and PO number from invoice text and flags anything it is not sure of."
+  ],
+  "learning_areas": [
+    "ai_skill"
   ]
 }

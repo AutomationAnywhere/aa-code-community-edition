@@ -29,25 +29,34 @@ a step, a prompt pattern that produced better results. Not opinions, not guesses
 customer's data.
 
 ## 1. Review the session and record what's new
-1. Read what's already known: `python3 "$PROJECT_ROOT/scripts/learnings.py" show` and
-   `$PROJECT_ROOT/skills/build/references/community-learnings.md` (plus grep the other references for the topic).
+1. Read what's already known: `python3 "$PROJECT_ROOT/scripts/learnings.py" show`, the general
+   `$PROJECT_ROOT/skills/build/references/community-learnings.md` and the `capabilities/<id>/references/community-learnings.md` of each capability
+   the session touched (plus grep the other references for the topic). `python3 "$PROJECT_ROOT/scripts/learnings.py" routes` shows which file each area ships in.
 2. Look back over this conversation for discoveries: an error that took more than one attempt to resolve, a surprise in an
    API response, a workaround, something you had to find in a real bot. For each, write ONE sentence that stands alone.
 3. Show the user the candidate list in plain language ("Here's what I think we learned -- anything wrong or private?"), drop
    anything they object to, then record each:
-   `python3 "$PROJECT_ROOT/scripts/learnings.py" add --area <api_task|taskbot|ai_skill|ai_agent|rest|json|database|testing|platform|control_room_api|onboarding|prompting|other> --summary "<what is true>" --detail "symptom -> cause -> fix" --evidence "<the run or response that proved it>"`
+   **The area decides where the learning is filed**, so choose it for what the lesson is about, not for what you were doing when you found it:
+   `taskbot`, `api_task`, `ai_skill`, `ai_agent` and `process` go with that capability's own `community-learnings.md`; `rest`, `json`, `database`,
+   `testing`, `platform`, `control_room_api`, `onboarding`, `prompting` and `other` go to the general file. A lesson that spans two (an API Task
+   mistake found while building a Process) is recorded once under the area it is really about; split it into two learnings only if each stands alone.
+   `python3 "$PROJECT_ROOT/scripts/learnings.py" add --area <api_task|taskbot|ai_skill|ai_agent|process|rest|json|database|testing|platform|control_room_api|onboarding|prompting|other> --summary "<what is true>" --detail "symptom -> cause -> fix" --evidence "<the run or response that proved it>"`
    **Document Automation** learnings (the learning instance, .dw format, import, extraction, tuning, truth data, the
    generated process itself) go in their own domain: add `--domain da` with
    `--area <li_format|import|extraction|tuning|truth_data|generated_process|other>`, read them with `show --domain da`
-   and `capabilities/document-automation/references/community-learnings.md`, and share them with `submit --domain da`. Never put
+   and `capabilities/document-automation/references/community-learnings.md` (every `da` learning ships there), and share them with `submit --domain da`. Never put
    document values, file names, customer or patient details in one. Wiring the generated process into a main Process is
    a build learning (no `--domain`).
 4. If a learning contradicts a reference file, say so -- the reference may be wrong for this tenant/version.
 
 ## 2. Share them (optional, user's choice; one command, no files)
 1. Preview: `python3 "$PROJECT_ROOT/scripts/learnings.py" submit --note "<one or two sentences on what they built and how it went>"`.
-   It prints exactly what would be sent (already scrubbed of Control Room host, usernames, emails, keys and long ids) and sends nothing.
-2. **Read the preview with the user** and drop or reword anything they object to (edit the log, or leave the entry out by not recording it).
+   It prints exactly what would be sent (already scrubbed of Control Room host, usernames, emails, keys and long ids) and sends nothing. It starts
+   with **"Where these go when a maintainer folds them in"**: the learnings grouped by the capability file they will be filed in, and each one
+   carries a `goes to:` line. Do the same for Document Automation with `--domain da`.
+2. **Read the preview with the user**, including the grouping ("three taskbot lessons, one general, one process: is each filed where it belongs?"), and
+   drop, reword or re-file anything they object to (edit the log, or leave the entry out by not recording it; a wrong area is fixed by recording it
+   again under the right one).
 3. Only when the user says yes, run the same command with `--yes`. It opens ONE issue labelled `learning` on the plugin's GitHub repo and remembers
    which learnings it sent, so nothing goes twice.
 4. If it says the GitHub CLI is not signed in or the repository refused, tell the user (`gh auth login`, or ask whoever shared the plugin to give them
@@ -55,15 +64,16 @@ customer's data.
    `python3 "$PROJECT_ROOT/scripts/learnings.py" export --out ~/Desktop/aa-learnings.md` still produces the file to send.
 
 ## 2b. Contributors with a git clone: turn learnings into a pull request
-`python3 "$PROJECT_ROOT/scripts/learnings.py" contribute` adds your scrubbed, de-duplicated learnings to
-`skills/build/references/community-learnings.md` and prints the branch/commit/push steps. Then run
+`python3 "$PROJECT_ROOT/scripts/learnings.py" contribute` adds your scrubbed, de-duplicated learnings to the community-learnings.md of the capability
+each belongs to (and the general file for the rest), and prints the files it touched with the branch/commit/push steps. Then run
 `python3 scripts/review.py --tests` and open the PR; the template carries the checklist. Anyone without GitHub access
 should use `export` (section 2) instead.
 
 ## 3. Maintainers: fold shared learnings into a release
 Only when the user says they maintain this plugin. Submitted learnings arrive as open `learning` issues: `python3 "$PROJECT_ROOT/scripts/learnings.py" pull` folds them in (add `--close` after release). Files people sent still work:
-1. `python3 "$PROJECT_ROOT/scripts/learnings.py" merge file1.md file2.md ...` (deduplicates into
-   `skills/build/references/community-learnings.md`).
+1. `python3 "$PROJECT_ROOT/scripts/learnings.py" merge file1.md file2.md ...` (deduplicates against every community-learnings.md and files each
+   learning by its area: one file per capability under `capabilities/<id>/references/`, the rest in `skills/build/references/`; it prints the files
+   it touched). A learning filed in the wrong place is moved by cutting its `### [area]` block into the right file and fixing the area.
 2. Review the diff -- these are other people's claims. Verify anything surprising against a real Control Room, move
    confirmed items into the proper reference (`confirmed-node-shapes.md`, `troubleshooting.md`, ...) and fix the code or
    skill text they imply.
