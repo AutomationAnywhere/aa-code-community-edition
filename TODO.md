@@ -9,7 +9,7 @@ anything else is written but unverified. Started 2026-11-01 from a review of wha
       workflow (`capabilities/process` still has no guided flow or examples). Checked-in (public) runs need a team and device pool; only private runs are proven.
 - [x] **Goto and an AI agent inside a Process**: built (`goto`, `agent_step`), editor-clean and run on the tenant, all three paths (supplier onboarding). Open: an agent assigned to a role, a checked-in (public) run of a process with an agent.
 - [ ] **Work queues (Workload Management)**: queues, producer/consumer bots, work items, retries. Nothing built or documented.
-- [ ] **Document processing** (Document Automation, IQ Bot). Only an AI skill extracting fields from text exists.
+- [~] **Document processing**: Document Automation learning instances are built natively (`scripts/doc_automation.py`; `build-li`, `check`, `validate`, `create`, `import`, `status`, `list-li`, `delete-li`, `process`, `compare`) and smoke-tested live. Still missing: an extraction run end to end (needs a Windows Bot Agent device), the `process` and `compare` commands on real documents, and IQ Bot (the older product).
 - [ ] **Event triggers** (file, email, queue item). Time-based scheduling is done.
 - [ ] **Promotion between environments**: export/import of existing assets, Git integration, dev to test to prod. Only importable zips of our own builds exist.
 - [ ] **Governance and setup**: folder and role permissions, device pools, Credential Vault checks (existence and who may use it; creating secrets stays out by design), code-analysis policies.
@@ -26,10 +26,22 @@ anything else is written but unverified. Started 2026-11-01 from a review of wha
 ## Evidence gaps
 - [ ] **Windows depth**: one probe bot on one machine. Needs a real build on Excel, a desktop application and a scheduled run, on a clean machine.
 - [ ] Other tenants: on-prem versus cloud, SSO-only users, other package versions, proxies. Everything so far ran on one sandbox tenant.
+- [ ] Chris's findings (2.5.0) not covered by the live run: runner-timing guidance (one runner, Process waiting on extraction), the agent variable-name retest, the `returnRequired` validator check (needs a catalog refresh first), `step_outputs` for TaskBot runs, and the `find_file_by_path` private-workspace fallback (only exercised indirectly).
+- [ ] `Process.CreateRequestV2` (folder loop over documents): the node shape is not yet in `confirmed-node-shapes.md`; the target process needs "Request creation: by bot" and a device pool or default device.
 - [ ] The enterprise example prompts in `capabilities/*/capability.json` are written, not run end to end. Run each, or rewrite to what was run.
 - [ ] Learning/sharing for a published plugin: name the destination for shared learnings, keep sharing opt-in, hide the maintainer merge from ordinary users.
 
+## Project housekeeping
+- [ ] Version collisions: CI requires a version bump and changelog heading on every PR, so concurrent PRs collide. Proposed (not built): a `## Unreleased` heading that a maintainer numbers at release time.
+- [ ] Releases: tags (`v*`) publish a GitHub release from the changelog; the last release is v2.1.0, so 2.2.0 to the current version are unreleased. Cut one when the maintainer decides (the tag must equal the plugin version).
+- [ ] The release workflow runs on a tag only, so `actions/checkout` v7.0.1 and `actions/setup-python` v7.1.0 (2.5.1) have not run there yet; the next release is their first run.
+- [ ] Root-level docs could move under `docs/` to tidy the repository root. Python dependency files at the root are deliberate (Dependabot is off for them on purpose).
+- [ ] Tighten the loose `spec` and `pdd` triggers on the `requirements` capability (they can steal prompts from other capabilities).
+
 ## Done
+- [x] Document Automation, 2.3.0 to 2.5.2: consolidated from two branches; `tests/smoke/da_smoke.py` 27/27 live (create/import, Test Mode only after create, label-clash refusal, cleanup).
+- [x] Chris's hybrid learnings (2.5.0): `tests/smoke/hybrid_smoke.py` 13/13 live, each fix with a control that fails without it (`$System:` variables, `Literal`, If at the end of a Split branch, FILE input flag, TextFile Read trim options).
+- [x] Contributor guide (`CONTRIBUTING.md`, 2.4.1) and the requirements-intake gate (2.4.0).
 - [x] Run a private process through the API, no check-in: `POST /aari/v2/processes/publish` (recorded from the editor) then `requests/create`; TaskBot steps ran on the default device. Fixtures saved. `AAClient.publish_private_process`.
 - [x] Bot description and rename: `PUT /v2/repository/files/{id}` with name, description AND parentId, recorded from the editor and replayed (private and checked-in). `AAClient.update_file_info`.
 - [x] Scheduling as a listed capability with licence-and-device eligibility and example-driven "what can you do?" (be6a9c2; eligibility checked live, 7 of 10 licensed accounts eligible).
