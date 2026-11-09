@@ -657,7 +657,10 @@ def main(argv=None):
             print(f"{area:18} -> {_rel(destination(area, 'build', routes))}")
         print(f"{'(domain da)':18} -> {_rel(DOMAINS['da']['community'])}")
     elif args.cmd == "merge":
-        n, touched = _merge(args.files)
+        try:
+            n, touched = _merge(args.files)
+        except ValueError as exc:
+            ap.error(str(exc))
         print(f"merged {n} new entries into: {', '.join(touched) or 'nothing (all already known)'}")
     elif args.cmd == "render":
         r = render_all(check=args.check)
@@ -688,11 +691,17 @@ def main(argv=None):
             if r.get("link"):
                 print("or open this link in a browser to post it yourself:\n" + r["link"])
     elif args.cmd == "pull":
-        r = pull(repo=args.repo, close=args.close)
+        try:
+            r = pull(repo=args.repo, close=args.close)
+        except ValueError as exc:
+            ap.error(str(exc))
         print(f"read {r['issues']} open learning issue(s); {r['added']} new entr{'y' if r['added'] == 1 else 'ies'} added to the community-learnings files"
               + ("" if args.close else "\nReview the diff; re-run with --close to close the issues once released."))
     elif args.cmd == "contribute":
-        r = contribute()
+        try:
+            r = contribute()
+        except ValueError as exc:
+            ap.error(str(exc))
         if not r["added"]:
             print(r.get("message") or "nothing new to contribute: every learning is already in a community-learnings.md")
         else:

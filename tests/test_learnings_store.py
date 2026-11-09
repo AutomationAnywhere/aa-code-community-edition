@@ -105,6 +105,17 @@ def test_render_reports_a_hand_edit_and_a_render_puts_the_markdown_back(repo):
     assert L.render_all(check=True)["ok"] and "Added by hand" not in md.read_text(encoding="utf-8")
 
 
+def test_the_command_line_reports_a_hand_edited_file_as_an_error_not_a_traceback(repo, capsys):
+    exp = _export(repo, [_row("taskbot", "Execute JavaScript needs a trailing return statement")])
+    L.merge([str(exp)])
+    md = repo / "capabilities" / "taskbot" / "references" / "community-learnings.md"
+    md.write_text(md.read_text(encoding="utf-8") + "\n### [taskbot] Added by hand\n- nope\n", encoding="utf-8")
+    exp2 = _export(repo, [_row("taskbot", "A second lesson that would be merged")])
+    with pytest.raises(SystemExit) as stopped:
+        L.main(["merge", str(exp2)])
+    assert stopped.value.code == 2 and "edited by hand" in capsys.readouterr().err
+
+
 def test_a_markdown_file_with_no_store_is_reported_and_then_converted(repo):
     md = repo / "capabilities" / "taskbot" / "references" / "community-learnings.md"
     md.parent.mkdir(parents=True)
