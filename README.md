@@ -138,7 +138,6 @@ usable only when its parent is.
 |---|---|
 | `/aa-code-ce:onboarding` | one-time setup per machine (or when your API key / tenant changes) |
 | `/aa-code-ce:build` | build, edit, test automations (also triggers when you just describe what you want) |
-| `/aa-code-ce:doc-automation` | extract data from documents with a Document Automation learning instance, build truth data, tune accuracy (also triggers from build) |
 | `/aa-code-ce:explain` | write a full design document (PDD) for a Process or bot from its code alone |
 | `/aa-code-ce:improve` | review what the plugin learned from your session, share it, update the plugin |
 
@@ -261,8 +260,6 @@ skills/
   build/SKILL.md       the main skill
   build/references/    playbook, troubleshooting, example prompts, confirmed node shapes, Control Room API index,
                        self-testing, AI skills, AI agents, solution design, live-patching gotchas, community learnings
-  doc-automation/      Document Automation: SKILL.md + references (.dw format, domain catalog, tuning playbook,
-                       field notes, truth data guide, generated process template, DA community learnings)
   explain/SKILL.md     design document (PDD) written from the saved code alone
   improve/SKILL.md     record / share learnings, update, maintainers' merge
 scripts/
