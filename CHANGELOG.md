@@ -4,6 +4,9 @@ Every release gets an entry here (`scripts/review.py` enforces it). Write for th
 they can now do, what changed, what to watch for. Versions follow semantic versioning: patch = fixes, minor = new
 capability or behavior, major = something existing users must change.
 
+## 2.5.2
+- Maintenance: the live smoke test `tests/smoke/hybrid_smoke.py` now finds your own machine by its macOS local host name as well as the network host name (a network can rename a Mac, e.g. to "Mac"), so the TextFile Read check no longer skips when the connected Bot Agent is on the same Mac. Smoke run on the final 2.5.1 build: Document Automation 27/27 and hybrid learnings 13/13 on a live Control Room, all scratch assets deleted. No change to the plugin itself.
+
 ## 2.5.1
 - Maintenance: the GitHub workflows (checks, secret scan, release) now use `actions/checkout` v7.0.1 and `actions/setup-python` v7.1.0 (were v4.3.1 and v5.6.0), still pinned to full commit SHAs. This combines the two Dependabot pull requests (#1, #2) into one. No change to the plugin itself.
 

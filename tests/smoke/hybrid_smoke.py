@@ -10,6 +10,7 @@ device; the TaskBot case runs on this user's default device and is skipped if no
 """
 import argparse
 import datetime
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -161,9 +162,15 @@ class Smoke:
         if not devices:
             print("SKIP  TextFile Read file: no connected device")
             return
-        here = socket.gethostname().split(".")[0].lower()
-        if not any(str(d.get("hostName", "")).lower().startswith(here) for d in devices):
-            print(f"SKIP  TextFile Read file: the connected device is not this machine ({here}), so the test file cannot be placed")
+        # The network can rename this machine (DHCP gives "Mac"), so also try the macOS local host name the agent registers.
+        names = {socket.gethostname().split(".")[0].lower()}
+        try:
+            names.add(subprocess.run(["scutil", "--get", "LocalHostName"], capture_output=True, text=True).stdout.strip().lower())
+        except OSError:
+            pass
+        names.discard("")
+        if not any(str(d.get("hostName", "")).lower().split(".")[0] in names for d in devices):
+            print(f"SKIP  TextFile Read file: the connected device is not this machine ({', '.join(sorted(names))}), so the test file cannot be placed")
             return
         path = Path(tempfile.gettempdir()) / "zz_hybrid_smoke.txt"
         path.write_text("hello hybrid")
