@@ -62,5 +62,8 @@
     "An expense approval: up to 100 dollars is approved automatically, up to 1000 goes to the manager on a form, above that to a director; approved gets a payment, rejected gets a message with the comment.",
     "A loan intake that validates the data, shows the applicant a form to correct it, then goes to the single database commit step, with the confirmation and a compliance log happening at the same time.",
     "A support ticket triage where an AI agent with two tools proposes the category, priority and reply, and a lead reviews it on a form."
+  ],
+  "learning_areas": [
+    "process"
   ]
 }

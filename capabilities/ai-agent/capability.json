@@ -40,5 +40,8 @@
   "examples": [
     "An agent for the IT service desk that can look up an employee's laptop order, check its warranty and open a replacement request, asking before it creates anything.",
     "An agent that answers procurement questions by calling our supplier-lookup and PO-status automations."
+  ],
+  "learning_areas": [
+    "ai_agent"
   ]
 }

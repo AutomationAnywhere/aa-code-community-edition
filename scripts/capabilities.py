@@ -75,6 +75,9 @@ def validate_manifest(m: dict, folder: Path | None = None, root: Path = ROOT) ->
             problems.append(f"referenced path does not exist: {rel}")
     if "parent" in m and (not isinstance(m["parent"], str) or not re.match(r"^[a-z][a-z0-9-]*$", m["parent"]) or m["parent"] == m["id"]):
         problems.append("'parent' must be the id of a different capability")
+    if "learning_areas" in m and (not isinstance(m["learning_areas"], list) or not m["learning_areas"]
+                                  or not all(isinstance(x, str) and re.match(r"^[a-z][a-z0-9_]*$", x) for x in m["learning_areas"])):
+        problems.append("'learning_areas' must be a non-empty list of learning areas (e.g. [\"taskbot\"])")
     if m["status"] == "stable" and m["kind"] == "asset" and not m.get("tests"):
         problems.append("a stable asset capability must list at least one test")
     return problems

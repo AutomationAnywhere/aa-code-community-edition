@@ -39,6 +39,7 @@ anything else is written but unverified. Started 2026-11-01 from a review of wha
 - [ ] Tighten the loose `spec` and `pdd` triggers on the `requirements` capability (they can steal prompts from other capabilities).
 
 ## Done
+- [x] Shared learnings filed per capability (2.7.0): `learning_areas` in each manifest, `learnings.py routes`, `submit`/`export` show the destination of each learning, `merge`/`pull`/`contribute` route by area. Not yet run end to end against GitHub (`submit --yes` then `pull`).
 - [x] Document Automation moved from its own skill into the build skill as a capability (2.6.0): `capabilities/document-automation/ROLE.md` plus `references/`; routing unchanged on 11 sample requests, offline suite 967 passed, both live smoke tests green (27/27 and 13/13).
 - [x] Document Automation, 2.3.0 to 2.5.2: consolidated from two branches; `tests/smoke/da_smoke.py` 27/27 live (create/import, Test Mode only after create, label-clash refusal, cleanup).
 - [x] Chris's hybrid learnings (2.5.0): `tests/smoke/hybrid_smoke.py` 13/13 live, each fix with a control that fails without it (`$System:` variables, `Literal`, If at the end of a Split branch, FILE input flag, TextFile Read trim options).

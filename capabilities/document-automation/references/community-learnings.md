@@ -3,7 +3,8 @@
 Learnings about learning instances that other users confirmed and shared: the .dw format, import, extraction,
 tuning, truth data and the generated Document Workspace Process. Maintainers add entries with
 `scripts/learnings.py merge` (exports with `- domain: da` land here), then move confirmed ones into `field-notes.md`
-or `tuning-playbook.md` and delete them from this file. General build learnings live in
+or `tuning-playbook.md` and delete them from this file. Learnings about other capabilities live beside them
+(`capabilities/<id>/references/community-learnings.md`); those that belong to none are in
 `skills/build/references/community-learnings.md`.
 
 Entries are other people's claims: check them against the references before relying on one.
