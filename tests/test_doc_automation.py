@@ -373,7 +373,7 @@ def test_the_name_check_url_encodes_the_name_and_reads_available():
 
 
 def test_the_cli_has_a_create_command_and_the_skill_prefers_it_for_a_new_instance():
-    text = (ROOT_DIR / "skills" / "doc-automation" / "SKILL.md").read_text()
+    text = (ROOT_DIR / "capabilities" / "document-automation" / "ROLE.md").read_text()
     assert "doc_automation.py create" in text
     out = subprocess.run([sys.executable, str(ROOT_DIR / "scripts" / "doc_automation.py"), "create", "--help"],
                          capture_output=True, text=True)

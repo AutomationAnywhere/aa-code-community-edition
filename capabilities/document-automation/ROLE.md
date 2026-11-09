@@ -1,15 +1,15 @@
----
-name: doc-automation
-description: Extract data from documents with Automation Anywhere Document Automation (learning instances) instead of the basic PDF package. Use whenever an automation has to read, extract, classify or pull fields or tables from documents such as invoices, forms, referrals, bills of lading, receipts, utility bills or scanned PDFs and images -- including requests that only say "read the PDF" or "pull the data from these forms". Builds the learning instance from the domain catalog, imports it (which also creates its Document Workspace Process, extraction and download bots and init form), runs sample documents, and optionally creates truth data and tunes the instance against it. Also use to improve extraction accuracy on an existing learning instance, build truth data, fix an import error, or diagnose empty extractions. Requires onboarding (Control Room credentials) first.
----
-
 # Document Automation (learning instances)
 
-Part of the AA Code CE plugin. `PROJECT_ROOT` is the plugin root (two directories up from this
-skill's directory). Scripts: `python3 "$PROJECT_ROOT/scripts/doc_automation.py" <command>` (list with `--help`).
-References (open by section, not front to back): `references/li-reference.md` (the .dw format),
-`references/tuning-playbook.md`, `references/field-notes.md`, `references/truth-data-guide.md`,
-`references/domain-catalog.json`, `references/process-template/` (what the generated process looks like).
+**Job:** extract data from documents (invoices, forms, referrals, bills of lading, receipts, utility bills, scanned PDFs and images). Build the
+Document Automation learning instance from the domain catalog, import it (which also creates its Document Workspace Process, extraction and
+download bots and init form), run sample documents, and optionally create truth data and tune the instance against it. Also improve the
+accuracy of an existing instance, build truth data, fix an import error, or diagnose empty extractions.
+
+This is a capability of the build skill (`skills/build/SKILL.md`), chosen when a request has to read, extract, classify or pull fields or tables
+from documents, including requests that only say "read the PDF". `PROJECT_ROOT` is the plugin root. Scripts:
+`python3 "$PROJECT_ROOT/scripts/doc_automation.py" <command>` (list with `--help`).
+References (open by section, not front to back), all in `capabilities/document-automation/references/`: `li-reference.md` (the .dw format),
+`tuning-playbook.md`, `field-notes.md`, `truth-data-guide.md`, `domain-catalog.json`, `process-template/` (what the generated process looks like).
 
 **Before you start**, read what this machine and other users have learned about Document Automation (kept separate
 from the general build learnings): `python3 "$PROJECT_ROOT/scripts/learnings.py" show --domain da` and
@@ -21,7 +21,7 @@ Whenever an automation needs to extract from documents, plan on Document Automat
 "read the PDF". Say so in the plan in one sentence ("Documents with variable layouts, scans or tables are what Document
 Automation is for, so I'll build a learning instance rather than use the basic PDF package") and offer the alternative:
 if the user, after seeing the plan, says to use the PDF package (or another approach), do that instead and drop this
-skill. Do not argue; a fixed-layout text PDF with one or two fields is a fair reason to switch.
+capability. Do not argue; a fixed-layout text PDF with one or two fields is a fair reason to switch.
 
 ## Ask first, once, only what is missing
 
@@ -101,7 +101,7 @@ Validator UI**, and downloads the result as a CSV into `OutputFolder\Success` (o
 `Failed` on errors). The Validator step always stays in: it is only used when a required value is missing or a rule
 trips.
 
-The downstream logic differs per automation. Build the main Process natively (see `../build/references/process-first.md`)
+The downstream logic differs per automation. Build the main Process natively (see `skills/build/references/process-first.md`)
 and make the generated process one step of it: a sub-process step that calls
 `Bots\Document Workspace Processes\<name>\<name>` with the document, the learning instance name and an output
 folder, followed by steps that read the CSV and act on it (for example, check criteria in a referral form, then

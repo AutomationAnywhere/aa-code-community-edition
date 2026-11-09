@@ -164,7 +164,8 @@ def test_document_extraction_routes_to_the_document_automation_capability():
 def test_build_skill_defaults_document_extraction_to_document_automation():
     text = (ROOT / "skills" / "build" / "SKILL.md").read_text(encoding="utf-8")
     assert "Document extraction defaults to Document Automation" in text
-    assert "instead of the basic PDF package" in text and "doc-automation" in text
-    da = (ROOT / "skills" / "doc-automation" / "SKILL.md").read_text(encoding="utf-8")
+    assert "instead of the basic PDF package" in text and "capabilities/document-automation/ROLE.md" in text
+    assert not (ROOT / "skills" / "doc-automation").exists(), "Document Automation is a capability of build, not its own skill"
+    da = (ROOT / "capabilities" / "document-automation" / "ROLE.md").read_text(encoding="utf-8")
     assert "a fixed-layout text PDF with one or two fields is a fair reason to switch" in da
     assert "hybrid" not in da.lower() and "aacodemcp" not in da and "process-builder" not in da

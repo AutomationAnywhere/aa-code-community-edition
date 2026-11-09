@@ -2,7 +2,7 @@
 """Build and edit Document Automation learning instance (.dw) files. Pure file work, no network.
 
 A .dw is a ZIP of learningInstance.json, optional clusterFiles/<uuid>.json, and metadata.json
-(`skills/doc-automation/references/li-reference.md` is the full format spec).
+(`capabilities/document-automation/references/li-reference.md` is the full format spec).
 
 Library:
     li = build_li("my_invoices", domain="invoice", genai="Open_AI", ocr="abbyy", cloud=True)
@@ -28,7 +28,7 @@ import uuid
 import zipfile
 from pathlib import Path
 
-REFERENCES = Path(__file__).resolve().parent.parent / "skills" / "doc-automation" / "references"
+REFERENCES = Path(__file__).resolve().parent.parent / "capabilities" / "document-automation" / "references"
 CATALOG_PATH = REFERENCES / "domain-catalog.json"
 
 PROMPT_LIMIT = 1000  # characters, applies to EVERY prompt (field, column, table, ASQ)

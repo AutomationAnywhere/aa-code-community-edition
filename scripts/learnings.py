@@ -7,7 +7,7 @@ maintainer, who merges many users' files into the shared references that ship in
 Two domains, each with its own log, areas and shared file:
   build  everything except Document Automation  ~/.aa-code-ce/learnings.jsonl    -> skills/build/references/community-learnings.md
   da     Document Automation (.dw format, import, extraction, tuning, truth data, the generated process itself)
-                                                ~/.aa-code-ce/learnings-da.jsonl -> skills/doc-automation/references/community-learnings.md
+                                                ~/.aa-code-ce/learnings-da.jsonl -> capabilities/document-automation/references/community-learnings.md
 Wiring a generated Document Workspace Process into a main Process is a build learning. `--domain` defaults to build.
 
   python3 scripts/learnings.py add [--domain da] --area taskbot --summary "..." --detail "symptom -> cause -> fix" --evidence "..."
@@ -50,7 +50,7 @@ DA_AREAS = ("li_format", "import", "extraction", "tuning", "truth_data", "genera
 DOMAINS = {
     "build": {"log": LOG, "areas": AREAS, "community": COMMUNITY, "title": "Community learnings"},
     "da": {"log": AA_HOME / "learnings-da.jsonl", "areas": DA_AREAS,
-           "community": ROOT / "skills" / "doc-automation" / "references" / "community-learnings.md",
+           "community": ROOT / "capabilities" / "document-automation" / "references" / "community-learnings.md",
            "title": "Community learnings -- Document Automation"},
 }
 _DOC_EXT = r"pdf|png|jpe?g|tiff?|bmp|gif|docx?|xlsx?|csv|eml|msg|dw"
@@ -309,9 +309,9 @@ def pull(repo: str = REPO, community: Path | None = None, close: bool = False, r
         finally:
             Path(tmp.name).unlink(missing_ok=True)
         if close:
-            dest = "doc-automation" if export_domain(issue.get("body") or "") == "da" else "build"
+            dest = ("capabilities/document-automation" if export_domain(issue.get("body") or "") == "da" else "skills/build")
             runner(["gh", "issue", "close", str(issue["number"]), "--repo", repo, "--comment",
-                    f"Folded into skills/{dest}/references/community-learnings.md for the next release. Thank you."], capture_output=True, text=True)
+                    f"Folded into {dest}/references/community-learnings.md for the next release. Thank you."], capture_output=True, text=True)
     return {"issues": len(issues), "added": added}
 
 
@@ -405,7 +405,7 @@ def main(argv=None):
             print(f"added {r['added']} new learning(s) to {r['file']}\n"
                   "Review the diff (git diff), then open a pull request:\n"
                   "  git checkout -b learnings-<your-name>\n  git add skills/build/references/community-learnings.md"
-                  " skills/doc-automation/references/community-learnings.md\n"
+                  " capabilities/document-automation/references/community-learnings.md\n"
                   "  git commit -m \"Add learnings from real use\"\n  git push -u origin HEAD   # then open the PR; the template covers the checklist\n"
                   + (f"Touches: {', '.join(r['capabilities'])}\n" if r["capabilities"] else "")
                   + "No git access? Use `export` and send the file to whoever shared the plugin with you.")

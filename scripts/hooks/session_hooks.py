@@ -147,7 +147,7 @@ def stop() -> None:
 def session_start() -> None:
     from scripts import learnings as L
 
-    rows = L.read_log()                          # general build learnings only; DA ones are read by the doc-automation skill
+    rows = L.read_log()                          # general build learnings only; DA ones are read by the document-automation capability
     if not rows:
         return
     lines = [f"- [{r['area']}] {r['summary']}" + (f" ({r['detail']})" if r.get("detail") else "") for r in rows[-25:]]

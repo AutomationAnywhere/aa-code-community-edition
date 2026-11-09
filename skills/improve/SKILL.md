@@ -39,7 +39,7 @@ customer's data.
    **Document Automation** learnings (the learning instance, .dw format, import, extraction, tuning, truth data, the
    generated process itself) go in their own domain: add `--domain da` with
    `--area <li_format|import|extraction|tuning|truth_data|generated_process|other>`, read them with `show --domain da`
-   and `skills/doc-automation/references/community-learnings.md`, and share them with `submit --domain da`. Never put
+   and `capabilities/document-automation/references/community-learnings.md`, and share them with `submit --domain da`. Never put
    document values, file names, customer or patient details in one. Wiring the generated process into a main Process is
    a build learning (no `--domain`).
 4. If a learning contradicts a reference file, say so -- the reference may be wrong for this tenant/version.

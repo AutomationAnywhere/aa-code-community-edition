@@ -33,12 +33,13 @@ anything else is written but unverified. Started 2026-11-01 from a review of wha
 
 ## Project housekeeping
 - [ ] Version collisions: CI requires a version bump and changelog heading on every PR, so concurrent PRs collide. Proposed (not built): a `## Unreleased` heading that a maintainer numbers at release time.
-- [ ] Releases: tags (`v*`) publish a GitHub release from the changelog; the last release is v2.1.0, so 2.2.0 to the current version are unreleased. Cut one when the maintainer decides (the tag must equal the plugin version).
+- [ ] Releases: tags (`v*`) publish a GitHub release from the changelog, but only that version's section. For a release that skips versions, edit the release notes afterwards to cover every version since the last release. Consider a release-notes step that rolls up the skipped sections.
 - [ ] The release workflow runs on a tag only, so `actions/checkout` v7.0.1 and `actions/setup-python` v7.1.0 (2.5.1) have not run there yet; the next release is their first run.
 - [ ] Root-level docs could move under `docs/` to tidy the repository root. Python dependency files at the root are deliberate (Dependabot is off for them on purpose).
 - [ ] Tighten the loose `spec` and `pdd` triggers on the `requirements` capability (they can steal prompts from other capabilities).
 
 ## Done
+- [x] Document Automation moved from its own skill into the build skill as a capability (2.6.0): `capabilities/document-automation/ROLE.md` plus `references/`; routing unchanged on 11 sample requests, offline suite 967 passed, both live smoke tests green (27/27 and 13/13).
 - [x] Document Automation, 2.3.0 to 2.5.2: consolidated from two branches; `tests/smoke/da_smoke.py` 27/27 live (create/import, Test Mode only after create, label-clash refusal, cleanup).
 - [x] Chris's hybrid learnings (2.5.0): `tests/smoke/hybrid_smoke.py` 13/13 live, each fix with a control that fails without it (`$System:` variables, `Literal`, If at the end of a Split branch, FILE input flag, TextFile Read trim options).
 - [x] Contributor guide (`CONTRIBUTING.md`, 2.4.1) and the requirements-intake gate (2.4.0).
