@@ -37,8 +37,8 @@ The planner and builder together cost about the same as the one high session; th
 
 ## Not verified
 
-- A one-session build that includes the plan review, the approval step and the run check has not been run end to end. It is the variant to measure next.
-- That Claude Code picks up `agents/` from the plugin root without a `plugin.json` entry. In the tests the subagents were emulated as general-purpose agents told to read the agent file.
+- One end-to-end run of the one-session workflow (plan review, approval, build, run check) passed all 10 acceptance runs with no build defects. It is one run, at Sonnet high; a repeat, and a run at medium, have not been done.
+- Claude Code does load `agents/` from the plugin root with no `plugin.json` entry (`aa-code-ce:aa-plan-reviewer` and the other two), shown with `claude -p --plugin-dir`. Not shown: the model each subagent actually runs on, and a full build using the named agent types. The end-to-end run used general-purpose agents told to read the agent files, because the plugin was not installed with `agents/`.
 - The build rules in the workflow reference come from one tenant. Two of them (the parallel-publish failure and the FAIL End outputs) have unproven causes.
 - Nothing has been tried in a host other than Claude Code.
 

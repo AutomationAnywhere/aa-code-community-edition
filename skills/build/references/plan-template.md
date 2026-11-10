@@ -38,7 +38,7 @@ Every API Task returns `bSuccess` and `sErrorMessage`. Variable names carry a ty
 ## 5. Process flow
 Steps in order with the lane of each, every decision with its exact condition (a Boolean If on a `bSuccess` or other Boolean output; no String condition on a NUMBER), every branch to an End, the End status (SUCCESS, FAIL or CANCEL) and the End outputs. Say where each Form sits and its buttons.
 
-Declare every End output as a Process variable with output true, and map it on every End that returns it. A Process whose End outputs are not declared fails at `requests/create`. Say whether a Go to reads a value from a skipped path (see pinned decision 3). State the request status each End is expected to give; a FAIL End gives ERROR, and whether it returns its outputs is not established.
+Declare every End output as a Process variable with output true, and map it on every End that returns it. A Process whose End outputs are not declared fails at `requests/create`. Say whether a Go to reads a value from a skipped path (see pinned decision 3). State the request status each End is expected to give; a FAIL End gives ERROR and a CANCEL End gives CANCELLED, and in the tests both returned their mapped outputs. Nothing can follow an If, so write the flow as a tree: every continuation nests inside a branch, and the first step of a branch is not an If (a chain of failure checks needs a step in front of each next If).
 
 ## 6. Source coverage
 One row per rule or step in the source document: where this plan implements it, or the deviation and why. Anything the source does not state (thresholds, owners, target days) is a plan assumption and goes in section 9 as needing business confirmation.
