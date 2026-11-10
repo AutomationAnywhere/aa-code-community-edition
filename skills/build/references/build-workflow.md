@@ -1,0 +1,121 @@
+# Build workflow for multi-asset solutions
+
+Use this for a solution made of several assets (a Process with Forms, API Tasks and AI Agents, for example). A single small bot does not need it. One session plans and builds, so the design stays in one head. Small cheap subagents do the mechanical checking that a second pair of eyes is good at: they review the plan before the build and verify the runs after it. The plan is a file the user approves, so it is also the contract.
+
+The goal is a solution that is as close to deployable as possible, with the least rework afterwards. Cost matters less than that unless the difference is very large.
+
+## The flow
+
+1. **Choose models per role** (next section). Once per machine in hosts other than Claude Code.
+2. **Ask the user** one round of design questions (below), recommended option first.
+3. **Plan to `PLAN.md`.** Fill in `plan-template.md`. Pin the structural decisions below before anything else; do not leave them to the build. Record the plugin version you planned against (`.claude-plugin/plugin.json`).
+4. **Plan review.** Run the `aa-plan-reviewer` subagent (Light role) on `PLAN.md`, giving it the plugin root, the source document (an SOP, a spec) and the path. Check every finding against the cited file yourself before acting: fix what is real, leave what is wrong and say why. Run it again only if your fixes were large.
+5. **User review.** Show the user the plan, the pinned decisions, the review result and the model choice. Build only after they approve.
+6. **Build in the same session.** Initialise `state.json` with `scripts/build_state.py` and update it after every phase. Build dependencies first, test each asset before the one that calls it, then build and publish the Process, then run the acceptance runs. Follow "Build rules learned in tests" below.
+7. **Verify.** Run `aa-run-checker` (Light role) on each acceptance run's request ref, and compare its report with the plan's acceptance runs and with what you saw. On a failure nobody can explain, use `aa-diagnoser` (Diagnosis role).
+8. **Report.** Give the report the plan specifies, say plainly what was not established, and remind the user that AI-generated plans and reports need review before customer-facing use.
+
+A separate fresh session for the build is optional. Use one when the conversation has grown very large or the user wants to watch a long build on its own: start it from `PLAN.md` and `state.json` only.
+
+## Model roles
+
+Think in roles, not model names. Each role is described by what it needs.
+
+| Role | Used for | What it needs |
+|---|---|---|
+| **Build** | questions, planning, building, testing | strong tool use and long multi-step work. Recommended at high reasoning effort; medium works but produced a thinner design in the tests |
+| **Light** | plan review, fetching run results, reporting | a small, cheap, fast model |
+| **Diagnosis** | root-causing failures, finding how to trace something | the same tier as the Build role |
+| **Escalation (rare)** | an unusually ambiguous design the Build role cannot settle | a top-tier model, used only for that |
+
+### Claude Code mapping (tested in Claude Code only)
+
+| Role | Model | Effort |
+|---|---|---|
+| Build | Sonnet | high recommended, medium acceptable |
+| Light | Haiku | medium |
+| Diagnosis | Sonnet | medium |
+| Escalation | Opus | as needed |
+
+The three subagents in `agents/` carry the Light and Diagnosis settings in their frontmatter (`model` and `effort`), so in Claude Code those roles take effect without any setup. The Build role is whichever model runs the session. If it is not Sonnet at high or medium effort, tell the user the tested mapping and let them decide.
+
+### Any other host
+
+The mapping above was measured in Claude Code. Do not assume it holds elsewhere. In any other host (another coding agent, an IDE assistant), do this once:
+
+1. Check `python3 scripts/build_state.py roles get`. If a choice is saved, use it and skip the rest (mention it in one line so the user can change it).
+2. Say that the tested mapping is for Claude Code.
+3. Recommend, for each role, the closest equivalent among the models **this host actually offers**, using the role descriptions in the table. Say plainly that it is a recommendation based on the descriptions, not a tested result. Do not rely on a list from this plugin: it names no other vendor's models on purpose.
+4. Let the user choose the model and the effort or reasoning setting for each role. Accept "use the same for all roles".
+5. Save the choice: `python3 scripts/build_state.py roles set --role build --model "<model>" --effort "<effort>"`, and the same for `light`, `diagnosis` and (optionally) `escalation`. It is stored under `model_roles` in `~/.aa-code-ce/profile.json`, so it is not asked again. The user can change it at any time: set the role again, or `roles clear`.
+
+The subagent files in `agents/` are the Claude Code path only. In another host, do the same jobs by following each file's instructions yourself (or in whatever sub-task feature the host has) on the model chosen for that role. Everything in this reference works without the agent files.
+
+## Subagent or session
+
+- **Subagent** for a short job whose result the caller needs right now: plan review, run check, a diagnosis. It returns a report; its working output stays out of the main context.
+- **Session** for a long build the user may want to watch or steer on its own. It can be stopped, redirected and reviewed separately, and it starts with a clean context.
+
+## Reviewers read the plugin they run under
+
+A reviewer or checker that reads a different copy of the plugin than the build uses gives wrong answers: it calls a feature that exists "not found", or approves one that was removed. Always give the subagent the plugin root, which is the folder holding `agents/` and `.claude-plugin/plugin.json`, and have it begin its reply with that plugin's version. If the version differs from the one in the plan, say so before using the review. Before you act on a finding that says something does not exist, look for it yourself in the plugin root, the plugin's tests and `CHANGELOG.md`.
+
+## Context rules
+
+- Scripts print a one-line summary and write the full JSON to a file. Read the file only for the part you need. Never paste a full request or catalog into the conversation.
+- Keep `state.json` current after each phase: asset ids, `processInfoId`, renamed variables, open issues, and the phase. A fresh session or a compacted one rebuilds its picture from it and `PLAN.md`, not from memory.
+- Compact only at phase boundaries (plan done, each asset family built, before verify), never in the middle of building one asset, where the half-written shape is lost.
+
+## Structural decisions every plan must pin
+
+Each is a stated choice with a reason. A plan missing one is not ready to build, because the build will make the choice silently and plans then differ from builds.
+
+1. **Agent granularity.** One AI Agent per lane (a team or role) or one per box (each task on the diagram). Per lane means fewer agents and more tools per agent; per box means narrow agents and a longer Process. An agent has at most 10 tools. A tool earns its place only if it returns data the agent does not already hold or performs an action; the agent is skipped when there is nothing to judge.
+2. **Review-gate placement.** Where the human approves (a Form step) and what happens on Approve and on Reject, including whether a gate sits before or after the work it gates.
+3. **How a review decision reaches the merge.** Community Edition forbids reading a step that sits inside a branch's If after the join (`check` returns it as a problem). Pin how the decision travels: pass it as an output of a step that runs on every path, or put the decision in each branch's own store step, and read it after the join. A Go to into a shared step that reads a value only the other path produced is allowed, but the value is empty text on the other path: if the plan uses one, say so, name the step, and state what it does with an empty value. Run `process_builder.warnings` and list what it reports in the plan.
+4. **Clock policy.** Where the process needs the current time (audit entries, SLA starts, record dates), name the one step that reads `$System:Date$` (a DATETIME: System package in `packages[]`, converted with `Datetime: To string`; see "The current date and time" in `confirmed-node-shapes.md`) and pass the value on to later steps, or derive dates from an input date. Tests check a time value's format, not its exact value.
+5. **Failure handling.** Which step failures stop the run (branch on that step's `bSuccess`, then End FAIL) and which are carried on. A request can end SUCCESS with a failed step, so a failure no one branches on becomes a silent false success.
+
+## Questions to put to the user before planning
+
+Ask one round of at most four questions. Each has at least three options with the trade-offs in business terms (no unexplained product names), the recommended option first, and covers one decision. Ask about:
+
+1. Where the AI Agent works, and what stays rules.
+2. Where a person decides, and what each button does afterwards.
+3. What counts as material or aged (amounts and days), if the process escalates by size or age.
+4. What the run hands back. State the limit: an API Task cannot write real files to a shared drive; outputs come back as text on a Form or as Process outputs, and a file needs a TaskBot on a device.
+
+Add a question about the run mode or trigger when the source describes several (daily and period-end). Do not ask about things the plugin settles (the model connection, the folder, mocking) or low-stakes defaults (the size of the mock data, whether a mocked system posts a made-up document number). Do not put two decisions in one question. Record each question, the options and the answer in the plan.
+
+## Build rules learned in tests
+
+Observed on one Control Room tenant with Claude Code, in the AR reconciliation tests. Each is a guide, not a guarantee.
+
+- **Branch on a step's `bSuccess`.** A request ends SUCCESS even when a step failed, and a FAIL End ends the request with status ERROR (not FAILED). Whether a FAIL End returns its mapped outputs is not established: judge those runs by request status and step states.
+- **Do not branch on a NUMBER output with a String condition.** The Then path was never taken in tests. Return a Boolean (`process_builder.if_(ref("Step", "bFlag"), "EQ", True, ...)` in 2.8.0 and later) or carry counts as STRING.
+- **Give each step output and input a different name.** A variable that is both an input and an output of one step shows only as an input on the Process step interface, so later steps cannot read it as an output.
+- **Declare and map the Process outputs.** Declare each End output as a Process variable with output true and map it on every End that returns it. A Process built without outputs returns an empty `outputs`, and results then have to be read from the last API Task's output.
+- **Publish a new Process once, then run it through the saved `processInfoId`.** In one test two parallel first publishes of the same new Process were followed by publish failures (HTTP 400, then 500) for every later publish of it, and only a new Process and agent file worked. The cause was not proven. Start the first two runs one after the other.
+- **Run acceptance runs one at a time when you attribute agent tool calls.** Concurrent runs overlap in the activity list, and the link from an agent step to its agent run is by start time only.
+- **Keep probe assets few and named `zz_diag_...`.** List what is left in the report. Delete only with the user's OK.
+
+## Evidence (measured in Claude Code, small samples)
+
+These are the results behind the Claude Code mapping. Samples are small; treat them as a guide.
+
+- **Planning, same build brief, three runs each.** Opus at medium effort cost about $2.5 to $3 per plan; Sonnet at medium cost about $0.5 to $0.8. Each model was consistent with itself on the design. The number of agents varied from 2 to 7 between runs for both, which is why agent granularity is pinned. Opus was not clearly better.
+- **Planning, an AR reconciliation SOP, questions to the user allowed, seven runs.** Sonnet medium x4, Sonnet high x2, Opus medium x1. Sonnet medium cost $0.92 to $1.64, Sonnet high $1.40 to $1.70, Opus medium $3.01. Every plan used one AI Agent once the user could be asked.
+- **Side work (fetching run results, reporting, tracing agent-to-tool calls), four runs.** Haiku at medium, high and xhigh effort cost about $0.27 to $0.30 per run; Sonnet at medium cost $0.68, with equal accuracy on the scored questions.
+- **The same AR reconciliation SOP built three ways, one run each.** An independent Haiku run-checker agreed with each build report.
+
+| Build | Cost | Final assets | Notes |
+|---|---|---|---|
+| Separate planner (Sonnet medium), two plan reviews, separate builder (Sonnet medium), checker, orchestrating session | about $6.32 in total | 9 | the reviews fixed about 33 plan defects before the build; the build still hit 5 defects, 3 of them tool limits the plan had assumed; Process outputs mapped |
+| One session, Sonnet high, no review | $4.14 | 14 | richest design and no build defects; Process outputs not mapped; thresholds and sensitive customers invented by the session and not reviewed |
+| One session, Sonnet medium, no review | $2.74 | 9, plus about 13 probe and superseded assets | thinnest design (fixed mock matching, escalation decided by the agent's prompt); one parallel-publish failure; Process outputs mapped |
+
+Caveats. Each cell is one run. The one-session runs started after the separate-session runs had left learnings the later sessions could read, so they had help the first did not. Effort differed. The reviewers in the first runs read an older copy of the plugin than the builds used, which is why this workflow tells reviewers to read the plugin they run under. These runs led to merging the planner and builder. They do not show that a one-session build with a plan review is better; that variant is the one to measure.
+
+## Claude Desktop only: side-session effort
+
+This applies only when Claude Code runs inside the Claude Desktop app and you start a side session. A side session is silently capped at the effort of the session that starts it, so asking for a higher effort in the start call has no effect. Workaround: start the session with a no-tool holding turn (a brief that only says to wait), then set the session's effort, then send the real brief. Check with `get_session` that the effort is what you asked for. Outside Claude Desktop, ignore this.

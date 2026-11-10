@@ -179,6 +179,13 @@ reference before touching each asset type -- they hold the confirmed shapes and 
 | whole-system design, descriptions, sub-tasks, enrichment | -- | `references/solution-design.md` |
 | editing live assets, file states, auth, known bugs | -- | `references/live-patching-and-gotchas.md` |
 
+**Multi-asset solutions (a Process with Forms, API Tasks and agents):** follow `references/build-workflow.md`. First confirm the model per role
+(Build, Light, Diagnosis). In Claude Code, use the tested mapping there (Build: Sonnet at high effort recommended, medium acceptable). In any other
+host, say that mapping is for Claude Code, recommend the equivalent models that host offers, let the user choose per role, and save the choice with
+`scripts/build_state.py roles set` so it is not asked again. Then, in this one session: ask the design questions, plan with `references/plan-template.md`
+into `PLAN.md`, have it reviewed (`agents/aa-plan-reviewer.md`, given this plugin's root and the source document), get the user's approval, build,
+and verify at the end with `agents/aa-run-checker.md`.
+
 **Document extraction defaults to Document Automation.** If any part reads, extracts or classifies data from
 documents (PDFs, scanned images, paper or scanned forms, invoices, referral packets), plan a Document Automation
 learning instance for it instead of the basic PDF package, and say so in one sentence. If the user prefers the PDF
