@@ -1,14 +1,15 @@
 # Document Automation (learning instances)
 
 **Job:** extract data from documents (invoices, forms, referrals, bills of lading, receipts, utility bills, scanned PDFs and images). Build the
-Document Automation learning instance from the domain catalog, import it (which also creates its Document Workspace Process, extraction and
-download bots and init form), run sample documents, and optionally create truth data and tune the instance against it. Also improve the
+Document Automation learning instance from the domain catalog and create it in the Control Room with one API call, no file (which also creates its
+Document Workspace Process, extraction and download bots and init form), get the extracted data back from a TaskBot, run sample documents, and
+optionally create truth data and tune the instance against it. A `.dw` file is only for import/export (trained fingerprints, backups, another tenant). Also improve the
 accuracy of an existing instance, build truth data, fix an import error, or diagnose empty extractions.
 
 This is a capability of the build skill (`skills/build/SKILL.md`), chosen when a request has to read, extract, classify or pull fields or tables
 from documents, including requests that only say "read the PDF". `PROJECT_ROOT` is the plugin root. Scripts:
 `python3 "$PROJECT_ROOT/scripts/doc_automation.py" <command>` (list with `--help`).
-References (open by section, not front to back), all in `capabilities/document-automation/references/`: `li-reference.md` (the .dw format),
+References (open by section, not front to back), all in `capabilities/document-automation/references/`: `li-reference.md` (the learning instance and .dw format),
 `tuning-playbook.md`, `field-notes.md`, `truth-data-guide.md`, `domain-catalog.json`, `process-template/` (what the generated process looks like).
 
 **Before you start**, read what this machine and other users have learned about Document Automation (kept separate
@@ -49,51 +50,87 @@ Do not build until you know these. Ask them together, skip any the request alrea
 7. **Truth data and tuning.** "Do you already have the expected values for the samples, or should I create them from
    the documents? Or skip tuning and just build the learning instance?" Three paths below.
 
-Also ask what the automation does with the extracted data. That decides the downstream steps (section "Using the
-extracted data").
+Also ask what the automation does with the extracted data. That decides the route (section "Getting the extracted data back").
 
 ## Path A: create the learning instance and move on
 
 1. Document check: `doc_automation.py check-docs <folder>` flags scans that break batch extraction (MRC, JBIG2). Offer
    `flatten` for each one flagged (field-notes section 5).
-2. Build: `doc_automation.py build-li --name <name> --domain invoice --genai <p> --ocr <abbyy|google> [--on-prem]
-   [--fields a,b] [--columns x,y] [--spec spec.json] --out <name>.dw`. `spec.json` carries `custom_fields`,
-   `custom_columns` and `table_prompt` (see `scripts/da_li.py`). Every field is optional by default. Write real prompts
-   for custom fields and columns: what to extract, labels it may appear under, format, what to return if absent (tiers
-   and patterns in tuning-playbook section 2). Fields from the user's list that the domain does not have become custom
-   fields. Add the `[@GenAIVision]` tag for values in visually distinct areas or handwriting.
-   `--genai` is the vendor of the AAI-hosted model and is required. **Only if the user chose a model connection:**
-   build with `--on-prem` (or let the next command switch it), then `doc_automation.py model-connection <name>.dw`
-   lists the connections and `doc_automation.py model-connection <name>.dw --name "<connection>"` sets it
-   (`genaiProvider` becomes `NA`). On a cloud-extraction file it refuses unless you add `--task-bot`, which switches the
-   instance to task bot extraction; only pass it once the user has agreed. `check` also rejects a model connection
-   with cloud extraction. `--clear --genai <vendor>` goes back to the AAI-hosted model. The list comes from
-   `GET /cognitive/v3/modelconnection/da/list` (what the import dialog uses); each entry has `id`, `name`,
-   `vendor{id,name}` and `model{id,name,displayName}`, and the command writes `vendor.name` and `model.displayName`
-   into the .dw. Connections whose model shows as "N/A" are knowledge-base connections; offer the ones with a real model.
-   **The import form always names the model** (confirmed from HARs of working UI imports): besides `fileKey`,
-   `feedbackOperation` and `isCloudExtraction` it carries `modelConnectionId=<id>` for a model connection, or
-   `genaiProvider=<vendor>` for an AAI-hosted model. Without the connection part a model-connection import answers
-   204 and nothing is created. `doc_automation.py import` sends the right one, then waits for the new instance to
-   appear (`POST /cognitive/v3/learninginstances/list`) and fails with exit 3 if it doesn't. In that list an
-   AAI-hosted instance shows `genaiProvider NA` with the vendor in `genaiModel` (e.g. `Open_AI`); a connection shows
-   its name in `genaiModel` and its id in `modelConnectionId`. Both paths verified live on Invoices instances.
-3. Lint: `doc_automation.py check <file>`. It enforces the 1000-character prompt limit, unique display names and alias
-   rules.
-4. Validate: `doc_automation.py validate <file>`. Creates nothing; shows whether it would CREATE or UPDATE.
-5. **Confirm with the user**: state the Control Room, the learning instance name and that creating it also makes a folder
+2. Build and lint, with no file: `doc_automation.py check --name <name> --domain invoice --genai <p> [--ocr <abbyy|google>]
+   [--on-prem] [--fields a,b] [--columns x,y] [--spec spec.json]`. `spec.json` carries `custom_fields`, `custom_columns`
+   and `table_prompt` (and may also hold `name`, `domain`, `genai`, ...; see `scripts/da_li.py`). Every field is
+   optional by default. Write real prompts for custom fields and columns: what to extract, labels it may appear under,
+   format, what to return if absent (tiers and patterns in tuning-playbook section 2). Fields from the user's list
+   that the domain does not have become custom fields, **but first check the domain's built-ins**: Invoices has
+   `vendor_name` and `payment_terms`, which start switched off. Enable them (`--fields` at build time, or `update
+   --enable` later); a custom field whose label matches a switched-off built-in is rejected (IQLI114). Add the
+   `[@GenAIVision]` tag for values in visually distinct areas or handwriting. `--genai` is the vendor of the AAI-hosted
+   model and is required (ask the user). The lint enforces the 1000-character prompt limit, unique display names and
+   alias rules.
+3. **Confirm with the user**: state the Control Room, the learning instance name and that creating it also makes a folder
    `Bots\Document Workspace Processes\<name>\` with the process, two bots and a form, plus a `Test Mode-<name>` copy.
-   For a **new** instance use `doc_automation.py create <file> --yes`: it calls the same API the Control Room's own wizard
-   calls (no upload, no waiting on an import) and builds the whole set, Test Mode included. Use `doc_automation.py import
-   <file> --yes` to **update** an existing instance from a newer export (it merges), or for a domain the bundled
-   catalog does not cover. `create` refuses a name that is already taken (field-notes section 6).
+4. Create it: `doc_automation.py create --name <name> --genai <p> [same options as check] --yes`. It builds the instance
+   in memory and calls the same API the Control Room's own wizard calls (`POST /cognitive/v3/learninginstances`): no
+   file, no upload, no waiting on an import, and it builds the whole set, Test Mode included. `create` refuses a name that
+   is already taken (field-notes section 6).
+5. **Changing an existing instance needs no export and no file either.** `doc_automation.py update <name> [--genai V]
+   [--enable a,b] [--disable c] [--spec changes.json] --yes` reads the instance, changes it, lints it and sends it back
+   (`PUT /cognitive/v3/learninginstances/{id}`). `changes.json` takes `genai`, `enable`, `disable`, `custom_fields`,
+   `custom_columns`, `prompts` and `table_prompt`. The version number does not change and the generated process stays
+   as it is; nothing needs republishing. Confirmed live: vendor change, enabling a built-in, adding a custom field and
+   re-running a document (the new column came back populated). **Not confirmed:** whether an instance that already has
+   validations (trained fingerprints and corrections) keeps them through an update, or a switch to a model connection
+   by `update`. For those, and for any other domain than Invoices, take an export first.
+   **A `.dw` is for these cases only:** `request-export <name>` (the user downloads the file from the Control Room's
+   notification) to move or back up a trained instance or tune from its cluster files, and `import FILE.dw --yes` to
+   bring one back or to create an instance in a domain the bundled catalog does not cover (`build-li --out <name>.dw`
+   writes one; `validate FILE.dw` uploads it and creates nothing). A model connection still goes through the file:
+   build with `build-li --out`, then `doc_automation.py model-connection <name>.dw` lists the connections and `--name
+   "<connection>"` sets it (`genaiProvider` becomes `NA`), then `import`. On a cloud-extraction file it refuses unless you
+   add `--task-bot`, which switches the instance to task bot extraction; only pass it once the user has agreed. `check`
+   also rejects a model connection with cloud extraction. `--clear --genai <vendor>` goes back to the AAI-hosted model.
+   The list comes from `GET /cognitive/v3/modelconnection/da/list`; each entry has `id`, `name`, `vendor{id,name}` and
+   `model{id,name,displayName}`; connections whose model shows as "N/A" are knowledge-base connections. **The import
+   form always names the model** (confirmed from HARs of working UI imports): besides `fileKey`, `feedbackOperation` and
+   `isCloudExtraction` it carries `modelConnectionId=<id>` for a model connection, or `genaiProvider=<vendor>` for an
+   AAI-hosted model. Without the connection part a model-connection import answers 204 and nothing is created.
+   `import` waits for the new instance to appear (`POST /cognitive/v3/learninginstances/list`) and fails with exit 3 if
+   it doesn't; `import` updates an existing instance by merge.
 6. `doc_automation.py status <name>` shows the learning instance id and the generated process path and URI.
 
 Creating or importing makes the whole Document Workspace Process set automatically (confirmed). Do not build it by hand. The
 folder `references/process-template/` documents what it contains, for reading and for rebuilding in a Control Room
 that lacks it.
 
-## Using the extracted data (the generated process as a node)
+## Getting the extracted data back: pick a route
+
+**Document-Extraction runs on Windows Bot Agents only.** Every route below needs a connected Windows device for the user the
+run is started as. Check with `AAClient.my_devices()` first: logging in as the same user on another machine moves their
+default device (a Mac default device fails the download step with `DW_DOWNLOAD_FAILED`).
+
+1. **Direct extraction TaskBot: the default when the automation just needs the values.** One Windows TaskBot takes a file and
+   the learning instance NAME and returns the whole extraction as JSON. No generated process, no request, no device pool, no
+   output folder, no CSV and no waiting for a file to appear. Create it once with `doc_automation.py extractor-bot --folder
+   "Bots\\<folder>" --yes` (or copy its shape: `scripts/da_extract_bot.py`), then run it or call it as a sub-task with
+   `sLearningInstanceName` and `fInputFile`; the outputs are `sExtractedDataJson` and `sExtractStatus`. The JSON is
+   `{"fields": {<name>: {"value", "bounds"}}, "tables": {"table": [{<column>: {"value"}}]}}`; read it with the Json package
+   (`$.fields`, `$.tables.table`). Confirmed live on an Invoice and a custom lease instance, with all fields correct. How it is
+   built (each point cost an iteration): `Document-Extraction: Extract data` returns a record, `[0]` the document id and `[3]`
+   the status text; `Get document data` returns a record whose `[3]` is the whole payload as one JSON string (the other slots
+   are nested maps and cannot be turned into text). Pick the instance with the **Variable** option (`FROM_TEXT`, the instance
+   NAME). The **Server instance** option (`FROM_API`) is for one instance picked from the dropdown: with an expression in it the
+   bot still ran through the API but the editor flagged it, and the error named a neighbouring field (`inputFilePath`). A run
+   that succeeds does not prove the editor accepts the content: open the bot in the Control Room after building it.
+   A file that is missing or empty does not give a failure status: the run fails with `RUN_FAILED` "Failed to resolve attribute value" at
+   the extraction node before it starts, so `sExtractStatus` is never set. Check the file exists before calling, or wrap the
+   extraction step in a Try/Catch; an If after it is never reached.
+   What this route skips: the human Validator step and the CSV. Use route 2 when a person must review low-confidence values.
+2. **The generated process** (below): extraction, the Validator for anything with a missing required value or a tripped rule,
+   and the CSV download. Use it when the review step matters, or as one step of a bigger Process (`process_step`).
+3. **A TaskBot loop that starts the generated process for each file** (`Process.CreateRequestV2`, below): for a folder of
+   documents. It needs the tenant settings described there.
+
+## Route 2: the generated process as a node
 
 The generated process takes `LearningInstanceName`, `InputFile`, `InputFileName`, `OutputFolder`, `GroupLabel` and
 `Version`. Per document it extracts, sends anything with a missing required field or a tripped rule to the **human
@@ -123,7 +160,7 @@ the generated process already exists in a Control Room: check with `status` and 
 another process only one level deep; the generated process calls none. The step shape matches a Process step saved
 by the Control Room editor; a real run with a document has not been exercised end to end yet.
 
-**Looping over a folder of documents.** The nested-Process step above calls the generated process once. To fire one
+**Route 3, looping over a folder of documents.** The nested-Process step above calls the generated process once. To fire one
 request per file in a folder, a TaskBot can instead loop natively (`Loop` with `loop.iterators.files`) and call
 `Process.CreateRequestV2` for each file against the generated process (confirmed live): `procDict.automation` needs a
 `filePath` key (STRING, the bare `repository://...` path, not `file`/FILE), and only two `inputVariables` are required,

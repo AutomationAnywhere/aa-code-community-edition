@@ -1,7 +1,7 @@
 {
   "name": "aa-code-ce",
   "description": "Build, run, test and maintain Automation Anywhere solutions (API Tasks, TaskBots for Windows/macOS, AI Skills, AI Agents) from plain-language requests, working directly in your Control Room through its API. Includes guided onboarding, a build playbook, and a self-improving learnings log.",
-  "version": "2.9.0",
+  "version": "2.11.0",
   "author": {
     "name": "Micah Smith"
   },

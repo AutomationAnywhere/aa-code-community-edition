@@ -18,12 +18,11 @@ def get_or_create_folder(client):
 
 
 def find_in_folder(client, name):
+    from scripts.aa_client import PathNotFoundError
     try:
         return client.find_file_by_path(f"{FOLDER_PATH}\\{name}", workspace="private")
-    except ValueError as e:
-        if "matched 0" in str(e):
-            return None
-        raise
+    except PathNotFoundError:              # the lookup says so by type; its wording has changed before
+        return None
 
 
 def deploy(client, folder_id, name, target, content, description):

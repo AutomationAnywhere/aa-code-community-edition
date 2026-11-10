@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""Build and edit Document Automation learning instance (.dw) files. Pure file work, no network.
+"""Build and edit Document Automation learning instances. Pure data work, no network.
 
-A .dw is a ZIP of learningInstance.json, optional clusterFiles/<uuid>.json, and metadata.json
-(`capabilities/document-automation/references/li-reference.md` is the full format spec).
+A learning instance (LI) is a plain dict (the `learningInstance.json` shape). Almost everything works on that dict
+directly: `build_li` / `li_from_spec` make one, `to_create_body` turns it into the Control Room's create call,
+`li_to_update_body` turns one read back from the Control Room into its edit call, and `apply_changes` edits it.
+A `.dw` file (a ZIP of learningInstance.json, optional clusterFiles/<uuid>.json, and metadata.json; see
+`capabilities/document-automation/references/li-reference.md`) is only needed for export/import, where trained
+fingerprints and corrections travel with the instance.
 
 Library:
     li = build_li("my_invoices", domain="invoice", genai="Open_AI", ocr="abbyy", cloud=True)
@@ -245,6 +249,111 @@ def to_create_body(li: dict) -> dict:
         t["tableHeaders"] = with_unused(t.get("tableHeaders", []), dom["tableColumns"], "TABLE")
         body["tables"].append(t)
     return body
+
+
+# ---------------------------------------------------------------- building from a spec, and editing in place
+
+#: Keys a spec may carry (a JSON file for the CLI, or a dict in code). All but name/genai are optional.
+SPEC_KEYS = ("name", "domain", "genai", "ocr", "on_prem", "fields", "columns", "custom_fields", "custom_columns",
+             "table_prompt", "description", "locale")
+
+
+def li_from_spec(spec: dict, base: dict | None = None) -> dict:
+    """Build a new untrained LI from a plain spec dict. Nothing is written to disk. `genai` is required (the vendor of the
+    AAI-hosted model; ask the user)."""
+    unknown = sorted(set(spec) - set(SPEC_KEYS))
+    if unknown:
+        raise LIError(f"unknown spec keys {unknown}; allowed: {list(SPEC_KEYS)}")
+    for key in ("name", "genai"):
+        if not spec.get(key):
+            raise LIError(f"the spec needs {key!r}")
+    split = lambda v: v if isinstance(v, list) or v is None else [x.strip() for x in str(v).split(",") if x.strip()]  # noqa: E731
+    return build_li(spec["name"], spec.get("domain", "invoice"), spec.get("description", ""), spec["genai"],
+                    spec.get("ocr", "abbyy"), not spec.get("on_prem", False), split(spec.get("fields")),
+                    split(spec.get("columns")), spec.get("custom_fields"), spec.get("custom_columns"),
+                    spec.get("table_prompt", ""), spec.get("locale", "en-US"), base)
+
+
+def _catalog_domain_by_id(domain_id: str) -> dict | None:
+    return next((d for d in load_catalog()["domains"].values() if d.get("domainId") == domain_id), None)
+
+
+def li_to_update_body(li: dict) -> dict:
+    """The body of `PUT /cognitive/v3/learninginstances/{id}`, from an LI dict read with `GET` on the same URL.
+
+    The two shapes differ (confirmed live): the GET answer nests `domain`, `provider`, `ocrEngine` and `languages` and has no
+    flat ids, while the PUT wants the flat `domainId`, `providerId`, `ocrEngineId`, `domainLanguageId` and
+    `domainLanguageProviderId`. The last one is not in the GET answer at all; it is a fixed per-domain value from the bundled
+    catalog (for a domain outside the catalog, put it on the dict yourself first). Sending the GET answer as it is fails with
+    400 IQLI200, and with only `domainId` added it fails with 400 IQLI703. An LI already in the flat shape passes through."""
+    body = copy.deepcopy(li)
+    flat = {"domainId": (li.get("domain") or {}).get("id"), "providerId": (li.get("provider") or {}).get("id"),
+            "ocrEngineId": (li.get("ocrEngine") or {}).get("id"),
+            "domainLanguageId": ((li.get("languages") or [{}])[0]).get("languageId")}
+    for key, value in flat.items():
+        if value and not body.get(key):
+            body[key] = value
+    if not body.get("domainLanguageProviderId"):
+        dom = _catalog_domain_by_id(body.get("domainId", ""))
+        if dom and dom.get("domainLanguageProviderId"):
+            body["domainLanguageProviderId"] = dom["domainLanguageProviderId"]
+    missing = [k for k in ("domainId", "providerId", "ocrEngineId", "domainLanguageId", "domainLanguageProviderId")
+               if not body.get(k)]
+    if missing:
+        raise LIError(f"cannot build the update: missing {missing}. A domain outside the bundled catalog needs "
+                      "domainLanguageProviderId set on the dict first (read it from an export of that domain).")
+    for key in ("domain", "provider", "ocrEngine", "languages"):
+        body.pop(key, None)
+    return body
+
+
+def set_enabled(li: dict, name: str, enabled: bool = True) -> dict:
+    """Switch a built-in (or any) field or column on or off. The Invoice domain's `vendor_name` and `payment_terms` are
+    built-ins that start switched off: enable them instead of adding a custom field with the same label (the server rejects
+    that with IQLI114)."""
+    item = find_field(li, name)
+    item["isEnabled"] = bool(enabled)
+    return item
+
+
+def set_genai(li: dict, vendor: str) -> None:
+    """Change the vendor of the AAI-hosted model. The Control Room answers 400 to a vendor it does not know."""
+    if vendor not in GENAI_PROVIDERS:
+        raise LIError(f"genai must be one of {GENAI_PROVIDERS}")
+    li["genaiProvider"] = vendor
+
+
+def apply_changes(li: dict, changes: dict) -> list:
+    """Apply an edit spec to an LI dict in place and return what was done, one line each. Keys (all optional):
+    `genai`, `enable` (names), `disable` (names), `custom_fields`, `custom_columns` (specs, as in `build_li`),
+    `prompts` ({name: prompt}), `table_prompt`. Run `check_li` afterwards."""
+    unknown = sorted(set(changes) - {"genai", "enable", "disable", "custom_fields", "custom_columns", "prompts",
+                                     "table_prompt"})
+    if unknown:
+        raise LIError(f"unknown change keys {unknown}")
+    done = []
+    if changes.get("genai"):
+        set_genai(li, changes["genai"])
+        done.append(f"vendor -> {changes['genai']}")
+    for name in changes.get("enable", []):
+        set_enabled(li, name, True)
+        done.append(f"enabled {name}")
+    for name in changes.get("disable", []):
+        set_enabled(li, name, False)
+        done.append(f"disabled {name}")
+    for spec in changes.get("custom_fields", []):
+        add_custom_field(li, spec)
+        done.append(f"added custom field {spec['name']}")
+    for spec in changes.get("custom_columns", []):
+        add_custom_column(li, spec)
+        done.append(f"added custom column {spec['name']}")
+    for name, prompt in (changes.get("prompts") or {}).items():
+        set_prompt(li, name, prompt)
+        done.append(f"new prompt for {name}")
+    if "table_prompt" in changes:
+        set_table_prompt(li, changes["table_prompt"])
+        done.append("new table prompt")
+    return done
 
 
 # ---------------------------------------------------------------- checks
@@ -493,7 +602,7 @@ def _cli(argv=None) -> int:
     b.add_argument("--columns", help="comma-separated built-in column names")
     b.add_argument("--spec", help="JSON file with custom_fields / custom_columns / table_prompt")
     b.add_argument("--base", help="an existing .dw whose domain constants to reuse (needed for non-Invoice domains)")
-    b.add_argument("--out", required=True)
+    b.add_argument("--out", help="write a .dw here (only needed to import it; `doc_automation.py create` needs no file)")
     c = sub.add_parser("check", help="lint a .dw before import")
     c.add_argument("file")
     s = sub.add_parser("show", help="one-line summary of a .dw")
@@ -505,9 +614,10 @@ def _cli(argv=None) -> int:
                       a.fields.split(",") if a.fields else None, a.columns.split(",") if a.columns else None,
                       spec.get("custom_fields"), spec.get("custom_columns"), spec.get("table_prompt", ""),
                       base=read_dw(a.base)[0] if a.base else None)
-        write_dw(a.out, li)
         print(summarize(li))
-        print("wrote", a.out)
+        if a.out:
+            write_dw(a.out, li)
+            print("wrote", a.out)
         return 0
     li, meta, clusters = read_dw(a.file)
     if a.cmd == "show":

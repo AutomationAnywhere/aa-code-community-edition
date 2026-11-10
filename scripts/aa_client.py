@@ -172,10 +172,17 @@ class AAClient:
             auth_method=config.get("auth_method", "api_key"),
         )
 
+    def _identity(self) -> str:
+        """Who a cached token belongs to. A token is only reused for the same Control Room, user and sign-in method, so switching the
+        saved connection to another user never keeps acting as the previous one until the old token expires."""
+        return f"{self.base_url}|{self.username}|{self.auth_method}"
+
     def _load_cached_token(self) -> None:
         try:
             with open(self.token_cache_path) as f:
                 cached = json.load(f)
+            if cached.get("identity") != self._identity():
+                return                      # another user's token, or an old cache that does not say whose it is
             if cached.get("expires_at", 0) > time.time():
                 self._token = cached["token"]
                 self._expires_at = cached["expires_at"]
@@ -210,7 +217,7 @@ class AAClient:
 
         os.makedirs(os.path.dirname(self.token_cache_path) or ".", exist_ok=True)
         with open(self.token_cache_path, "w") as f:
-            json.dump({"token": self._token, "expires_at": self._expires_at}, f)
+            json.dump({"token": self._token, "expires_at": self._expires_at, "identity": self._identity()}, f)
         # The cache holds a live bearer token -- owner read/write only.
         os.chmod(self.token_cache_path, 0o600)
 

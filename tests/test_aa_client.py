@@ -92,7 +92,7 @@ def test_create_bot_rejects_unknown_target_with_clear_error(client):
 @patch("scripts.aa_client.requests.post")
 def test_authenticate_reuses_cached_unexpired_token(mock_post, client):
     with open(client.token_cache_path, "w") as f:
-        json.dump({"token": "cached-token", "expires_at": time.time() + 1000}, f)
+        json.dump({"token": "cached-token", "expires_at": time.time() + 1000, "identity": client._identity()}, f)
 
     token = client.authenticate()
 
@@ -1348,3 +1348,29 @@ def test_step_outputs_finds_taskbot_runs_whose_name_ends_with_the_ref(mock_post,
         {"id": "b2", "fileId": "42", "automationName": "AARI private requestId-6, ref-17-10"}]})
     mock_get.side_effect = lambda url, **kw: _resp({"botOutVariables": {"values": {}}})
     assert [r["id"] for r in client.step_outputs("17-1", 42)] == ["b1"]
+
+
+# ---- a cached login token belongs to one user: switching the saved connection must not keep acting as the previous user
+def test_a_token_cached_for_another_user_is_not_reused(tmp_path):
+    cache = str(tmp_path / "token_cache.json")
+    a = AAClient("https://x.example.automationanywhere.digital", "alice", "key-a", token_cache_path=cache)
+    with patch("scripts.aa_client.requests.post") as post:
+        post.return_value.json.return_value = {"token": "alice-token", "ttlSeconds": 3600}
+        assert a.authenticate() == "alice-token"
+    b = AAClient("https://x.example.automationanywhere.digital", "bob", "key-b", token_cache_path=cache)
+    with patch("scripts.aa_client.requests.post") as post:
+        post.return_value.json.return_value = {"token": "bob-token", "ttlSeconds": 3600}
+        assert b.authenticate() == "bob-token"                       # signed in again as bob, not alice's cached token
+        assert post.call_count == 1
+    again = AAClient("https://x.example.automationanywhere.digital", "bob", "key-b", token_cache_path=cache)
+    with patch("scripts.aa_client.requests.post") as post:
+        assert again.authenticate() == "bob-token" and post.call_count == 0     # the same user still reuses it
+
+
+def test_an_old_cache_that_does_not_say_whose_token_it_is_is_ignored(tmp_path):
+    cache = tmp_path / "token_cache.json"
+    cache.write_text(json.dumps({"token": "legacy", "expires_at": 9999999999}))
+    c = AAClient("https://x.example.automationanywhere.digital", "bob", "key-b", token_cache_path=str(cache))
+    with patch("scripts.aa_client.requests.post") as post:
+        post.return_value.json.return_value = {"token": "fresh", "ttlSeconds": 3600}
+        assert c.authenticate() == "fresh"

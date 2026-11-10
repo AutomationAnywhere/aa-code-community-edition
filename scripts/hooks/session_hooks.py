@@ -31,7 +31,7 @@ ERROR_MARKERS = ("Traceback (most recent call last)", "SelfTestExecutionError", 
                  "MissingRequiredFieldError", "repository.exception", "restricted.tags")
 RECORDED = re.compile(r"learnings\.py\"?\s+add\b")
 #: Document Automation work (scripts/doc_automation.py commands); its learnings go to the separate "da" domain.
-DA_COMMAND = re.compile(r'doc_automation\.py"?\s+(?:import|build-li|process|compare)')
+DA_COMMAND = re.compile(r'doc_automation\.py"?\s+(?:import|build-li|create|update|extractor-bot|process|compare)')
 MIN_WORK_CALLS_WITHOUT_ERRORS = 10
 MIN_ERRORS_TO_NUDGE_DURING_ONBOARDING = 5
 MAX_ERROR_RESULT_CHARS = 3000
@@ -104,7 +104,7 @@ def decide_stop(hook_input: dict, transcript_text: str, state: dict):
         "behavior, a node/field shape, a platform quirk, a better way to do a step. For each, run:\n"
         f"python3 \"{PLUGIN_ROOT / 'scripts' / 'learnings.py'}\" add --area <api_task|taskbot|ai_skill|ai_agent|rest|json|database|testing|platform|control_room_api|onboarding|prompting|other> "
         "--summary \"<one standalone sentence>\" --detail \"symptom -> cause -> fix\" --evidence \"<the run or response that proved it>\"\n"
-        + ("For Document Automation learnings (the learning instance, .dw format, import, extraction, tuning, truth data) add "
+        + ("For Document Automation learnings (the learning instance, create/update, the .dw format and import, extraction, tuning, truth data) add "
            "--domain da with --area <li_format|import|extraction|tuning|truth_data|generated_process|other>, and never include "
            "document values or file names.\n" if a.get("da_work") else "")
         + "Skip anything unverified, guessed, or specific to this user's data. If there is genuinely nothing new, say so in one "

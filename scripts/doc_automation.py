@@ -7,12 +7,18 @@ need `--yes` (or an interactive y); the build skill gets the user's go-ahead in 
 
   python3 scripts/doc_automation.py domains                    # domains this tenant offers
   python3 scripts/doc_automation.py list-li
-  python3 scripts/doc_automation.py build-li --name NAME --out NAME.dw --genai Open_AI|Gemini|Anthropic [--domain invoice --ocr abbyy]
+  # No file needed for these three: a name, a vendor and (optionally) a spec JSON are enough.
+  python3 scripts/doc_automation.py check --name NAME --genai Open_AI|Gemini|Anthropic [--domain invoice --fields a,b --spec spec.json]
+  python3 scripts/doc_automation.py create --name NAME --genai Open_AI|Gemini|Anthropic [same options] --yes   # NEW LI via the wizard's own API call (also makes Test Mode)
+  python3 scripts/doc_automation.py update NAME [--spec changes.json] [--genai V] [--enable a,b] [--disable c] --yes  # edit an existing LI in place
+  # A .dw file is only for import/export (trained fingerprints, backups, another tenant):
+  python3 scripts/doc_automation.py build-li --name NAME [--out NAME.dw] --genai Open_AI|Gemini|Anthropic [--domain invoice --ocr abbyy]
   python3 scripts/doc_automation.py model-connection FILE.dw [--name NAME [--task-bot] | --clear --genai VENDOR]  # optional
-  python3 scripts/doc_automation.py check FILE.dw              # lint before import (no network)
+  python3 scripts/doc_automation.py check FILE.dw              # lint a .dw before import (no network)
   python3 scripts/doc_automation.py validate FILE.dw           # upload for validation, creates nothing
-  python3 scripts/doc_automation.py create FILE.dw --yes       # NEW LI via the wizard's own API call (also makes Test Mode)
+  python3 scripts/doc_automation.py create FILE.dw --yes       # same as above, from a built .dw
   python3 scripts/doc_automation.py import FILE.dw --yes       # create or update the LI from a file; also creates its process
+  python3 scripts/doc_automation.py extractor-bot --folder "Bots\\Claude" --yes   # Windows TaskBot: file + LI name in, extracted JSON out
   python3 scripts/doc_automation.py status NAME                # LI exists? process exists? ids and paths
   python3 scripts/doc_automation.py check-docs FOLDER          # find MRC / JBIG2 scans that break batch extraction
   python3 scripts/doc_automation.py flatten FILE.pdf OUT.pdf   # re-render pages as plain images (pdftoppm + img2pdf)
@@ -24,6 +30,7 @@ need `--yes` (or an interactive y); the build skill gets the user's go-ahead in 
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import shutil
@@ -31,10 +38,12 @@ import subprocess
 import sys
 import time
 import tempfile
+
+import requests
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from scripts import da_api, da_compare, da_li  # noqa: E402
+from scripts import da_api, da_compare, da_extract_bot, da_li  # noqa: E402
 from scripts.aa_client import AAClient  # noqa: E402
 
 
@@ -197,10 +206,40 @@ def cmd_import(a):
     return 0
 
 
+def _spec_from_args(a) -> dict:
+    """The build spec from --spec (a JSON file) with any of --name/--domain/--genai/--ocr/--on-prem/--fields/--columns on top."""
+    spec = json.loads(Path(a.spec).read_text(encoding="utf-8")) if getattr(a, "spec", None) else {}
+    for key in ("name", "domain", "genai", "ocr", "fields", "columns"):
+        if getattr(a, key, None):
+            spec[key] = getattr(a, key)
+    if getattr(a, "on_prem", False):
+        spec["on_prem"] = True
+    return spec
+
+
+def _li_for_create(a):
+    """(li dict, clusters, label): from a .dw when a file is given, otherwise built in memory from the spec options."""
+    if a.file:
+        li_doc, _meta, clusters = da_li.read_dw(a.file)
+        return li_doc, clusters, a.file
+    base = da_li.read_dw(a.base)[0] if getattr(a, "base", None) else None
+    return da_li.li_from_spec(_spec_from_args(a), base), {}, "(built in memory)"
+
+
+def cmd_check(a):
+    if a.file and a.file.lower().endswith(".dw"):
+        return da_li._cli(["check", a.file])
+    li_doc, clusters, _ = _li_for_create(a)
+    problems = da_li.check_li(li_doc, clusters)
+    print("OK" if not problems else "\n".join(problems))
+    return 1 if problems else 0
+
+
 def cmd_create(a):
-    """Create a NEW learning instance from a built file by calling the same API the Control Room wizard calls. Nothing is
-    uploaded and nothing is polled; it also makes the Test Mode process set, which an import does not."""
-    li_doc, _meta, li_clusters = da_li.read_dw(a.file)
+    """Create a NEW learning instance by calling the same API the Control Room wizard calls. The instance comes from a
+    built file or, with no file, from --name/--genai (and optionally --spec) built in memory. Nothing is uploaded and
+    nothing is polled; it also makes the Test Mode process set, which an import does not."""
+    li_doc, li_clusters, source = _li_for_create(a)
     problems = da_li.check_li(li_doc, li_clusters)
     if problems:
         print("Fix before creating:\n  " + "\n  ".join(problems))
@@ -208,7 +247,7 @@ def cmd_create(a):
     body = da_li.to_create_body(li_doc)
     c = client()
     if not da_api.name_available(c, body["name"]):
-        print(f"A learning instance named {body['name']!r} already exists. Pick another name, or update it with: import {a.file}",
+        print(f"A learning instance named {body['name']!r} already exists. Pick another name, or edit it with: update {body['name']}",
               file=sys.stderr)
         return 2
     confirm(c, f"CREATE a new learning instance (and its Document Workspace Process, bots, form and Test Mode copy): {body['name']}", a.yes)
@@ -221,6 +260,48 @@ def cmd_create(a):
             break
         time.sleep(5)
     print(f"process: {p['path'] if p else 'not found yet (give it a few seconds, then run: status ' + body['name'] + ')'}")
+    return 0
+
+
+def cmd_update(a):
+    """Edit an existing learning instance in place: read it, change the dict, check it, send it back. No file, no export."""
+    changes = json.loads(Path(a.spec).read_text(encoding="utf-8")) if a.spec else {}
+    if a.genai:
+        changes["genai"] = a.genai
+    if a.enable:
+        changes["enable"] = list(changes.get("enable", [])) + [x.strip() for x in a.enable.split(",") if x.strip()]
+    if a.disable:
+        changes["disable"] = list(changes.get("disable", [])) + [x.strip() for x in a.disable.split(",") if x.strip()]
+    if not changes:
+        sys.exit("nothing to change: give --spec, --genai, --enable or --disable")
+    c = client()
+    found = da_api.find_li(c, a.name)
+    if not found:
+        sys.exit(f"no learning instance named {a.name!r}")
+    li = da_api.get_li(c, found["value"])
+    done = da_li.apply_changes(li, changes)
+    problems = da_li.check_li(da_li.li_to_update_body(li))      # the lint reads the flat ids, which a read-back lacks
+    if problems:
+        print("Fix before updating:\n  " + "\n  ".join(problems))
+        return 1
+    confirm(c, f"UPDATE learning instance {a.name!r} in place: " + "; ".join(done) +
+            ". Trained fingerprints and corrections are only confirmed safe for an untrained instance: export first if it has validations.",
+            a.yes)
+    da_api.update_li(c, found["value"], li)
+    after = da_api.get_li(c, found["value"])
+    print(f"updated {a.name} (version {after.get('learningInstanceVersion')}, vendor {after.get('genaiProvider')})")
+    p = da_api.find_process(c, a.name)
+    print(f"process: {p['path'] if p else 'NOT FOUND'}")
+    return 0
+
+
+def cmd_extractor_bot(a):
+    """Create the Windows TaskBot that takes a document and a learning instance NAME and returns the extracted JSON."""
+    c = client()
+    confirm(c, f"CREATE a Windows TaskBot {a.name!r} in {a.folder!r} that extracts a document through a learning instance "
+               "(Document-Extraction runs on Windows Bot Agents only)", a.yes)
+    path = da_extract_bot.create_extractor_bot(c, a.name, a.folder)
+    print(f"created {path}")
     return 0
 
 
@@ -276,6 +357,20 @@ def cmd_delete_li(a):
     return 0
 
 
+def _add_spec_options(p) -> None:
+    p.add_argument("--name")
+    p.add_argument("--genai", choices=("Open_AI", "Gemini", "Anthropic"),
+                   help="vendor of the AAI-hosted model (ask the user; no safe default)")
+    p.add_argument("--domain")
+    p.add_argument("--ocr", help="abbyy, google, or an engine UUID")
+    p.add_argument("--on-prem", action="store_true", help="task bot / on-prem extraction (default: cloud)")
+    p.add_argument("--fields", help="comma-separated built-in field names")
+    p.add_argument("--columns", help="comma-separated built-in column names")
+    p.add_argument("--spec", help="JSON file: any of name, domain, genai, ocr, fields, columns, custom_fields, "
+                                  "custom_columns, table_prompt, description")
+    p.add_argument("--base", help="an existing .dw whose domain constants to reuse (needed outside the Invoice domain)")
+
+
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else list(argv)
     if argv[:1] == ["build-li"]:       # pass-through commands keep their own option parsers
@@ -291,9 +386,10 @@ def main(argv=None) -> int:
     sub.add_parser("domains").set_defaults(fn=cmd_domains)
     sub.add_parser("list-li").set_defaults(fn=cmd_list_li)
     sub.add_parser("build-li", help="same options as scripts/da_li.py build")
-    k = sub.add_parser("check")
-    k.add_argument("file")
-    k.set_defaults(fn=lambda a: da_li._cli(["check", a.file]))
+    k = sub.add_parser("check", help="lint a .dw, or (no file) the instance --name/--genai/--spec would build")
+    k.add_argument("file", nargs="?")
+    _add_spec_options(k)
+    k.set_defaults(fn=cmd_check)
     v = sub.add_parser("validate")
     v.add_argument("file")
     v.set_defaults(fn=cmd_validate)
@@ -311,11 +407,26 @@ def main(argv=None) -> int:
     i.add_argument("--yes", action="store_true")
     i.add_argument("--wait", type=int, default=90, help="seconds to wait for a new instance to appear (default 90; working imports appear within seconds)")
     i.set_defaults(fn=cmd_import)
-    cr = sub.add_parser("create", help="create a NEW learning instance from a built .dw (the wizard's own API call, no upload)")
-    cr.add_argument("file")
+    cr = sub.add_parser("create", help="create a NEW learning instance (the wizard's own API call, no upload); from a built .dw, "
+                                       "or with no file from --name/--genai (+ --spec) built in memory")
+    cr.add_argument("file", nargs="?")
+    _add_spec_options(cr)
     cr.add_argument("--yes", action="store_true", help="the user has approved creating it in this Control Room")
     cr.add_argument("--wait", type=int, default=30, help="seconds to wait for the generated process to appear")
     cr.set_defaults(fn=cmd_create)
+    u = sub.add_parser("update", help="edit an existing learning instance in place (vendor, enable/disable fields, custom fields, prompts)")
+    u.add_argument("name")
+    u.add_argument("--spec", help="JSON file: genai, enable, disable, custom_fields, custom_columns, prompts, table_prompt")
+    u.add_argument("--genai", choices=("Open_AI", "Gemini", "Anthropic"))
+    u.add_argument("--enable", help="comma-separated field/column names to switch on (e.g. vendor_name)")
+    u.add_argument("--disable", help="comma-separated field/column names to switch off")
+    u.add_argument("--yes", action="store_true")
+    u.set_defaults(fn=cmd_update)
+    eb = sub.add_parser("extractor-bot", help="create the Windows TaskBot that returns a document's extracted fields as JSON")
+    eb.add_argument("--name", default="DA_Extractor")
+    eb.add_argument("--folder", required=True, help="repository folder, e.g. Bots\\Claude")
+    eb.add_argument("--yes", action="store_true")
+    eb.set_defaults(fn=cmd_extractor_bot)
     s = sub.add_parser("status")
     s.add_argument("name")
     s.set_defaults(fn=cmd_status)
@@ -350,6 +461,10 @@ def main(argv=None) -> int:
         return a.fn(a) or 0
     except (da_api.DAError, da_li.LIError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+    except requests.RequestException as exc:       # a timeout or dropped connection is not a bug to show a traceback for
+        print(f"ERROR: the Control Room did not answer ({type(exc).__name__}). Nothing was lost; run the command again. "
+              "If it was `update`, run `status NAME` first to see whether the change landed.", file=sys.stderr)
         return 1
 
 
