@@ -6,6 +6,7 @@ import subprocess
 import pytest
 
 from scripts import learnings as L
+from scripts import learnings_store as S
 
 ROOT = L.ROOT
 
@@ -77,12 +78,20 @@ def test_merge_does_not_file_a_learning_twice_even_when_it_is_known_in_another_f
     exp.write_text(L.export_markdown(), encoding="utf-8")
     assert L.merge([str(exp)]) == 3
     assert L.merge([str(exp)]) == 0
-    # the same sentence sitting in the general file (an older layout) still counts as known
+    # the same sentence sitting in the general file's store (an older layout) still counts as known
     g = L.DOMAINS["build"]["community"]
-    g.write_text(g.read_text(encoding="utf-8") + "\n### [taskbot] A brand new taskbot lesson that was filed generally\n- d\n", encoding="utf-8")
+    header, records = S.read_store(g)
+    S.write_store(g, header, records + [{"id": S.entry_id("A brand new taskbot lesson that was filed generally"), "area": "taskbot",
+                                         "summary": "A brand new taskbot lesson that was filed generally", "detail": ["d"], "evidence": "e"}])
     L.add("taskbot", "A brand new taskbot lesson that was filed generally", "d", "e")
     exp.write_text(L.export_markdown(), encoding="utf-8")
     assert L.merge([str(exp)]) == 0
+    # a hand edit of a generated file is refused instead of being lost when the markdown is regenerated
+    g.write_text(g.read_text(encoding="utf-8") + "\n### [taskbot] Added by hand\n- d\n", encoding="utf-8")
+    L.add("rest", "A different lesson that would otherwise be merged", "d", "e")
+    exp.write_text(L.export_markdown(), encoding="utf-8")
+    with pytest.raises(ValueError, match="edited by hand"):
+        L.merge([str(exp)])
 
 
 def test_export_and_issue_show_where_each_learning_goes(repo):
