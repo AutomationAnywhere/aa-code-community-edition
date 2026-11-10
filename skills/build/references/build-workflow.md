@@ -9,10 +9,10 @@ The goal is a solution that is as close to deployable as possible, with the leas
 1. **Choose models per role** (next section). Once per machine in hosts other than Claude Code.
 2. **Ask the user** one round of design questions (below), recommended option first.
 3. **Plan to `PLAN.md`.** Fill in `plan-template.md`. Pin the structural decisions below before anything else; do not leave them to the build. Record the plugin version you planned against (`.claude-plugin/plugin.json`).
-4. **Plan review.** Run the `aa-plan-reviewer` subagent (Light role) on `PLAN.md`, giving it the plugin root, the source document (an SOP, a spec) and the path. Check every finding against the cited file yourself before acting: fix what is real, leave what is wrong and say why. Run it again only if your fixes were large.
+4. **Plan review.** Run the `aa-plan-reviewer` subagent (Review role) on `PLAN.md`, giving it the plugin root, the source document (an SOP, a spec) and the path. Check every finding against the cited file yourself before acting: fix what is real, leave what is wrong and say why. Run it again only if your fixes were large.
 5. **User review.** Show the user the plan, the pinned decisions, the review result and the model choice. Build only after they approve.
 6. **Build in the same session.** Initialise `state.json` with `scripts/build_state.py` and update it after every phase. Build dependencies first, test each asset before the one that calls it, then build and publish the Process, then run the acceptance runs. Follow "Build rules learned in tests" below.
-7. **Verify.** Run `aa-run-checker` (Light role) on each acceptance run's request ref, and compare its report with the plan's acceptance runs and with what you saw. On a failure nobody can explain, use `aa-diagnoser` (Diagnosis role).
+7. **Verify.** Run `aa-run-checker` (Light role) on each acceptance run's request ref, and compare its report with the plan's acceptance runs and with what you saw. If a build or acceptance defect traces to something in `PLAN.md` that the plan reviewer passed, record it twice: `python3 scripts/learnings.py add --area testing` with the reviewer's model and effort, the defect and the plan line it passed, and `python3 scripts/build_state.py issue add "<defect; reviewer missed it>"`. A reviewer miss is otherwise silent, and these entries are how the Review role's model choice gets tested over real builds. On a failure nobody can explain, use `aa-diagnoser` (Diagnosis role).
 8. **Report.** Give the report the plan specifies, say plainly what was not established, and remind the user that AI-generated plans and reports need review before customer-facing use.
 
 A separate fresh session for the build is optional. Use one when the conversation has grown very large or the user wants to watch a long build on its own: start it from `PLAN.md` and `state.json` only.
@@ -24,7 +24,8 @@ Think in roles, not model names. Each role is described by what it needs.
 | Role | Used for | What it needs |
 |---|---|---|
 | **Build** | questions, planning, building, testing | strong tool use and long multi-step work. Recommended at high reasoning effort; medium works but produced a thinner design in the tests |
-| **Light** | plan review, fetching run results, reporting | a small, cheap, fast model |
+| **Review** | reviewing `PLAN.md` against the evidence and the source document | careful judgment; a miss is silent. One tier below Build is enough |
+| **Light** | fetching run results, reporting | a small, cheap, fast model |
 | **Diagnosis** | root-causing failures, finding how to trace something | the same tier as the Build role |
 | **Escalation (rare)** | an unusually ambiguous design the Build role cannot settle | a top-tier model, used only for that |
 
@@ -33,11 +34,23 @@ Think in roles, not model names. Each role is described by what it needs.
 | Role | Model | Effort |
 |---|---|---|
 | Build | Sonnet | high recommended, medium acceptable |
+| Review | Sonnet | medium |
 | Light | Haiku | medium |
 | Diagnosis | Sonnet | medium |
 | Escalation | Opus | as needed |
 
-The three subagents in `agents/` carry the Light and Diagnosis settings in their frontmatter (`model` and `effort`), so in Claude Code those roles take effect without any setup. The Build role is whichever model runs the session. If it is not Sonnet at high or medium effort, tell the user the tested mapping and let them decide.
+The three subagents in `agents/` carry the Review, Light and Diagnosis settings in their frontmatter (`model` and `effort`), so in Claude Code those roles take effect without any setup. The Build role is whichever model runs the session. If it is not Sonnet at high or medium effort, tell the user the tested mapping and let them decide.
+
+### Why these models
+
+These are recommendations from small tests and public benchmarks, not guarantees. The reasons, so a maintainer can challenge them:
+
+- **Build: Sonnet at high effort.** In the three-way test, one Sonnet high session gave the richest design and no build defects ($4.14); Sonnet medium cost less ($2.74) but gave the thinnest design and hit a publish failure. Opus at medium cost about four to five times as much per plan as Sonnet and was not clearly better. Artificial Analysis's Terminal-Bench 4.0 (hard shell tasks, 66 tasks, pass@1) points the same way: Sonnet 5.5 scored about 44% at high and about 30% at medium, for about $2.2 against $1.6 per task, so high buys a large gain for a small cost. FrontierCode 2.0 (132 private tasks that change real open-source repositories, scored on whether a maintainer would merge the change) agrees on the effort effect: Sonnet 5.5 scored about 26% at high and about 11% at medium, the lowest of the seven Claude entries. Opus 5.5 at medium scored about 52% at about $4.1 per task, which is why Opus is the escalation role, not the default.
+- **Review: Sonnet at medium effort.** The plan reviewer judges: it matches each "confirmed" claim to evidence, compares the plan to the source document and checks the pinned decisions. If it misses a contradiction it reports "No findings" and the build goes ahead on a bad plan, so a miss is silent. We have not tested Haiku against Sonnet on plan review (the Haiku side-work test covered fetching and reporting only). The two benchmarks disagree about Haiku against Sonnet at medium effort: on Terminal-Bench 4.0 Haiku scored about 15% against about 30% for Sonnet, and on FrontierCode 2.0 Haiku scored about 16% against about 11%. Neither measures plan review, so they do not settle this choice; it rests on the silent cost of a miss and on the missing test. Sonnet medium is its weakest setting on both benchmarks, so if the test or the recorded misses (see step 7) show it missing defects, move the Review role to Sonnet high before trying Haiku. The saving from Haiku is about $0.40 per review, small against a $3 to $6 build. Revisit this when a Haiku-versus-Sonnet review test on a plan with planted defects exists.
+- **Light: Haiku at medium effort.** The run checker fetches and reports, under rules that forbid inventing values, and the user can compare its report with the Control Room. In the side-work test Haiku matched Sonnet's accuracy on the scored questions at $0.27 to $0.30 a run against $0.68, and an independent Haiku checker agreed with each of the three build reports. Haiku cost about the same at medium, high and xhigh in that test, so high is a free upgrade if a checker is ever found to miss detail. Haiku at high scored about 6 to 7 points above medium on both benchmarks (Terminal-Bench 4.0 about 22% against 15%, FrontierCode 2.0 about 23% against 16%).
+- **Diagnosis: Sonnet at medium effort.** It reads logs and bisects with throwaway assets, work close to the Build role; it is set to medium because its runs are short and targeted. Raise it to high for a failure it cannot explain; medium is Sonnet's weakest setting on both benchmarks, so a diagnosis that stalls is the first thing to retry at high.
+
+Benchmark numbers were read by eye from Artificial Analysis charts (scores, and costs on a log scale, are approximate), the page is undated, and Terminal-Bench and FrontierCode measure shell and code-change work, not Automation Anywhere work or plan review. Check them against the source before relying on them.
 
 ### Any other host
 
@@ -47,7 +60,7 @@ The mapping above was measured in Claude Code. Do not assume it holds elsewhere.
 2. Say that the tested mapping is for Claude Code.
 3. Recommend, for each role, the closest equivalent among the models **this host actually offers**, using the role descriptions in the table. Say plainly that it is a recommendation based on the descriptions, not a tested result. Do not rely on a list from this plugin: it names no other vendor's models on purpose.
 4. Let the user choose the model and the effort or reasoning setting for each role. Accept "use the same for all roles".
-5. Save the choice: `python3 scripts/build_state.py roles set --role build --model "<model>" --effort "<effort>"`, and the same for `light`, `diagnosis` and (optionally) `escalation`. It is stored under `model_roles` in `~/.aa-code-ce/profile.json`, so it is not asked again. The user can change it at any time: set the role again, or `roles clear`.
+5. Save the choice: `python3 scripts/build_state.py roles set --role build --model "<model>" --effort "<effort>"`, and the same for `review`, `light`, `diagnosis` and (optionally) `escalation`. It is stored under `model_roles` in `~/.aa-code-ce/profile.json`, so it is not asked again. The user can change it at any time: set the role again, or `roles clear`.
 
 The subagent files in `agents/` are the Claude Code path only. In another host, do the same jobs by following each file's instructions yourself (or in whatever sub-task feature the host has) on the model chosen for that role. Everything in this reference works without the agent files.
 

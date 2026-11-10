@@ -24,6 +24,7 @@ Each: the choice, then the reason.
 | Role | Model | Effort | Source |
 |---|---|---|---|
 | Build | | | Claude Code mapping / user choice (saved in model_roles) |
+| Review | | | |
 | Light | | | |
 | Diagnosis | | | |
 | Escalation | | | only if needed |

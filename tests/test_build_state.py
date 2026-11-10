@@ -116,5 +116,5 @@ def test_agent_files_carry_the_claude_code_mapping():
         head = text.split("---")[1]
         return dict(line.split(": ", 1) for line in head.strip().splitlines() if ": " in line)
     assert (fm("aa-run-checker")["model"], fm("aa-run-checker")["effort"]) == ("haiku", "medium")
-    assert (fm("aa-plan-reviewer")["model"], fm("aa-plan-reviewer")["effort"]) == ("haiku", "medium")
+    assert (fm("aa-plan-reviewer")["model"], fm("aa-plan-reviewer")["effort"]) == ("sonnet", "medium")
     assert (fm("aa-diagnoser")["model"], fm("aa-diagnoser")["effort"]) == ("sonnet", "medium")

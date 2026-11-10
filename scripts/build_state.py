@@ -10,7 +10,7 @@ build_state.py -- the small state file a multi-asset build keeps, and the saved 
   python3 scripts/build_state.py roles get | set --role build --model M [--effort E] | clear [--role R]
 
 `state.json` holds what a fresh session needs to carry on: asset ids, the Process's processInfoId, renamed variables, open issues
-and the phase. Every command prints a one-line summary. The model choice per role (build, light, diagnosis, escalation) is saved in
+and the phase. Every command prints a one-line summary. The model choice per role (build, review, light, diagnosis, escalation) is saved in
 the user's profile under `model_roles`, so it is asked once. See skills/build/references/build-workflow.md.
 """
 
@@ -26,7 +26,7 @@ if __package__ in (None, ""):
 from scripts import config  # noqa: E402
 
 DEFAULT_STATE = "state.json"
-ROLES = ("build", "light", "diagnosis", "escalation")
+ROLES = ("build", "review", "light", "diagnosis", "escalation")
 PHASES = ("plan", "plan_review", "user_review", "build", "verify", "done")
 
 
