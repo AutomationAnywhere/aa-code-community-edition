@@ -1,6 +1,6 @@
 # Branch `feat/single-session-workflow` (2.12.0): notes for the CE maintainer
 
-This branch adds a build workflow for multi-asset solutions, such as a Process with Forms, API Tasks and AI Agents. One session plans and builds; two small subagents review the plan and check the runs. Nothing changes for small single-bot builds. It is local only: not pushed, no PR. It is cut from the `v2.11.0` tag; it replaces the older `feat/build-workflow` branch (2.3.0, based on 2.1.0), whose planner and builder split and fresh-session build were dropped after the tests below.
+This branch adds a build workflow for multi-asset solutions, such as a Process with Forms, API Tasks and AI Agents. One session plans and builds; two small subagents review the plan and check the runs. Nothing changes for small single-bot builds. It is cut from the `v2.11.0` tag; it replaces the older `feat/build-workflow` branch (2.3.0, based on 2.1.0), whose planner and builder split and fresh-session build were dropped after the tests below.
 
 > Drafted with AI assistance and reviewed by the branch author. Check it before using any of it in customer-facing or official material.
 
