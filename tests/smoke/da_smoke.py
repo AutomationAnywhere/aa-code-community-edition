@@ -1,6 +1,6 @@
 """Live smoke test for Document Automation against the saved Control Room (NOT part of the pytest run).
 
-    python3 tests/smoke/da_smoke.py            # build, check, validate, create/import three learning instances, verify
+    python3 tests/smoke/da_smoke.py            # build, check, validate, create/import learning instances (with and without a file), update one in place, verify
     python3 tests/smoke/da_smoke.py --cleanup  # then delete the instances this run made (irreversible)
 
 It drives the real CLI (`scripts/doc_automation.py`) as a subprocess, so argument parsing, the confirm flag and exit codes
@@ -110,7 +110,45 @@ class Smoke:
             rc, text = run("create", str(dw), "--yes")
             self.step(f"{kind}: a second create is refused (name taken)", rc == 2, text)
 
+    def no_file(self):
+        """Create from a name and a spec (no .dw), then edit it in place: vendor and a switched-off built-in field."""
+        name = f"zz_smoke_{STAMP}_nofile"
+        spec_path = self.tmp / f"{name}.spec.json"
+        spec_path.write_text(json.dumps(dict(INVOICE_SPEC, name=name, genai=GENAI)))
+        rc, text = run("check", "--spec", str(spec_path))
+        if not self.step("nofile: check from a spec, no file", rc == 0, text):
+            return
+        if self.exists(name):
+            self.step("nofile: name already in use, skipped", False, name)
+            return
+        rc, text = run("create", "--spec", str(spec_path), "--yes")
+        if not self.step("nofile: create from a spec, no file", rc == 0 and self.exists(name), text):
+            return
+        self.made.append(name)
+        main, test_mode_ok = self.assets(name, "create")
+        self.step("nofile: process, two bots, form and Test Mode copy exist", main and test_mode_ok)
+        sys.path.insert(0, str(ROOT))
+        from scripts import da_api
+        from scripts.aa_client import AAClient
+        c = AAClient.from_config()
+        li_id = da_api.find_li(c, name)["value"]
+        before = da_api.get_li(c, li_id)
+        rc, text = run("update", name, "--genai", "Open_AI", "--enable", "vendor_name", "--yes")
+        after = da_api.get_li(c, li_id) if rc == 0 else {}
+        vendor_on = any(f["name"] == "vendor_name" and f["isEnabled"] for f in after.get("fields", []))
+        self.step("nofile: update changes the vendor and enables a built-in", rc == 0 and after.get("genaiProvider") == "Open_AI" and vendor_on, text)
+        self.step("nofile: the version number did not change", after.get("learningInstanceVersion") == before.get("learningInstanceVersion"))
+        main, _ = self.assets(name, "create")
+        self.step("nofile: the generated process set is still there after the update", main)
+        rc, text = run("update", name, "--spec", str(self.tmp / "clash.json"), "--yes") if self._clash_spec() else (1, "")
+        self.step("nofile: update refuses a custom field that reuses a built-in label", rc != 0, text)
+
+    def _clash_spec(self):
+        (self.tmp / "clash.json").write_text(json.dumps({"custom_fields": [{"name": "VendorLabel", "displayName": "Payment Terms"}]}))
+        return True
+
     def run_all(self):
+        self.no_file()
         self.instance("invoice_create", "invoice", INVOICE_SPEC, "create")
         self.instance("invoice_import", "invoice", INVOICE_SPEC, "import")
         self.instance("lease_create", "unstructured", LEASE_SPEC, "create")

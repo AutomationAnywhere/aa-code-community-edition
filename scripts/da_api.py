@@ -12,7 +12,12 @@ Confirmed on a live Control Room:
   `Bots\\Document Workspace Processes\\<LI name>\\`. No separate process build is needed.
 - `DELETE /cognitive/v3/learninginstances/{id}` answers 204 and removes that folder with it.
 - `GET /cognitive/v3/learninginstances/{id}/export` only QUEUES an export; the Control Room notifies the user with a
-  download link. The user supplies the .dw file.
+  download link. The user supplies the .dw file. Needed only for trained fingerprints/corrections, backups and moving
+  an instance to another tenant.
+- `POST /cognitive/v3/learninginstances` (JSON) creates an instance with no file; `GET` / `PUT
+  /cognitive/v3/learninginstances/{id}` read and edit one with no file (the PUT body is not the GET answer: see
+  `da_li.li_to_update_body`). Confirmed live with the plugin's own credentials: vendor change, enabling a built-in field,
+  adding a custom field; the version number and the generated process set stay as they were.
 """
 from __future__ import annotations
 
@@ -136,6 +141,26 @@ def create_li(client, body: dict) -> dict:
     r = _check(client.request("post", client.base_url + "/cognitive/v3/learninginstances", json=body, timeout=TIMEOUT),
                "create")
     return r.json()
+
+
+def get_li(client, li_id: str) -> dict:
+    """Read one learning instance: fields, tables, vendor, engine, status. This is the dict `da_li` edits."""
+    return _check(client.request("get", f"{client.base_url}/cognitive/v3/learninginstances/{li_id}", timeout=TIMEOUT),
+                  "read learning instance").json()
+
+
+def update_li(client, li_id: str, li: dict) -> dict:
+    """Edit a learning instance in place (`PUT`), from the dict `get_li` returned and `da_li.apply_changes` edited. The body
+    is adapted here (`da_li.li_to_update_body`). Nothing is uploaded and the generated process set is left alone. A trained
+    instance's fingerprints and corrections are not touched by field or vendor edits that have none, but that is only
+    confirmed on an untrained instance: export first if the instance has validations. Always confirm with the user first."""
+    from scripts import da_li
+    r = _check(client.request("put", f"{client.base_url}/cognitive/v3/learninginstances/{li_id}",
+                              json=da_li.li_to_update_body(li), timeout=TIMEOUT), "update learning instance")
+    try:
+        return r.json()
+    except ValueError:
+        return {}
 
 
 def delete_li(client, li_id: str) -> None:

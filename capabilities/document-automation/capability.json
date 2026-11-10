@@ -1,11 +1,11 @@
 {
   "id": "document-automation",
   "name": "Document Automation (learning instances)",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "min_core": "2.3.0",
   "kind": "asset",
   "status": "experimental",
-  "summary": "The default for extracting data from documents: builds a Document Automation learning instance (.dw) from the domain catalog, imports it (which creates its Document Workspace Process, extraction and download bots and init form), runs sample documents, builds truth data and tunes the instance against it. The generated process becomes a step of the main Process. The basic PDF package is the alternative only when the user prefers it.",
+  "summary": "The default for extracting data from documents: creates a Document Automation learning instance from the domain catalog with one API call (no file; it also makes its Document Workspace Process, extraction and download bots and init form), edits an existing one in place (vendor, fields, prompts), returns a document's extracted fields as JSON from a Windows TaskBot that calls Document-Extraction directly, runs sample documents, builds truth data and tunes the instance against it. A .dw file is only for export/import. The generated process can be a step of the main Process. The basic PDF package is the alternative only when the user prefers it.",
   "triggers": [
     "document automation",
     "learning instance",
@@ -45,15 +45,16 @@
   "requires": {
     "features": [
       "Document Automation license in the Control Room",
-      "connected device for task bot extraction and document runs"
+      "connected Windows device (Document-Extraction and the generated bots run on Windows Bot Agents only)"
     ]
   },
   "alternatives": [
     "taskbot"
   ],
   "tests": [
-    "tests/test_doc_automation.py",
-    "tests/test_aa_client.py"
+    "tests/test_aa_client.py",
+    "tests/test_da_without_dw.py",
+    "tests/test_doc_automation.py"
   ],
   "maintainers": [
     "Chris Stewart"
