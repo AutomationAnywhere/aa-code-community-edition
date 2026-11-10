@@ -563,3 +563,32 @@ count matched the file). Helper: `scripts/aa_node_helpers.excel_row_iterator`.
 * **`String: Find` returns a NUMBER, 1-based, and 0 when the text is not found** (never -1). Confirmed in two mock API Tasks that decide "contains"/"ends with": a regex `Find` with `If nPos GT 0`.
   The catalog gives no return types for actions, so a wrong guess runs green and decides wrongly: saving the result to a BOOLEAN variable is refused at deploy ("returns a value of data type 'NUMBER' ... saves it to ... 'BOOLEAN'"),
   but comparing it as if -1 meant "not found" silently makes every input match. A regex such as `@bigcorp\.example\z` worked for "ends with".
+
+## Document-Extraction: extract a document through a learning instance (Windows TaskBot) -- confirmed live
+
+Two nodes, both from package `Document-Extraction` (Windows Bot Agents only). Builder: `scripts/da_extract_bot.py`.
+
+```json
+{"commandName": "ExtractionCommand", "packageName": "Document-Extraction",
+ "attributes": [
+   {"name": "inputFilePath", "value": {"type": "FILE", "expression": "$fInputFile$"}},
+   {"name": "SelectLearningInstance", "value": {"type": "STRING", "string": "FROM_TEXT"}},
+   {"name": "learningInstanceFromText", "value": {"type": "STRING", "expression": "$sLearningInstanceName$"}},
+   {"name": "learningInstanceFromTextVersion", "value": {"type": "STRING", "string": ""}},
+   {"name": "outputMode", "value": {"type": "STRING", "string": "OUTPUT_MODE_SERVER"}},
+   {"name": "additionalSetting", "value": {"type": "STRING", "string": "None"}},
+   {"name": "aariRefId", "value": {"type": "STRING", "string": ""}}],
+ "returnTo": {"type": "VARIABLE", "variableName": "rExtractResult"}}
+{"commandName": "GetDocumentData", "packageName": "Document-Extraction",
+ "attributes": [{"name": "documentID", "value": {"type": "STRING", "expression": "$sDocumentId$"}}],
+ "returnTo": {"type": "VARIABLE", "variableName": "rGetResult"}}
+```
+
+- `rExtractResult` and `rGetResult` are `RECORD` variables. `$rExtractResult[0]$` is the document id and `$rExtractResult[3]$` the
+  status text. `$rGetResult[3]$` is the whole extracted payload as one JSON string (`{"fields": {...}, "tables": {"table": [...]}}`);
+  the other slots are nested maps and cannot be assigned to a STRING.
+- `SelectLearningInstance` is a two-option radio. `FROM_TEXT` ("Variable") takes the learning instance NAME in
+  `learningInstanceFromText`; `FROM_API` ("Server instance") is for one instance picked from the dropdown. `FROM_API` with an expression
+  ran through the API but the editor flagged the content, and the Control Room's message named `inputFilePath`, not the real field.
+- Packages needed in the bot's `packages`: `Document-Extraction`, `Step`, `String`. Give each Step a `title`.
+

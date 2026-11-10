@@ -40,7 +40,7 @@ Empirical lessons from tuning real learning instances (LIs). Customer and vendor
 
 ## 3. Fingerprints and import
 
-- **Always build from a fresh export.** Fingerprints drift on every export/import cycle, and carrying cluster files forward orphans ASQs. Expect roughly 10 to 15 percent ASQ loss per import. Verify retention in the next export and re-inject.
+- **For a TRAINED instance, always build from a fresh export.** (An untrained instance, or an edit to the vendor, a field switch or a custom field, needs no export: `doc_automation.py update` edits it in place. Section 6.) Fingerprints drift on every export/import cycle, and carrying cluster files forward orphans ASQs. Expect roughly 10 to 15 percent ASQ loss per import. Verify retention in the next export and re-inject.
 - **Use Merge, not Replace,** when importing feedback.
 - **Some clusters never stabilize.** After two consecutive losses, mark a cluster as persistent drift and prefer a global fix.
 - **Clusters can merge unrelated documents.** A sparse single-line invoice fingerprint-matched a different vendor's cluster and inherited ASQs that did not fit. If a document returns mostly empty fields, suspect a wrong cluster match first, then retrain it in the Validator UI.
@@ -50,7 +50,7 @@ Empirical lessons from tuning real learning instances (LIs). Customer and vendor
 ## 4. Workflow
 
 **4.1 Ask Required vs Optional before the first build.** Optional for everything is almost always right during tuning.
-**4.2 Ask for a fresh LI export with every set of results.** Without cluster files there is nothing to inject ASQs into. The export API call is asynchronous: it queues the export and the Control Room notifies the user with a download link, so the user supplies the file.
+**4.2 Ask for a fresh LI export with every set of results when tuning with cluster files.** (Not for simple edits: `update` needs no export.) Without cluster files there is nothing to inject ASQs into. The export API call is asynchronous: it queues the export and the Control Room notifies the user with a download link, so the user supplies the file.
 **4.3 Global prompts first, then ASQs.** Get global prompts stable in two or three iterations before layering ASQs, otherwise you cannot tell global from local failures.
 **4.4 Review the source PDF before writing any prompt.** The comparison shows what went wrong; only the document shows why. Several rounds of ever-stronger ASQ language failed because the model was already right.
 **4.5 Check truth data format against normalization output.** Truth must be in the post-normalization format. DD/MM dates in truth against MM/DD normalized output produced "swap errors" that were really format mismatches and cost two iterations.
@@ -82,7 +82,7 @@ Diagnostic order when extraction is mostly empty: own cluster or wrong cluster m
   `POST /cognitive/v3/learninginstances`. `doc_automation.py create` makes the same call (confirmed live, including a custom field), and the
   server stores exactly what is sent. The body needs a flat `domainId` (without it: `IQLI200 Domain ID cannot be null or empty`) and, like
   the wizard's, carries **every** built-in field of the domain (38 for Invoices) with the unused ones `isEnabled: false`, and every table column
-  (12) the same way. `import` stays for updating an instance from a newer export (it merges) and for domains the catalog does not cover.
+  (12) the same way. `import` stays for bringing back an export (trained fingerprints, backups, another tenant) and for domains the catalog does not cover.
 - **A custom field's label must differ from every built-in label, used or not.** `IQLI114` "duplicate field display names Vendor Name"
   comes back when a custom field reuses the label of an unused built-in field (Vendor Name is one in Invoices). `da_li.check_li` and
   `build_li` now refuse it with that explanation. A user-defined (custom) document type has no built-in fields, so it does not collide.
@@ -122,4 +122,20 @@ Diagnostic order when extraction is mostly empty: own cluster or wrong cluster m
   `DocumentExtraction` step set to `subType: CLOUD_EXTRACTION` (the editor saves one: `learningInstanceName`, `inputFilePath` from a file
   field, output `$&DocumentExtraction{output}{ExtractionBotOutput}{DocumentID}$`) has no bot in it. The Process builder does not write that
   step yet.
-
+- **Editing an existing instance needs no file.** `PUT /cognitive/v3/learninginstances/{id}`, the call the Control Room UI makes when a
+  field is edited. Its body is **not** the answer of `GET` on the same URL: the GET nests `domain`, `provider`, `ocrEngine` and `languages`
+  and has no flat ids, while the PUT wants flat `domainId`, `providerId`, `ocrEngineId`, `domainLanguageId` and
+  `domainLanguageProviderId` (the last is not in the GET answer; it is the fixed per-domain value in `domain-catalog.json`). The GET body
+  unchanged: `400 IQLI200.domain.is_null`. With only `domainId` added: `400 IQLI703.domain_language_provider_combination.match_not_found`.
+  With all five: `200`. `da_li.li_to_update_body` does the adaptation; `da_api.get_li` / `update_li` and `doc_automation.py update` use it.
+  After a clean PUT the version number is unchanged and both the main and the Test Mode process sets are intact; nothing needs republishing.
+  Confirmed on an untrained Invoice instance: vendor change (a made-up vendor is refused with `400 json.deserialization.exception` and
+  nothing is stored), enabling a built-in (`vendor_name`, `payment_terms` start switched off in Invoices), adding a custom field and re-running
+  a document (the new column came back populated), and a no-op PUT of an unchanged read-back. **Not confirmed:** a trained instance's cluster
+  files and corrections through a PUT, `modelConnectionId`, and any domain other than Invoices.
+- **Reading the data back without a process:** a TaskBot can call `Document-Extraction: Extract data` and `Get document data` itself, on a
+  Windows device. See ROLE.md "Getting the extracted data back" and `scripts/da_extract_bot.py`. Pick the instance with the Variable option
+  (`FROM_TEXT`, the NAME), not Server instance (`FROM_API`): with an expression the API run succeeds but the editor flags the content, and
+  its error names a neighbouring field.
+- **The generated process's output is a CSV on the run device.** There is no API for the extracted values of a process run; the direct
+  TaskBot route returns them as JSON instead.
