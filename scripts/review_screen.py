@@ -122,6 +122,62 @@ def review_form(title: str, height: int = 1250, width: int = 900) -> dict:
     return _forms.new_form(title, [field], width=width, height=height + 90)
 
 
+# ---- optional: the screen starts an API Task and shows its answer (demo use) -------------------------------------------------------------------
+
+def live_lookup_block(task_file_id, input_name: str, input_token: str, output_name: str, label: str = "Check live",
+                      value_label: str = "Live value", token_token: str = "$sLiveToken$", poll_seconds: float = 1.5, max_polls: int = 30) -> str:
+    """A button that starts one API Task from the reviewer's browser, waits, and shows one output in a cell. DEMO USE: it puts a Control Room token in the page
+    (see "Optional: call an API Task from the HTML" in the guide before using it anywhere else).
+
+    `input_token` and `token_token` are Process/task variable references the wrapper task fills in at run time (`$sPoId$`, `$sLiveToken$`): keep them as
+    written, and add this block AFTER `lint_fragment` (it has a button and a handler, like the decision block). A `<script>` tag does not run in the field,
+    so the code sits in an inline `onerror` of a hidden image that defines `window.runLive` once, and the button calls it. Inside that attribute the script
+    must hold no double quote, `&` or `$` other than the two tokens; this function writes it that way and the tests check it. Idempotent: the field renders it more than once."""
+    for name, val in (("input_name", input_name), ("output_name", output_name)):
+        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", val):
+            raise ValueError(f"{name} must be a plain variable name")
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", str(task_file_id)):
+        raise ValueError("task_file_id must be the API Task's file id")
+    if not (re.fullmatch(r"\$[A-Za-z_][A-Za-z0-9_]*\$", input_token) and re.fullmatch(r"\$[A-Za-z_][A-Za-z0-9_]*\$", token_token)):
+        raise ValueError("input_token and token_token must each be one $variable$ reference")
+    ms = int(poll_seconds * 1000)
+    js = (
+        "window.runLive=function(){"
+        "var set=function(i,t){document.getElementById(i).textContent=t};"
+        f"var tk='{token_token}';"
+        "if(50>tk.length){set('lv_state','Live lookup unavailable: no token supplied');return}"
+        "var H={'Content-Type':'application/json','X-Authorization':tk};"
+        "var b=document.getElementById('lv_btn'),sp=document.getElementById('lv_spin');"
+        "b.disabled=true;set('lv_state','');sp.style.display='inline-block';"
+        "fetch('/v4/automations/deploy',{method:'POST',headers:H,"
+        f"body:JSON.stringify({{botId:'{task_file_id}',headlessRequest:{{}},botInput:{{{input_name}:{{type:'STRING',string:'{input_token}'}}}}}})}})"
+        ".then(function(r){return r.json()}).then(function(d){var n=0;"
+        "function poll(){n++;"
+        "fetch('/v3/activity/list',{method:'POST',headers:H,"
+        "body:JSON.stringify({filter:{operator:'eq',field:'deploymentId',value:d.deploymentId}})})"
+        ".then(function(r){return r.json()}).then(function(l){var a=(l.list||[])[0]||{};"
+        "if(a.status=='COMPLETED'){"
+        "fetch('/v3/activity/execution/'+a.id,{headers:H}).then(function(r){return r.json()}).then(function(e){"
+        f"document.getElementById('lv_val').textContent=e.botOutVariables.values.{output_name}.string;"
+        "sp.style.display='none';set('lv_state','Live, just now');b.disabled=false;"
+        "document.getElementById('cp_note').dispatchEvent(new Event('input',{bubbles:true}))})}"
+        f"else if({max_polls}>n){{setTimeout(poll,{ms})}}"
+        "else{sp.style.display='none';set('lv_state','No answer in time');b.disabled=false}})}"
+        "poll()})"
+        ".catch(function(e){sp.style.display='none';set('lv_state','Live lookup failed: '+e);b.disabled=false})}"
+    )
+    assert '"' not in js and "&" not in js and js.count("$") == 4
+    return (
+        "<style>@keyframes lvspin{to{transform:rotate(360deg)}}</style>"
+        "<div style=\"border:1px solid #E3E7EC;border-radius:8px;background:#FFFFFF;padding:6px 12px;margin:8px 0;font-size:13px\">"
+        f"<button id=\"lv_btn\" type=\"button\" onclick=\"window.runLive()\" style=\"font-size:13px;padding:4px 12px;cursor:pointer\">{esc(label)}</button> "
+        "<span id=\"lv_spin\" style=\"display:none;width:12px;height:12px;border:2px solid #D5DAE0;border-top-color:#FF6B00;border-radius:50%;"
+        "vertical-align:middle;animation:lvspin 1s linear infinite\"></span> "
+        "<span id=\"lv_state\" style=\"color:#6B7785\"></span>"
+        f"<div style=\"margin-top:4px\"><span style=\"font-size:11px;color:#6B7785\">{esc(value_label)}</span> <span id=\"lv_val\" style=\"font-weight:600\"></span></div>"
+        f"<img src=\"x\" alt=\"\" style=\"display:none\" onerror=\"{js}\"></div>")
+
+
 # ---- reading the answer back -------------------------------------------------------------------------------------------------------------------
 
 def parse_decision(returned_html: str, option_values: list, default: str) -> str:

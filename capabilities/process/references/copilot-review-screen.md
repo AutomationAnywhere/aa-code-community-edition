@@ -13,7 +13,8 @@ Which to recommend: B (display-only HTML above native decision fields) for a ric
 
 | Finding | Consequence |
 |---|---|
-| The Form returns the field's HTML as written, not the state of controls inside it. A plain select, input, textarea, checkbox or radio loses its state. | Each control carries an inline `oninput` handler that writes its state into the markup (`SELECT_HANDLER`, `TEXTAREA_HANDLER`). |
+| The Form returns the field's HTML as it stands at the **last input event**, not the state of controls inside it. A plain select, input, textarea, checkbox or radio loses its state. Changes a script makes to the markup are kept if an input event fires afterwards. | Each control carries an inline `oninput` handler that writes its state into the markup (`SELECT_HANDLER`, `TEXTAREA_HANDLER`). Code that changes the screen fires an input event on a control that has the handler when it is done (`el.dispatchEvent(new Event('input',{bubbles:true}))`). |
+| A `<script>` tag does not run; inline handlers do. | Put code in `onclick`, `oninput` or a hidden `<img src="x" onerror="...">`. |
 | Inline `oninput` handlers run in a read-only field. | The decision block works in a read-only field. |
 | `<details>` sections and CSS-only radio tabs respond to clicks only when the field is read-only. | Keep the field read-only. |
 | Text typed into a `contenteditable` cell is returned too. | Possible for free text, but a textarea with a handler is cleaner. |
@@ -42,6 +43,28 @@ Which to recommend: B (display-only HTML above native decision fields) for a ric
 * `lint_fragment(html)`: problems in what the skill wrote.
 * Dollar signs: a `$...$` pair is a variable reference in a Process, so `esc()` writes `&#36;`. That entity is untested in the tenant; if a screen shows `&#36;` literally, say so.
 
+## Optional: the screen starts an API Task and shows its answer (demo use)
+Tested by the same colleague in four probes and one build on 2026-11-11 (requests 589-1 to 592-2; reported to us, not re-run in CE). The screen can start an API Task from the reviewer's browser, read its output and change itself while the person looks at it, for a moment the audience should see ("Check live SAP status"). **It puts a Control Room token in the page. Use it for demos and rehearsals; for production, run the lookup as a Process step before the Form, or a second Form step.**
+
+| Test | Result |
+|---|---|
+| Where the HTML runs | In the top-level Co-Pilot page on the Control Room host, not a sandboxed iframe. `fetch` to the Control Room API works with a relative URL. No CORS or CSP block was seen. |
+| Inline handlers | A hidden `<img src="x" onerror="...">` runs code when the field renders, so it can define a function once (`window.runLive=...`) that the button calls with `onclick`. The field re-renders, so keep it idempotent. |
+| Without a token, or with browser cookies | HTTP 401 `UM1117`, "Access token expected in the 'X-Authorization' header". The Co-Pilot login does not carry over. |
+| With a token | `POST /v4/automations/deploy` with `botId`, `headlessRequest` and a tagged `botInput` returns a `deploymentId`; the run shows COMPLETED in the activity list. |
+| Reading the output | The deploy call returns none. Poll `POST /v3/activity/list` (filter `deploymentId`) until COMPLETED, then `GET /v3/activity/execution/{id}` and read `botOutVariables.values.<name>.string`. About 10 seconds for a small task at a 1.5 second poll. |
+| Changing the screen | Script changes to text, colours and `innerHTML` show and are returned if an input event fires after them. |
+| Spinner | A `<style>@keyframes ...</style>` block plus a bordered round `span` with an `animation` works, like the tab CSS. |
+
+How to wire it (`review_screen.live_lookup_block(task_file_id, input_name, "$sPoId$", output_name, label, value_label)`):
+1. A small API Task is the one task the HTML calls (input, one output text, plus `bSuccess` and `sErrorMessage`). Keep it read-only.
+2. Build the live screen as a **separate variant** of the wrapper, Form and Process, so the default screen carries no token: the wrapper gets a String input `sLiveToken`, the Process passes it in, and the wrapper writes the block under the title after the lint. The block holds `$sLiveToken$` and the input's `$...$` reference, which the wrapper's variables fill at run time. The Form is taller to fit.
+3. Get the token with `POST /v2/authentication` and `multipleLogin: true` (about 20 minutes), start the run with it, and log it out afterwards (`POST /v1/authentication/logout`). The colleague did this with a hybrid helper script (`start_live_demo.py`); CE has no equivalent, and `live_lookup_block` does not create tokens.
+4. Inside the script attribute use no double quote, `&` or `$` other than the two tokens; `live_lookup_block` writes it that way and its tests check it (and that it parses as JavaScript).
+
+Rules: without a token the button says "Live lookup unavailable: no token supplied" and the rest of the screen works; every failure path hides the spinner, shows a message and re-enables the button; while waiting show a spinner and no text; keep the lookup read-only (the decision and note still travel through Submit and the Parse step); start the run shortly before the screen is shown, because the button stops working when the token expires; a firewall or proxy that blocks the Control Room API from the browser also blocks the button.
+**Security:** the token is readable by anyone who can open the review task or the request inputs, and stays valid until it expires or is logged out. Anything that can write HTML into the field (the AI Skill's reply, a document it summarised) could use it, so lint the skill's output before the block is added. For a customer tenant use a service user whose role can only run that one task, with a short lifetime. That restriction was not tested.
+
 ## Sizing the field
 
 The height is not calculated at run time. Generate one real screen, render it at the field's width (about 810px inside a 900px Form), and measure the tallest state: first tab, all sections open, second tab. Add about 13% for longer AI text. In the demo: Case tab 1042 to 1106px, Insights 722 to 959px, field 1250px, Form 1340px (`review_form` adds 90px). Confirm with a screenshot of a request that no inner scrollbar shows; if one does, raise only the field height. `review_form` defaults to 1250 as a starting point, not a measurement.
@@ -61,4 +84,4 @@ The skill's text can carry what a document or record said (prompt injection), an
 
 ## Not verified here
 
-The findings table comes from one tenant. Not yet run through the CE builders end to end: the generated screen through `form_step`, the two API Tasks, and a person submitting. Not tested: other tenants or Control Room versions (handlers could be blocked; use the native-field fallback), mobile Co-Pilot, the `&#36;` entity.
+The findings table and the live lookup come from one tenant. Not yet run through the CE builders end to end: the generated screen through `form_step`, the two API Tasks, and a person submitting. Not tested: other tenants or Control Room versions (handlers could be blocked; use the native-field fallback), mobile Co-Pilot, the `&#36;` entity, the live lookup (unit-tested and syntax-checked here, never run against a Control Room), a restricted service user for the live token.
