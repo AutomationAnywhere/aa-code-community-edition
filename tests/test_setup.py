@@ -5,6 +5,7 @@ from scripts import setup as S
 
 def test_check_reports_next_step_for_a_fresh_machine(tmp_path, monkeypatch):
     monkeypatch.setattr(S, "AA_HOME", tmp_path)
+    monkeypatch.setattr(S, "ACTIVE_HOME", tmp_path)
     monkeypatch.setattr(S, "load_config", lambda: {})
     monkeypatch.setattr(S, "load_profile", lambda: {})
     monkeypatch.setattr(S, "key_storage", lambda: "none")
@@ -18,6 +19,7 @@ def test_check_ready_when_everything_present(tmp_path, monkeypatch):
     (tmp_path / "catalog").mkdir()
     (tmp_path / "catalog" / "Rest.json").write_text("{}")
     monkeypatch.setattr(S, "AA_HOME", tmp_path)
+    monkeypatch.setattr(S, "ACTIVE_HOME", tmp_path)
     monkeypatch.setattr(S, "load_config", lambda: {"base_url": "https://x.example", "username": "u", "api_key": "k"})
     monkeypatch.setattr(S, "load_profile", lambda: {"test_email": "a@example.com"})
     monkeypatch.setattr(S, "requests_available", lambda: True)
@@ -44,6 +46,7 @@ def test_deps_helper_adds_private_site_packages(tmp_path, monkeypatch):
 
 def test_check_advises_securing_a_key_that_sits_in_a_file(tmp_path, monkeypatch):
     monkeypatch.setattr(S, "AA_HOME", tmp_path)
+    monkeypatch.setattr(S, "ACTIVE_HOME", tmp_path)
     monkeypatch.setattr(S, "load_config", lambda: {"base_url": "https://x.example", "username": "u", "api_key": "k"})
     monkeypatch.setattr(S, "load_profile", lambda: {})
     monkeypatch.setattr(S, "key_storage", lambda: "file")
@@ -54,6 +57,7 @@ def test_check_advises_securing_a_key_that_sits_in_a_file(tmp_path, monkeypatch)
 
 def test_check_does_not_nag_when_the_key_is_already_in_a_secure_store(tmp_path, monkeypatch):
     monkeypatch.setattr(S, "AA_HOME", tmp_path)
+    monkeypatch.setattr(S, "ACTIVE_HOME", tmp_path)
     monkeypatch.setattr(S, "load_config", lambda: {"base_url": "https://x.example", "username": "u", "api_key": "k"})
     monkeypatch.setattr(S, "load_profile", lambda: {})
     monkeypatch.setattr(S, "key_storage", lambda: "keychain")
@@ -62,6 +66,7 @@ def test_check_does_not_nag_when_the_key_is_already_in_a_secure_store(tmp_path, 
 
 def test_check_explains_a_key_that_vanished_from_the_store(tmp_path, monkeypatch):
     monkeypatch.setattr(S, "AA_HOME", tmp_path)
+    monkeypatch.setattr(S, "ACTIVE_HOME", tmp_path)
     monkeypatch.setattr(S, "load_config", lambda: {"base_url": "https://x.example", "username": "u", "api_key_storage": "keychain"})
     monkeypatch.setattr(S, "load_profile", lambda: {})
     monkeypatch.setattr(S, "key_storage", lambda: "keychain")
@@ -136,6 +141,7 @@ def test_reset_on_a_clean_machine_is_a_harmless_no_op(tmp_path):
 def test_reset_command_needs_yes_and_never_prints_a_key(tmp_path, monkeypatch, capsys):
     home = _old_home(tmp_path)
     monkeypatch.setattr(S, "AA_HOME", home)
+    monkeypatch.setattr(S, "ACTIVE_HOME", home)
     assert S.main(["reset"]) == 0
     assert (home / "config.json").exists()
     out = capsys.readouterr().out

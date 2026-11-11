@@ -23,7 +23,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts._deps import VENV, requests_available, venv_python_tag  # noqa: E402
-from scripts.config import AA_HOME, LEGACY_HOME, _read_raw, key_storage, load_config, load_profile, secure_existing_key  # noqa: E402
+from scripts.config import AA_HOME, ACTIVE_HOME, ACTIVE_NAME, LEGACY_HOME, list_profiles, _read_raw, key_storage, load_config, load_profile, secure_existing_key  # noqa: E402
 from scripts.secret_store import default_backend, forget_key  # noqa: E402
 
 MIN_PY = (3, 9)
@@ -40,7 +40,8 @@ def plugin_version() -> str:
 def check(try_auth: bool = True) -> dict:
     r = {"plugin_version": plugin_version(), "python": sys.version.split()[0], "python_ok": sys.version_info >= MIN_PY,
          "python_executable": sys.executable, "requests_installed": requests_available(),
-         "home": str(AA_HOME)}
+         "home": str(AA_HOME), "active_profile": ACTIVE_NAME, "profiles": list_profiles(),
+         "legacy_flat_setup": ACTIVE_NAME is None and (AA_HOME / "config.json").exists()}
     cfg = load_config()
     r["config_present"] = all(k in cfg for k in ("base_url", "username", "api_key"))
     r["control_room"] = cfg.get("base_url")
@@ -56,7 +57,7 @@ def check(try_auth: bool = True) -> dict:
             r["auth_ok"] = True
         except Exception as e:  # 401 = bad/expired key; connection error = URL/network
             r["auth_ok"], r["auth_error"] = False, f"{type(e).__name__}: {str(e)[:160]}"
-    cat = AA_HOME / "catalog"
+    cat = ACTIVE_HOME / "catalog"
     files = list(cat.glob("*.json")) if cat.exists() else []
     r["catalog_packages"] = len(files)
     r["catalog_age_days"] = round((time.time() - max(f.stat().st_mtime for f in files)) / 86400, 1) if files else None
@@ -131,7 +132,7 @@ def reset_connection(home: Path = None, confirmed: bool = False, backend="defaul
 
     Removes the key from the OS secret store, the config file (and any old backup copies of it), the token cache, the
     profile and the command catalog. Keeps the learnings. Without `confirmed` it only reports what it would remove."""
-    home = Path(home) if home is not None else AA_HOME
+    home = Path(home) if home is not None else ACTIVE_HOME  # only the active profile is forgotten
     remove = [n for n in _RESET_FILES if (home / n).exists()]
     remove += sorted(p.name for p in home.glob("config.json.*")) if home.exists() else []
     remove += sorted(p.name for p in home.glob("*.bak")) if home.exists() else []
@@ -195,6 +196,10 @@ def main(argv=None) -> int:
     print(f"AA Code CE v{r['plugin_version']}")
     print(f"  {mark(r['python_ok'])} Python {r['python']} (need {MIN_PY[0]}.{MIN_PY[1]}+)  [{r['python_executable']}]")
     print(f"  {mark(r['requests_installed'])} 'requests' installed")
+    if r["active_profile"] or r["profiles"]:
+        print(f"  --   profile in use: {r['active_profile'] or 'none'}   (saved: {', '.join(r['profiles']) or 'none'};  switch with: python3 scripts/profiles.py use <nickname>)")
+    elif r["legacy_flat_setup"]:
+        print("  --   one unnamed connection. To add more Control Rooms, name it first: python3 scripts/profiles.py migrate <nickname>")
     print(f"  {mark(r['config_present'])} Control Room connection saved ({r['control_room'] or 'none'})")
     print(f"  {mark(None if r['key_storage'] == 'none' else r['key_storage'] in _STORE_NAMES or r['key_storage'] == 'env')} {'Password' if r['auth_method'] == 'password' else 'API key'} kept in: "
           f"{_STORE_NAMES.get(r['key_storage'], r['key_storage'])}" + (f"  -- {r['key_advice']}" if r['key_advice'] else ""))

@@ -116,7 +116,7 @@ def _serve(session):
 
 
 def _post(url, session, **over):
-    data = {"csrf": session.csrf, "base_url": "https://cr.example.com/", "username": "me", "secret": PW, "auth_method": "password", **over}
+    data = {"csrf": session.csrf, "base_url": "https://cr.example.com/", "username": "me", "secret": PW, "nickname": "dev", "auth_method": "password", **over}
     req = urllib.request.Request(url, urllib.parse.urlencode(data).encode(), method="POST")
     with urllib.request.urlopen(req) as r:
         return r.status, r.read().decode()
@@ -140,7 +140,7 @@ def test_a_password_sign_in_is_verified_as_a_password_and_saved_with_its_method(
     assert status == 200 and verified == [("https://cr.example.com", "me", PW, "password")]
     assert saved[0]["auth_method"] == "password" and saved[0]["api_key"] == PW
     assert PW not in body and "password" in body.lower() and "Keychain" in body
-    assert s.result == {"ok": True, "base_url": "https://cr.example.com", "username": "me", "auth_method": "password", "key_storage": "keychain"}
+    assert s.result == {"ok": True, "base_url": "https://cr.example.com", "username": "me", "auth_method": "password", "nickname": "dev", "key_storage": "keychain"}
 
 
 def test_the_method_defaults_to_api_key_and_an_unknown_one_is_refused():

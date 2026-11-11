@@ -450,8 +450,8 @@ def repair_skill_shape(skill: dict) -> tuple:
 def _catalog_genai_version() -> str:
     """The GenAIPrompt version in this machine's package catalog (the tenant's current one), else the built-in default."""
     try:
-        from scripts.config import AA_HOME
-        data = json.loads((Path(AA_HOME) / "catalog" / "GenAIPrompt.json").read_text())
+        from scripts.config import CATALOG_DIR
+        data = json.loads((Path(CATALOG_DIR) / "GenAIPrompt.json").read_text())
         return str(data.get("packageVersion") or GENAI_PROMPT_VERSION)
     except (OSError, ValueError, KeyError):
         return GENAI_PROMPT_VERSION

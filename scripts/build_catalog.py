@@ -11,15 +11,13 @@ import argparse
 import json
 from pathlib import Path
 
-#: Duplicated from scripts/config.py's AA_HOME rather than imported --
-#: this script is always invoked directly (`python .../build_catalog.py`),
-#: never as `from scripts.build_catalog import ...`, so a `from
-#: scripts.config import AA_HOME` here fails with `ModuleNotFoundError:
-#: No module named 'scripts'` the moment this file's own directory (not
-#: its parent) is what ends up on sys.path[0] -- confirmed by actually
-#: running it standalone. Keep both definitions in sync if this ever
-#: changes.
-AA_HOME = Path.home() / ".aa-code-ce"
+#: This script is run directly (`python .../build_catalog.py`), so its own folder is on sys.path, not the plugin root; put the
+#: root there so the shared, profile-aware paths in scripts/config.py can be imported.
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from scripts.config import ACTIVE_HOME, CATALOG_DIR  # noqa: E402
+
+AA_HOME = ACTIVE_HOME  # the active profile's folder: its own catalog/ and reference/
 
 
 def load_schema(path: str) -> dict:
@@ -263,7 +261,7 @@ def load_catalog(catalog_dir: str | None = None) -> dict:
     `catalog` for compiling a bot (Step 3 of build/SKILL.md), as opposed
     to fetching fresh from the API every time (that's Step 0's job, once
     per build, not once per compile call within a build)."""
-    catalog_dir = catalog_dir or str(AA_HOME / "catalog")
+    catalog_dir = catalog_dir or str(CATALOG_DIR)
     catalog = {}
     for fn in Path(catalog_dir).glob("*.json"):
         entry = json.loads(fn.read_text())
@@ -309,7 +307,7 @@ def catalog_is_stale(client, catalog_dir: str | None = None) -> tuple[bool, list
     Run this at the start of every build, not just once at onboarding --
     packages can be enabled or upgraded in the tenant at any time, and
     nothing else would notice."""
-    catalog_dir = catalog_dir or str(AA_HOME / "catalog")
+    catalog_dir = catalog_dir or str(CATALOG_DIR)
     on_disk = {}
     for fn in Path(catalog_dir).glob("*.json"):
         try:
@@ -342,7 +340,7 @@ def refresh_catalog(client, out_dir: str | None = None) -> dict:
     browser extraction did. Returns the catalog dict (same shape
     write_catalog() persists), so a caller can inspect it (e.g. package/
     command counts for a confirmation message) without re-reading disk."""
-    out_dir = out_dir or str(AA_HOME / "catalog")
+    out_dir = out_dir or str(CATALOG_DIR)
     active = [{"name": name, "version": version} for name, version in active_package_versions(client).items()]
     details = client.fetch_package_details(active)
     catalog = build_catalog_from_package_details(details)

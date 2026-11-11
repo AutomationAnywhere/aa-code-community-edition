@@ -15,12 +15,12 @@ except ImportError:  # e.g. PEP 668 Pythons: setup.py install-deps puts it in a 
     use_private_site_packages()
     import requests
 
-from scripts.config import AA_HOME, load_config
+from scripts.config import AA_HOME, ACTIVE_HOME, load_config
 
 #: Same per-machine home as scripts/config.py's AA_HOME -- see that
 #: module's comment for why this can't default to a plugin-relative or
 #: cwd-relative path.
-DEFAULT_TOKEN_CACHE_PATH = str(AA_HOME / "token_cache.json")
+DEFAULT_TOKEN_CACHE_PATH = str(ACTIVE_HOME / "token_cache.json")  # per profile: a token is only good for its own Control Room
 
 #: A TaskBot's platform ("Platform = macOS/Windows" in the Control Room UI) is NOT part of its content: it is the
 #: file's INTENDED_TARGET tag, set only when the file is created and a "restricted tag" afterwards (changing it

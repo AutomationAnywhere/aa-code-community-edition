@@ -72,6 +72,11 @@ catalog, and the user's profile -- and prints a `NEXT:` line. Act on it:
 * `requests` missing -> `python3 "$PROJECT_ROOT/scripts/setup.py" install-deps`. Use the SAME `python3` for everything that
   follows (setup, onboarding code, later builds): a private environment built by a different Python is unusable by this one, and
   the doctor now says so (install-deps rebuilds it). Don't switch to a venv interpreter by hand to work around it.
+* The report shows "one unnamed connection" -> an older single-connection setup. Ask the user for a nickname for it (e.g. `dev`)
+  and run `python3 "$PROJECT_ROOT/scripts/profiles.py" migrate <nickname>` before Step 1, so a second Control Room does not replace it.
+* The user wants ANOTHER Control Room -> that is a new profile: go to Step 1 and give it a different nickname. The form saves it
+  and makes it the one in use. To go back to an earlier one: `python3 "$PROJECT_ROOT/scripts/profiles.py" use <nickname>`
+  (`profiles.py list` shows them; `AA_PROFILE=<nickname>` before one command uses a profile for just that command).
 * Everything `OK` and `NEXT: ready` -> onboarding was done before; skip to Step 4b if they want to update their
   preferences, otherwise go straight to the build skill.
 
@@ -327,7 +332,7 @@ plain words what they can do now:
 * **How testing works**: API Tasks run through the API and you read the outputs yourself; TaskBots run on *their own*
   connected machine (from the profile); AI Skills they test with the editor's Test button; anything that sends mail or
   writes to shared systems is confirmed with them first.
-* **Where things live**: connection + profile + catalog + learnings are in `~/.aa-code-ce/` (this covers every
+* **Where things live**: connection + profile + catalog are in `~/.aa-code-ce/profiles/<nickname>/` and learnings in `~/.aa-code-ce/` (this covers every
   project on this machine and survives plugin updates); the API key is NOT in that folder when a system secret store was
   available (it is in the macOS Keychain / Windows protected store / Linux keyring); the doctor's "API key kept in" line
   says which. Still never copy or share that folder.
@@ -347,5 +352,6 @@ If they'll build AI Skills or Agents and Step 4b found no model connection, tell
 skill in the Control Room editor first. Anything that calls a vendor needs its OAuth connection / Credential Vault entry
 set up by them in Control Room -- ask for the *names*, never the secrets.
 
-One machine means one active tenant: re-running onboarding for a different Control Room replaces
-`~/.aa-code-ce/config.json` and the catalog.
+One machine can hold several Control Rooms as named profiles (`~/.aa-code-ce/profiles/<nickname>/`: connection, profile, token
+cache, catalog), with one in use at a time (`profiles.py use <nickname>`). Learnings and the private Python environment are shared.
+Re-onboarding with an existing nickname replaces just that profile; with a new nickname it adds one.

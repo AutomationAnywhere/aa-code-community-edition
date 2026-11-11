@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.config import AUTH_METHODS, DEFAULT_AUTH_METHOD, save_config  # noqa: E402
+from scripts.config import AA_HOME, ACTIVE_NAME, AUTH_METHODS, DEFAULT_AUTH_METHOD, list_profiles, save_config, valid_nickname  # noqa: E402
 
 TIMEOUT_SECONDS = 300
 MAX_BODY_BYTES = 8192
@@ -64,6 +64,8 @@ Control Room to verify it. It is never shown to the AI assistant.</p>
 {error}
 <form method="post" action="/{path}" autocomplete="off">
 <input type="hidden" name="csrf" value="{csrf}">
+<label>Nickname<input name="nickname" placeholder="e.g. dev, acme-prod" pattern="[A-Za-z0-9][A-Za-z0-9_-]{{0,39}}" maxlength="40" value="{nickname}" required></label>
+<p class="note" style="margin-top:4px">A short name for this Control Room. Use it later to switch between several. Letters, digits, - and _ only.{existing}</p>
 <label>Control Room URL<input name="base_url" placeholder="https://your-tenant.my.automationanywhere.digital" required></label>
 <label>Username<input name="username" required></label>
 <label>How do you sign in?<select name="auth_method"><option value="api_key">API key</option><option value="password">Password</option></select></label>
@@ -75,7 +77,7 @@ access, so use one you use nowhere else, ideally on an account made for this.</p
 </form>"""
 
 _DONE_BODY = """<h1>Connected</h1>
-<p class="note ok">Your Control Room connection is saved on this computer. You can close this tab and return to your assistant.</p>
+<p class="note ok">Your Control Room connection is saved on this computer as the profile "{nickname}", now in use. You can close this tab and return to your assistant.</p>
 <p class="note">{storage}</p>"""
 
 _STORAGE_NOTE = {
@@ -101,9 +103,9 @@ def _render(title: str, body: str) -> str:
     return _LAYOUT.format(title=title, logo=_logo(), body=body)
 
 
-def _done_page(storage: str = "", method: str = DEFAULT_AUTH_METHOD) -> str:
+def _done_page(storage: str = "", method: str = DEFAULT_AUTH_METHOD, nickname: str = "") -> str:
     note = _STORAGE_NOTE.get(storage, "").format(what=_WHAT.get(method, "API key"))
-    return _render("Connected", _DONE_BODY.format(storage=html.escape(note)))
+    return _render("Connected", _DONE_BODY.format(storage=html.escape(note), nickname=html.escape(nickname)))
 
 
 def _default_verify(base_url: str, username: str, secret: str, auth_method: str = DEFAULT_AUTH_METHOD) -> None:
@@ -138,10 +140,15 @@ class ConnectSession:
         if method not in AUTH_METHODS:
             return 200, self.page("Choose API key or Password.")
         # The secret is stored under the name `api_key` whatever it is; `auth_method` says what it is.
+        nickname = form.get("nickname", [""])[0].strip()
+        if not valid_nickname(nickname):
+            return 200, self.page("Nickname: 1-40 letters, digits, - or _, starting with a letter or digit.")
+        if self.save is save_config and not self.config_path and ACTIVE_NAME is None and (AA_HOME / "config.json").exists():
+            return 200, self.page("You already have one unnamed connection. Name it first by running: python3 scripts/profiles.py migrate <nickname>, then reopen this form.")
         values = {"base_url": form.get("base_url", [""])[0].strip(), "username": form.get("username", [""])[0].strip(),
                   "api_key": form.get("secret", [""])[0].strip()}
         if not all(values.values()):
-            return 200, self.page("All three fields are required.")
+            return 200, self.page("All fields are required.")
         from scripts.aa_client import check_control_room_url  # here, not at the top: the form must open before `requests` is installed
 
         try:
@@ -153,16 +160,19 @@ class ConnectSession:
         except Exception as exc:  # shown to the user in their own browser; never includes the key
             return 200, self.page(f"Could not sign in: {type(exc).__name__}. Check the URL, username and {_WHAT[method]}.")
         values["auth_method"] = method
+        values["nickname"] = nickname
         storage = self.save(values, self.config_path) if self.config_path else self.save(values)
-        self.result = {"ok": True, "base_url": values["base_url"], "username": values["username"], "auth_method": method}
+        self.result = {"ok": True, "base_url": values["base_url"], "username": values["username"], "auth_method": method, "nickname": nickname}
         if storage:
             self.result["key_storage"] = storage  # a store's name, never the key
         self.done.set()
-        return 200, _done_page(storage or "", method)
+        return 200, _done_page(storage or "", method, nickname)
 
     def page(self, error: str = "") -> str:
         err = f'<p class="err">{html.escape(error)}</p>' if error else ""
-        return _render("Connect", _FORM.format(path=self.path_token, csrf=self.csrf, error=err))
+        saved = list_profiles()
+        existing = f" Saved: {html.escape(', '.join(saved))}. Reusing a name replaces that profile." if saved else ""
+        return _render("Connect", _FORM.format(path=self.path_token, csrf=self.csrf, error=err, nickname="", existing=existing))
 
 
 def _make_handler(session: ConnectSession, port_getter):

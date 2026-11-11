@@ -4,6 +4,11 @@ Every release gets an entry here (`scripts/review.py` enforces it). Write for th
 they can now do, what changed, what to watch for. Versions follow semantic versioning: patch = fixes, minor = new
 capability or behavior, major = something existing users must change.
 
+## 2.12.0
+- **Several Control Rooms on one machine.** Onboarding now asks for a **Nickname** and saves each connection as its own profile under `~/.aa-code-ce/profiles/<nickname>/` (connection, default folder and run-as user, token cache, command catalog). Adding another Control Room no longer replaces the first, and going back to it needs no re-onboard.
+- **New: `scripts/profiles.py`.** `list`, `use <nickname>` (every later command talks to that Control Room), `current`, and `migrate <nickname>` (gives an existing single connection a nickname; do this once before adding a second). `AA_PROFILE=<nickname>` before one command uses a profile for that command only. The newest onboarded profile becomes the one in use.
+- Existing installs keep working unchanged until migrated: with no profile in use, the old flat files are read as before. `setup.py check` reports the profile in use and prompts for `migrate`; `setup.py reset` forgets only the profile in use. Learnings, the private Python environment and the secret-store entries (already keyed by URL and username) stay shared.
+
 ## 2.11.0
 - **The shared learnings files are now generated from a record store.** Each `community-learnings.md` (one per capability, plus the general one) has a `community-learnings.jsonl` beside it holding one record per entry (`id`, `area`, `summary`, `detail`, `evidence`, `status`). The markdown is rendered from that store, and a test fails if the two differ, so nobody edits the markdown by hand. The 28 existing entries were converted with no change to any markdown text.
 - `learnings.py merge`, `pull` and `contribute` now add records to the store and regenerate the markdown, and refuse a file that was edited by hand (the edit would be lost). New maintainer commands: `render` (regenerate every file; `--check` only reports) and `refile --id ID --area AREA` (give a learning another area and move it to that area's file, replacing the manual cut-and-paste).

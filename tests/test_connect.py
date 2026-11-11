@@ -25,7 +25,7 @@ def _serve(session):
 
 
 def _post(url, session, **over):
-    data = {"csrf": session.csrf, "base_url": "https://cr.example.com/", "username": "me", "secret": SECRET, **over}
+    data = {"csrf": session.csrf, "base_url": "https://cr.example.com/", "username": "me", "secret": SECRET, "nickname": "dev", **over}
     req = urllib.request.Request(url, urllib.parse.urlencode(data).encode(), method="POST")
     try:
         with urllib.request.urlopen(req) as r:
@@ -150,3 +150,24 @@ def test_a_control_room_url_that_is_not_https_is_refused_before_the_key_is_used(
         server.shutdown()
     assert status == 200 and "https://" in body and SECRET not in body
     assert not verified and not saved and not s.done.is_set()  # the key was never sent anywhere or stored
+
+
+def test_nickname_is_required_and_validated():
+    s = connect.ConnectSession(verify=lambda *a: None, save=lambda *a, **k: None)
+    server, url = _serve(s)
+    try:
+        _, body = _post(url, s, nickname="bad name!")
+    finally:
+        server.shutdown()
+    assert "Nickname" in body and not s.done.is_set()
+
+
+def test_result_and_saved_config_carry_the_nickname(tmp_path):
+    cfg = tmp_path / "config.json"
+    s = connect.ConnectSession(verify=lambda *a: None, save=save_config, config_path=str(cfg))
+    server, url = _serve(s)
+    try:
+        _post(url, s, nickname="acme-prod")
+    finally:
+        server.shutdown()
+    assert s.result["nickname"] == "acme-prod" and load_config(str(cfg))["nickname"] == "acme-prod"
