@@ -1,6 +1,6 @@
 # Confirmed node shapes
 
-Reference material for `skills/build/SKILL.md` — read this when actually
+Reference material for `capabilities/api-task/ROLE.md` — read this when actually
 building a step that uses one of these patterns. Everything here is
 confirmed against real fixtures or real live builds, not guessed; each
 section says where the confirmation came from.
@@ -9,7 +9,7 @@ section says where the confirmation came from.
 
 `scripts.bot_builder.compile_steps()`/`compile_bot()` support
 `"children"`, `"branches"`, `"return_to"`, and `"compound_attributes"` on
-any step dict (see `skills/build/SKILL.md` Step 3). This is a full worked
+any step dict (see `capabilities/api-task/ROLE.md`, section 3). This is a full worked
 example combining all four -- a `for-each` loop over a list, with a
 per-item REST call inside a Try/Catch -- **run against this repo's own
 real schema and confirmed to compile correctly, not hand-typed and
@@ -134,13 +134,23 @@ try_node = make_node("try", "ErrorHandler", [], children=try_children, branches=
 `{"type": "EXCEPTION", "exceptionName": "BotException", "packageName":
 "ErrorHandler"}` — handled by `make_attribute_value` the same way
 `SESSION` is (pass the plain exception name string; only `"BotException"`,
-the generic catch-all, has been observed). Not every `try` needs a
-`catch`, and a `catch` doesn't need a `finally` — `catalog/ErrorHandler.json`
-marks `catch`'s own fields optional (`continueOnError` defaults to
-continuing past a failure), and no real fixture has ever shown a
-populated `finally` branch, so treat it as an unconfirmed shape (same
-branch-entry pattern as `catch`, presumably) until it's actually needed
-and checked live.
+the generic catch-all, has been observed). `catch`'s own fields are
+optional (`continueOnError` defaults to continuing past a failure).
+
+**Finally** is a second branch of the `try`, after the `catch`:
+```python
+finally_node = {"uid": ..., "commandName": "finally", "packageName": "ErrorHandler", "attributes": [], "children": cleanup, "disabled": False}
+try_node["branches"] = [catch_node, finally_node]          # aa_node_helpers.try_catch(work, on_failure, cleanup) builds all three
+```
+Run live 2026-11-10 in API Tasks built with this shape:
+* A Finally runs whatever happened. A Try that succeeded gave the trace `try;tryEnd;finally;after;`; a Try that threw
+  gave `try;catch;finally;after;`. The bot carries on after the Finally either way.
+* It is where cleanup goes, written once: a worker that opens a JSON session in the Try and closes it only in the
+  Finally ran twice in a row with nothing left open, and closed cleanly when the Try failed.
+* **An action in a Finally that fails, fails the bot**, after the Catch already handled the first failure. `Json: End
+  session` for a session that never opened ended the run `RUN_FAILED` ("Unable to find any open session"). So a close in
+  a Finally gets its own Try whenever what it closes may not have opened (the Try failed before the open).
+* The maintainer opened a bot built with this shape in the editor on 2026-11-11 and confirmed the Try / Catch / Finally is correct.
 
 **A `catch` that follows a `Json.StartSession` must close that same
 session itself, explicitly.** A named `Json` session left open by a
@@ -396,8 +406,8 @@ workarounds (a PythonAPITask `time.strftime`, an uninitialised DATETIME variable
 ## AI Skills (`.prompt`) and AI Agents (`.aiagent`) are not node-graph automations
 
 They have no `nodes`/`triggers`; `compile_bot`/`make_node` don't apply. Both are now buildable and editable
-through `scripts/aa_assets.py` -- see `references/ai-skills.md` (shape, model connection, prompt in two places,
-CLONED vs CHECKED_OUT, calling a skill with `GenAIPromptCommand`) and `references/ai-agents.md` (tool snapshots,
+through `scripts/aa_assets.py` -- see `capabilities/ai-skill/references/ai-skills.md` (shape, model connection, prompt in two places,
+CLONED vs CHECKED_OUT, calling a skill with `GenAIPromptCommand`) and `capabilities/ai-agent/references/ai-agents.md` (tool snapshots,
 `make_agent_tool_node`, system-prompt structure). Real exports are pinned in `tests/fixtures/ai_assets/`.
 
 ## `Json` package: JsonPath filter predicates don't reliably work

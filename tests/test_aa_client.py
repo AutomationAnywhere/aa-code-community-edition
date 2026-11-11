@@ -1374,3 +1374,12 @@ def test_an_old_cache_that_does_not_say_whose_token_it_is_is_ignored(tmp_path):
     with patch("scripts.aa_client.requests.post") as post:
         post.return_value.json.return_value = {"token": "fresh", "ttlSeconds": 3600}
         assert c.authenticate() == "fresh"
+
+
+def test_control_room_url_errors_never_echo_credentials_or_query():
+    from scripts.aa_client import check_control_room_url
+    for bad in ("http://user:s3cret@cr.example.com/?apiKey=TOPSECRET", "ftp://user:s3cret@cr.example.com?token=TOPSECRET",
+                "user:s3cret@cr.example.com?token=TOPSECRET", "http://user:s3cret@localhost.evil.com/?k=TOPSECRET"):
+        with pytest.raises(ValueError) as e:
+            check_control_room_url(bad)
+        assert "s3cret" not in str(e.value) and "TOPSECRET" not in str(e.value) and "user" not in str(e.value).lower().replace("username", "")

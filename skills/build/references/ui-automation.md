@@ -3,7 +3,7 @@
 Everything here was run on real devices: a Windows machine (Recorder + Keystrokes, BrowserAutomation JavaScript) and a Mac
 (UIAgent). Real bots to read: `tests/fixtures/ui_bots/` (`RPAChallenge_Recorder.json`, `RPAChallenge_Solver.json`,
 `UiAgentListingReader_macOS.json`). Node builders: `scripts/ui_nodes.py`. UI work always runs in a **TaskBot on a device you own
-with the Bot Agent connected** (never an API Task), so follow the TaskBot rules in SKILL.md.
+with the Bot Agent connected** (never an API Task), so follow the TaskBot rules in `capabilities/taskbot/ROLE.md`.
 
 ## 1. Pick the approach (ask the user these in this order)
 

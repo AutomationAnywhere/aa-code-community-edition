@@ -191,8 +191,10 @@ def add(area: str, summary: str, detail: str = "", evidence: str = "", path: Pat
         raise ValueError("summary must say what was learned in a full sentence")
     eid = entry_id(summary)
     existing = read_log(path)
-    if any(e["id"] == eid for e in existing):
-        return next(e for e in existing if e["id"] == eid)
+    # Match on the id OR the normalised summary: a log written before the id hash changed holds legacy ids.
+    dup = next((e for e in existing if e.get("id") == eid or _norm(e.get("summary", "")) == _norm(summary)), None)
+    if dup:
+        return dup
     entry = {"id": eid, "date": datetime.date.today().isoformat(), "area": area, "summary": summary.strip(),
              "detail": detail.strip(), "evidence": evidence.strip()}
     path.parent.mkdir(parents=True, exist_ok=True)

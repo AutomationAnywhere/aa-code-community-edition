@@ -30,11 +30,14 @@ _INTENDED_TARGET_BY_TARGET = {
     "taskbot_macos": "MAC_OS",
 }
 
+#: Targets whose content is a bot (nodes, variables, packages): the ones scripts/preflight.py can check before a save.
+_BOT_TARGETS = ("api_task", "taskbot_windows", "taskbot_macos")
+
 _CONTENT_TYPE_BY_TARGET = {
     "api_task": "application/vnd.aa.headlessbot",
     "taskbot_windows": "application/vnd.aa.taskbot",
     "taskbot_macos": "application/vnd.aa.taskbot",
-    # Non-node-graph assets (see skills/build/references/ai-skills.md and ai-agents.md)
+    # Non-node-graph assets (see capabilities/ai-skill/references/ai-skills.md and capabilities/ai-agent/references/ai-agents.md)
     "ai_skill": "application/vnd.aa.prompt",
     "ai_agent": "application/vnd.aa.aiagent",
     # Control Room Process Composer files (see capabilities/process/ROLE.md and scripts/forms.py)
@@ -292,7 +295,15 @@ class AAClient:
         _raise_for_status(resp)
         return resp.json()["id"]
 
-    def save_bot_content(self, file_id: str, bot_json: dict, target: str = "api_task", has_errors: bool = False) -> dict:
+    def save_bot_content(self, file_id: str, bot_json: dict, target: str = "api_task", has_errors: bool = False,
+                         preflight: str = "errors") -> dict:
+        """Save an asset's content. For an API Task or TaskBot the content first goes through `scripts.preflight` and a bot
+        that would not deploy, would not run or would open broken in the editor is NOT saved: PreflightError lists every
+        finding. `preflight="off"` skips the check, for the rare save that must go through as it is (a customer's bot that
+        already has an editor error you were not asked to fix); say so when you use it. New builds go through
+        `build_flow.build_automation`, which also applies the best-practice checks."""
+        if preflight != "off" and target in _BOT_TARGETS and isinstance(bot_json, dict) and isinstance(bot_json.get("nodes"), list):
+            self._require_preflight(bot_json, target)
         headers = self._headers()
         headers["Content-Type"] = content_type_for_target(target)
         resp = requests.put(
@@ -308,6 +319,21 @@ class AAClient:
             )
         _raise_for_status(resp)
         return resp.json()
+
+    @staticmethod
+    def _require_preflight(bot_json: dict, target: str) -> None:
+        """Raise PreflightError when `bot_json` has an error-level finding. A machine with no catalog cannot check, so it does not block."""
+        from scripts.preflight import PreflightError, preflight as run_preflight
+        try:
+            from scripts.build_catalog import load_catalog
+            catalog = load_catalog() or None
+        except OSError:
+            catalog = None
+        if catalog is None:
+            return
+        report = run_preflight(bot_json, catalog, target=target, only=("error",))
+        if report.errors:
+            raise PreflightError(report)
 
     @staticmethod
     def intended_target(file_info: dict) -> str | None:

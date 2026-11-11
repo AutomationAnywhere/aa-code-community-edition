@@ -1,7 +1,7 @@
 {
   "id": "ai-agent",
   "name": "AI Agent",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "min_core": "1.12.5",
   "kind": "asset",
   "status": "stable",
@@ -14,7 +14,8 @@
     "tools for an agent"
   ],
   "docs": [
-    "skills/build/references/ai-agents.md"
+    "capabilities/ai-agent/ROLE.md",
+    "capabilities/ai-agent/references/ai-agents.md"
   ],
   "entrypoints": {
     "module": "scripts/aa_assets.py",

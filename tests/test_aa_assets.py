@@ -82,6 +82,13 @@ def test_lint_interface():
     assert lint_bot_description("x" * 300)
 
 
+def test_lint_interface_requires_status_outputs_even_with_no_outputs_at_all():
+    described_input = [{"name": "sIn", "input": True, "description": "a long enough description text"}]
+    issues = lint_interface(described_input)
+    assert len(issues) == 1 and "bSuccess and sErrorMessage" in issues[0] and "no outputs" in issues[0]
+    assert lint_interface(described_input, require_status_outputs=False) == []      # skills and agent tools opt out
+
+
 def test_prompt_token_check():
     check_prompt_tokens("hello $sDealsJson$", ["sDealsJson"])
     with pytest.raises(ValueError):

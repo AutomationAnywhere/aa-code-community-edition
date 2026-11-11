@@ -878,10 +878,12 @@ def test_repository_file_url_is_idempotent(given):
     assert repository_file_url(given) == "repository:///Automation%20Anywhere/Bots/X/T"
 
 
-def test_literal_keeps_dollar_text_as_a_string():
+def test_literal_doubles_every_dollar_so_nothing_reads_as_a_variable():
+    """Verified live 2026-11-10: the expression "=SUM($$C$$2:$$C$$4)" runs as "=SUM($C$2:$C$4)"."""
     from scripts.bot_builder import Literal, make_attribute_value
-    assert make_attribute_value("TEXT", "=SUM($C$2:$C$4)") == {"type": "STRING", "expression": "=SUM($C$2:$C$4)"}
-    assert make_attribute_value("TEXT", Literal("=SUM($C$2:$C$4)")) == {"type": "STRING", "string": "=SUM($C$2:$C$4)"}
+    assert make_attribute_value("TEXT", "=SUM($C$2:$C$4)") == {"type": "STRING", "expression": "=SUM($C$2:$C$4)"}      # $C$ reads as a variable
+    assert make_attribute_value("TEXT", Literal("=SUM($C$2:$C$4)")) == {"type": "STRING", "expression": "=SUM($$C$$2:$$C$$4)"}
+    assert make_attribute_value("TEXT", Literal("no dollars")) == {"type": "STRING", "string": "no dollars"}
 
 
 def test_read_file_gets_both_trim_flags_unless_given():

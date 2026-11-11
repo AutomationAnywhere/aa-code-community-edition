@@ -260,3 +260,56 @@ def test_review_flags_a_trailing_space_in_the_custom_token_prefix():
     assert cb.review_connector(doc) == []
     doc["authAction"]["customAuth"]["response"]["variables"][0]["attribute"]["prefix"] = "Bearer "
     assert any("prefix" in p for p in cb.review_connector(doc))
+
+
+# ------------------------------------------------------------------ the logo: no DTD, no entities, no processing instructions
+
+BILLION_LAUGHS = ('<?xml version="1.0"?><!DOCTYPE svg [<!ENTITY a "lol"><!ENTITY b "&a;&a;&a;&a;&a;&a;&a;&a;&a;&a;">]>'
+                  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><text>&b;</text></svg>')
+
+
+def _must_not_parse(monkeypatch):
+    def boom(*a, **k):
+        raise AssertionError("the icon was parsed before it was refused")
+    monkeypatch.setattr(cb.ElementTree, "fromstring", boom)
+
+
+def test_an_svg_with_a_doctype_is_refused(monkeypatch):
+    _must_not_parse(monkeypatch)
+    svg = '<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"/>'
+    with pytest.raises(cb.ConnectorError, match="DOCTYPE"):
+        cb.icon_from_svg(svg, name="d.svg")
+    with pytest.raises(cb.ConnectorError, match="DOCTYPE"):
+        cb.icon_from_svg('<?xml version="1.0"?>\n' + svg.lower().replace("<!doctype", "<!DocType"), name="d.svg")
+
+
+def test_an_svg_with_an_internal_entity_declaration_is_refused_without_parsing_it(monkeypatch):
+    _must_not_parse(monkeypatch)
+    with pytest.raises(cb.ConnectorError, match="DOCTYPE|ENTITY"):
+        cb.icon_from_svg(BILLION_LAUGHS, name="b.svg")
+    inside = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><!ENTITY a "x"></svg>'
+    with pytest.raises(cb.ConnectorError, match="ENTITY"):
+        cb.icon_from_svg(inside, name="b.svg")
+
+
+def test_an_svg_with_an_external_entity_is_refused(monkeypatch):
+    _must_not_parse(monkeypatch)
+    xxe = ('<?xml version="1.0"?><!DOCTYPE svg [<!ENTITY xxe SYSTEM "file:///etc/passwd">]>'
+           '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><text>&xxe;</text></svg>')
+    with pytest.raises(cb.ConnectorError, match="DOCTYPE|ENTITY"):
+        cb.icon_from_svg(xxe, name="x.svg")
+    with pytest.raises(cb.ConnectorError, match="ENTITY"):
+        cb.icon_from_svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><!ENTITY xxe SYSTEM "file:///etc/passwd"></svg>', name="x.svg")
+
+
+def test_an_svg_with_a_processing_instruction_is_refused(monkeypatch):
+    _must_not_parse(monkeypatch)
+    svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><?xml-stylesheet href="#s"?><g/></svg>'
+    with pytest.raises(cb.ConnectorError, match="processing instruction"):
+        cb.icon_from_svg(svg, name="p.svg")
+
+
+def test_a_normal_svg_with_an_xml_declaration_is_still_accepted():
+    icon = cb.icon_from_svg('<?xml version="1.0"?>' + SVG_SQUARE, name="ok.svg")
+    assert icon["format"] == "svg" and "circle" in decoded(icon)
+    assert "<rect" in decoded(cb.icon_from_svg(SVG_WIDE, name="w.svg"))

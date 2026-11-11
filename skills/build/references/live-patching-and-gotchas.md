@@ -41,8 +41,7 @@ never echo keys back into chat or commit them.
 
 ## Real bugs and their fixes (each shipped once)
 
-* **A literal `$` in any field that also has a `$var$` token breaks deploy preprocessing.** Build the dollar
-  sign with `chr(36)` in Python-script strings, write "dollars" in prompts/messages.
+* **Dollar signs.** `$name$` is a variable; a literal dollar in an expression is written `$$` (run live: the expression `Hi $sName$, price $$100` returned "Hi Ada, price $100"). `str_assign` and `compile_steps` escape a lone dollar for you; when you patch a saved `{"expression": ...}` by hand, double every literal dollar yourself, and in script source that reads a variable too.
 * **Deleting a variable leaves `logToServer` nodes with dangling `variableMapNames`** -> deploy failure. When
   you remove a variable, search every node for its name.
 * **`Number: Increment` left the counter unchanged.** Use Number Assign with `"$n$ + 1"` (`increment()`).

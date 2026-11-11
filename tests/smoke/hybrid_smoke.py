@@ -78,16 +78,18 @@ class Smoke:
         ok3, out3 = self.run_api(self.api_task("PkgVar_date", [node], variables))
         self.step("$System:Date$ to text: deploys and returns text (System in the packages)", ok3 and bool(out3.get("sStamp")), out3)
 
-    # -- 2. text with $ signs saved as a plain string -----------------------------------------------------------------------
+    # -- 2. text with literal $ signs: the builder writes each one as $$ ---------------------------------------------------
     def literal(self):
         text = "Pay $500 and $1,200.50"
         variables = [H.new_variable("STRING", "sText", "Text", output=True)]
-        node = H.str_assign("sText", "x")
-        node["attributes"] = [B.make_attribute("sourceString", "TEXT", B.Literal(text))]
-        ok, out = self.run_api(self.api_task("Literal_with_fix", [node], variables))
-        self.step("Literal: text with $ signs deploys and comes back exactly", ok and out.get("sText") == text, out)
-        ok2, out2 = self.run_api(self.api_task("Literal_without", [H.str_assign("sText", text)], variables))
-        self.step("Literal: control saved as an expression fails to deploy (so the fix matters)", not ok2, out2 if ok2 else "")
+        ok, out = self.run_api(self.api_task("Dollar_plain", [H.str_assign("sText", text)], variables))
+        self.step("Dollars: plain text with two $ signs deploys and comes back exactly (escaped by the builder)", ok and out.get("sText") == text, out)
+        ok1, out1 = self.run_api(self.api_task("Dollar_literal", [H.str_assign("sText", B.Literal("=SUM($C$2:$C$4)"))], variables))
+        self.step("Dollars: Literal text whose $..$ pair looks like a variable comes back exactly", ok1 and out1.get("sText") == "=SUM($C$2:$C$4)", out1)
+        raw = H.str_assign("sText", "x")
+        raw["attributes"] = [{"name": "sourceString", "value": {"type": "STRING", "expression": text}}]      # unescaped, as the builder used to save it
+        ok2, out2 = self.run_api(self.api_task("Dollar_unescaped", [raw], variables))
+        self.step("Dollars: control saved as an unescaped expression fails to deploy (so the escape matters)", not ok2, out2 if ok2 else "")
 
     # -- 3. a Process whose If ends a Split branch ----------------------------------------------------------------------------
     def split_gate(self):

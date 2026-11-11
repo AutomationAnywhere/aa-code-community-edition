@@ -20,11 +20,12 @@ Ask the minimum from this list, in plain language, one or two questions at a tim
   connection, username+password)? Is there a free/test endpoint or sandbox to develop against?
 * **Credentials.** Secrets never go in a prompt, variable default, description or bot. They live in the Credential
   Vault (or an OAuth connection). Ask for the locker/credential *names*; look the attribute names up with the API.
-* **Where it runs.** Pure data/API work -> API Task (no device needed, fully testable by you). Needs a desktop app or
-  a UI -> TaskBot, and then: Windows or macOS? (the platform is fixed at creation) Which device will it run on?
+* **Where it runs.** The default is a Process (SKILL.md, "Process first"), unless the user prefers a master TaskBot; the question is what its workers are. Pure
+  data/API work -> API Task (no device needed, fully testable by you). Needs a desktop app or a UI -> TaskBot, and
+  then: Windows or macOS? (the platform is fixed at creation) Which device will it run on?
 * **Side effects.** Does it send email/messages, write to a shared database, change records, spend money? Those need a
-  safe way to test (a recipient the user names, a test table/key) -- see "Isolate before touching shared or
-  production state" in SKILL.md.
+  safe way to test (a recipient the user names, a test table/key) -- see "Isolate before touching shared state" in
+  `capabilities/api-task/ROLE.md`.
 * **Where to put it.** Default to the profile's build folder; else ask which folder (offer to create one). Build in the
   PRIVATE workspace.
 * **Does it need an AI step?** Writing/classifying/summarizing -> an AI Skill. "An assistant that decides what to do" ->
@@ -46,14 +47,15 @@ that to every bot author). Otherwise use REST Web Service / Python. When it appl
 in API Tasks, and that you'll find a real logo and upload it through the API.
 
 ## 2. Plan out loud (3-6 lines)
-State: the assets you'll build (type, platform, name, folder), the order (leaf tools first, skill next, agent last),
+State: the Process and the workers it calls (type, platform, name, folder), the order (workers first, then a skill, then an agent, then the Process),
 what you'll test and how, and anything that needs the user (a credential name, a device, a safe recipient). Get a quick
 yes, then go. Use clear names: `PascalCase` bots, a short prefix for a project (`Invoice_ParseEmail`).
 
-## 3. Build, test, iterate (the loop in SKILL.md)
-Build one piece, push it to the private folder, run it for real with realistic inputs (`run_cases`), read the
-actual outputs, fix, re-run. Then the failure paths. Then the piece that depends on it. Do not move on from a piece
-you haven't run. Describe every bot, input and output as you build (see `solution-design.md`).
+## 3. Build, test, iterate (SKILL.md, "The build path")
+Find the actions in the catalog (`scripts/catalog.py`; built-in actions before Python), build one worker from the
+skeleton, and hand it to `scripts/build_flow.build_solution` with realistic test cases: it runs the preflight, saves the
+worker, runs the cases, builds the Process around it and runs a request. Read the actual outputs, fix, re-run. Then the
+failure paths. Then the piece that depends on it. Do not move on from a piece you haven't run. Describe every bot, input and output as you build (see `solution-design.md`).
 * API Tasks: run them yourself (`run_cases`).
 * TaskBots: run them on the user's OWN device only (`run_on_device_and_capture_output`, run-as user from the profile).
   No profile device? Build and push, say it wasn't run, and tell the user exactly how to run it.
@@ -73,8 +75,8 @@ Finish with a short summary the user can act on:
 * What you ran and what came back (real values), and what you could NOT test.
 * How to run it themselves, anything they must configure (credentials, connections, a TaskBot device), and the
   bot-level descriptions to paste if you couldn't set them (only settable at creation; <=255 chars).
-* One or two sensible next steps (hardening with error handling, scheduling, wiring into an agent). Offer the
-  production-hardening pass once the happy path is proven.
+* One or two sensible next steps the Process now makes easy (an approval form, a second worker, an AI agent step, a
+  schedule). Error handling is not a next step: every worker is built with it from the start.
 
 ## 5. Clean up what you made
 Test scaffolding you created (throwaway probes, temp files) gets deleted. Real deliverables stay. Say which is which.
@@ -88,7 +90,9 @@ Only record things you verified by running them. Then mention to the user that t
 
 ## Best practices to apply (and explain briefly when relevant)
 * One responsibility per tool; small interfaces (ids in, status/counts out); state in a database, not in the agent's head.
-* Every tool returns `bSuccess` + `sErrorMessage`; failures are data. Initialize outputs first.
+* Every tool returns `bSuccess` + `sErrorMessage`; failures are data. Initialize outputs first, do the work in a Try, and
+  set `bSuccess` false in the Catch (the skeleton has this; the preflight holds a build that lacks it).
+* Built-in package actions before the Python package; say why when a script is the right tool.
 * Every bot, input, output, skill variable and agent tool is described (it's what an agent reads to decide).
 * Titles on every Step; a Comment where a decision isn't obvious.
 * Prefer a free/sandbox endpoint to develop against; never test destructive logic on real data (isolate).

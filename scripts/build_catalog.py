@@ -57,7 +57,68 @@ def _prune_attribute(attr: dict) -> dict:
         pruned["rules"] = checked
     if attr.get("hidden"):
         pruned["hidden"] = True
+    # What a person reads in the editor: the field's label, its help text and the value the editor starts with. Kept so the
+    # catalog can explain an action (scripts/catalog.py), not only validate one.
+    for key in ("label", "description"):
+        if isinstance(attr.get(key), str) and attr[key].strip():
+            pruned[key] = attr[key].strip()
+    if isinstance(attr.get("defaultValue"), dict) and attr["defaultValue"]:
+        pruned["default"] = attr["defaultValue"]
     return pruned
+
+
+#: Version of the on-disk catalog shape. 2 adds what explains a package (labels, descriptions, defaults, documentation
+#: links, deprecation) and what a package offers besides actions (If conditions, Loop iterators, package variables,
+#: triggers). catalog_is_stale() reports an older catalog so the next build refreshes it.
+CATALOG_FORMAT = 2
+
+
+def _text(value) -> str:
+    return value.strip() if isinstance(value, str) else ""
+
+
+def _describe(entry: dict, source: dict, keys=("description", "documentationUrl")) -> None:
+    """Copy the non-empty descriptive strings of `source` onto `entry`."""
+    for key in keys:
+        if _text(source.get(key)):
+            entry[key] = _text(source[key])
+
+
+def _prune_member(item: dict) -> dict:
+    """An If condition, Loop iterator or trigger of a package: what it is called, where it runs and the fields it takes."""
+    out = {"label": _text(item.get("label")), "allowedAgentTargets": item.get("allowedAgentTargets") or [],
+           "attributes": [_prune_attribute(a) for a in item.get("attributes") or []]}
+    _describe(out, item)
+    if item.get("deprecated") is True:
+        out["deprecated"] = True
+    out.update(_return_types(item))
+    return out
+
+
+def _package_extras(pkg: dict) -> dict:
+    """Everything about a package beyond its actions. Absent or empty parts are left out."""
+    out = {"catalogFormat": CATALOG_FORMAT}
+    if _text(pkg.get("label")):
+        out["label"] = _text(pkg["label"])
+    _describe(out, pkg)
+    for key in ("conditionals", "iterators", "triggers"):
+        members = {m["name"]: _prune_member(m) for m in pkg.get(key) or [] if isinstance(m, dict) and m.get("name")}
+        if members:
+            out[key] = members
+    variables = [{"name": v["name"], "type": v.get("type", ""), **({"description": _text(v["description"])} if _text(v.get("description")) else {}),
+                  "allowedAgentTargets": v.get("allowedAgentTargets") or []}
+                 for v in pkg.get("variables") or [] if isinstance(v, dict) and v.get("name") and v.get("deprecated") is not True]
+    if variables:
+        out["variables"] = variables
+    return out
+
+
+def _command_extras(cmd: dict) -> dict:
+    out = {}
+    _describe(out, cmd, ("description", "documentationUrl", "returnLabel", "returnDescription"))
+    if cmd.get("deprecated") is True:
+        out["deprecated"] = True
+    return out
 
 
 #: Per-machine home, same AA_HOME as scripts/config.py -- see that module's
@@ -245,6 +306,7 @@ def build_catalog_from_package_details(details_response: dict) -> dict:
                 "allowedAgentTargets": cmd.get("allowedAgentTargets", []),
                 "attributes": [_prune_attribute(a) for a in cmd.get("attributes", [])],
                 **_return_types(cmd),
+                **_command_extras(cmd),
             }
             for cmd in pkg.get("commands", [])
         }
@@ -252,6 +314,7 @@ def build_catalog_from_package_details(details_response: dict) -> dict:
             "packageKey": package_key,
             "packageVersion": pkg["packageVersion"],
             "commands": commands,
+            **_package_extras(pkg),
         }
     return catalog
 
@@ -266,7 +329,7 @@ def load_catalog(catalog_dir: str | None = None) -> dict:
     catalog_dir = catalog_dir or str(AA_HOME / "catalog")
     catalog = {}
     for fn in Path(catalog_dir).glob("*.json"):
-        entry = json.loads(fn.read_text())
+        entry = json.loads(fn.read_text(encoding="utf-8"))
         # File name is the safe_name write_catalog() used (Path(package_name).name),
         # not necessarily identical to the package's own "name" if it ever
         # contained a path separator -- but every real package name
@@ -282,7 +345,7 @@ def write_catalog(catalog: dict, out_dir: str) -> None:
         # Package names come from schema/metainfo data; strip any path
         # separators so a hostile or malformed name can't escape out_dir.
         safe_name = Path(package_name).name
-        (out_path / f"{safe_name}.json").write_text(json.dumps(entry, indent=2))
+        (out_path / f"{safe_name}.json").write_text(json.dumps(entry, indent=2), encoding="utf-8")
 
 
 def active_package_versions(client) -> dict:
@@ -310,16 +373,19 @@ def catalog_is_stale(client, catalog_dir: str | None = None) -> tuple[bool, list
     packages can be enabled or upgraded in the tenant at any time, and
     nothing else would notice."""
     catalog_dir = catalog_dir or str(AA_HOME / "catalog")
-    on_disk = {}
+    on_disk, formats = {}, []
     for fn in Path(catalog_dir).glob("*.json"):
         try:
-            entry = json.loads(fn.read_text())
+            entry = json.loads(fn.read_text(encoding="utf-8"))
             on_disk[fn.stem] = entry.get("packageVersion")
+            formats.append(entry.get("catalogFormat") or 1)
         except (json.JSONDecodeError, OSError):
             continue
 
     reasons = []
-    texts = [fn.read_text() for fn in Path(catalog_dir).glob("*.json")]
+    if formats and min(formats) < CATALOG_FORMAT:
+        reasons.append("catalog was built by an older plugin version (no descriptions, field labels, If conditions or Loop iterators): refresh it")
+    texts = [fn.read_text(encoding="utf-8") for fn in Path(catalog_dir).glob("*.json")]
     if any('"commands": {"' in x for x in texts) and not any('"returnType"' in x for x in texts):
         reasons.append("catalog has no return types (built before the return-type check): refresh it")
     for name, live_version in active_package_versions(client).items():

@@ -1,6 +1,6 @@
 # Connector or package? (when no action exists)
 
-Use this after the out-of-the-box check (`SKILL.md`: an existing package always wins). Ask only what the user has not already said, in plain words, then recommend one and get a yes.
+Use this after the out-of-the-box check (`SKILL.md`, "Reaching an outside system": an existing package always wins). Ask only what the user has not already said, in plain words, then recommend one and get a yes.
 `python3 scripts/capabilities.py extension --rest yes|no --local yes|no --repeated yes|no` returns the recommendation and which question is still open.
 
 ## The three questions
