@@ -1,7 +1,7 @@
 {
   "id": "ai-skill",
   "name": "AI Skill",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "min_core": "1.12.5",
   "kind": "asset",
   "status": "stable",
@@ -16,7 +16,8 @@
     "model connection"
   ],
   "docs": [
-    "skills/build/references/ai-skills.md"
+    "capabilities/ai-skill/ROLE.md",
+    "capabilities/ai-skill/references/ai-skills.md"
   ],
   "entrypoints": {
     "module": "scripts/aa_assets.py",

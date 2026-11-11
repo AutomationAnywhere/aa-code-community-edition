@@ -7,15 +7,14 @@ description: Guided, one-time-per-machine setup that connects this plugin's "bui
 
 Run this before using this plugin's "build" skill for the first time on a
 given machine, or whenever setup needs redoing (new credentials or
-switching to a different Control Room tenant -- a stale or incomplete
-*catalog* specifically is no longer something onboarding needs to fix by
-hand; see "build" skill's Step 0, which refreshes it live on its own).
+switching to a different Control Room tenant). A stale catalog is not a
+reason to onboard again: the build skill checks it at the start of every
+session and refreshes it with one request.
 This skill exists so first-time setup is a guided conversation with
-validation at each step, not "here's a README, good luck." **It's now
-just two things: an API key, and one API call that builds the whole
-package catalog** -- no browser step, no manual file downloads. That
-wasn't always true; see the note at the end of Step 4 if you're curious
-why.
+validation at each step, not "here's a README, good luck." **It is two
+things: a sign-in, typed into a local form in the browser so the key is
+never in the chat, and one API call that builds the whole package
+catalog.** Nothing else uses a browser and nothing is downloaded by hand.
 
 **Do not skip a validation step because it'll probably work.** Each step
 below ends with a concrete check; only move to the next step once that
@@ -147,32 +146,20 @@ to investigate (not typically credentials, since Step 2 already validated
 those) -- show the user the actual error before declaring onboarding
 done.
 
-**Why this used to be three manual steps with a required browser
-round-trip, and now isn't:** the full command/attribute schema every
-package needs was assumed to only be obtainable client-side, in an
-authenticated Control Room editor session -- there was no known API for
-it, so `scripts/extract_schema.js` scraped it out of the browser's own
-React state via a console script the user had to paste in by hand.
-That assumption turned out to be wrong: `POST /v3/packages/versions/
-details` (found from real Control Room network traffic, not AA's public
-docs -- undocumented the same way a couple of other endpoints this skill
-relies on are) returns the exact same full schema, batched for every
-package a tenant has, over a plain authenticated API call. Confirmed
-live: 151 packages/1,345 commands in one request, matching the browser
-extraction's completeness exactly (cross-checked against every real bot
-fixture in `tests/fixtures/real_bots/` with zero gaps). `refresh_catalog()`
-(`scripts/build_catalog.py`) wraps the whole thing: `fetch_package_
-metainfo()` to find every active package, `fetch_package_details()` to
-get their schemas in one batched call, then the same catalog-shaping
-logic as before. `extract_schema.js` and the old schema-file-based
-`build_catalog()` path still exist and still work (this repo's own dev
-test suite still uses a captured schema file), but a live tenant should
-never need them now.
+**Where the catalog comes from:** `refresh_catalog()` (`scripts/build_catalog.py`)
+asks the Control Room which packages are active (`fetch_package_metainfo()`)
+and reads all of them in one batched call (`fetch_package_details()`,
+`POST /v3/packages/versions/details`: found in the Control Room's own network
+traffic, not in its published API list). It keeps each action's fields and
+rules and also what explains them: descriptions, field labels, defaults, If
+conditions, Loop iterators, triggers and package variables, which
+`scripts/catalog.py` then answers questions from. `scripts/extract_schema.js`
+and the file-based `build_catalog()` remain only for this repository's own
+development tests.
 
-**This also means the catalog is never really "done" the way it used to
-be** -- packages can be enabled or upgraded in the tenant at any time,
-and a one-time capture at onboarding can't know about that. The "build"
-skill's Step 0 re-checks this on every build (`catalog_is_stale()`, one
+**The catalog is never "done"**: packages can be enabled or upgraded in the
+tenant at any time, and a capture at onboarding cannot know about that. The
+build skill re-checks this at the start of every session (`catalog_is_stale()`, one
 cheap GET) and refreshes automatically when something's changed --
 nothing to remember to re-run by hand.
 

@@ -3,7 +3,7 @@ aa_assets.py -- helpers for the Control Room assets that are NOT node-graph auto
 AI Skills (.prompt, content type application/vnd.aa.prompt) and AI Agents
 (application/vnd.aa.aiagent), plus the interface-description lint that every task, skill and
 agent tool needs. Every shape here was confirmed against real, live-edited assets
-(tests/fixtures/ai_assets/*). See skills/build/references/ai-skills.md, ai-agents.md and
+(tests/fixtures/ai_assets/*). See capabilities/ai-skill/references/ai-skills.md, capabilities/ai-agent/references/ai-agents.md and
 solution-design.md for the why.
 
 Typical use:
@@ -54,8 +54,10 @@ def lint_interface(variables: list, label: str = "", require_status_outputs: boo
         if len((v.get("description") or "").strip()) < MIN_DESCRIPTION_CHARS:
             issues.append(f"{pre}{v['name']} has no meaningful description (needs what it is, format, an example, "
                           f"and where the value comes from or goes next)")
-    if require_status_outputs and outs and not {"bSuccess", "sErrorMessage"} <= set(outs):
-        issues.append(f"{pre}outputs {outs} should include bSuccess and sErrorMessage so a caller can tell failure from empty")
+    if require_status_outputs and not {"bSuccess", "sErrorMessage"} <= set(outs):
+        # Also when there are no outputs at all: a tool that returns nothing gives its caller no way to tell that it failed.
+        have = f"outputs {outs}" if outs else "no outputs; they"
+        issues.append(f"{pre}{have} should include bSuccess and sErrorMessage so a caller can tell failure from empty")
     if not ins and not outs:
         issues.append(f"{pre}has no input or output variables at all")
     return issues

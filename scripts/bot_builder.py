@@ -127,10 +127,9 @@ class Var:
 
 
 class Literal:
-    """Marks a STRING field value as literal text that must NOT be read as an expression, though it contains `$` signs: an Excel formula
-    with absolute references (`=SUM($C$2:$C$4)`), a price list (`Pay $500 and $1,200.50`). A plain str with a `$..$` pair is saved as an
-    expression, and the deploy then fails with a generic preprocessing error because the pair is parsed as a variable (verified live,
-    2026-11-04, for Excel Set cell formulas and API Task input defaults). Saved as {"type": "STRING", "string": text}."""
+    """Marks a STRING field value as literal text in which NO dollar sign starts a variable: an Excel formula with absolute references
+    (`=SUM($C$2:$C$4)`), a price list (`Pay $500 and $1,200.50`). Without it a `$..$` pair that looks like a token is read as a variable.
+    Saved as an expression with every dollar doubled (`=SUM($$C$$2:$$C$$4)`), the editor's own escape; see text_value for what was run."""
 
     def __init__(self, text: str):
         self.text = text
@@ -262,27 +261,95 @@ _LITERAL_VALUE_KEY = {
 # as an expression. No such case has been observed in the real bot
 # fixtures; revisit if one turns up.
 #
-# CONFIRMED GOTCHA (live, costly to diagnose -- ~20 round trips against a
-# real tenant before root-causing): once a field contains even ONE real
-# $token$ and gets saved as an "expression" (not a plain "string"), AA's
-# OWN deploy-time preprocessing scans the ENTIRE field text for "$"
-# characters -- including inside SQL comments, prose, anything. A single
-# unpaired "$" anywhere else in that same field (e.g. a literal dollar
-# sign in a price-formatting string, `'; $' || round(...)`) breaks that
-# scan and produces a maximally unhelpful "Deployment compilation failed
-# ... preprocessing error" with zero detail about which field or why --
-# not a RUN_FAILED, a DEPLOY_FAILED, so it happens before anything
-# executes. This is invisible to _VARIABLE_TOKEN_PATTERN above (which
-# only looks for well-formed tokens) and to find_type_mismatches/
-# compile_bot's own validation -- nothing in this codebase catches it
-# before a live push. Fix: replace any literal "$" character sharing a
-# field with a real token with chr(36) (SQL) or the equivalent for
-# whatever language that field's text is in, including in comments.
-# Confirmed reproducing and fixing this against TopDealsAnalyzer's
-# deal-ranking SQL (top_deals_update.sql) once a $sUserEmail$-style scope
-# token was added next to an existing literal "$" used for dollar-sign
-# price formatting.
-_VARIABLE_TOKEN_PATTERN = re.compile(r"\$[A-Za-z_][^\s$]*\$")
+# THE DOLLAR RULE (see text_value below, which applies it): in an expression a literal dollar sign is written `$$`.
+# Once a field holds even one real $token$ it is saved as an "expression" and Control Room's deploy-time preprocessing
+# scans the WHOLE text for "$". Two unescaped literal dollars then read as one variable ("$500 and $1,200.50" is the
+# "variable" `500 and `) and the deploy fails with a generic "preprocessing error" that names no field. Doubling every
+# literal dollar avoids it; text_value/escape_dollars do that for a lone dollar, so callers write text naturally.
+# Whitespace is allowed only inside a double-quoted key, so `$dRow{"First Name"}$` is one token while
+# "Pay $abc and $def" (a space outside quotes between the two dollar signs) is still plain text.
+_VARIABLE_TOKEN_PATTERN = re.compile(r'\$[A-Za-z_](?:"(?:[^"\\]|\\.)*"|[^\s$"])*\$')
+
+
+def scan_text(text: str):
+    """Split text into ("token", "$name$"), ("escaped", "$$"), ("dollar", "$") and ("text", ...) pieces, left to right.
+    A `$variable$` token wins over an escape, so "$sA$$sB$" is two tokens, not a token, an escape and text."""
+    i, start, n = 0, 0, len(text)
+    while i < n:
+        if text[i] != "$":
+            i += 1
+            continue
+        if start < i:
+            yield "text", text[start:i]
+        m = _VARIABLE_TOKEN_PATTERN.match(text, i)
+        if m:
+            yield "token", m.group(0)
+            i = m.end()
+        elif text.startswith("$$", i):
+            yield "escaped", "$$"
+            i += 2
+        else:
+            yield "dollar", "$"
+            i += 1
+        start = i
+    if start < n:
+        yield "text", text[start:]
+
+
+def variable_tokens(text) -> list:
+    """The `$variable$` tokens in `text`, in order, ignoring escaped dollars: "$$abc$$" holds none."""
+    return [piece for kind, piece in scan_text(text) if kind == "token"] if isinstance(text, str) else []
+
+
+def has_variable_token(text) -> bool:
+    """True when `text` holds at least one `$variable$` token."""
+    return bool(variable_tokens(text))
+
+
+def escape_dollars(text: str, all_literal: bool = False) -> str:
+    """Write `text` the way Control Room wants it in an expression: every dollar sign that is not part of a `$variable$`
+    token doubled. `$$` already in the text is kept (it is how a person types one dollar in the editor). With `all_literal`
+    nothing is a token or an escape: every dollar sign is doubled."""
+    if all_literal:
+        return text.replace("$", "$$")
+    return "".join("$$" if kind == "dollar" else piece for kind, piece in scan_text(text))
+
+
+def text_value(text, data_type: str = "STRING", literal_without_token: bool = False) -> dict:
+    """The saved value for text in a STRING-like field. THE one rule for dollar signs; every helper that builds a value from
+    text goes through it, so two helpers can never save the same text two ways.
+
+    * no dollar sign: a literal, {"string": text}.
+    * any dollar sign: an expression in which `$variable$` tokens stay and every other dollar is written `$$`, the editor's
+      own escape. "Price: $100" is saved as the expression "Price: $$100" and runs as "Price: $100".
+    * `Literal("=SUM($C$2:$C$4)")`: nothing is a token, every dollar is doubled.
+
+    Verified live (2026-11-10, String: Assign and Json: Get node value in an API Task): the expression "Price: $$100"
+    returned "Price: $100"; "Hi $sName$, price $$100" returned "Hi Ada, price $100"; "=SUM($$C$$2:$$C$$4)" returned
+    "=SUM($C$2:$C$4)"; the expression "$$.id" read the JSON path "$.id". A plain {"string": "Price: $100"} also runs, but the
+    editor marks a lone dollar in a text field as an error, and {"string": "Price: $$100"} runs as "Price: $$100".
+
+    `literal_without_token` keeps text that has no token as a plain string (script source: a regex `$` or a SQL `$$` quote
+    in a Python script must not be rewritten when nothing in it is a variable)."""
+    if isinstance(text, Literal):
+        raw = text.text
+        return {"type": data_type, "expression": escape_dollars(raw, all_literal=True)} if "$" in raw else {"type": data_type, "string": raw}
+    if not isinstance(text, str) or "$" not in text:
+        return {"type": data_type, "string": text}
+    if literal_without_token and not has_variable_token(text):
+        return {"type": data_type, "string": text}
+    return {"type": data_type, "expression": escape_dollars(text)}
+
+
+def iter_nodes(nodes: list, path: str = ""):
+    """Yield (node, path) for every node of a bot in document order: children AND branches (an If's Else/Else if, a Try's
+    Catch/Finally) and whatever sits inside them. Checks that walk only `children` miss everything in an Else or a Catch,
+    which is where error handling lives; use this walker for any check that must see the whole bot."""
+    for n in nodes or []:
+        node_path = f"{path}/{n.get('commandName')}"
+        yield n, node_path
+        yield from iter_nodes(n.get("children", []), node_path)
+        yield from iter_nodes(n.get("branches", []), node_path)
 
 
 def make_attribute_value(attribute_type: str, value) -> dict:
@@ -297,8 +364,7 @@ def make_attribute_value(attribute_type: str, value) -> dict:
     if isinstance(value, PlainValue):
         if data_type != "CREDENTIAL":
             raise ValueError("PlainValue is only for CREDENTIAL-typed fields; use a normal value for other types.")
-        key = "expression" if _VARIABLE_TOKEN_PATTERN.search(value.text) else "string"   # a variable's value at run time
-        return {"type": "STRING", key: value.text}
+        return text_value(value.text)                       # an expression when it reads a variable at run time
 
     if isinstance(value, CredentialRef):
         return {
@@ -329,8 +395,7 @@ def make_attribute_value(attribute_type: str, value) -> dict:
         path = f"${value.name}$" if isinstance(value, Var) else str(value)
         if not path.startswith(("file://", "repository://")):
             path = "file://" + path
-        key = "expression" if _VARIABLE_TOKEN_PATTERN.search(path) else "string"
-        return {"type": "FILE", key: path}
+        return text_value(path, "FILE")
 
     if isinstance(value, Var):
         return {"type": data_type, "expression": f"${value.name}$"}
@@ -338,7 +403,7 @@ def make_attribute_value(attribute_type: str, value) -> dict:
     if isinstance(value, Literal):
         if data_type != "STRING":
             raise ValueError("Literal(...) is only for STRING-typed fields.")
-        return {"type": "STRING", "string": value.text}
+        return text_value(value)
 
     # SESSION is a compound value type: confirmed against real bot JSON
     # (tests/fixtures/real_bots/UpsertListings.json, Database
@@ -419,7 +484,10 @@ def make_attribute_value(attribute_type: str, value) -> dict:
     # far is a bare variable reference) -- passing a non-expression value
     # here correctly falls through to the "no literal-value serialization"
     # error below rather than guessing one.
-    if data_type in ("STRING", "NUMBER", "DATETIME") and isinstance(value, str) and _VARIABLE_TOKEN_PATTERN.search(value):
+    if data_type == "STRING" and isinstance(value, str):
+        # Script source (CODE) stays a plain string unless it reads a variable; all other text follows the one rule.
+        return text_value(value, literal_without_token=(attribute_type == "CODE"))
+    if data_type in ("NUMBER", "DATETIME") and has_variable_token(value):
         return {"type": data_type, "expression": value}
 
     # LIST and DICTIONARY literals accept plain Python values (str/int/
@@ -629,8 +697,7 @@ def find_type_mismatches(nodes: list, variables: list) -> list[str]:
         data_type = value.get("type")
         if not expr or data_type not in ("STRING", "NUMBER"):
             return
-        for m in _VARIABLE_TOKEN_PATTERN.finditer(expr):
-            token = m.group(0)[1:-1]
+        for token in (t[1:-1] for t in variable_tokens(expr)):
             if any(c in token for c in ".[{"):
                 continue
             var_type = var_types.get(token)
@@ -642,14 +709,9 @@ def find_type_mismatches(nodes: list, variables: list) -> list[str]:
                     f"${token}.{var_type.capitalize()}:{convert_to}$ instead."
                 )
 
-    def walk(node_list, path):
-        for n in node_list:
-            node_path = f"{path}/{n.get('commandName')}"
-            for a in n.get("attributes", []):
-                check_value(a.get("value"), f"{node_path}.{a['name']}")
-            walk(n.get("children", []), node_path)
-
-    walk(nodes, "")
+    for n, node_path in iter_nodes(nodes):
+        for a in n.get("attributes", []):
+            check_value(a.get("value"), f"{node_path}.{a['name']}")
     return issues
 
 
@@ -666,8 +728,7 @@ def credential_value_problem(value, var_types: dict):
         missing = [k for k in ("lockerName", "name", "attributeName") if not picked.get(k)]
         return f"the Credential Vault pick has no {', '.join(missing)}." if missing else None
     if value.get("expression"):
-        for m in _VARIABLE_TOKEN_PATTERN.finditer(value["expression"]):
-            token = m.group(0)[1:-1]
+        for token in (t[1:-1] for t in variable_tokens(value["expression"])):
             if var_types.get(token, "CREDENTIAL") != "CREDENTIAL":
                 return (f"${token}$ is a {var_types[token]} variable, but a Variable-mode credential field needs a "
                         f"credential-typed one -- use an insecure string (PlainValue) for a non-secret value.")
@@ -683,16 +744,11 @@ def find_credential_field_issues(nodes: list, variables: list) -> list[str]:
     var_types = {v["name"]: v["type"] for v in variables}
     issues = []
 
-    def walk(node_list, path):
-        for n in node_list:
-            node_path = f"{path}/{n.get('commandName')}"
-            for a in n.get("attributes", []):
-                problem = credential_value_problem(a.get("value"), var_types)
-                if problem:
-                    issues.append(f"{node_path}.{a['name']}: {problem}")
-            walk(n.get("children", []), node_path)
-
-    walk(nodes, "")
+    for n, node_path in iter_nodes(nodes):
+        for a in n.get("attributes", []):
+            problem = credential_value_problem(a.get("value"), var_types)
+            if problem:
+                issues.append(f"{node_path}.{a['name']}: {problem}")
     return issues
 
 
@@ -1006,10 +1062,8 @@ def make_log_to_server_node(text: str, variable_names: list | None = None, log_l
     the same lowercasing convention seen in the debugger protocol's
     watchVariables earlier this session) -- not the CamelCase names as
     declared in the bot's own "variables" array."""
-    text_value = ({"type": "STRING", "expression": text} if _VARIABLE_TOKEN_PATTERN.search(text)
-                  else {"type": "STRING", "string": text})
     attributes = [
-        {"name": "textToLog", "value": text_value},
+        {"name": "textToLog", "value": text_value(text)},
         {"name": "variables", "value": {"type": "VARIABLEMAP", "variableMapNames": [n.lower() for n in (variable_names or [])]}},
         {"name": "tags", "value": {"type": "STRING", "string": tags}},
         {"name": "logLevel", "value": {"type": "STRING", "string": log_level}},

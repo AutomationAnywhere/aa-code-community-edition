@@ -1,7 +1,7 @@
 # Process first
 
-When the user can build Processes, **every solution is a Process that calls the TaskBots and API Tasks that do the work**, even a
-simple one. A one-step automation is a Process with one worker step. When the solution grows (a form, an approval, a branch, an
+**Every solution is a Process that calls the TaskBots and API Tasks that do the work**, even a simple one. This is the default, not a
+choice to offer: build a worker on its own only when this user cannot build Processes. A one-step automation is a Process with one worker step. When the solution grows (a form, an approval, a branch, an
 AI agent step, a second worker), it grows by extending the Process; the workers stay small and single-purpose.
 
 Why: a Process is the unit people run, schedule, monitor and hand work to. It gives forms, approvals, branching and one place that
@@ -39,6 +39,14 @@ with a form step for approvals), one sentence at a time and only when it fits th
 the user cannot build.
 
 ## Building it
+
+One worker: `scripts/build_flow.build_solution(client, project=..., worker_name=..., content=..., target=..., cases=[...], process_test={...})`
+builds and tests the worker, then builds and runs the Process around it (a start form with a box per input, the worker step, an end that
+fails when the worker returns `bSuccess` false). Run live on 2026-11-10 with an API Task: the request ended `SUCCESS`, and with the worker
+failing it ended `ERROR`. Its result records that this user can build Processes, so `entitlements.py show` is right for the next build.
+`in_process=False` builds the worker alone, for a user who cannot build Processes.
+
+More than one worker, or forms, decisions and agents:
 
 Order: workers first (TaskBot / API Task), then AI skills and agents they use, then the Process that calls them, then check the
 Process in. The Process step shapes are in `capabilities/process/ROLE.md`; `scripts/process_builder.py` builds and checks them

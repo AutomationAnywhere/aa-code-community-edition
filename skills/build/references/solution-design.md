@@ -3,7 +3,7 @@
 When the request is a *system* -- fetch tools, an analyzer, an AI skill, an agent that orchestrates them --
 the quality bar is: **someone (or some LLM) who has never seen the build can pick the right tool, call it
 correctly, and tell whether it worked, from the metadata alone.** This file is the checklist; the mechanics
-are in `ai-skills.md`, `ai-agents.md` and `live-patching-and-gotchas.md`.
+are in `capabilities/ai-skill/references/ai-skills.md`, `capabilities/ai-agent/references/ai-agents.md` and `live-patching-and-gotchas.md`.
 
 ## 0. Need something no action covers? A custom package -- with a constraint
 
@@ -25,7 +25,7 @@ Write them as you build, for every one of these (`scripts/aa_assets.py` has `lin
 | `bSuccess` / `sErrorMessage` | what true/false mean; that `sErrorMessage` also carries warnings on success |
 | Skill variables | same as inputs, plus a representative default value |
 | Agent variables, `USER_GOAL`, tool `annotation`s | the agent's inputs and when each tool applies |
-| Steps / comments | a titled `Step` per phase; a `Comment` for each non-obvious decision (existing rules in SKILL.md) |
+| Steps / comments | a titled `Step` per phase; a `Comment` for each non-obvious decision (`capabilities/api-task/ROLE.md`, section 4) |
 
 A good variable description: `"Email address identifying who is running this search (e.g.
 \"person@example.com\"). Listings are saved under this username, and only this username's earlier listings

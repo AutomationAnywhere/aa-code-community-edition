@@ -5,7 +5,7 @@
 Describe an automation in plain English; Claude builds it **directly in your Automation Anywhere Control Room**, runs it
 for real, shows you the actual results, and iterates until it works.
 
-It builds and edits **Processes (with forms, decisions, parallel branches, Go to and AI agent steps), API Tasks, TaskBots (Windows or macOS), AI Skills (prompts) and AI Agents with their tools**, and writes a **design document (PDD)** for any of them from its code. It
+It builds and edits **Processes (with forms, decisions, parallel branches, Go to and AI agent steps), API Tasks, TaskBots (Windows or macOS), AI Skills (prompts) and AI Agents with their tools**, and writes a **design document (PDD)** for any of them from its code. **Every solution is built inside a Process, even a single bot**, so a form, an approval, a second bot or an AI agent step can be added later without rebuilding anything. It
 doesn't hand you JSON to paste: it uses Control Room's own API to create folders and bots, save them, run them, read their
 outputs, fix what's wrong and re-run. It tests API Tasks itself and runs TaskBots on *your own* connected machine.
 
@@ -106,6 +106,11 @@ How it works well, in short: it follows a **playbook** (ask only what's missing 
 run it -> read the real output -> fix -> repeat -> hand off a clear summary), describes every bot/input/output so AI agents
 can use them, and **never claims something works without a run it just did**.
 
+Every build takes one path (`scripts/build_flow.py`): it looks the actions up in your Control Room's catalog
+(`scripts/catalog.py`: built-in package actions first, Python only with a stated reason), checks the bot before anything
+is created (`scripts/preflight.py`: what the editor would flag, plus error handling, status outputs, closed sessions,
+names and descriptions), saves it, runs your test cases, then builds the Process around it and runs a request through it.
+
 ## How the assets fit together
 
 Everything it builds is one of a few asset types. They call each other in one direction only, which is what decides what you can combine.
@@ -133,7 +138,8 @@ flowchart TD
     Pkg -.->|"adds actions to"| Bot
 ```
 
-* **API Task** is the default: headless, fast, tested entirely through the API. It can call AI Skills. It cannot drive a screen or run a TaskBot.
+* **Process** is the shape of every solution: the thing people start, schedule and monitor. It calls the workers below, and it is where forms, approvals, decisions and agent steps are added.
+* **API Task** is the default worker: headless, fast, tested entirely through the API. It can call AI Skills. It cannot drive a screen or run a TaskBot.
 * **TaskBot** is for anything that needs a screen, a file on a machine or a desktop app. It runs on *your own* connected device, and can call an API Task.
 * **UI automation is part of TaskBots**, not a separate asset. Inside a bot you choose one web engine: **Recorder** (the device's browser through the
   Automation Anywhere extension; also drives desktop apps) or **Universal Web Automation** (a custom package that starts its own Playwright browser,
@@ -288,12 +294,15 @@ Run it right after onboarding to see the whole loop work in *your* tenant.
 hooks/hooks.json       Claude Code hooks (learnings in at start, capture reminder at end)
 skills/
   onboarding/SKILL.md  guided one-time setup
-  build/SKILL.md       the main skill
-  build/references/    playbook, troubleshooting, example prompts, confirmed node shapes, Control Room API index,
-                       self-testing, AI skills, AI agents, solution design, live-patching gotchas, community learnings
+  build/SKILL.md       the main skill: a short router (the rules, the one build path, which capability pack to read)
+  build/references/    playbook, the worker skeleton, troubleshooting, example prompts, confirmed node shapes, Control Room
+                       API index, self-testing, solution design, project layout, live-patching gotchas, community learnings
   explain/SKILL.md     design document (PDD) written from the saved code alone
   improve/SKILL.md     record / share learnings, update, maintainers' merge
 scripts/
+  build_flow.py        the one path every build takes: preflight, save, run the cases, build and run the Process around it
+  preflight.py         every check a bot must pass before it is pushed (errors, practice rules, advice), in one registry
+  catalog.py           ask the command catalog: packages, search, actions, show (one action in full, with a step to copy)
   aa_client.py         Control Room API client (push, run/test, run_cases, devices, run on device, package upload)
   aa_package_api.py    CLI: list / upload / set-default custom package versions
   ui_nodes.py          Recorder / Keystrokes / browser open + close nodes for web UI TaskBots (cloned from real captured nodes)
@@ -303,7 +312,7 @@ scripts/
   capabilities.py      finds and routes the capability packs
   review.py            the pre-release gate (capabilities, credentials, changelog, version bump, tests)
   new_package.py       scaffold a new custom package project (SDK jars + working template)
-capabilities/          one folder per capability pack (manifest + docs + tests + fixtures); the architecture above
+capabilities/          one folder per capability pack (manifest, ROLE.md with how to build it, references, fixtures); the architecture above
 package-sdk/           bundled A360 package SDK jars + javadoc, AA samples, a full Twilio sample, and the starter template
   bot_builder.py       declarative steps -> validated automation JSON
   build_catalog.py     builds the per-tenant command catalog

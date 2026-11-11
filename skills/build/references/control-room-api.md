@@ -5,10 +5,10 @@ Control Room.** Every folder ID, file ID, credential locker name, running
 job, and execution result this skill needs is reachable through a
 documented REST endpoint with your existing API key -- there is no
 legitimate reason to click through the Control Room UI or drive a browser
-to *find* something. The only genuinely browser-dependent step in this
-entire plugin is the one-time schema capture in onboarding (see
-`skills/onboarding/SKILL.md` Step 5), because that data only exists
-client-side. Everything else below has a real endpoint.
+to *find* something. The plugin opens a browser in two places only: the
+local sign-in form of onboarding (so the API key is never typed in chat),
+and `scripts/editor_check.py` when the user wants the editor's own verdict
+on a saved file. Everything else below has a real endpoint.
 
 This file is generated from **this tenant's own live Swagger docs**
 (`<base_url>/swagger/`), not from AA's public documentation -- a real
@@ -74,7 +74,7 @@ ID." Base path `/v2/repository`.
 | POST | `/files` | Create a bot/file. Wrapped by `AAClient.create_bot()`. **Not found in any spec this file was built from** (checked `v2/repository-management-api.yaml` specifically -- it lists every other `/files*` path below but not a bare `POST /files`). Confirmed working live regardless; either it's documented in one of the specs `/swagger/` lists that hasn't been checked yet (device-pools, license, blm, aari-process/team-management, um-api, botinsight -- none fetched for this reference), or it's genuinely undocumented the way the debugger WebSocket is. Worth checking the unfetched specs before assuming the latter. |
 | DELETE | `/files/{id}` | Delete a file. Fails `412` if the file is checked out -- see `references/self-testing.md`'s checkout note; resaving content to the existing ID is usually the right move instead of delete+recreate. |
 | GET | `/files/{fileid}/content` | Fetch a bot's current JSON. Wrapped by `AAClient.get_bot_content()`. |
-| PUT | `/files/{fileid}/content` | Push new bot JSON (this **is** the "check in" action -- see `skills/build/SKILL.md`). Wrapped by `AAClient.save_bot_content()`. |
+| PUT | `/files/{fileid}/content` | Push new bot JSON (this saves the working copy; see `capabilities/api-task/ROLE.md`, "In the Control Room"). Wrapped by `AAClient.save_bot_content()`. |
 | GET | `/files/{fileid}/parents` | Get a file's immediate parent folder(s) -- handy for confirming where something actually lives without a directory listing. |
 | GET | `/files/{fileid}/dependencies` | List a bot's declared subtask dependencies. |
 | PUT | `/files/{fileid}/dependencies/{workspaceId}` | Set a bot's dependencies. Body: `{"childFileIds": [...]}`. **`AAClient.set_dependencies()` currently calls `PUT /files/{fileid}/dependencies` with no `{workspaceId}` segment -- this doesn't match the documented path and has not been exercised live this session. Verify against a real call (check the response, not just a 2xx) before trusting it; if it's wrong, `workspaceId` is very likely the same numeric id that shows up as `workspaceId` in a bot's own metadata response (private-workspace pushes reported the calling user's own id there in this tenant).** |
