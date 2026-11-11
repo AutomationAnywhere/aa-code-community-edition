@@ -303,6 +303,8 @@ scripts/
   capabilities.py      finds and routes the capability packs
   review.py            the pre-release gate (capabilities, credentials, changelog, version bump, tests)
   new_package.py       scaffold a new custom package project (SDK jars + working template)
+  build_state.py       build state (state.json) and the saved model choice per role for the build workflow
+agents/                Claude Code subagents for the build workflow (plan reviewer, run checker, diagnoser)
 capabilities/          one folder per capability pack (manifest + docs + tests + fixtures); the architecture above
 package-sdk/           bundled A360 package SDK jars + javadoc, AA samples, a full Twilio sample, and the starter template
   bot_builder.py       declarative steps -> validated automation JSON

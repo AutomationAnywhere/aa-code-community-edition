@@ -592,3 +592,6 @@ Two nodes, both from package `Document-Extraction` (Windows Bot Agents only). Bu
   ran through the API but the editor flagged the content, and the Control Room's message named `inputFilePath`, not the real field.
 - Packages needed in the bot's `packages`: `Document-Extraction`, `Step`, `String`. Give each Step a `title`.
 
+## A Python API Task that returns one JSON object (confirmed on a tenant, AR reconciliation tests)
+One `PythonAPITask` script can hold an API Task's whole logic. Add `PythonAPITask` to `packages`. `openScript` needs `returnTo` a Python session (without it the task fails "Unable to find any open session"). Inputs go in as one separator-joined string that the script splits. One `executeFunction` returns one JSON string; `Json: getnodevalue` steps then read each key into a STRING variable. Return BOOLEAN results as the text `true` or `false` and assign them to a BOOLEAN variable through an If. The script's error path must return every key the parser reads, with empty or zero defaults, or the task fails at the first missing key ("Unsupported node type provided in the session") instead of returning `bSuccess` false. The alternative, one `executeFunction` per output, also works. Recorded learnings: 79d4c885f3, b2d2782fbf.
+
