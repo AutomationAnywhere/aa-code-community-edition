@@ -208,6 +208,9 @@ Process. Build it before the Process that calls it.
 
 ## Step 0: Catalog setup and freshness -- run this check on EVERY build, not just the first
 
+**Which Control Room?** If the user names a profile (a nickname such as "TrainingCR") or says to use another Control Room, follow the
+`/aa-code-ce:switch-profile` skill first. Otherwise say which profile is in use before the first write to it.
+
 **If nothing exists under `~/.aa-code-ce/` yet, run the
 `/aa-code-ce:onboarding` skill first** -- it collects
 credentials and builds the initial catalog conversationally, with

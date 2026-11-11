@@ -7,6 +7,7 @@ capability or behavior, major = something existing users must change.
 ## 2.12.0
 - **Several Control Rooms on one machine.** Onboarding now asks for a **Nickname** and saves each connection as its own profile under `~/.aa-code-ce/profiles/<nickname>/` (connection, default folder and run-as user, token cache, command catalog). Adding another Control Room no longer replaces the first, and going back to it needs no re-onboard.
 - **New: `scripts/profiles.py`.** `list`, `use <nickname>` (every later command talks to that Control Room), `current`, and `migrate <nickname>` (gives an existing single connection a nickname; do this once before adding a second). `AA_PROFILE=<nickname>` before one command uses a profile for that command only. The newest onboarded profile becomes the one in use.
+- **New skill: `/aa-code-ce:switch-profile`.** Say "switch to TrainingCR", "which Control Room am I on?" or name a profile in a request; it matches the nickname, switches, and confirms the login. A request that names a different profile for one task runs that task against it without changing the one in use.
 - Existing installs keep working unchanged until migrated: with no profile in use, the old flat files are read as before. `setup.py check` reports the profile in use and prompts for `migrate`; `setup.py reset` forgets only the profile in use. Learnings, the private Python environment and the secret-store entries (already keyed by URL and username) stay shared.
 
 ## 2.11.0

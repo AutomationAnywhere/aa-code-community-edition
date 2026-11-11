@@ -161,13 +161,14 @@ usable only when its parent is.
 
 ---
 
-## The four skills
+## The five skills
 
 | Command | Use it to |
 |---|---|
 | `/aa-code-ce:onboarding` | one-time setup per machine (or when your API key / tenant changes) |
 | `/aa-code-ce:build` | build, edit, test automations (also triggers when you just describe what you want) |
 | `/aa-code-ce:explain` | write a full design document (PDD) for a Process or bot from its code alone |
+| `/aa-code-ce:switch-profile` | switch between saved Control Rooms by nickname, in plain language ("use TrainingCR") |
 | `/aa-code-ce:improve` | review what the plugin learned from your session, share it, update the plugin |
 
 ## How your login is kept safe
