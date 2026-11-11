@@ -4,6 +4,7 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule: {interval: weekly}
-  # Python dependencies are deliberately NOT managed here. Dependabot raises the version floors in requirements.txt
-  # (for example requests>=2.34.2, which needs Python 3.10+) and cannot regenerate the hash-locked requirements.lock files.
-  # Refresh them by hand with the commands in SECURITY.md ("Supply chain"), keeping the Python 3.9 floor.
+  # Python dependencies are deliberately NOT managed here. requirements.txt and requirements-dev.txt pin exact versions
+  # (one per Python range, for example requests 2.32.5 on Python 3.9 and 2.34.2 on 3.10+), and dependabot cannot regenerate
+  # the hash-locked requirements.lock files that must stay in step with them. Refresh both by hand with the commands in
+  # SECURITY.md ("Supply chain"), keeping the Python 3.9 floor.

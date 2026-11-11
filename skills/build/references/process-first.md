@@ -1,8 +1,10 @@
 # Process first
 
-**Every solution is a Process that calls the TaskBots and API Tasks that do the work**, even a simple one. This is the default, not a
-choice to offer: build a worker on its own only when this user cannot build Processes. A one-step automation is a Process with one worker step. When the solution grows (a form, an approval, a branch, an
-AI agent step, a second worker), it grows by extending the Process; the workers stay small and single-purpose.
+**The default is a Process that calls the TaskBots and API Tasks that do the work**, even for a simple solution. Propose it
+and build it without asking. Build a worker on its own only when this user cannot build Processes, or when the user says
+they prefer a master TaskBot (see "When the user prefers a master TaskBot"). A one-step automation is a Process with one
+worker step. When the solution grows (a form, an approval, a branch, an AI agent step, a second worker), it grows by
+extending the Process; the workers stay small and single-purpose.
 
 Why: a Process is the unit people run, schedule, monitor and hand work to. It gives forms, approvals, branching and one place that
 shows the whole flow. A loose TaskBot or API Task cannot grow into that without being rebuilt.
@@ -44,7 +46,19 @@ One worker: `scripts/build_flow.build_solution(client, project=..., worker_name=
 builds and tests the worker, then builds and runs the Process around it (a start form with a box per input, the worker step, an end that
 fails when the worker returns `bSuccess` false). Run live on 2026-11-10 with an API Task: the request ended `SUCCESS`, and with the worker
 failing it ended `ERROR`. Its result records that this user can build Processes, so `entitlements.py show` is right for the next build.
-`in_process=False` builds the worker alone, for a user who cannot build Processes.
+`in_process=False` builds the worker alone, for a user who cannot build Processes or who prefers a master TaskBot.
+
+## When the user prefers a master TaskBot
+
+A master TaskBot is one TaskBot that calls the other bots as sub-tasks. If the user says they prefer one, or already has
+one, build it that way. It is allowed. The Process stays the default only when the user has not said.
+
+* Build the workers with `build_solution(..., in_process=False)` or `build_automation`, and the master TaskBot calls them.
+* Say once, in one sentence, what a Process would add: forms, approvals, decisions, AI agent steps, and one place that
+  shows the flow. Then respect the choice and do not raise it again.
+* Offer to remember it: `scripts.config.save_profile({"solution_shape": "master_taskbot"})` (or `"process"`), read back
+  with `scripts.config.load_profile()`. Ask first. When the profile says `master_taskbot`, build that way without asking.
+* The user can change their mind at any time. A user who cannot build Processes (entitlements) is a separate case above.
 
 More than one worker, or forms, decisions and agents:
 

@@ -20,7 +20,7 @@ Ask the minimum from this list, in plain language, one or two questions at a tim
   connection, username+password)? Is there a free/test endpoint or sandbox to develop against?
 * **Credentials.** Secrets never go in a prompt, variable default, description or bot. They live in the Credential
   Vault (or an OAuth connection). Ask for the locker/credential *names*; look the attribute names up with the API.
-* **Where it runs.** Every solution is a Process (SKILL.md, "Process first"); the question is what its workers are. Pure
+* **Where it runs.** The default is a Process (SKILL.md, "Process first"), unless the user prefers a master TaskBot; the question is what its workers are. Pure
   data/API work -> API Task (no device needed, fully testable by you). Needs a desktop app or a UI -> TaskBot, and
   then: Windows or macOS? (the platform is fixed at creation) Which device will it run on?
 * **Side effects.** Does it send email/messages, write to a shared database, change records, spend money? Those need a

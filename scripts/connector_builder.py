@@ -388,8 +388,11 @@ def _authentication(spec: dict, base: str, auth: str = None):
 
 # ------------------------------------------------------------------ the logo
 
+# Checked first, on the text as given (only the leading <?xml ...?> declaration has been removed).
+_UNSAFE_XML = [(r"<!\s*DOCTYPE", "a DOCTYPE declaration"), (r"<!\s*ENTITY", "an ENTITY declaration"),
+               (r"<\?", "an XML processing instruction")]
 _UNSAFE_SVG = [(r"<\s*script", "script"), (r"<\s*foreignObject", "foreignObject"), (r"\son\w+\s*=", "onload"),
-               (r"<!ENTITY", "entity"), (r"""(?:xlink:)?href\s*=\s*["'](?!#)""", "external reference")]
+               (r"""(?:xlink:)?href\s*=\s*["'](?!#)""", "external reference")]
 
 
 def _svg_box(svg: str):
@@ -412,6 +415,10 @@ def icon_from_svg(source: str, name: str = None) -> dict:
         with open(source, encoding="utf-8") as f:
             source = f.read()
     svg = re.sub(r"^\s*<\?xml[^>]*\?>", "", source).strip()
+    # Refuse BEFORE anything parses the text: with no DTD there are no custom entities to expand (no XXE, no billion laughs).
+    for pattern, what in _UNSAFE_XML:
+        if re.search(pattern, svg, re.I):
+            raise ConnectorError(f"The icon contains {what}, which is not allowed in a connector icon.")
     if not re.match(r"<svg\b", svg):
         raise ConnectorError("The icon is not an SVG file (it must start with <svg>).")
     for pattern, what in _UNSAFE_SVG:
@@ -428,7 +435,8 @@ def icon_from_svg(source: str, name: str = None) -> dict:
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {side:g} {side:g}">'
                f'<svg x="{(side - w) / 2:g}" y="{(side - h) / 2:g}" width="{w:g}" height="{h:g}" viewBox="{x:g} {y:g} {w:g} {h:g}">{inner}</svg></svg>')
     try:
-        ElementTree.fromstring(svg)
+        # Safe: DOCTYPE, ENTITY and processing instructions are rejected above, so nothing is expanded or fetched.
+        ElementTree.fromstring(svg)  # nosec B314  # nosemgrep
     except ElementTree.ParseError as e:
         raise ConnectorError(f"The icon is not well-formed SVG/XML ({e}).")
     data = svg.encode("utf-8")

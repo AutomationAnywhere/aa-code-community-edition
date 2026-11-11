@@ -15,7 +15,8 @@ This module is that script, once, so no step can be skipped and every build repo
                     worker, because a Process is what grows: a form, an approval, a second worker, a decision or an AI
                     agent step is added to it later without rebuilding the worker.
   build_automation  one worker: strict preflight, create or update, save, run the cases, report. Used by build_solution;
-                    call it directly for a further worker of an existing Process, or when Processes are not available.
+                    call it directly for a further worker of an existing Process, when Processes are not available, or when
+                    the user prefers a master TaskBot that calls the other bots.
   wrap_in_process   put an existing worker inside a new Process (form, step, end) and run it.
 
 Nothing is pushed when the preflight blocks: the result says what to fix (`result["preflight"]`) and the Control Room is
@@ -225,7 +226,8 @@ def build_solution(client, project: str, worker_name: str, description: str, con
 
     The worker is checked, saved and tested first (build_automation). Only when it passed (or was saved with nothing to run)
     is the Process built around it and, with `process_test`, run end to end. `in_process=False` builds the worker alone:
-    use it only when this user cannot build Processes (scripts/entitlements.py), and say what a Process would add.
+    use it when this user cannot build Processes (scripts/entitlements.py), or when the user prefers a master TaskBot
+    that calls the other bots. Say once what a Process would add, then respect the choice.
 
     If the Control Room refuses the Process (no licence or permission), the worker is still there and working: the result
     says so, and the refusal is recorded so the next build knows (entitlements.record_smoke).

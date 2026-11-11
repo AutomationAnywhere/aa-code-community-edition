@@ -1,6 +1,6 @@
 ---
 name: build
-description: Build Automation Anywhere solutions from a plain-language description, directly in Control Room through its API -- a Process (start form, steps, approvals and forms for people, decisions, parallel branches, AI agent steps) that calls the API Tasks and TaskBots (Windows or macOS) doing the work, plus AI Skills (prompts), AI Agents with their tools, Document Automation for reading documents, schedules, custom connectors and packages. Every solution is built inside a Process, even one bot, so it can grow. Also edits, tests and fixes existing automations (patch a live bot, add a step or a form to a process, update a skill's prompt, add a tool to an agent). Use this whenever the user wants to build, create, change, test, schedule or generate an Automation Anywhere process, workflow, approval, form, bot, automation, API Task, TaskBot, AI Skill, AI Agent or agent tool, or mentions Automation Anywhere, Control Room, Co-Pilot, or AA package/command names (e.g. Database, Rest, Excel, SAP) in the context of wanting something automated -- even if they do not say "automation". Reading or extracting data from PDFs, invoices, scanned or paper forms defaults to Document Automation (a capability of this skill). Requires onboarding once per machine if ~/.aa-code-ce/ is missing or incomplete.
+description: Build Automation Anywhere solutions from a plain-language description, directly in Control Room through its API -- a Process (start form, steps, approvals and forms for people, decisions, parallel branches, AI agent steps) that calls the API Tasks and TaskBots (Windows or macOS) doing the work, plus AI Skills (prompts), AI Agents with their tools, Document Automation for reading documents, schedules, custom connectors and packages. By default every solution is built inside a Process, even one bot, so it can grow; a master TaskBot that calls the others is built instead when the user prefers one. Also edits, tests and fixes existing automations (patch a live bot, add a step or a form to a process, update a skill's prompt, add a tool to an agent). Use this whenever the user wants to build, create, change, test, schedule or generate an Automation Anywhere process, workflow, approval, form, bot, automation, API Task, TaskBot, AI Skill, AI Agent or agent tool, or mentions Automation Anywhere, Control Room, Co-Pilot, or AA package/command names (e.g. Database, Rest, Excel, SAP) in the context of wanting something automated -- even if they do not say "automation". Reading or extracting data from PDFs, invoices, scanned or paper forms defaults to Document Automation (a capability of this skill). Requires onboarding once per machine if ~/.aa-code-ce/ is missing or incomplete.
 ---
 
 # AA Code CE: build
@@ -71,10 +71,11 @@ What belongs to one Control Room and one machine (the connection, the command ca
 
 ## Process first: the shape of every solution
 
-**Every solution is a Process that calls the workers doing the work, even when there is one worker.** A Process is what
-people start, schedule, monitor and hand work to, and it is what grows: a form, an approval, a second worker, a decision
-or an AI agent step is added to the Process later and the worker is not rebuilt. A lone TaskBot or API Task cannot grow
-that way. Say the shape in one sentence of your plan ("a Process that calls one API Task").
+**The default is a Process that calls the workers doing the work, even when there is one worker.** Propose it and build
+it without asking. A Process is what people start, schedule, monitor and hand work to, and it is what grows: a form, an
+approval, a second worker, a decision or an AI agent step is added to the Process later and the worker is not rebuilt. A
+lone TaskBot or API Task cannot grow that way. Say the shape in one sentence of your plan ("a Process that calls one API
+Task").
 
 * Workers are **API Tasks** (headless, the default, tested through the API) and **TaskBots** (anything that needs a
   screen, a desktop application or a file on a machine).
@@ -85,9 +86,13 @@ that way. Say the shape in one sentence of your plan ("a Process that calls one 
 
 `python3 "$PROJECT_ROOT/scripts/entitlements.py" show` says what this user can build. If Processes are confirmed or
 likely, build in a Process without asking. If it says unknown, run `entitlements.py check` once (read-only) and go by
-that. Only when Processes are not available do you build a worker on its own (`in_process=False`), and then you say what
-a Process would add and suggest asking an admin. A build the Control Room refuses is recorded for the next one.
-`references/process-first.md` has the states and the order of work.
+that. Two reasons to build without a Process (`in_process=False`, or `build_automation`):
+* **Processes are not available** to this user. Say what a Process would add and suggest asking an admin.
+* **The user prefers a master TaskBot**, one TaskBot that calls the others as sub-tasks, or already has one. Build it
+  that way. Say once, in one sentence, what a Process would add (forms, approvals, decisions, AI agent steps, one place
+  that shows the flow), then respect the choice and do not raise it again. Offer to remember it in the profile
+  (`solution_shape`: `"master_taskbot"` or `"process"`, via `scripts.config.save_profile`; read with `load_profile`).
+A refused build is recorded for the next one. `references/process-first.md` has the states and the order of work.
 
 **Document extraction defaults to Document Automation.** If any part reads, extracts or classifies data from documents
 (PDFs, scans, images, paper or scanned forms, invoices, referral packets), plan a Document Automation learning instance

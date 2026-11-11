@@ -34,7 +34,7 @@ def norm(text: str) -> str:
 
 
 def entry_id(summary: str) -> str:
-    return hashlib.sha1(norm(summary).encode()).hexdigest()[:10]
+    return hashlib.sha256(norm(summary).encode()).hexdigest()[:10]
 
 
 def store_path(md: Path) -> Path:

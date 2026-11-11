@@ -4,7 +4,9 @@
 a device. A TaskBot's content is built exactly like an API Task's (`capabilities/api-task/ROLE.md`: actions from the
 catalog, the same outputs, Try/Catch and preflight). This file is what is different.
 
-Like every worker, a TaskBot is built inside a Process (`scripts/build_flow.build_solution(..., target="taskbot_windows")`).
+By default, like every worker, a TaskBot is built inside a Process (`scripts/build_flow.build_solution(..., target="taskbot_windows")`).
+If the user prefers a master TaskBot that calls the other bots as sub-tasks, build that instead
+(`in_process=False`); see `skills/build/references/process-first.md`.
 An API Task does everything that needs no device, so keep the TaskBot to the part that does.
 
 ## Windows or macOS

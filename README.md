@@ -5,7 +5,7 @@
 Describe an automation in plain English; Claude builds it **directly in your Automation Anywhere Control Room**, runs it
 for real, shows you the actual results, and iterates until it works.
 
-It builds and edits **Processes (with forms, decisions, parallel branches, Go to and AI agent steps), API Tasks, TaskBots (Windows or macOS), AI Skills (prompts) and AI Agents with their tools**, and writes a **design document (PDD)** for any of them from its code. **Every solution is built inside a Process, even a single bot**, so a form, an approval, a second bot or an AI agent step can be added later without rebuilding anything. It
+It builds and edits **Processes (with forms, decisions, parallel branches, Go to and AI agent steps), API Tasks, TaskBots (Windows or macOS), AI Skills (prompts) and AI Agents with their tools**, and writes a **design document (PDD)** for any of them from its code. **By default every solution is built inside a Process, even a single bot**, so a form, an approval, a second bot or an AI agent step can be added later without rebuilding anything. If you prefer a master TaskBot that calls the other bots, say so and it builds that way. It
 doesn't hand you JSON to paste: it uses Control Room's own API to create folders and bots, save them, run them, read their
 outputs, fix what's wrong and re-run. It tests API Tasks itself and runs TaskBots on *your own* connected machine.
 
@@ -138,7 +138,7 @@ flowchart TD
     Pkg -.->|"adds actions to"| Bot
 ```
 
-* **Process** is the shape of every solution: the thing people start, schedule and monitor. It calls the workers below, and it is where forms, approvals, decisions and agent steps are added.
+* **Process** is the default shape of a solution: the thing people start, schedule and monitor. It calls the workers below, and it is where forms, approvals, decisions and agent steps are added.
 * **API Task** is the default worker: headless, fast, tested entirely through the API. It can call AI Skills. It cannot drive a screen or run a TaskBot.
 * **TaskBot** is for anything that needs a screen, a file on a machine or a desktop app. It runs on *your own* connected device, and can call an API Task.
 * **UI automation is part of TaskBots**, not a separate asset. Inside a bot you choose one web engine: **Recorder** (the device's browser through the

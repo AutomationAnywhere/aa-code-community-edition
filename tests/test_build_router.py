@@ -133,6 +133,13 @@ def test_reference_docs_do_not_point_at_sections_the_router_no_longer_has():
         assert "rules in SKILL.md" not in text and "SKILL.md` Step" not in text and "loop in SKILL.md" not in text, path.name
 
 
+def test_a_master_taskbot_is_allowed_when_the_user_prefers_it():
+    pf = (SKILL.parent / "references" / "process-first.md").read_text(encoding="utf-8")
+    for text in (TEXT, pf):
+        assert "master TaskBot" in text and "prefer" in text
+    assert "The default is a Process" in TEXT
+
+
 def test_the_skeleton_is_the_hardened_one():
     text = (SKILL.parent / "references" / "api-task-skeleton.md").read_text(encoding="utf-8")
     for must in ("try_catch(", 'bool_assign("bSuccess", False)', "strict=True", "build_solution(", "the Finally: runs after the Try or the Catch",
