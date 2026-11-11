@@ -37,7 +37,7 @@ def test_pip_install_falls_back_loudly_when_the_hashed_install_fails(tmp_path, m
     seen = _calls(monkeypatch, [1, 0])
     assert S.pip_install("python3") == 0
     assert "--require-hashes" in seen[0]
-    assert "requests>=2.31" in seen[1] and "--require-hashes" not in seen[1]
+    assert str(S.REQUIREMENTS_FILE) in seen[1] and "--require-hashes" not in seen[1]
     assert "without hash verification" in capsys.readouterr().out
 
 
@@ -45,7 +45,7 @@ def test_pip_install_without_a_lock_file_installs_plainly(tmp_path, monkeypatch)
     monkeypatch.setattr(S, "LOCK_FILE", tmp_path / "missing.lock")
     seen = _calls(monkeypatch, [0])
     assert S.pip_install("python3") == 0
-    assert len(seen) == 1 and "requests>=2.31" in seen[0]
+    assert len(seen) == 1 and str(S.REQUIREMENTS_FILE) in seen[0]
 
 
 def _hashed_requirements(path: Path) -> dict:
@@ -79,3 +79,20 @@ def test_runtime_requirements_do_not_ship_the_test_runner():
 def test_release_zip_carries_the_runtime_lock():
     from scripts import package_release as P
     assert "requirements.lock" in P.INCLUDE
+
+
+def _direct_requirements(path: Path) -> list:
+    return [l.strip() for l in path.read_text().splitlines() if l.strip() and not l.startswith(("-r", "#"))]
+
+
+def test_direct_requirements_are_pinned_exactly_and_match_the_locks():
+    for req, lock in (("requirements.txt", "requirements.lock"), ("requirements-dev.txt", "requirements-dev.lock")):
+        lock_text = (ROOT / lock).read_text()
+        lines = _direct_requirements(ROOT / req)
+        assert lines, req
+        for line in lines:
+            m = re.match(r"^([A-Za-z0-9_.\-]+)==([\w.]+)\s*;\s*python_full_version\s*(<|>=)\s*\"3\.10\"$", line)
+            assert m, f"{req}: {line!r} is not an exact pin with a Python-version marker"
+            name, ver, op = m.groups()
+            assert re.search(rf"(?m)^{re.escape(name)}=={re.escape(ver)} ; python_full_version {op} '3\.10'", lock_text), (req, line)
+        assert not any(">=" in l.split(";")[0] or "~=" in l or "<" in l.split(";")[0] for l in lines)

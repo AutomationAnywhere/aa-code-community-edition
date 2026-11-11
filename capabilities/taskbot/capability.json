@@ -1,7 +1,7 @@
 {
   "id": "taskbot",
   "name": "TaskBot",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "min_core": "1.12.5",
   "kind": "asset",
   "status": "stable",
@@ -17,6 +17,8 @@
     "excel"
   ],
   "docs": [
+    "capabilities/taskbot/ROLE.md",
+    "capabilities/api-task/ROLE.md",
     "skills/build/references/confirmed-node-shapes.md",
     "skills/build/references/self-testing.md"
   ],
@@ -36,7 +38,9 @@
     "api-task"
   ],
   "tests": [
-    "tests/test_bot_builder.py"
+    "tests/test_bot_builder.py",
+    "tests/test_preflight.py",
+    "tests/test_build_flow.py"
   ],
   "maintainers": [
     "Micah Smith"

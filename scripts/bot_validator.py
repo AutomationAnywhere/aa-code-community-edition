@@ -295,8 +295,8 @@ def _return_type_problem(command: dict, variable_type, variable_subtype) -> str:
     return ""
 
 
-_LITERAL_HINT = (" (if the $ signs are meant literally, e.g. an Excel formula like =SUM($C$2:$C$4) or a price, store the text as "
-                 "{type STRING, string ...} -- bot_builder.Literal(...) -- instead of an expression)")
+_LITERAL_HINT = (" (a literal $ in an expression is written $$; if these $ signs are meant literally, e.g. an Excel formula like "
+                 "=SUM($C$2:$C$4) or a price, build the value with bot_builder.Literal(...), which doubles them)")
 
 
 def _literal_hint(value, message: str, known: set) -> str:

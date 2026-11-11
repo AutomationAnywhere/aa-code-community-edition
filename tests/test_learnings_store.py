@@ -170,3 +170,11 @@ def test_every_shipped_community_file_has_a_store_and_ids_are_unique_across_file
     files = [f for f in L.all_community_files() if f.exists()]
     assert files and all(S.store_path(f).exists() for f in files)
     assert S.duplicate_ids(files) == []
+
+
+def test_adding_a_learning_whose_local_record_has_a_legacy_id_does_not_duplicate_it(tmp_path):
+    log = tmp_path / "learnings.jsonl"
+    summary = "A lesson recorded before the id hash changed"
+    log.write_text(json.dumps({"id": "0123456789", "area": "taskbot", "summary": summary, "detail": "", "evidence": ""}) + "\n")
+    got = L.add("taskbot", summary, path=log)
+    assert got["id"] == "0123456789" and len(log.read_text().splitlines()) == 1

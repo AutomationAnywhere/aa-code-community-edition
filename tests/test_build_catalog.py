@@ -186,7 +186,7 @@ def test_catalog_is_stale_flags_missing_and_outdated_packages(tmp_path):
 
 
 def test_catalog_is_stale_false_when_up_to_date(tmp_path):
-    (tmp_path / "Database.json").write_text(json.dumps({"packageKey": "database", "packageVersion": "5.6.6", "commands": {}}))
+    (tmp_path / "Database.json").write_text(json.dumps({"packageKey": "database", "packageVersion": "5.6.6", "commands": {}, "catalogFormat": 2}))
     client = MagicMock()
     client.fetch_package_metainfo.return_value = {"list": [{"name": "Database", "packageVersion": "5.6.6", "status": "DEFAULT"}]}
 
@@ -194,6 +194,18 @@ def test_catalog_is_stale_false_when_up_to_date(tmp_path):
 
     assert is_stale is False
     assert reasons == []
+
+
+def test_catalog_built_before_descriptions_were_kept_is_stale(tmp_path):
+    """A catalog from an older plugin has no labels, descriptions, conditions or iterators: the next build must refresh it."""
+    (tmp_path / "Database.json").write_text(json.dumps({"packageKey": "database", "packageVersion": "5.6.6", "commands": {}}))
+    client = MagicMock()
+    client.fetch_package_metainfo.return_value = {"list": [{"name": "Database", "packageVersion": "5.6.6", "status": "DEFAULT"}]}
+
+    is_stale, reasons = catalog_is_stale(client, catalog_dir=str(tmp_path))
+
+    assert is_stale is True
+    assert len(reasons) == 1 and "older plugin version" in reasons[0]
 
 
 def test_refresh_catalog_fetches_details_for_active_packages_and_writes(tmp_path):

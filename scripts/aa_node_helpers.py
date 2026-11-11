@@ -10,12 +10,12 @@ copied from real nodes in the live Marketcheck/eBay bots:
   - String assign:    sourceString (string literal, or expression with $var$)
   - Number assign:    assignToNumber / input
   - If (number/bool): CONDITIONAL attribute, operator EQ/GT, optional else
-  - try/catch:        ErrorHandler.try with a BotException catch branch
+  - try/catch/finally: ErrorHandler.try with a BotException catch branch and an optional finally branch
   - List size:        List.listSize -> NUMBER variable
 
-Remember (see scripts/bot_builder.py): any text field that contains a real
-$var$ token is scanned for stray dollar signs at deploy time, so message
-strings here must not contain a literal dollar sign anywhere else.
+Dollar signs (see bot_builder.text_value): in an expression a literal dollar is
+written `$$`. str_assign and the other text helpers escape a lone dollar for
+you; hand-built {"expression": ...} values must double it themselves.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ import copy
 import re
 import uuid
 
-from scripts.bot_builder import make_node, make_attribute, PlainValue
+from scripts.bot_builder import make_node, make_attribute, text_value, Literal, PlainValue  # noqa: F401 (Literal, PlainValue: re-exported)
 
 
 def uid() -> str:
@@ -51,14 +51,28 @@ def bool_assign(var, value: bool):
 
 
 def str_assign(var, text):
-    """text containing a $var$ token is saved as an expression, else a literal."""
-    key = "expression" if "$" in text else "string"
+    """String: Assign. Write the text naturally: `$variable$` tokens are read as variables and any other dollar sign is
+    escaped for you ("Price: $100" is saved as the expression "Price: $$100" and runs as "Price: $100"; `$$` you type yourself
+    is kept). Pass `Literal("=SUM($C$2:$C$4)")` when a pair of dollars looks like a token and is not one. Same rule as
+    compile_steps (bot_builder.text_value)."""
     return _node("assign", "String", [
-        {"name": "sourceString", "value": {"type": "STRING", key: text}},
+        {"name": "sourceString", "value": text_value(text)},
     ], return_to=var)
 
 
 def num_assign(var, n):
+    """Number: Assign. A number (or numeric text) is saved as a literal; anything else is a formula and is saved as an
+    expression: `"$sRaw.String:toNumber$"`, `"$nCelsius$ * 1.8 + 32"`. A formula saved under "number" pushes cleanly and then
+    fails the run with "Unexpected: $"."""
+    if isinstance(n, bool):
+        raise TypeError("num_assign takes a number or a formula, not a boolean (use bool_assign)")
+    if isinstance(n, str):
+        try:
+            float(n)
+        except ValueError:
+            return _node("assignToNumber", "Number", [
+                {"name": "input", "value": {"type": "NUMBER", "expression": n}},
+            ], return_to=var)
     return _node("assignToNumber", "Number", [
         {"name": "input", "value": {"type": "NUMBER", "number": str(n)}},
     ], return_to=var)
@@ -104,16 +118,27 @@ def if_bool_eq(var, value: bool, children, else_children=None):
         children, else_children)
 
 
-def try_catch(children, catch_children):
+def try_catch(children, catch_children, finally_children=None):
+    """Try / Catch, and a Finally when `finally_children` is given.
+
+    The Finally runs whatever happened: after the Try when it succeeds, after the Catch when it fails. Run live 2026-11-10 in an
+    API Task: success gave `try;finally;after;`, a forced failure gave `try;catch;finally;after;`. It is where cleanup goes
+    (close the session, the workbook, the browser), so it is written once instead of in the Try and again in the Catch.
+    An action in a Finally that can itself fail (closing something that never opened) needs its own Try, or it fails the bot
+    after the Catch has already handled the first failure."""
+    branches = [{
+        "uid": uid(), "commandName": "catch", "packageName": "ErrorHandler",
+        "children": catch_children, "disabled": False,
+        "attributes": [{"name": "exceptionType", "value": {
+            "type": "EXCEPTION", "exceptionName": "BotException", "packageName": "ErrorHandler"}}],
+    }]
+    if finally_children is not None:
+        branches.append({"uid": uid(), "commandName": "finally", "packageName": "ErrorHandler",
+                         "children": finally_children, "disabled": False, "attributes": []})
     return {
         "uid": uid(), "commandName": "try", "packageName": "ErrorHandler",
         "children": children, "disabled": False,
-        "branches": [{
-            "uid": uid(), "commandName": "catch", "packageName": "ErrorHandler",
-            "children": catch_children, "disabled": False,
-            "attributes": [{"name": "exceptionType", "value": {
-                "type": "EXCEPTION", "exceptionName": "BotException", "packageName": "ErrorHandler"}}],
-        }],
+        "branches": branches,
     }
 
 

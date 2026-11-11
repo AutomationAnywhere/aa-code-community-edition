@@ -90,7 +90,7 @@ script wasn't saved anywhere durable.
   *content* of outputs (counts, a known row), not just `COMPLETED`.
 * **Failure paths are testable**: pass junk (`"not json"`, an empty list, a row with no key) and assert
   `bSuccess == False`/a warning and that nothing destructive happened.
-* **Tasks with side effects** (DB writes, sending email): use the isolation rules in SKILL.md -- synthetic
+* **Tasks with side effects** (DB writes, sending email): use the isolation rules in `capabilities/api-task/ROLE.md` ("Isolate before touching shared state") -- synthetic
   keys/usernames, a recipient you control, and say what the run will do before running it.
 
 ## What actually happens under the hood (for when the helper's behavior needs debugging)

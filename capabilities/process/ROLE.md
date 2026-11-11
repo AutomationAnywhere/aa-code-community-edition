@@ -4,7 +4,8 @@
 Everything is native (no AA Code MCP): `scripts/forms.py`, `scripts/process_builder.py`, `scripts/explain.py`, and `AAClient` for saving, running and answering forms.
 
 ## Quick start (a process with a form midway, run end to end)
-1. Build and test the API Tasks the process calls (see `skills/build/SKILL.md`); keep them in `<project>\Dependencies`. Build the forms with `forms.new_form(...)` + `forms.create_form(client, name, folder_id, form)`.
+0. **One worker and a start form is one call**: `scripts/build_flow.build_solution(...)` builds and tests the worker, builds the Process around it (a start form with a box per input, the worker step, an end that fails when the worker returns `bSuccess` false) and runs a request through it. Start there, then add to that Process with the steps below (`process_builder.parts(proc)` gives you its start and steps to extend).
+1. Build and test the API Tasks the process calls (`capabilities/api-task/ROLE.md`; `build_flow.build_automation` for each further worker); keep them in `<project>\Dependencies`. Build the forms with `forms.new_form(...)` + `forms.create_form(client, name, folder_id, form)`.
 2. Assemble: `root(title, start_form_path, start_form)`, then steps -- `api(...)`, `bot(...)`, `form_step(...)`, `agent_step(...)`, `if_(...)`, `split({...})`, `goto("StepName")`, `end("SUCCESS"|"FAIL"|"CANCEL")` -- and `build(root, steps)`. Ask once whether the user wants swim lanes (one per participant); if so pass `lanes=[...]` and `assign={step name: lane}` to `build` (`skills/build/references/swimlanes.md`). Name every step with `task_name=` (the name people see in the request).
 3. `problems = process_builder.save_process(client, file_id, proc)` (create the file first with `client.create_bot(name, description, folder_id, "process")`). It runs the plugin's offline version of the editor's rules; `[]` means none found. For the real editor's verdict see "Validation".
 4. Run it: `pi = client.publish_private_process(file_id)`, then start the request, answer its forms and wait: `client.run_process_answering_forms(pi, inputs, answers={"<form step name>": {"button": "Approve", "inputs": {"TextArea1": "ok"}}})`.
@@ -118,7 +119,7 @@ It works in both directions (confirmed live by two fresh agents): the shared ste
 
 ## After a run: what the steps produced, and how it ends
 * The request's own steps carry no outputs. `client.step_outputs(ref, file_id)` reads the activity feed for one API Task or TaskBot in that request: each item is one execution with `outputs` ({name: value}); `len(...)` is how many times the step ran (use it to prove a shared step ran once).
-* A request whose last step is `End` with status CANCEL finishes as **`CANCELLED`**; SUCCESS finishes as `SUCCESS` (FAIL was not run).
+* A request whose last step is `End` with status CANCEL finishes as **`CANCELLED`**; SUCCESS finishes as `SUCCESS`; FAIL finishes as **`ERROR`** (run live 2026-11-10: a worker returned `bSuccess` false, the Boolean If took its Else to `end("FAIL")`, the request ended `ERROR` with the worker step `BOT_SUCCESS`).
 * In a request, a step's `name` is its **task name** (`task_name=`, default the step's name), not the anchor used in references.
 * **A text value into a FILE input fails.** An API Task FILE input mapped from a start-form field fails the task with "Path can't be not be null"
   (line 0) while the request still ends SUCCESS; a STRING input with the same path ran (2026-11-05). `check` flags a start-form field or STRING

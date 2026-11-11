@@ -20,13 +20,13 @@ modelConnection= {name:"AIAE - Agents", vendor, modelName, ...}   # copy from an
 packages       = [{name:"GenAIPrompt", version:"*"}]
 ```
 
-Only `CHECKED_OUT` agents are editable through the API (same `CLONED` rule as skills -- see `ai-skills.md`).
+Only `CHECKED_OUT` agents are editable through the API (same `CLONED` rule as skills -- see `capabilities/ai-skill/references/ai-skills.md`).
 
 ## Creating a new agent
 
 ```python
 from scripts.aa_assets import pick_model_connection, make_agent_tool_node, new_ai_agent
-conn = pick_model_connection(client, "AIAE - Agents")        # a connection THIS user may use (see ai-skills.md); prefer one named for agents
+conn = pick_model_connection(client, "AIAE - Agents")        # a connection THIS user may use (see capabilities/ai-skill/references/ai-skills.md); prefer one named for agents
 tool = make_agent_tool_node(client.get_bot_content(tool_id)["variables"], r"Automation Anywhere\Bots\X\TriageRequest",
                             "Triages ONE request ... when to call it, what it returns.", "Triaging a customer request")
 agent = new_ai_agent(goal, role, goal_statement, PROCESS_PROMPT, [{"name": "customer_message", "description": "..."}], conn, [tool],
@@ -85,7 +85,7 @@ Consequences, all hit for real:
 ```python
 agent = client.get_bot_content(agent_id)                       # must be CHECKED_OUT
 bot   = client.get_bot_content(tool_bot_id)                    # fetch the interface fresh
-# an agent's tools live in <project>\Tools, and the skills they call in <project>\Tools\AI Skills (see SKILL.md, project structure)
+# an agent's tools live in <project>\Tools, and the skills they call in <project>\Tools\AI Skills (see `skills/build/references/project-layout.md`)
 node  = make_agent_tool_node(bot["variables"], r"Automation Anywhere\Bots\Claude\Vin Agent\Tools\VinDecoder",
             description="Decodes each Vehicle VIN in a deals JSON array ... Run before DraftAndSendDealEmail.",
             task_name="Decoding the VINs")

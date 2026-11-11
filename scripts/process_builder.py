@@ -345,6 +345,49 @@ def build(root_node: dict, steps: list, variables: list | None = None, lanes: li
     return proc
 
 
+# ---------------------------------------------------------------- a Process around one worker (the default shape)
+def start_form_for(interface: list, title: str) -> tuple:
+    """A start form with one text box per INPUT of a worker (an API Task or TaskBot), and the map from each input to its box.
+    Returns (form, {input name: element id}). The boxes are named TextBox0, TextBox1 ... as the editor names them; each label
+    is the input's name and its hint is the input's description, so the person starting the request reads what to type.
+    A worker with no inputs gets a form with one label, because a Process starts with a form."""
+    inputs = [v for v in interface if v.get("input")]
+    mapping = {v["name"]: f"TextBox{i}" for i, v in enumerate(inputs)}
+    boxes = [_forms.textbox(mapping[v["name"]], v["name"], hint=(v.get("description") or "")[:200]) for v in inputs]
+    return _forms.new_form(title, boxes or [_forms.label("Label0", title)]), mapping
+
+
+def worker_process(title: str, form_path: str, form: dict, field_of: dict, worker_path: str, interface: list, kind: str = "api_task",
+                   step_name: str = "Run", task_name: str = "") -> dict:
+    """The smallest complete Process: the start form, ONE worker step fed from the form, and an end.
+
+    This is the default shape of every solution: a single API Task or TaskBot is still built inside a Process, so a form, an
+    approval, a second worker, a decision or an AI agent step can be added later without rebuilding anything. When the worker
+    returns `bSuccess`, the Process ends FAIL when it is false (a Boolean decision, the form the editor accepts), so a failed
+    worker does not look like a finished request.
+
+    kind: "api_task" or "taskbot". field_of: {worker input name: start-form element id} from start_form_for.
+    A start-form field is text. An input of another type gets the text as an expression of that type: confirmed for STRING
+    only, so `warnings(proc)` is where to look, and converting inside the worker (`$sAmount.String:toNumber$`) is the proven way."""
+    if kind not in ("api_task", "taskbot"):
+        raise ValueError("kind must be 'api_task' or 'taskbot'")
+    declared = {v["name"]: v for v in interface if v.get("input")}
+    unknown = sorted(set(field_of) - set(declared))
+    if unknown:
+        raise ValueError(f"not an input of the worker: {', '.join(unknown)}")
+    inputs = {name: ref(ROOT_ANCHOR, element, "input") for name, element in field_of.items()}
+    make = api if kind == "api_task" else bot
+    worker = make(step_name, worker_path, interface, inputs, task_name=task_name or step_name)
+    has_status = any(v.get("name") == "bSuccess" and v.get("output") and v.get("type") == "BOOLEAN" for v in interface)
+    tail = [if_(ref(step_name, "bSuccess"), "EQ", True, [end("SUCCESS")], [end("FAIL")], label="Did the work succeed?")] if has_status else [end("SUCCESS")]
+    return build(root(title, form_path, form), [worker] + tail)
+
+
+def non_text_inputs(interface: list, field_of: dict) -> list:
+    """Worker inputs fed from a start form that are not STRING: the form gives text, so say which ones to convert in the worker."""
+    return [f"{v['name']} ({v.get('type')})" for v in interface if v.get("input") and v["name"] in field_of and v.get("type") != "STRING"]
+
+
 # ---------------------------------------------------------------- checks
 def _anchor(n):
     return (n.get("anchor") or {}).get("string")

@@ -78,6 +78,7 @@ def check(try_auth: bool = True) -> dict:
 
 
 LOCK_FILE = ROOT / "requirements.lock"
+REQUIREMENTS_FILE = ROOT / "requirements.txt"   # exact pins (with Python-version markers); the lock adds hashes
 
 
 def pip_install(python: str) -> int:
@@ -90,7 +91,9 @@ def pip_install(python: str) -> int:
         if rc == 0:
             return 0
         print("Could not install from the hash-locked requirements.lock; installing requests without hash verification.")
-    return subprocess.call([*base, "requests>=2.31"])
+    if REQUIREMENTS_FILE.exists():
+        return subprocess.call([*base, "-r", str(REQUIREMENTS_FILE)])
+    return subprocess.call([*base, "requests"])
 
 
 def install_deps() -> int:
