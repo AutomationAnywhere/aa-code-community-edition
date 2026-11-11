@@ -105,6 +105,14 @@ adds those four outputs. If the user can create an empty skill in the UI first, 
   `$` freely. `check_prompt_tokens` enforces this.
 * Keep the system prompt short and about tone; put the task in the prompt.
 
+## A skill that writes HTML for a Form
+
+The usual way to give a person a rich results screen: the skill takes the data (JSON text in a String variable) and returns an HTML fragment in `topChoice`; the Process passes it to a Form with one large Rich text editor field (`scripts/forms.py` `richtext`, read-only). The same fragment can also carry the decision (`capabilities/process/references/copilot-review-screen.md`).
+* **Prompt:** say who reads it and what they need first; name the sections and table columns; inline styles only; no `<html>`/`<head>`/`<body>`, no scripts, no markdown fences, no form controls; say what to show when a value is missing; bound the length of any free text. No dollar signs in the prompt or the output (a `$...$` pair is read as a variable).
+* **Put a worked example in the prompt.** A layout description alone gave oversized tiles and loose spacing; a compact example fragment with "match this look and spacing; one row per input item" fixed it. Set the font size on every `td` (table cells do not always inherit it).
+* **After the call:** check `success` before handing the HTML on; keep the text from the first `<` to the last `>` (models often open with a sentence or a ```html fence and close with a ```); on failure or an empty result fall back to a plain table built in code, labelled as such. Run `review_screen.lint_fragment` on the result in the self-test.
+* The reply is untrusted: a document the skill summarised can make it write script or handlers. Strip them in the wrapping task before the Form shows it.
+
 ## Calling a skill from an API Task
 
 `make_skill_call_node(skill["variables"], "<repository path of the skill>", {"sDealsJson": "sDealsJson"},

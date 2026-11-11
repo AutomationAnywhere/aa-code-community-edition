@@ -134,6 +134,13 @@ Structure: `# Assumptions`, `# Process` (numbered), `# Guidelines`. Refer to too
   agent treats them the same.
 
 
+## An agent and a Rich text editor field
+
+An agent cannot set a Rich text editor field on a Form tool, so an agent that writes an HTML screen cannot hand it to a person through its own Form tool. Two routes:
+* **A later Form step in a Process (works natively here):** make the HTML an agent output variable (`sHtml`) and map it to the Form's rich text element in the Process (`ref("Agent", "sHtml")` into `form_step` inputs). Put the clean-up in the output's description: "HTML fragment for the results form. HTML only: strip any leading text before the HTML code, such as ```html, and any trailing ```. Inline styles, no scripts."
+* **A Form that is one of the agent's tools:** a hidden TextArea that the agent fills, plus a form rule that copies it into the rich text field (`IS_NOT_EMPTY` on the TextArea, then `SET_VALUE` on the rich text field), confirmed in a run by the hybrid plugin with the rich text field's `readOnly` false. CE does not build form rules yet (`forms.py` writes none), so this route needs the Form designer. A read-only field is what the tabs, sections and decision handlers need, so check which one you want before choosing.
+* A Form tool's snapshot keeps each field's label and does not refresh when the form changes (a relabelled rich text field still read "Rich Text Editor" in the agent): rebuild the tool from the current form after editing it.
+
 ## Invoking and observing an agent from outside (confirmed live)
 
 An agent is **not** deployable through `/v4/automations/deploy` (fails on `agent_activity_uuid`). Start it with the

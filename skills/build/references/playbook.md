@@ -29,6 +29,11 @@ Ask the minimum from this list, in plain language, one or two questions at a tim
   PRIVATE workspace.
 * **Does it need an AI step?** Writing/classifying/summarizing -> an AI Skill. "An assistant that decides what to do" ->
   an AI Agent whose tools are the automations. Say which assets you'll create and why, in a sentence each.
+* **A human review or approval step.** Ask once, up front, unless the user already said, which layout the person sees:
+  (A) a **traditional Form**: labelled fields, a dropdown for the decision, an amount, a note. Quick to build and exact.
+  (B) an **AI Skill that writes an HTML screen**, shown in one large read-only **Rich text editor** field above native decision fields (summary, tables, status colours; `ai-skills.md`, "A skill that writes HTML for a Form").
+  (C) the same HTML screen with the **decision and note inside the field** (tabs, collapsible sections, one element; `capabilities/process/references/copilot-review-screen.md`). Confirmed in one tenant only: B is the fallback if inline handlers are blocked.
+  Recommend A when the person only fills in a few fields. Recommend B for a rich, non-interactive presentation of information that leads to a simple approve or deny. Recommend C when the presentation should be more interactive (tabs to move between views, collapsible detail, a decision and note kept with the content). Tabs and sections work in B as well, since both use a read-only field; what separates B from C is where the decision lives (native fields below, or inside the field). In a Process the task goes to the request creator unless the user names someone else. An agent's Form tool cannot fill a rich text field (`ai-agents.md`).
 * **Failure expectations.** What should happen when the input is bad or the API is down? Default: return
   `bSuccess=false` and a clear `sErrorMessage`; never crash silently.
 

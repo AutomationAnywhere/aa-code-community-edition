@@ -114,7 +114,7 @@ Say which you recommend and why, in one or two lines, then get a yes before buil
 asset capabilities; the *tester* role (`capabilities/tester/ROLE.md`) verifies against the brief's success test by running
 it for real. Say which role you are acting in. Requests that need a Control Room *process* (forms, approvals, human review, an AI agent step, Go to,
 parallel branches): build the API Tasks, forms and agents that fit inside it, then the process itself with `scripts/process_builder.py` and
-`scripts/forms.py`, run it and answer its forms -- all native, no manual step (`capabilities/process/ROLE.md`, start at "Quick start").
+`scripts/forms.py`, run it and answer its forms -- all native, no manual step (`capabilities/process/ROLE.md`, start at "Quick start"). For a human review step, ask once which layout the person sees (`references/playbook.md`, section 1).
 
 ## When the user asks "what can you do?"
 
@@ -166,7 +166,7 @@ reference before touching each asset type -- they hold the confirmed shapes and 
 
 | asset | content type / `AAClient` target | read first |
 |---|---|---|
-| **Process** (steps, forms midway, If/Else, Split, Go to, AI agent step) and **Form** | `vnd.aa.workflow` / `vnd.aa.form` -- `process`, `form` | `capabilities/process/ROLE.md` (Quick start), `scripts/process_builder.py`, `scripts/forms.py`; swim lanes: `references/swimlanes.md` |
+| **Process** (steps, forms midway, If/Else, Split, Go to, AI agent step) and **Form** | `vnd.aa.workflow` / `vnd.aa.form` -- `process`, `form` | `capabilities/process/ROLE.md` (Quick start), `scripts/process_builder.py`, `scripts/forms.py`; swim lanes: `references/swimlanes.md`; a rich review screen (tabs, decision dropdown, pills, sections in one rich text field): `capabilities/process/references/copilot-review-screen.md`, `scripts/review_screen.py` |
 | API Task / TaskBot | `headlessbot` / `taskbot` -- `api_task`, `taskbot_*` | this file + `references/confirmed-node-shapes.md` |
 | AI Skill (prompt) | `vnd.aa.prompt` -- `ai_skill` | `references/ai-skills.md` |
 | AI Agent (+ tools) | `vnd.aa.aiagent` -- `ai_agent` | `references/ai-agents.md` |

@@ -61,7 +61,7 @@ To change an existing process see "Change an existing process" below. To describ
 * **A fourth process with a Go to and an agent** (`tests/fixtures/process/supplier_onboarding_goto_agent.json`, example PDD `skills/explain/examples/SupplierOnboarding-PDD.md`): screening; on REVIEW an AI agent (two API Task tools)
   screens and rates the supplier, a Form shows its assessment, Approve goes to the single `CommitSupplier` step that the clean path also reaches, then two steps run in parallel; Reject composes a rejection and ends CANCEL.
   All three paths ran on the tenant (clean SUCCESS, approved SUCCESS with the commit executed once, rejected CANCELLED).
-* **Not yet native:** Approval and Document steps, nested Processes (one level only), Dropdown/Date form options, form rules.
+* **Not yet native:** Approval and Document steps, nested Processes (one level only), Dropdown/Date form options, form rules, the Form designer's Styles (CSS; `review_screen.FORM_CSS` is pasted by hand).
 
 The API Tasks, forms and agent a process calls are built the usual way (`skills/build/references/api-task-skeleton.md` for a complete small API Task).
 
@@ -73,6 +73,15 @@ Never edit the original: copy it, change the copy, run the copy.
 4. **Put a new test in front of an existing If with `elifs`, not by nesting.** An If cannot be the first step in another If's branch (the editor rejects it), so turn the first If into `if_(new_source, new_operator, new_target, new_then, old_else_steps, elifs=[(old_source, old_operator, old_target, old_then_steps)])`: the old test becomes an Elseif and the old Else stays the Else.
 5. **A text test the If cannot make (ends with, contains, starts with):** do it in a small API Task, not in the process. Add a `String: Find` with `isRegularExpression` true (`@blocked\.example\s*\z` is "ends with", add `(?i)` or `isCaseSensitive` false to ignore case), then `If nPos GT 0` sets an output such as `sBlocked` to `"YES"` (else `"NO"`); the process calls it with `pb.api(anchor, path, interface)` and branches on `sBlocked` EQ `"YES"`. Take `path` from `client.find_file_by_path(...)["path"]` and `interface` (the variables) from `client.get_bot_content(id)["variables"]`. Test the task alone first (`run_api_task`) with a few values, including upper case and trailing spaces.
 6. `process_builder.build(root, steps)`, `check(...)`, `save_process(client, new_id, proc)`, `client.publish_private_process(new_id)`, run it (Quick start step 4). The editor's own verdict needs a browser signed in to Control Room (`scripts/editor_check.py`); with none, `check`, `warnings`, `save_process` (hasErrors) and `validate_bot` are the only evidence, so say so and give the user the `editor_check.py url <id> process` command to run later. The original's file content and modified date stay as they were.
+
+## A rich review screen in one field (decision, note, tabs, sections)
+When a Form step needs more than text boxes, make the screen one read-only RichTextEditor holding an HTML fragment and read the reviewer's dropdown choice and note back from the returned HTML.
+The Form returns the field's HTML as written, so every control writes its state into the markup with an inline `oninput` handler; tabs and collapsible sections are CSS-only and `<details>`, and work only while the field is read-only.
+`scripts/review_screen.py` builds the markup (`screen`, `decision_block`, `tabs`, `card`, `pill`, `section`, `review_form`) and reads it back (`parse_decision`, `parse_note`, `lint_fragment`).
+Full recipe, the findings, sizing the field and the safety rules: `capabilities/process/references/copilot-review-screen.md`.
+* Ask the user once for a human review step. Recommend: a traditional Form (labelled fields, a dropdown, a note) when the person only fills in a few fields; an HTML screen above native decision fields (B) for a rich, non-interactive presentation that leads to a simple approve or deny; the decision inside the field (this recipe, C) when the presentation should be more interactive. B also survives a tenant that blocks inline handlers.
+* **Confirmed in one tenant (2026-11-11, by hand), not yet through the CE builders.** Test with a person pressing Submit once per decision; API-submitted values do not run the handlers.
+* The safe choice must be the dropdown default, the decision comes from the parsed HTML (the only button is Submit), and the AI-written body must be checked for script, handlers and form controls before it is shown.
 
 ## Split branch names are anchors
 A `split({"Name": [...]})` branch name is a step anchor like any other: it must not equal a step's name (a branch `Welcome` holding a step `Welcome` fails with `step name 'Welcome' is used twice`). Name branches `WelcomeBranch`.
