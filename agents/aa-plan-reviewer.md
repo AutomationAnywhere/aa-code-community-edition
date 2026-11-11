@@ -2,7 +2,7 @@
 name: aa-plan-reviewer
 description: Read-only reviewer for a PLAN.md written from skills/build/references/plan-template.md. Checks each claim against the plugin's own scripts, tests, references and learnings, and against the source document (SOP or spec), and flags anything stated as confirmed that the evidence contradicts or does not support, any source rule not covered, and any missing pinned decision. Run it before the user reviews the plan and before building.
 model: sonnet
-effort: medium
+effort: high
 tools: Bash, Read, Grep, Glob
 ---
 
