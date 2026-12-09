@@ -1,7 +1,7 @@
 {
   "name": "aa-code-ce-marketplace",
   "owner": {
-    "name": "Micah Smith"
+    "name": "Automation Anywhere"
   },
   "description": "Marketplace for AA Code Community Edition, a Claude Code plugin that builds, tests and maintains Automation Anywhere solutions (Processes, TaskBots, API Tasks, AI Skills, AI Agents, Document Automation) directly in Control Room through its API.",
   "plugins": [
