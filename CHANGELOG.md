@@ -4,6 +4,9 @@ Every release gets an entry here (`scripts/review.py` enforces it). Write for th
 they can now do, what changed, what to watch for. Versions follow semantic versioning: patch = fixes, minor = new
 capability or behavior, major = something existing users must change.
 
+## 2.12.2
+- Added the plugin icon (`.claude-plugin/icon.png`, the Automation Anywhere logo, 1024 x 1024 PNG with a transparent background) so the plugin shows an icon in plugin lists and the directory.
+
 ## 2.12.1
 - Fixed: the plugin showed as "Automation Anywhere Builder" in plugin lists. Its display name is now "Automation Anywhere Code". The plugin name (`aa-code-ce`), the commands (`/aa-code-ce:build`, `:explain`, `:improve`, `:onboarding`) and the `~/.aa-code-ce/` folder are unchanged, so nothing needs to be reinstalled or re-onboarded.
 - Fixed: the root plugin entry in `.claude-plugin/marketplace.json` now uses `"./"` as its source, the form Claude Code documents for a plugin at the marketplace root.
