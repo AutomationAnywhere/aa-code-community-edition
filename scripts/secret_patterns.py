@@ -46,6 +46,10 @@ _ASSIGN = re.compile(
 _PROMPT_NEAR = re.compile(
     rf"(?i)(?:{_KEYWORD}|\bkey\b)[^\n]{{1,40}}?(?<![A-Za-z0-9_\-+/=.])([A-Za-z0-9_\-+/=]{{24,}})"
 )
+# A lowercase snake_case name (cache_creation_input_tokens, max_retry_attempts_allowed) is an identifier, not a
+# secret. Letters only: a random key has digits among its characters, and the all-lowercase test below already
+# treats plain words the same way.
+_IDENTIFIER = re.compile(r"[a-z]+(?:_[a-z]+)+")
 _PLACEHOLDER = re.compile(r"(?i)(your|example|sample|placeholder|redacted|changeme|dummy|<|\$\{|\{\{|x{6,}|\*{4,})")
 
 
@@ -61,6 +65,8 @@ def _mask(value: str) -> str:
 
 def _looks_secret(value: str) -> bool:
     if _PLACEHOLDER.search(value) or value.lower() == value and value.isalpha():
+        return False
+    if _IDENTIFIER.fullmatch(value):
         return False
     if len(set(value)) < 8 or _entropy(value) < 3.2:
         return False

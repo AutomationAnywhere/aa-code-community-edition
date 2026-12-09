@@ -56,3 +56,20 @@ def test_ignores_function_calls_assigned_to_secret_named_variables():
     for text in ["self.path_token = secrets.token_urlsafe(16)", "api_key = os.environ.get_required_value('X')",
                  "token = generate_authentication_token_value()"]:
         assert not find_secrets(text), text
+
+
+def test_ignores_lowercase_snake_case_identifiers_near_a_keyword():
+    # Field names from API usage data sit right after the word "tokens"; they are code, not credentials.
+    for text in ['cost = 5 * g(u, "output_tokens") + 2 * g(u, "cache_creation_input_tokens")',
+                 'inp, cw = g(u, "input_tokens"), g(u, "cache_read_input_tokens")',
+                 "the key is cache_creation_input_tokens in the usage block",
+                 'token_field = "cache_creation_input_tokens"',
+                 "password_reset_link_expiry_seconds = 3600"]:
+        assert not find_secrets_in_prompt(text), text
+
+
+def test_still_flags_random_keys_with_underscores_or_digits_near_a_keyword():
+    mixed = "Ab3dE_f9Gh2Jk_m7Np4Qr_s8Tv1Xz"
+    assert find_secrets_in_prompt(f"api key {mixed}")
+    assert find_secrets_in_prompt(f"my key is a8f3k2_b7d9x1_c4e6m0_q5w2z9")
+    assert "generic-secret" in kinds(f'api_key = "{mixed}"')
