@@ -123,11 +123,11 @@ def test_pull_closes_each_issue_naming_the_files_it_went_to(repo):
     def run(args, **kw):
         calls.append(args)
         if args[:3] == ["gh", "issue", "list"]:
-            return subprocess.CompletedProcess(args, 0, json.dumps([{"number": 9, "title": "t", "body": body}]), "")
+            return subprocess.CompletedProcess(args, 0, json.dumps([{"number": 9, "title": "t", "body": body, "labels": [{"name": "learning"}, {"name": "approved"}]}]), "")
         return subprocess.CompletedProcess(args, 0, "", "")
 
     got = L.pull(repo="o/r", close=True, runner=run)
-    assert got == {"issues": 1, "added": 3}
+    assert got == {"issues": 1, "added": 3, "waiting": []}
     comment = next(c for c in calls if c[:3] == ["gh", "issue", "close"])[-1]
     assert "capabilities/taskbot/references/community-learnings.md" in comment and "skills/build/references/community-learnings.md" in comment
 

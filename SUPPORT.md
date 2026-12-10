@@ -1,6 +1,6 @@
 # Support
 
-AA Code Community Edition is **community supported**. There is no service-level agreement, no guaranteed response time and no
+Automation Anywhere Code (`aa-code-ce`) is **community supported**. There is no service-level agreement, no guaranteed response time and no
 warranty (see `LICENSE`). Help comes from other users and the maintainers on a best-effort basis.
 
 * **Something broke or behaved oddly:** open an issue using the *Bug* template. Say what you asked for, what happened, and the

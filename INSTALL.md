@@ -1,4 +1,4 @@
-# Install: AA Code CE (for Claude Code)
+# Install: Automation Anywhere Code (aa-code-ce)
 
 Build, test and fix Automation Anywhere automations by just describing them. Claude works directly in **your** Control Room.
 Setup takes about 10 minutes, once. You do **not** copy files into any Claude folder -- the installer does the wiring.
@@ -14,19 +14,6 @@ Setup takes about 10 minutes, once. You do **not** copy files into any Claude fo
 Your settings live in `~/.aa-code-ce/` (Windows: `%USERPROFILE%\.aa-code-ce\`), *outside* the plugin, and the
 installer never touches them. Updating replaces only the plugin itself.
 
-## Coming from `aa-automation-builder`? (the plugin was renamed)
-
-The plugin is now **`aa-code-ce`** and its commands start with `/aa-code-ce:` (for example `/aa-code-ce:build`). Install it as
-described below, then remove the old plugin so the two do not both run:
-
-```bash
-claude plugin uninstall aa-automation-builder@aa-automation-builder-marketplace
-```
-
-You do **not** need to onboard again. The first time the new plugin runs it copies your saved connection, profile, catalog and
-learnings from `~/.aa-automation-builder/` to `~/.aa-code-ce/` and finds your Keychain / keyring login under its old name. Nothing
-is deleted from the old places, so you can go back. When you are happy, you can delete `~/.aa-automation-builder/` yourself.
-
 ## Before you start (both Mac and Windows)
 
 1. **Claude Code in a terminal.** Test it: open a *new* Terminal (Mac) or PowerShell (Windows) window and type `claude --version`. It should
@@ -35,10 +22,15 @@ is deleted from the old places, so you can go back. When you are happy, you can 
    If missing: <https://www.python.org/downloads/> (Windows: tick **"Add python.exe to PATH"** in the installer). If you just
    installed Python, **open a new Terminal / PowerShell window** -- old windows keep using the old one. The installer searches
    for the newest Python on your machine, so it will find it either way.
-3. **A Control Room API key.** In Control Room: your profile menu (top right) -> API key / "Generate API key". Don't see it?
+3. **An Automation Anywhere Control Room** and your sign-in for it. No Control Room? The free
+   [Community Edition](https://www.automationanywhere.com/products/community-edition) works: sign up there and use its URL, your username and your password.
+4. **A Control Room API key** (any other Control Room). In Control Room: your profile menu (top right) -> API key / "Generate API key". Don't see it?
    Ask a Control Room admin to grant "generate API key" or to create one for you. Keep it private; you'll enter it once in a secure
    form that opens on your own computer (never in the chat), and it's stored only there.
-4. Your **Control Room URL** (like `https://yourcompany.cloud.automationanywhere.digital`) and **username**.
+5. Your **Control Room URL** (like `https://yourcompany.cloud.automationanywhere.digital`) and **username**.
+
+It is built for **Claude Code** (the terminal, or the Code tab of the Claude desktop app): it runs Python on your computer and keeps the key
+in your computer's own secure store. A claude.ai chat and Cowork are not supported.
 
 ## Install Claude Code (the terminal command)
 
@@ -86,7 +78,24 @@ claude --version
 
 Anything else, on either system: <https://code.claude.com/docs/en/troubleshoot-install>.
 
-## Where to put the folder (read this first)
+## Install from GitHub (simplest)
+
+With Claude Code installed, run these two commands in any terminal (Mac Terminal or Windows PowerShell), then **quit Claude Code
+completely and reopen it**:
+
+```bash
+claude plugin marketplace add AutomationAnywhere/aa-code-community-edition
+claude plugin install aa-code-ce@aa-code-ce-marketplace
+```
+
+Then go to [First run](#first-run-both). The first time a script needs the `requests` library, onboarding installs it for you.
+Can't reach GitHub from your machine, or your company blocks it? Use the zip below instead.
+
+## Install from the zip (no GitHub needed)
+
+Download `aa-code-ce-<version>.zip` from the [Releases page](https://github.com/AutomationAnywhere/aa-code-community-edition/releases).
+
+### Where to put the folder (read this first)
 
 The zip contains one folder, `aa-code-ce`. Claude Code **remembers the location of that folder** and reads the plugin from
 it, so it must stay where you put it. That's all "permanent" means: *pick a spot now and never move or delete the folder afterwards.*
@@ -101,14 +110,14 @@ it, so it must stay where you put it. That's all "permanent" means: *pick a spot
 Never run the installer from *inside* the zip or from Downloads. If you ever move the folder, just run the installer again from the
 new location.
 
-## macOS
+### macOS
 
 Open the **Terminal** app (press Cmd+Space, type "Terminal", Enter) and paste these lines **one block at a time**. Replace the zip's
-file name if yours differs (check with `ls ~/Downloads | grep aa-automation`):
+file name if yours differs (check with `ls ~/Downloads | grep aa-code-ce`):
 
 ```bash
 cd ~
-unzip ~/Downloads/aa-code-ce-1.8.5.zip      # creates the folder ~/aa-code-ce
+unzip ~/Downloads/aa-code-ce-2.13.0.zip      # creates the folder ~/aa-code-ce
 bash ~/aa-code-ce/install.sh
 ```
 (Use the full path on the last line and don't `cd` into the folder first: a Terminal window parked inside a folder that was
@@ -120,15 +129,15 @@ moved or replaced stops working with "getcwd ... Operation not permitted".)
 
 When it prints **Done**, **quit Claude Code completely and reopen it**.
 
-## Windows
+### Windows
 
 Open **PowerShell** (press the Windows key, type "PowerShell", Enter) and paste these lines **one block at a time**. Replace the zip's
 file name if yours differs:
 
 ```powershell
 cd $HOME
-Unblock-File $HOME\Downloads\aa-code-ce-1.8.5.zip
-Expand-Archive $HOME\Downloads\aa-code-ce-1.8.5.zip -DestinationPath $HOME     # creates C:\Users\<you>\aa-code-ce
+Unblock-File $HOME\Downloads\aa-code-ce-2.13.0.zip
+Expand-Archive $HOME\Downloads\aa-code-ce-2.13.0.zip -DestinationPath $HOME     # creates C:\Users\<you>\aa-code-ce
 powershell -ExecutionPolicy Bypass -File $HOME\aa-code-ce\install.ps1
 ```
 
@@ -316,8 +325,21 @@ claude --version                                                   # should now 
 ## Help it get better
 
 After a build session, run `/aa-code-ce:improve`. It lists what Claude learned (errors and their real causes), strips
-anything tenant- or person-specific, shows you exactly what would be sent, and on your yes opens one issue on the plugin's GitHub repo (it needs
-`gh auth login` once, and access to the repository; without them it saves the text and gives you a link instead). Nothing is sent automatically: about every two weeks the plugin only *asks* whether you want to look at what it learned, and Claude helps you set up `gh` and repository access if they are missing. Turn the reminder off with `python3 scripts/learnings.py share --off`.
-First time testing? Follow [`TESTING.md`](TESTING.md).
+anything tenant- or person-specific, shows you exactly what would be sent, and on your yes opens one **public** issue on the plugin's GitHub repo (it needs
+the GitHub CLI signed in once, `gh auth login`; without it, it saves the text and gives you a link instead). Nothing is sent automatically: about every two weeks the plugin only *asks* whether you want to look at what it learned, and Claude helps you set up `gh` if it is missing. Turn the reminder off with `python3 scripts/learnings.py share --off`.
+Your first 30 minutes: [`TESTING.md`](TESTING.md).
 
-*Questions or feedback: send them to whoever shared this with you.*
+*Questions, bugs or ideas: open an issue on the [GitHub repository](https://github.com/AutomationAnywhere/aa-code-community-edition/issues) (see [`SUPPORT.md`](SUPPORT.md)).*
+
+## Coming from `aa-automation-builder`? (the plugin was renamed)
+
+The plugin is now **`aa-code-ce`** and its commands start with `/aa-code-ce:` (for example `/aa-code-ce:build`). Install it as
+described below, then remove the old plugin so the two do not both run:
+
+```bash
+claude plugin uninstall aa-automation-builder@aa-automation-builder-marketplace
+```
+
+You do **not** need to onboard again. The first time the new plugin runs it copies your saved connection, profile, catalog and
+learnings from `~/.aa-automation-builder/` to `~/.aa-code-ce/` and finds your Keychain / keyring login under its old name. Nothing
+is deleted from the old places, so you can go back. When you are happy, you can delete `~/.aa-automation-builder/` yourself.
