@@ -40,8 +40,8 @@ def test_forbidden_files_flagged():
     assert len(problems) == 4 and not any("ok.py" in p for p in problems)
 
 
-def test_javadoc_zip_allowlisted():
-    assert review.check_forbidden_files([review.ROOT / "package-sdk/javadoc/type-search-index.zip"]) == []
+def test_no_zip_is_allowlisted():
+    assert review.check_forbidden_files([review.ROOT / "package-sdk/javadoc/type-search-index.zip"]) != []
 
 
 # ---------------------------------------------------------------- credentials

@@ -699,8 +699,13 @@ def test_package_cli_upload_make_default(package_client, capsys):
 
 
 def test_new_package_scaffold_substitutes_names_and_copies_sdk(tmp_path):
+    from scripts import package_sdk
     from scripts.new_package import scaffold
-    out = scaffold("Acme", tmp_path / "Acme-Package", "Tester")
+    sdk = tmp_path / "sdk"                                   # stands in for the downloaded SDK (see test_package_sdk.py)
+    for rel in [*package_sdk.JARS, package_sdk.WRAPPER_JAR[0]]:
+        (sdk / rel).parent.mkdir(parents=True, exist_ok=True)
+        (sdk / rel).write_bytes(b"PK" + rel.encode())
+    out = scaffold("Acme", tmp_path / "Acme-Package", "Tester", sdk)
     assert (out / "settings.gradle").read_text().strip() == "rootProject.name = 'Acme'"
     java = out / "src/main/java/com/automationanywhere/botcommand/acme"
     assert {p.name for p in java.glob("*.java")} == {"Connect.java", "Disconnect.java", "GetItems.java"}
@@ -710,9 +715,10 @@ def test_new_package_scaffold_substitutes_names_and_copies_sdk(tmp_path):
     assert 'author = "Tester"' in (out / "build.gradle").read_text()
     assert "__PKG__" not in "".join(p.read_text() for p in out.rglob("*") if p.suffix in {".java", ".gradle", ".json", ".md"})
     assert {p.name for p in (out / "libs").glob("*.jar")} == {"package-compileonly-sdk-1.7.0.jar", "package-runtime-sdk-1.0.0.jar"}
+    assert (out / "gradle/wrapper/gradle-wrapper.jar").read_bytes() == b"PKgradle/wrapper/gradle-wrapper.jar"
     assert (out / "gradlew").stat().st_mode & 0o111
     with pytest.raises(SystemExit):
-        scaffold("acme", tmp_path / "x")
+        scaffold("acme", tmp_path / "x", sdk=sdk)
 
 
 def _devices_response(*devices):

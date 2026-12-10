@@ -96,7 +96,9 @@ List actions page through results for you up to *Maximum* items, and return `ite
 
 Needs **JDK 11** (not 17; see [docs/AA_PACKAGE_BEST_PRACTICES.md](docs/AA_PACKAGE_BEST_PRACTICES.md) §2.2) and the
 two SDK jars from the A360 package SDK zip in `libs/` (`package-compileonly-sdk-1.7.0.jar`,
-`package-runtime-sdk-1.0.0.jar`; they are not committed).
+`package-runtime-sdk-1.0.0.jar`) plus `gradle/wrapper/gradle-wrapper.jar`. None of them are committed: run
+`python3 scripts/package_sdk.py fetch` from the plugin folder and copy them from the folder it prints (`libs/` and
+`gradle/wrapper/`).
 
 ```bash
 export JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-11.jdk/Contents/Home

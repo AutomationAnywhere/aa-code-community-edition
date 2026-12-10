@@ -4,6 +4,13 @@ Every release gets an entry here (`scripts/review.py` enforces it). Write for th
 they can now do, what changed, what to watch for. Versions follow semantic versioning: patch = fixes, minor = new
 capability or behavior, major = something existing users must change.
 
+## 2.13.0
+- **The plugin no longer ships any jar, zip or other binary**, which is what made the plugin directory's security scan say it found something it "couldn't confirm". Creating a custom package now downloads Automation Anywhere's own package SDK 2.13.0 (about 20 MB, from the link on its docs page) the first time, refuses it unless its SHA-256 matches the pinned value, and keeps it in `~/.aa-code-ce/package-sdk/`. Offline or behind a proxy: download the zip yourself and pass `--sdk-zip` (same check). `python3 scripts/package_sdk.py fetch --javadoc` gets the SDK, its samples and the javadoc for reading. The jars are byte-for-byte the ones bundled before, and a new package still builds and passes its tests on JDK 11.
+- When it writes a package, the assistant now reads Automation Anywhere's matching sample first (one per input type, plus sessions, dropdowns, conditionals and triggers) instead of writing the annotations from memory: `new_package.py` prints where the samples are, and `package-development.md` section 1c says which one to open for each kind of input.
+- **Fixed "Zip file contains path more than 12 folders deep"** when uploading the plugin zip to claude.ai: Automation Anywhere's sample actions (13 folders deep in the zip) are no longer bundled. The deepest path is now 11 folders, and the longest path is 113 characters (was 158), which keeps Windows installs well inside the 260-character path limit.
+- The plugin now fits the directory's limits (fewer than 512 files, every non-image file under 256 KiB); `tests/test_directory_rules.py` keeps it that way, along with folder depth, path length and Windows-safe names.
+- The icon moved to `assets/icon.png` (`plugin.json` `icon` updated). It is used by the listing in Anthropic's plugin directory; Claude Code itself does not read it.
+
 ## 2.12.3
 - The plugin icon is now the Automation Anywhere logo on a black background (1024 x 1024 PNG), and `plugin.json` names it with the `icon` field so the directory listing picks it up.
 
