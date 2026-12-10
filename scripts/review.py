@@ -30,7 +30,7 @@ if str(ROOT) not in sys.path:
 from scripts import capabilities, package_release  # noqa: E402
 
 FORBIDDEN_SUFFIXES = (".env", ".har", ".pem", ".p12", ".pfx", ".key")
-ZIP_ALLOWLIST_PREFIXES = ("package-sdk/javadoc/",)   # javadoc search indexes are zips
+ZIP_ALLOWLIST_PREFIXES: tuple = ()   # no zips: the directory holds any plugin that ships one for review
 SKIP_AUDIT_PARTS = {"__pycache__", ".git"}
 TEXT_SUFFIXES = {".py", ".md", ".json", ".yml", ".yaml", ".txt", ".sh", ".ps1", ".java", ".gradle", ".xml", ".properties", ".jsonl", ""}
 

@@ -3,6 +3,7 @@ Copyright 2026 the AA Code Community Edition contributors
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
-The files under package-sdk/ (the Automation 360 package SDK jars and javadoc, Automation Anywhere's sample
-actions, and the starter projects derived from them) belong to Automation Anywhere and are governed by its own
-terms. They are not covered by the license above. See package-sdk/PROVENANCE.md.
+The starter projects under package-sdk/ are derived from Automation Anywhere's package SDK samples. The SDK itself
+(jars, javadoc, samples) is not included: scripts/package_sdk.py downloads it from Automation Anywhere when a
+package is created, and it is governed by Automation Anywhere's own terms, not the license above. See
+package-sdk/PROVENANCE.md.

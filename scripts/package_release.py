@@ -16,7 +16,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-INCLUDE = [".claude-plugin", "hooks", "skills", "scripts", "tests", "requirements.txt", "requirements.lock", "pytest.ini", "README.md", "install.sh",
+INCLUDE = [".claude-plugin", "assets", "hooks", "skills", "scripts", "tests", "requirements.txt", "requirements.lock", "pytest.ini", "README.md", "install.sh",
            "install.ps1", "INSTALL.md", "TESTING.md", "LICENSE", "NOTICE", "SECURITY.md", "SUPPORT.md", "package-sdk", "capabilities", "CHANGELOG.md"]
 EXCLUDE_PARTS = {"__pycache__", ".pytest_cache", ".DS_Store"}
 EXCLUDE_SUFFIX = {".pyc", ".har", ".env"}

@@ -311,9 +311,10 @@ scripts/
                        in da_li.py, API calls in da_api.py, truth comparison in da_compare.py)
   capabilities.py      finds and routes the capability packs
   review.py            the pre-release gate (capabilities, credentials, changelog, version bump, tests)
-  new_package.py       scaffold a new custom package project (SDK jars + working template)
+  new_package.py       scaffold a new custom package project (working template; SDK fetched by package_sdk.py)
+  package_sdk.py       download + checksum-verify the A360 package SDK on demand (nothing bundled)
 capabilities/          one folder per capability pack (manifest, ROLE.md with how to build it, references, fixtures); the architecture above
-package-sdk/           bundled A360 package SDK jars + javadoc, AA samples, a full Twilio sample, and the starter template
+package-sdk/           the starter template and a full Twilio sample (the SDK jars are downloaded on demand)
   bot_builder.py       declarative steps -> validated automation JSON
   build_catalog.py     builds the per-tenant command catalog
   aa_assets.py         AI Skills / AI Agents / agent tools / lints / model-connection discovery
@@ -339,7 +340,7 @@ tests/                 offline unit tests + tests/e2e (the live proof suite)
 
 ## License and support
 
-Licensed under the [Apache License 2.0](LICENSE) (see [NOTICE](NOTICE)); the Automation Anywhere SDK files under `package-sdk/` keep their own terms
+Licensed under the [Apache License 2.0](LICENSE) (see [NOTICE](NOTICE)); the Automation Anywhere package SDK, downloaded on demand, keeps its own terms
 ([provenance](package-sdk/PROVENANCE.md)). **Community supported**: no SLA and no warranty, see [SUPPORT.md](SUPPORT.md). Security reports: [SECURITY.md](SECURITY.md).
 
 ## For maintainers
