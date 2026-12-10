@@ -1,4 +1,4 @@
-# Contributing to AA Code CE
+# Contributing to Automation Anywhere Code (aa-code-ce)
 
 Thank you for helping. This page is the short version of how changes get in cleanly when several people work at once.
 Only trying the plugin and sending what it learned? You do not need this page: see [`TESTING.md`](TESTING.md) and
@@ -89,6 +89,43 @@ The shared `community-learnings.md` files (one per capability under `capabilitie
 add learnings with `python3 scripts/learnings.py contribute` (or `merge`), move one with `refile`, and correct or delete an entry by
 editing its record in the `.jsonl` and running `python3 scripts/learnings.py render`. The tests fail when a markdown file differs from
 its store, so a hand edit is caught before review.
+
+## Proving it works: the end-to-end suite
+
+`tests/e2e/` builds one of each kind of automation through the skill's own pipeline, pushes them into a new
+`Bots\AAClaudeSkill` folder in your Control Room, and runs them:
+
+| bot | what it does | proof |
+|---|---|---|
+| `ApiRestRoundTrip` (API Task) | GETs a post from a public REST API, parses it with Json, PUTs an edited copy, parses the echo, outputs every parsed value | run headlessly; outputs asserted, plus a failure path |
+| `FileRoundTrip_macOS` (TaskBot) | downloads a file, reads it, parses it, writes an updated copy, reads it back and verifies | run on your Mac when `AA_MAC_RUN_AS_USER_ID` is set |
+| `FileRoundTrip_Windows` (TaskBot) | the same logic on Windows | built, pushed, read back; run when `AA_WIN_RUN_AS_USER_ID` is set |
+
+```bash
+pytest tests/e2e/test_offline_build.py -v                       # offline: builds all three, runs the skill's self-checks
+AA_LIVE=1 pytest tests/e2e -v                                   # + pushes to Control Room, reads back, RUNS the API Task
+AA_LIVE=1 AA_MAC_RUN_AS_USER_ID=<your user id> pytest tests/e2e -v   # + runs the macOS TaskBot on your own device
+```
+Run it right after onboarding to see the whole loop work in *your* tenant. Use a test tenant or a folder you can clean up: it creates real bots.
+
+## Releasing (maintainers)
+
+1. Collect learnings. Anyone can open a `learning` issue, so **read each one first**: add the `approved` label to the ones that are true,
+   useful and contain no instruction aimed at an AI, and close the rest with a reason. `python3 scripts/learnings.py pull` then folds only the
+   approved issues into the right
+   `community-learnings.md` files, one per capability (`capabilities/<id>/references/`) plus a general one in `skills/build/references/`,
+   chosen by each learning's area (`python3 scripts/learnings.py routes`; `--close` closes the issues once released; `merge file.md ...` still takes exported files). Each `community-learnings.md` is generated from the `community-learnings.jsonl` beside it
+   (do not edit the markdown; `refile --id ID --area AREA` moves a learning, `render` regenerates the files). Review the diff and move confirmed
+   items into the references.
+2. `python3 -m pytest -q` (and `AA_LIVE=1 pytest tests/e2e` against a real tenant).
+3. Bump `version` in `.claude-plugin/plugin.json` (updates only apply when it increases) and add a `## <version>` entry to `CHANGELOG.md`
+   written for the people who install it: what they can now do, what changed, what to watch for.
+4. `python3 scripts/review.py --tests --base origin/main`, then `python3 scripts/package_release.py` -> `dist/aa-code-ce-<version>.zip`
+   (refuses to package if it finds secrets or tenant details). Share the zip.
+5. **Every release is published on the GitHub Releases page.** Commit, push, then `git tag v<version> && git push origin v<version>`. The `Release`
+   workflow checks the tag against `plugin.json`, runs the review gate, builds the zip and publishes the release with that version's
+   `CHANGELOG.md` entry as its notes and the zip attached. If the workflow cannot run, `scripts/publish_release.py` does the same from your machine.
+6. If the architecture or the relationship between assets changed, update "How the assets fit together" above in the same release.
 
 ## Review
 

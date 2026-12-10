@@ -143,11 +143,38 @@ def test_pull_folds_open_learning_issues_into_the_community_file_and_closes_them
     def run(args, **kw):
         calls.append(args)
         if args[:3] == ["gh", "issue", "list"]:
-            return subprocess.CompletedProcess(args, 0, _json.dumps([{"number": 7, "title": "t", "body": body}]), "")
+            return subprocess.CompletedProcess(args, 0, _json.dumps([{"number": 7, "title": "t", "body": body, "labels": [{"name": "learning"}, {"name": "approved"}]}]), "")
         return subprocess.CompletedProcess(args, 0, "", "")
 
     got = L.pull(repo="o/r", community=community, close=False, runner=run)
-    assert got == {"issues": 1, "added": 2} and community.read_text().count("### [") == 2
+    assert got == {"issues": 1, "added": 2, "waiting": []} and community.read_text().count("### [") == 2
     assert not any(c[:3] == ["gh", "issue", "close"] for c in calls)
     again = L.pull(repo="o/r", community=community, close=True, runner=run)
     assert again["added"] == 0 and any(c[:3] == ["gh", "issue", "close"] and "7" in c for c in calls)
+
+
+def test_pull_ignores_learning_issues_a_maintainer_has_not_approved(tmp_path):
+    """Anyone can open a `learning` issue on a public repo; only approved ones may reach the shipped files."""
+    import json as _json, subprocess
+    log, _ = _log_with_two(tmp_path)
+    body = L.build_issue_body(L.read_log(log))
+    community = tmp_path / "community.md"
+    community.write_text("# Community learnings\n\n")
+    calls = []
+
+    def run(args, **kw):
+        calls.append(args)
+        if args[:3] == ["gh", "issue", "list"]:
+            return subprocess.CompletedProcess(args, 0, _json.dumps([{"number": 11, "title": "t", "body": body, "labels": [{"name": "learning"}]}]), "")
+        return subprocess.CompletedProcess(args, 0, "", "")
+
+    got = L.pull(repo="o/r", community=community, close=True, runner=run)
+    assert got == {"issues": 0, "added": 0, "waiting": [11]}
+    assert community.read_text().count("### [") == 0
+    assert not any(c[:3] == ["gh", "issue", "close"] for c in calls)
+
+
+def test_submit_preview_warns_that_the_issue_is_public(tmp_path, capsys, monkeypatch):
+    monkeypatch.setattr(L, "submit", lambda **kw: {"sent": False, "count": 1, "preview": "body", "title": "t"})
+    L.main(["submit"])
+    assert "PUBLIC" in capsys.readouterr().out

@@ -1,6 +1,6 @@
-# AA Code Community Edition
+# Automation Anywhere Code
 
-*(The plugin is named `aa-code-ce`; that is the name you install and the prefix of its commands. It was called `aa-automation-builder` before 2.0.0: see [INSTALL.md](INSTALL.md#coming-from-aa-automation-builder-the-plugin-was-renamed). Your saved login moves over by itself.)*
+*A community-supported Claude Code plugin, "AA Code CE" for short. You install it as `aa-code-ce`, which is also the prefix of its commands (`/aa-code-ce:build`).*
 
 Describe an automation in plain English; Claude builds it **directly in your Automation Anywhere Control Room**, runs it
 for real, shows you the actual results, and iterates until it works.
@@ -18,12 +18,22 @@ outputs, fix what's wrong and re-run. It tests API Tasks itself and runs TaskBot
 
 *Already installed? Jump to [Updating an existing install](#updating-an-existing-install).*
 
-**You need:** [Claude Code](https://claude.com/claude-code), Python 3.9+, and an Automation Anywhere Control Room where you
-can create an API key (profile menu -> API key; ask an admin if you don't see it).
+**You need:**
+* [Claude Code](https://claude.com/claude-code) (the terminal, or the Code tab of the Claude desktop app). The plugin runs Python on your
+  computer and keeps your key in its secure store, so a claude.ai chat and Cowork are not supported.
+* Python 3.9+.
+* An Automation Anywhere Control Room where you can create an API key (profile menu -> API key; ask an admin if you don't see it).
+  No Control Room? The free [Community Edition](https://www.automationanywhere.com/products/community-edition) works; it signs in with your password instead.
 
 **1. Install the plugin** (step-by-step for Mac and Windows: [`INSTALL.md`](INSTALL.md)) -- pick one:
 
-* **From a zip someone sent you (no GitHub needed).** Unzip it into your home folder (it creates `~/aa-code-ce` on Mac or
+* **From GitHub** (simplest):
+  ```bash
+  claude plugin marketplace add AutomationAnywhere/aa-code-community-edition
+  claude plugin install aa-code-ce@aa-code-ce-marketplace
+  ```
+* **From the zip (no GitHub needed).** Download `aa-code-ce-<version>.zip` from the
+  [Releases page](https://github.com/AutomationAnywhere/aa-code-community-edition/releases) and unzip it into your home folder (it creates `~/aa-code-ce` on Mac or
   `C:\Users\you\aa-code-ce` on Windows -- leave it there; Claude Code remembers the location), then run the installer from that folder:
   ```bash
   bash install.sh        # macOS / Linux
@@ -32,12 +42,8 @@ can create an API key (profile menu -> API key; ask an admin if you don't see it
   .\install.ps1          # Windows PowerShell
   ```
   It installs the one Python dependency, registers the folder with Claude Code and installs the plugin.
-* **From GitHub** (if you have access to the repo):
-  ```bash
-  claude plugin marketplace add AutomationAnywhere/aa-code-community-edition
-  claude plugin install aa-code-ce@aa-code-ce-marketplace
-  ```
-  (A private repo needs your normal GitHub login: `gh auth login`.)
+
+Coming from the old `aa-automation-builder` plugin? See [INSTALL.md](INSTALL.md#coming-from-aa-automation-builder-the-plugin-was-renamed); your saved login moves over by itself.
 
 **2. Restart Claude Code**, then type:
 
@@ -228,9 +234,9 @@ Every verified discovery (an error and its real cause, an API behavior, a platfo
 your recorded learnings are fed back in, and **when a session that did real build/test work (and hit friction) is about to
 end**, Claude is asked once to capture what it verified before finishing. So mistakes aren't repeated on your machine, with
 no extra steps from you. `/aa-code-ce:improve` reviews a session for new learnings, shows you exactly what would go (tenant host, usernames, emails, keys and
-ids are removed first) and, when you say yes, opens **one issue on this repo** with them (`python3 scripts/learnings.py submit`; needs the GitHub CLI
-signed in, otherwise it gives you a prefilled link). The maintainer folds the issues into the next release (`learnings.py pull`). No files to send,
-and nothing is ever sent without your yes. About every two weeks (once 3 or more learnings are unshared) the plugin asks, at the start of a session, whether you want to look at them; "not now" waits another two weeks and "never" (`python3 scripts/learnings.py share --off`) stops the reminders. Sharing needs the GitHub CLI signed in and access to the repository; Claude walks you through that the first time. Trying it for the first time? [`TESTING.md`](TESTING.md) is a 30-minute guide.
+ids are removed first) and, when you say yes, opens **one public issue on this repo** with them (`python3 scripts/learnings.py submit`; needs the GitHub CLI
+signed in, otherwise it gives you a prefilled link). A maintainer reads each one and folds the ones that hold up into the next release. No files to send,
+and nothing is ever sent without your yes. About every two weeks (once 3 or more learnings are unshared) the plugin asks, at the start of a session, whether you want to look at them; "not now" waits another two weeks and "never" (`python3 scripts/learnings.py share --off`) stops the reminders. Sharing needs the GitHub CLI signed in (a free GitHub account is enough); Claude walks you through that the first time. New here? [`TESTING.md`](TESTING.md) is a guided first 30 minutes.
 
 ---
 
@@ -269,24 +275,6 @@ Start with [`skills/build/references/troubleshooting.md`](skills/build/reference
 table for connection/401s, stale ids after check-in/out, read-only clones, deploy errors, TaskBot platform, AI skill assets
 and plugin updates. Claude reads it too.
 
-## Proving it works: the end-to-end suite
-
-`tests/e2e/` builds one of each kind of automation through the skill's own pipeline, pushes them into a new
-`Bots\AAClaudeSkill` folder in your Control Room, and runs them:
-
-| bot | what it does | proof |
-|---|---|---|
-| `ApiRestRoundTrip` (API Task) | GETs a post from a public REST API, parses it with Json, PUTs an edited copy, parses the echo, outputs every parsed value | run headlessly; outputs asserted, plus a failure path |
-| `FileRoundTrip_macOS` (TaskBot) | downloads a file, reads it, parses it, writes an updated copy, reads it back and verifies | run on your Mac when `AA_MAC_RUN_AS_USER_ID` is set |
-| `FileRoundTrip_Windows` (TaskBot) | the same logic on Windows | built, pushed, read back; run when `AA_WIN_RUN_AS_USER_ID` is set |
-
-```bash
-pytest tests/e2e/test_offline_build.py -v                       # offline: builds all three, runs the skill's self-checks
-AA_LIVE=1 pytest tests/e2e -v                                   # + pushes to Control Room, reads back, RUNS the API Task
-AA_LIVE=1 AA_MAC_RUN_AS_USER_ID=<your user id> pytest tests/e2e -v   # + runs the macOS TaskBot on your own device
-```
-Run it right after onboarding to see the whole loop work in *your* tenant.
-
 ## Project layout
 
 ```
@@ -313,8 +301,6 @@ scripts/
   review.py            the pre-release gate (capabilities, credentials, changelog, version bump, tests)
   new_package.py       scaffold a new custom package project (working template; SDK fetched by package_sdk.py)
   package_sdk.py       download + checksum-verify the A360 package SDK on demand (nothing bundled)
-capabilities/          one folder per capability pack (manifest, ROLE.md with how to build it, references, fixtures); the architecture above
-package-sdk/           the starter template and a full Twilio sample (the SDK jars are downloaded on demand)
   bot_builder.py       declarative steps -> validated automation JSON
   build_catalog.py     builds the per-tenant command catalog
   aa_assets.py         AI Skills / AI Agents / agent tools / lints / model-connection discovery
@@ -323,8 +309,11 @@ package-sdk/           the starter template and a full Twilio sample (the SDK ja
   learnings.py         the self-improvement log: add / show / submit (one GitHub issue) / pull / export / merge
   hooks/session_hooks.py   the session-start + stop hooks that apply and capture learnings (wired by hooks/hooks.json)
   package_release.py   build a shareable zip (maintainers)
+capabilities/          one folder per capability pack (manifest, ROLE.md with how to build it, references, fixtures); the architecture above
+package-sdk/           the starter template and a full Twilio sample (the SDK jars are downloaded on demand)
+assets/icon.png        the plugin's icon
 install.sh / install.ps1   one-command install from an unzipped folder
-tests/                 offline unit tests + tests/e2e (the live proof suite)
+tests/                 offline unit tests + tests/e2e (the live proof suite; see CONTRIBUTING.md)
 ~/.aa-code-ce/   (NOT in the repo) config.json, profile.json, catalog/, learnings.jsonl, learnings-da.jsonl, token cache, venv
 ```
 
@@ -342,20 +331,4 @@ tests/                 offline unit tests + tests/e2e (the live proof suite)
 
 Licensed under the [Apache License 2.0](LICENSE) (see [NOTICE](NOTICE)); the Automation Anywhere package SDK, downloaded on demand, keeps its own terms
 ([provenance](package-sdk/PROVENANCE.md)). **Community supported**: no SLA and no warranty, see [SUPPORT.md](SUPPORT.md). Security reports: [SECURITY.md](SECURITY.md).
-
-## For maintainers
-
-1. Collect learnings: `python3 scripts/learnings.py pull` folds the open `learning` issues people submitted into the right
-   `community-learnings.md` files, one per capability (`capabilities/<id>/references/`) plus a general one in `skills/build/references/`,
-   chosen by each learning's area (`python3 scripts/learnings.py routes`; `--close` closes the issues once released; `merge file.md ...` still takes exported files). Each `community-learnings.md` is generated from the `community-learnings.jsonl` beside it
-   (do not edit the markdown; `refile --id ID --area AREA` moves a learning, `render` regenerates the files). Review the diff and move confirmed
-   items into the references.
-2. `python3 -m pytest -q` (and `AA_LIVE=1 pytest tests/e2e` against a real tenant).
-3. Bump `version` in `.claude-plugin/plugin.json` (updates only apply when it increases) and add a `## <version>` entry to `CHANGELOG.md`
-   written for the people who install it: what they can now do, what changed, what to watch for.
-4. `python3 scripts/review.py --tests --base origin/main`, then `python3 scripts/package_release.py` -> `dist/aa-code-ce-<version>.zip`
-   (refuses to package if it finds secrets or tenant details). Share the zip.
-5. **Every release is published on the GitHub Releases page.** Commit, push, then `git tag v<version> && git push origin v<version>`. The `Release`
-   workflow checks the tag against `plugin.json`, runs the review gate, builds the zip and publishes the release with that version's
-   `CHANGELOG.md` entry as its notes and the zip attached. If the workflow cannot run, `scripts/publish_release.py` does the same from your machine.
-6. If the architecture or the relationship between assets changed, update "How the assets fit together" above in the same release.
+Contributing, the end-to-end test suite and the release steps: [CONTRIBUTING.md](CONTRIBUTING.md).

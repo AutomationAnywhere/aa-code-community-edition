@@ -28,13 +28,13 @@ Conversational Intelligence without a script or a server.
 A bot is not a web server. Anything where **Twilio calls you** (an inbound webhook, or the WebSocket behind
 ConversationRelay) needs a hosted endpoint that is always on. This package gives that endpoint what it needs
 (*Validate request signature*, *Build ConversationRelay TwiML*) and gives the bot everything that is **you
-calling Twilio**. The split we use in TeslaScout: a small hosted relay owns the live audio, Automation Anywhere
+calling Twilio**. A split that works well: a small hosted relay owns the live audio, and Automation Anywhere
 owns every decision and lookup behind it.
 
 ## Using it
 
-1. Upload `build/libs/Twilio-<version>.jar` in the Control Room package manager, or from the command line (uses the
-   aa-builder-plugin credentials): `python3 scripts/aa_package_api.py upload build/libs/Twilio-<version>.jar --make-default`.
+1. Upload `build/libs/Twilio-<version>.jar` in the Control Room package manager, or from the command line (uses this
+   plugin's saved sign-in): `python3 scripts/aa_package_api.py upload build/libs/Twilio-<version>.jar --make-default`.
    Then add the package to your bot.
 2. **Connect**: Account SID, plus the secret from the Credential Vault. Prefer an **API Key** (enter the `SK...`
    SID and use the key secret) over the master Auth Token: it is revocable and scoped to one purpose.

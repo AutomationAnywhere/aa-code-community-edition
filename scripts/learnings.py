@@ -61,6 +61,12 @@ CAPS_DIR = ROOT / "capabilities"
 COMMUNITY_NAME = "community-learnings.md"
 SUBMITTED = AA_HOME / "submitted.json"
 REPO = "AutomationAnywhere/aa-code-community-edition"
+#: A maintainer adds this label to a `learning` issue after reading it. `pull` folds in only issues that carry it: anyone can open
+#: a learning issue on a public repository, and what is folded in ships to every user and is read by the model.
+APPROVED_LABEL = "approved"
+PUBLIC_NOTICE = ("Treat the issue as PUBLIC: anyone who can see the plugin's GitHub repository can read it. It has been scrubbed of your Control Room address, usernames, "
+                 "emails, keys and long ids, but read it for anything else you would not post publicly (customer or project names, "
+                 "internal URLs) before you say yes.")
 AREAS = ("api_task", "taskbot", "ai_skill", "ai_agent", "process", "rest", "json", "database", "testing", "platform",
          "control_room_api", "onboarding", "prompting", "other")
 DA_AREAS = ("li_format", "import", "extraction", "tuning", "truth_data", "generated_process", "other")
@@ -424,7 +430,7 @@ def submit(repo: str = REPO, path: Path | None = None, submitted_path: Path = SU
             submitted_path.write_text(json.dumps(sorted(sent_before | {r["id"] for r in rows})))
             mark_sent(home=submitted_path.parent)
             return {**result, "sent": True, "url": done.stdout.strip().splitlines()[-1] if done.stdout.strip() else ""}
-        result["message"] = "GitHub refused the issue (" + (done.stderr.strip() or done.stdout.strip())[:300] + "). You may need access to the repository: ask whoever shared the plugin."
+        result["message"] = "GitHub refused the issue (" + (done.stderr.strip() or done.stdout.strip())[:300] + "). Check `gh auth status`, or post it yourself with the link below."
     else:
         result["message"] = "the GitHub CLI is not signed in (run `gh auth login`), so nothing was sent"
     out = (fallback_dir or Path.home() / "Desktop") / "aa-learnings.md"
@@ -439,14 +445,18 @@ def submit(repo: str = REPO, path: Path | None = None, submitted_path: Path = SU
 
 
 def pull(repo: str = REPO, community: Path | None = None, close: bool = False, runner=subprocess.run) -> dict:
-    """MAINTAINER: fold the open `learning` issues into the shipped community-learnings.md files each learning's area belongs in (the same dedupe as `merge`), and
-    with close=True close each one with a note saying where it went. Review the diff before releasing: these are other people's claims."""
+    """MAINTAINER: fold the open `learning` issues that a maintainer has labelled APPROVED_LABEL into the shipped community-learnings.md files each
+    learning's area belongs in (the same dedupe as `merge`), and with close=True close each one with a note saying where it went. Issues without the
+    label are left alone and counted in `waiting`: anyone can open a learning issue, so a person reads each one before it can reach other users.
+    Review the diff before releasing too: these are other people's claims."""
     import tempfile
-    listed = runner(["gh", "issue", "list", "--repo", repo, "--label", "learning", "--state", "open", "--limit", "100", "--json", "number,title,body"],
-                    capture_output=True, text=True)
+    listed = runner(["gh", "issue", "list", "--repo", repo, "--label", "learning", "--state", "open", "--limit", "100",
+                     "--json", "number,title,body,labels"], capture_output=True, text=True)
     if listed.returncode != 0:
         raise RuntimeError("could not list issues: " + listed.stderr.strip()[:300])
-    issues = json.loads(listed.stdout or "[]")
+    every = json.loads(listed.stdout or "[]")
+    issues = [i for i in every if APPROVED_LABEL in {lb.get("name") for lb in i.get("labels") or []}]
+    waiting = [i["number"] for i in every if i not in issues]
     added = 0
     for issue in issues:
         with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False) as tmp:
@@ -461,7 +471,7 @@ def pull(repo: str = REPO, community: Path | None = None, close: bool = False, r
             where = ", ".join(destinations(rows, export_domain(body))) or "the community-learnings files"
             runner(["gh", "issue", "close", str(issue["number"]), "--repo", repo, "--comment",
                     f"Folded into {where} for the next release. Thank you."], capture_output=True, text=True)
-    return {"issues": len(issues), "added": added}
+    return {"issues": len(issues), "added": added, "waiting": waiting}
 
 
 def contribute(path: Path | None = None, community: Path | None = None) -> dict:
@@ -685,7 +695,7 @@ def main(argv=None):
             print(f"sent {r['count']} learning(s): {r['url']}  (thank you)")
         elif "preview" in r and not args.yes:
             print(f"This is exactly what would be sent to github.com/{args.repo} as one issue ({r['count']} learning(s)):\n\n{r['preview']}\n"
-                  "Read it. Nothing has been sent. To send it, re-run with --yes.")
+                  f"{PUBLIC_NOTICE}\nNothing has been sent. To send it, re-run with --yes.")
         else:
             print(r.get("message", ""))
             if r.get("file"):
@@ -697,8 +707,11 @@ def main(argv=None):
             r = pull(repo=args.repo, close=args.close)
         except ValueError as exc:
             ap.error(str(exc))
-        print(f"read {r['issues']} open learning issue(s); {r['added']} new entr{'y' if r['added'] == 1 else 'ies'} added to the community-learnings files"
+        print(f"read {r['issues']} approved learning issue(s); {r['added']} new entr{'y' if r['added'] == 1 else 'ies'} added to the community-learnings files"
               + ("" if args.close else "\nReview the diff; re-run with --close to close the issues once released."))
+        if r["waiting"]:
+            print(f"not read, waiting for a maintainer to read them and add the '{APPROVED_LABEL}' label: "
+                  + ", ".join(f"#{n}" for n in r["waiting"]))
     elif args.cmd == "contribute":
         try:
             r = contribute()
@@ -712,7 +725,7 @@ def main(argv=None):
                   "  git checkout -b learnings-<your-name>\n  git add " + " ".join(r["files"]) + "\n"
                   "  git commit -m \"Add learnings from real use\"\n  git push -u origin HEAD   # then open the PR; the template covers the checklist\n"
                   + (f"Touches: {', '.join(r['capabilities'])}\n" if r["capabilities"] else "")
-                  + "No git access? Use `export` and send the file to whoever shared the plugin with you.")
+                  + "No git access? Use `submit` to open an issue instead, or `export` to keep the text in a file.")
 
 
 if __name__ == "__main__":
