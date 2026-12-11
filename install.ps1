@@ -1,5 +1,5 @@
 # One-command install of the AA Code CE plugin from THIS folder (no GitHub needed). Windows PowerShell.
-# Unzip into your home folder first (and leave it there) (e.g. C:\Users\you\aa-code-ce). Re-run with a newer version to update.
+# Unzip into your home folder first (and leave it there) (e.g. C:\Users\you\automation-anywhere). Re-run with a newer version to update.
 $ErrorActionPreference = "Stop"
 $Dir = Split-Path -Parent $MyInvocation.MyCommand.Path
 
@@ -15,8 +15,8 @@ if (-not $Claude) {
 }
 if (-not $Claude) {
   Write-Host "I can't find the Claude Code command-line tool (claude)."
-  Write-Host "  * The Claude DESKTOP app is separate and does not include it. Install Claude Code by pasting this into PowerShell:"
-  Write-Host "        irm https://claude.ai/install.ps1 | iex"
+  Write-Host "  * The Claude DESKTOP app is separate and does not include it. Install Claude Code by following:"
+  Write-Host "        https://code.claude.com/docs/en/setup"
   Write-Host "    then close this window, open a NEW PowerShell window, check  claude --version , and run this script again."
   Write-Host "  * If you already installed it, open a NEW PowerShell window and run:  claude --version"
   Write-Host "    If that says it is not recognized, add the install folder to PATH (Settings > System > About > Advanced system settings > Environment Variables) and re-run this script."
@@ -58,9 +58,16 @@ if ((& $Claude plugin list 2>$null | Out-String) -match $OldPlugin) {
   Write-Host "  claude plugin uninstall $OldPlugin@$OldPlugin-marketplace"
   Write-Host ""
 }
+if ((& $Claude plugin list 2>$null | Out-String) -match "aa-code-ce@") {   # the name before 3.0.0
+  Write-Host "NOTE: the plugin's previous name (aa-code-ce) is still installed. Remove it so the two do not both run:"
+  Write-Host "  claude plugin uninstall aa-code-ce@aa-code-ce-marketplace"
+  Write-Host "  claude plugin marketplace remove aa-code-ce-marketplace"
+  Write-Host "  (then you can delete the old $HOME\aa-code-ce folder; your settings in $HOME\.aa-code-ce are kept)"
+  Write-Host ""
+}
 if ((Test-Path "$HOME\.aa-code-ce\config.json") -or (Test-Path "$HOME\.$OldPlugin\config.json")) {
   Write-Host "Done. This was an UPDATE/re-install: your Control Room connection, settings and learnings were kept"
   Write-Host "($HOME\.aa-code-ce; anything saved under the old name is copied over the first time the plugin runs). Just restart Claude Code -- no need to onboard again."
 } else {
-  Write-Host "Done. Restart Claude Code, then type:  /aa-code-ce:onboarding   (one-time setup)"
+  Write-Host "Done. Restart Claude Code, then type:  /automation-anywhere:onboarding   (one-time setup)"
 }

@@ -108,7 +108,7 @@ def decide_stop(hook_input: dict, transcript_text: str, state: dict):
            "--domain da with --area <li_format|import|extraction|tuning|truth_data|generated_process|other>, and never include "
            "document values or file names.\n" if a.get("da_work") else "")
         + "Skip anything unverified, guessed, or specific to this user's data. If there is genuinely nothing new, say so in one "
-        "line. Then tell the user in one sentence that /aa-code-ce:improve lets them review and share these. "
+        "line. Then tell the user in one sentence that /automation-anywhere:improve lets them review and share these. "
         "Do not redo any work or start anything new."
     )
     return reason, state

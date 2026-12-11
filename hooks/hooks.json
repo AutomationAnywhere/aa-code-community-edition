@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/session_hooks.py\" stop || python \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/session_hooks.py\" stop"
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/stop.sh\""
           }
         ]
       }
@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/session_hooks.py\" session-start || python \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/session_hooks.py\" session-start"
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh\""
           }
         ]
       }
@@ -26,7 +26,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/secret_guard.py\" prompt || python \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/secret_guard.py\" prompt"
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/guard-prompt.sh\""
           }
         ]
       }
@@ -37,7 +37,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/secret_guard.py\" pretool || python \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/secret_guard.py\" pretool"
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/guard-tool.sh\""
           }
         ]
       }

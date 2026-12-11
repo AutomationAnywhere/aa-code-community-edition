@@ -540,7 +540,7 @@ def main(argv=None) -> int:
 
     catalog = load_catalog(a.catalog_dir)
     if not catalog:
-        print("no catalog on this machine yet: run the onboarding skill (/aa-code-ce:onboarding) first.", file=sys.stderr)
+        print("no catalog on this machine yet: run the onboarding skill (/automation-anywhere:onboarding) first.", file=sys.stderr)
         return 2
     if is_old_format(catalog):
         print("NOTE: this catalog was built by an older plugin version, so descriptions, field labels, conditions and iterators are missing. "

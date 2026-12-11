@@ -70,7 +70,7 @@ def check(try_auth: bool = True) -> dict:
         "run: python3 scripts/setup.py install-deps" if not r["requests_installed"] else
         f"the saved {'password' if r['auth_method'] == 'password' else 'API key'} is no longer in the {r['key_storage']} -- re-run onboarding step 1 with {'your password' if r['auth_method'] == 'password' else 'a fresh key'}"
         if not r["config_present"] and cfg.get("api_key_storage") not in (None, "file") else
-        "run the onboarding skill (/aa-code-ce:onboarding)" if not r["config_present"] else
+        "run the onboarding skill (/automation-anywhere:onboarding)" if not r["config_present"] else
         ("password rejected (was it changed?) or Control Room unreachable -- re-run onboarding step 1-2" if r["auth_method"] == "password"
          else "API key rejected or Control Room unreachable -- re-run onboarding step 1-2 with a fresh key") if r["auth_ok"] is False else
         "run the onboarding skill to build the catalog" if not files else "ready")
@@ -174,7 +174,7 @@ def _reset(argv: list) -> int:
         return 0
     print("Done: the saved connection and API key are gone.")
     print("Next: generate a new API key in Control Room (profile menu -> API key) and revoke the old one (if you signed in with a password, change it),")
-    print("then run /aa-code-ce:onboarding in Claude Code.")
+    print("then run /automation-anywhere:onboarding in Claude Code.")
     return 0
 
 

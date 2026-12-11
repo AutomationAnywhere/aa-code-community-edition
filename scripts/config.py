@@ -22,7 +22,7 @@ from scripts import secret_store
 #: This was previously `Path(__file__).resolve().parent.parent /
 #: ".aa_config.json"` -- i.e. relative to this script's own location. For
 #: an installed plugin that resolves to a path INSIDE the versioned plugin
-#: cache (e.g. `~/.claude/plugins/cache/.../aa-code-ce/1.0.0/
+#: cache (e.g. `~/.claude/plugins/cache/.../automation-anywhere/1.0.0/
 #: .aa_config.json`), which is broken two ways: it silently orphans saved
 #: credentials on every plugin version bump (a new version = a new cache
 #: folder), and it contradicts the actual intent (onboard once, use

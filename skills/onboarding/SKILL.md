@@ -1,6 +1,6 @@
 ---
 name: onboarding
-description: Guided, one-time-per-machine setup that connects this plugin's "build" skill to a real Automation Anywhere Control Room tenant -- collects the Control Room URL/username/API key, validates them by actually authenticating, and builds the package catalog from a live API call (no browser needed). Everything it saves lives in one fixed, per-machine location (~/.aa-code-ce/), not inside any particular project -- so this only needs to run once per machine (or again if you switch Control Room tenants), not once per project. Use this whenever the user first tries to build an AA automation and that location doesn't exist or is incomplete yet, whenever they mention connecting to Control Room / setting up their API key / getting started with AA automation, or whenever they say setup seems broken or stale (new credentials, packages changed in the tenant). Invoke as /aa-code-ce:onboarding.
+description: Guided, one-time-per-machine setup that connects this plugin's "build" skill to a real Automation Anywhere Control Room tenant -- collects the Control Room URL/username/API key, validates them by actually authenticating, and builds the package catalog from a live API call (no browser needed). Everything it saves lives in one fixed, per-machine location (~/.aa-code-ce/), not inside any particular project -- so this only needs to run once per machine (or again if you switch Control Room tenants), not once per project. Use this whenever the user first tries to build an AA automation and that location doesn't exist or is incomplete yet, whenever they mention connecting to Control Room / setting up their API key / getting started with AA automation, or whenever they say setup seems broken or stale (new credentials, packages changed in the tenant). Invoke as /automation-anywhere:onboarding.
 ---
 
 # AA Code CE — Onboarding
@@ -319,7 +319,7 @@ plain words what they can do now:
   available (it is in the macOS Keychain / Windows protected store / Linux keyring); the doctor's "API key kept in" line
   says which. Still never copy or share that folder.
 * **It stays current**: the catalog refreshes itself when packages change; update the plugin with the two commands in the
-  README ("Updating"); and `/aa-code-ce:improve` records and shares what the plugin learns from their work. Sharing is always their choice: about every two weeks the plugin asks once whether they want to look at what it learned (they can say "not now" or "never"), and nothing is sent without their yes.
+  README ("Updating"); and `/automation-anywhere:improve` records and shares what the plugin learns from their work. Sharing is always their choice: about every two weeks the plugin asks once whether they want to look at what it learned (they can say "not now" or "never"), and nothing is sent without their yes.
 * A heads-up on Control Room quirks they may meet: files must be checked out for the API to edit them; ids change after a
   check-in/check-out; a TaskBot's platform is fixed when it's created.
 

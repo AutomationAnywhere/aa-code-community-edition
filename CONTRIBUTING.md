@@ -1,8 +1,8 @@
-# Contributing to Automation Anywhere Code (aa-code-ce)
+# Contributing to Automation Anywhere Code (automation-anywhere)
 
 Thank you for helping. This page is the short version of how changes get in cleanly when several people work at once.
 Only trying the plugin and sending what it learned? You do not need this page: see [`TESTING.md`](TESTING.md) and
-`/aa-code-ce:improve`.
+`/automation-anywhere:improve`.
 
 ## The rules in one place
 
@@ -100,7 +100,7 @@ scripts/
   package_release.py   build a shareable zip (maintainers)
 capabilities/          one folder per capability pack (manifest, ROLE.md with how to build it, references, fixtures); the architecture above
 package-sdk/           the starter template and a full Twilio sample (the SDK jars are downloaded on demand)
-assets/icon.png        the plugin's icon
+.claude-plugin/icon.png the plugin's icon
 install.sh / install.ps1   one-command install from an unzipped folder
 tests/                 offline unit tests + tests/e2e (the live proof suite; see CONTRIBUTING.md)
 ~/.aa-code-ce/   (NOT in the repo) config.json, profile.json, catalog/, learnings.jsonl, learnings-da.jsonl, token cache, venv
@@ -123,7 +123,7 @@ guards a fix also runs a control without the fix, so a pass means the fix matter
 ## Learnings from real use
 
 If you only have something the plugin learned (an error and its true cause, an API behavior, a node shape), you do not need a
-PR: run `/aa-code-ce:improve`. It scrubs the text, shows it to you, and opens one issue on your yes. Maintainers fold those
+PR: run `/automation-anywhere:improve`. It scrubs the text, shows it to you, and opens one issue on your yes. Maintainers fold those
 issues into the next release.
 
 The shared `community-learnings.md` files (one per capability under `capabilities/<id>/references/`, plus the general one in
@@ -162,7 +162,7 @@ Run it right after onboarding to see the whole loop work in *your* tenant. Use a
 2. `python3 -m pytest -q` (and `AA_LIVE=1 pytest tests/e2e` against a real tenant).
 3. Bump `version` in `.claude-plugin/plugin.json` (updates only apply when it increases) and add a `## <version>` entry to `CHANGELOG.md`
    written for the people who install it: what they can now do, what changed, what to watch for.
-4. `python3 scripts/review.py --tests --base origin/main`, then `python3 scripts/package_release.py` -> `dist/aa-code-ce-<version>.zip`
+4. `python3 scripts/review.py --tests --base origin/main`, then `python3 scripts/package_release.py` -> `dist/automation-anywhere-<version>.zip`
    (refuses to package if it finds secrets or tenant details). Share the zip.
 5. **Every release is published on the GitHub Releases page.** Commit, push, then `git tag v<version> && git push origin v<version>`. The `Release`
    workflow checks the tag against `plugin.json`, runs the review gate, builds the zip and publishes the release with that version's

@@ -1,4 +1,4 @@
-# Install: Automation Anywhere Code (aa-code-ce)
+# Install: Automation Anywhere Code (automation-anywhere)
 
 Build, test and fix Automation Anywhere automations by just describing them. Claude works directly in **your** Control Room.
 Setup takes about 10 minutes, once. You do **not** copy files into any Claude folder -- the installer does the wiring.
@@ -7,7 +7,7 @@ Setup takes about 10 minutes, once. You do **not** copy files into any Claude fo
 
 | You are... | Do this | Onboarding again? |
 |---|---|---|
-| **New** (never installed this) | Follow **Install** below, then run `/aa-code-ce:onboarding` once | Yes, once |
+| **New** (never installed this) | Follow **Install** below, then run `/automation-anywhere:onboarding` once | Yes, once |
 | **Updating** (already installed an earlier version) | Follow **Update** at the bottom -- about a minute | **No.** Your Control Room connection, API key, preferences, catalog and learnings are kept |
 | **Starting over** (a clean slate, another Control Room or a new API key) | Follow **Start over or uninstall** below, then install again | Yes -- that is the point |
 
@@ -42,12 +42,8 @@ Do the section for your computer; the two are equivalent.
 ### Windows
 
 1. Open **PowerShell**: press the Windows key, type "PowerShell", press Enter. The prompt starts with `PS C:\`. No Administrator needed.
-2. Paste this and press Enter. It shows no progress while it downloads; wait for the prompt to come back:
-   ```powershell
-   irm https://claude.ai/install.ps1 | iex
-   ```
-   (In CMD instead of PowerShell? Use `curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd`.
-   Prefer a package manager? `winget install Anthropic.ClaudeCode`.)
+2. Follow the Windows steps in Anthropic's [Claude Code setup guide](https://code.claude.com/docs/en/setup). It gives the one command to paste, and other ways to
+   install if you prefer them.
 3. **Close the window and open a new PowerShell window** (an old window does not see the new command).
 4. Check it: `claude --version` prints a version number.
 5. Run `claude` once, follow the browser prompts to sign in, then type `/exit`.
@@ -59,11 +55,8 @@ Do the section for your computer; the two are equivalent.
 ### Mac
 
 1. Open **Terminal**: press Cmd+Space, type "Terminal", press Enter.
-2. Paste this and press Enter:
-   ```bash
-   curl -fsSL https://claude.ai/install.sh | bash
-   ```
-   (Prefer Homebrew? `brew install --cask claude-code`.)
+2. Follow the macOS steps in Anthropic's [Claude Code setup guide](https://code.claude.com/docs/en/setup). It gives the one command to paste, and other ways to
+   install if you prefer them.
 3. **Close the window and open a new Terminal window** (an old window does not see the new command).
 4. Check it: `claude --version` prints a version number.
 5. Run `claude` once, follow the browser prompts to sign in, then type `/exit`.
@@ -85,7 +78,7 @@ completely and reopen it**:
 
 ```bash
 claude plugin marketplace add AutomationAnywhere/aa-code-community-edition
-claude plugin install aa-code-ce@aa-code-ce-marketplace
+claude plugin install automation-anywhere@automation-anywhere-marketplace
 ```
 
 Then go to [First run](#first-run-both). The first time a script needs the `requests` library, onboarding installs it for you.
@@ -93,19 +86,19 @@ Can't reach GitHub from your machine, or your company blocks it? Use the zip bel
 
 ## Install from the zip (no GitHub needed)
 
-Download `aa-code-ce-<version>.zip` from the [Releases page](https://github.com/AutomationAnywhere/aa-code-community-edition/releases).
+Download `automation-anywhere-<version>.zip` from the [Releases page](https://github.com/AutomationAnywhere/aa-code-community-edition/releases).
 
 ### Where to put the folder (read this first)
 
-The zip contains one folder, `aa-code-ce`. Claude Code **remembers the location of that folder** and reads the plugin from
+The zip contains one folder, `automation-anywhere`. Claude Code **remembers the location of that folder** and reads the plugin from
 it, so it must stay where you put it. That's all "permanent" means: *pick a spot now and never move or delete the folder afterwards.*
 
 **Use your home folder** -- the simplest choice, and the commands below do it for you:
 
 | | Put it here | Don't put it here |
 |---|---|---|
-| Mac | `/Users/<you>/aa-code-ce` (shown as `~/aa-code-ce`) | Downloads, Desktop, or anywhere you tidy up |
-| Windows | `C:\Users\<you>\aa-code-ce` (shown as `$HOME\aa-code-ce`) | Downloads, Desktop, or an OneDrive-synced folder |
+| Mac | `/Users/<you>/automation-anywhere` (shown as `~/automation-anywhere`) | Downloads, Desktop, or anywhere you tidy up |
+| Windows | `C:\Users\<you>\automation-anywhere` (shown as `$HOME\automation-anywhere`) | Downloads, Desktop, or an OneDrive-synced folder |
 
 Never run the installer from *inside* the zip or from Downloads. If you ever move the folder, just run the installer again from the
 new location.
@@ -113,19 +106,19 @@ new location.
 ### macOS
 
 Open the **Terminal** app (press Cmd+Space, type "Terminal", Enter) and paste these lines **one block at a time**. Replace the zip's
-file name if yours differs (check with `ls ~/Downloads | grep aa-code-ce`):
+file name if yours differs (check with `ls ~/Downloads | grep automation-anywhere`):
 
 ```bash
 cd ~
-unzip ~/Downloads/aa-code-ce-2.13.0.zip      # creates the folder ~/aa-code-ce
-bash ~/aa-code-ce/install.sh
+unzip ~/Downloads/automation-anywhere-3.0.0.zip      # creates the folder ~/automation-anywhere
+bash ~/automation-anywhere/install.sh
 ```
 (Use the full path on the last line and don't `cd` into the folder first: a Terminal window parked inside a folder that was
 moved or replaced stops working with "getcwd ... Operation not permitted".)
 
 * Already double-clicked the zip and have a folder in Downloads? Move it instead of unzipping:
-  `mv ~/Downloads/aa-code-ce ~/aa-code-ce`, then run the last line.
-* If macOS blocks it as "unverified", run `xattr -dr com.apple.quarantine ~/aa-code-ce` once, then run `bash ~/aa-code-ce/install.sh` again.
+  `mv ~/Downloads/automation-anywhere ~/automation-anywhere`, then run the last line.
+* If macOS blocks it as "unverified", run `xattr -dr com.apple.quarantine ~/automation-anywhere` once, then run `bash ~/automation-anywhere/install.sh` again.
 
 When it prints **Done**, **quit Claude Code completely and reopen it**.
 
@@ -136,13 +129,13 @@ file name if yours differs:
 
 ```powershell
 cd $HOME
-Unblock-File $HOME\Downloads\aa-code-ce-2.13.0.zip
-Expand-Archive $HOME\Downloads\aa-code-ce-2.13.0.zip -DestinationPath $HOME     # creates C:\Users\<you>\aa-code-ce
-powershell -ExecutionPolicy Bypass -File $HOME\aa-code-ce\install.ps1
+Unblock-File $HOME\Downloads\automation-anywhere-3.0.0.zip
+Expand-Archive $HOME\Downloads\automation-anywhere-3.0.0.zip -DestinationPath $HOME     # creates C:\Users\<you>\automation-anywhere
+powershell -ExecutionPolicy Bypass -File $HOME\automation-anywhere\install.ps1
 ```
 
 * Already unzipped it somewhere else (Downloads, Desktop)? Move it instead:
-  `Move-Item $HOME\Downloads\aa-code-ce $HOME\aa-code-ce`, then run the last line.
+  `Move-Item $HOME\Downloads\automation-anywhere $HOME\automation-anywhere`, then run the last line.
 * The last line only affects this one script (it doesn't change your computer's security settings).
 
 When it prints **Done**, **quit Claude Code completely and reopen it**.
@@ -152,7 +145,7 @@ When it prints **Done**, **quit Claude Code completely and reopen it**.
 In Claude Code type:
 
 ```
-/aa-code-ce:onboarding
+/automation-anywhere:onboarding
 ```
 
 Claude will check your machine, open a secure form for your Control Room URL, username and API key (the key never goes through the chat), connect, learn what's enabled in your
@@ -167,12 +160,12 @@ More ideas: `skills/build/references/example-prompts.md`.
 
 | What | Where | Notes |
 |---|---|---|
-| The folder you ran the installer from | `~/aa-code-ce` (Mac) / `C:\Users\<you>\aa-code-ce` (Windows) | **Keep it where it is.** Claude Code remembers this location. If you move or delete it, run the installer again from the new place. |
+| The folder you ran the installer from | `~/automation-anywhere` (Mac) / `C:\Users\<you>\automation-anywhere` (Windows) | **Keep it where it is.** Claude Code remembers this location. If you move or delete it, run the installer again from the new place. |
 | The installed plugin | Claude Code's own plugin cache: `~/.claude/plugins/` (Windows: `%USERPROFILE%\.claude\plugins\`) | Managed by Claude Code. Don't edit. |
 | Your connection, API key, profile, catalog, learnings | `~/.aa-code-ce/` (Windows: `%USERPROFILE%\.aa-code-ce\`) | Stays on your computer, survives updates. The API key is in there -- never share this folder. |
 
 This is a **plugin** (skills + scripts + hooks together), so it is installed through Claude Code's plugin system -- not by dropping
-files into a `skills` folder. Check it installed with `claude plugin list`; you should see `aa-code-ce`.
+files into a `skills` folder. Check it installed with `claude plugin list`; you should see `automation-anywhere`.
 
 ## If you'd rather not use the script (manual install)
 
@@ -180,9 +173,9 @@ files into a `skills` folder. Check it installed with `claude plugin list`; you 
 cd <the unzipped folder>
 python3 scripts/setup.py install-deps          # Windows: python scripts\setup.py install-deps
 claude plugin marketplace add .
-claude plugin install aa-code-ce@aa-code-ce-marketplace
+claude plugin install automation-anywhere@automation-anywhere-marketplace
 ```
-Or, inside Claude Code: `/plugin` -> add marketplace -> enter the folder path -> install `aa-code-ce`.
+Or, inside Claude Code: `/plugin` -> add marketplace -> enter the folder path -> install `automation-anywhere`.
 
 ## Start over or uninstall
 
@@ -193,8 +186,8 @@ report something "does not exist" or "not found" are fine: it just wasn't there.
 **The quick way** (keeps your learnings): this shows what it would remove, then removes it when you add `--yes`.
 
 ```bash
-python3 ~/aa-code-ce/scripts/setup.py reset          # Windows: python $HOME\aa-code-ce\scripts\setup.py reset
-python3 ~/aa-code-ce/scripts/setup.py reset --yes
+python3 ~/automation-anywhere/scripts/setup.py reset          # Windows: python $HOME\automation-anywhere\scripts\setup.py reset
+python3 ~/automation-anywhere/scripts/setup.py reset --yes
 ```
 
 (Installed from GitHub instead of a zip? The script is inside Claude Code's plugin folder, so use the lines below; they work for everyone.)
@@ -204,9 +197,9 @@ python3 ~/aa-code-ce/scripts/setup.py reset --yes
 Paste the lines one at a time:
 
 ```powershell
-claude plugin uninstall aa-code-ce@aa-code-ce-marketplace
-claude plugin marketplace remove aa-code-ce-marketplace
-Remove-Item -Recurse -Force $HOME\aa-code-ce -ErrorAction SilentlyContinue
+claude plugin uninstall automation-anywhere@automation-anywhere-marketplace
+claude plugin marketplace remove automation-anywhere-marketplace
+Remove-Item -Recurse -Force $HOME\automation-anywhere -ErrorAction SilentlyContinue
 Remove-Item -Recurse -Force $HOME\.aa-code-ce -ErrorAction SilentlyContinue
 ```
 
@@ -221,9 +214,9 @@ Remove-Item -Recurse -Force $HOME\.aa-code-ce -ErrorAction SilentlyContinue
 Paste the lines one at a time:
 
 ```bash
-claude plugin uninstall aa-code-ce@aa-code-ce-marketplace
-claude plugin marketplace remove aa-code-ce-marketplace
-rm -rf ~/aa-code-ce
+claude plugin uninstall automation-anywhere@automation-anywhere-marketplace
+claude plugin marketplace remove automation-anywhere-marketplace
+rm -rf ~/automation-anywhere
 security delete-generic-password -s aa-code-ce
 rm -rf ~/.aa-code-ce
 ```
@@ -240,8 +233,8 @@ Want to keep your learnings? Copy `learnings.jsonl` out of `.aa-code-ce` before 
 ### Then, on either system
 
 1. **If the key may have been exposed** (a lost laptop, a shared folder), revoke it in Control Room and generate a new one (profile menu -> API key).
-2. Install again (the sections above), restart Claude Code, run `/aa-code-ce:onboarding` and paste the key into the secure form.
-3. Check where the key went: Windows `python $HOME\aa-code-ce\scripts\setup.py check`, Mac `python3 ~/aa-code-ce/scripts/setup.py check`.
+2. Install again (the sections above), restart Claude Code, run `/automation-anywhere:onboarding` and paste the key into the secure form.
+3. Check where the key went: Windows `python $HOME\automation-anywhere\scripts\setup.py check`, Mac `python3 ~/automation-anywhere/scripts/setup.py check`.
    It should say *"API key kept in: Windows protected store"* (Windows) or *"API key kept in: macOS Keychain"* (Mac).
 
 ## Update (you already have it installed)
@@ -250,19 +243,19 @@ You do **not** need to onboard again or re-enter your API key.
 
 1. Download the newest zip.
 2. **Replace the old folder with the new one in the same place:**
-   * Mac: `rm -rf ~/aa-code-ce` then `unzip ~/Downloads/aa-code-ce-<new version>.zip -d ~`
-   * Windows: `Remove-Item -Recurse -Force $HOME\aa-code-ce` then
-     `Expand-Archive $HOME\Downloads\aa-code-ce-<new version>.zip -DestinationPath $HOME`
+   * Mac: `rm -rf ~/automation-anywhere` then `unzip ~/Downloads/automation-anywhere-<new version>.zip -d ~`
+   * Windows: `Remove-Item -Recurse -Force $HOME\automation-anywhere` then
+     `Expand-Archive $HOME\Downloads\automation-anywhere-<new version>.zip -DestinationPath $HOME`
 
    (This only deletes the *plugin folder you unzipped*. Your settings are elsewhere -- see the table at the top.)
-3. Run the same installer as before: `bash ~/aa-code-ce/install.sh` (Windows:
-   `powershell -ExecutionPolicy Bypass -File $HOME\aa-code-ce\install.ps1`).
+3. Run the same installer as before: `bash ~/automation-anywhere/install.sh` (Windows:
+   `powershell -ExecutionPolicy Bypass -File $HOME\automation-anywhere\install.ps1`).
    It ends with **"This was an UPDATE ... your connection, settings and learnings were kept."**
 4. Quit and reopen Claude Code. Check the version with `claude plugin list`.
 
 Installed from GitHub instead? Two commands, then restart Claude Code:
-`claude plugin marketplace update aa-code-ce-marketplace` and
-`claude plugin update aa-code-ce@aa-code-ce-marketplace`.
+`claude plugin marketplace update automation-anywhere-marketplace` and
+`claude plugin update automation-anywhere@automation-anywhere-marketplace`.
 
 ## Using TaskBots on your machine
 
@@ -277,9 +270,9 @@ because the folder was moved or replaced while the Terminal window was still ins
 
 ```bash
 cd ~
-mv ~/Downloads/aa-code-ce ~/aa-code-ce      # or Desktop / Documents; if even this is "not permitted", drag the folder to your home folder in Finder
-xattr -dr com.apple.quarantine ~/aa-code-ce
-bash ~/aa-code-ce/install.sh
+mv ~/Downloads/automation-anywhere ~/automation-anywhere      # or Desktop / Documents; if even this is "not permitted", drag the folder to your home folder in Finder
+xattr -dr com.apple.quarantine ~/automation-anywhere
+bash ~/automation-anywhere/install.sh
 ```
 Still blocked? **System Settings -> Privacy & Security -> Files and Folders** (or **Full Disk Access**) -> turn on **Terminal**, then reopen Terminal.
 Company-managed Macs sometimes restrict this; if the toggle is greyed out, ask IT, or unzip straight into your home folder as above.
@@ -303,14 +296,14 @@ claude --version                                                   # should now 
 
 ## Something not working?
 
-* Run `python3 ~/aa-code-ce/scripts/setup.py check` (Windows: `python $HOME\aa-code-ce\scripts\setup.py check`) -- it says what's missing.
+* Run `python3 ~/automation-anywhere/scripts/setup.py check` (Windows: `python $HOME\automation-anywhere\scripts\setup.py check`) -- it says what's missing.
 * `claude: command not found` / `python3: command not found` -> install Claude Code / Python (see the top), reopen the terminal.
 * "401 / unauthorized" during setup -> the API key is wrong, expired, or needs the generate-API-key permission.
 * More fixes: `skills/build/references/troubleshooting.md` (Claude reads it too -- you can just describe the problem to it).
 
 ## Help it get better
 
-After a build session, run `/aa-code-ce:improve`. It lists what Claude learned (errors and their real causes), strips
+After a build session, run `/automation-anywhere:improve`. It lists what Claude learned (errors and their real causes), strips
 anything tenant- or person-specific, shows you exactly what would be sent, and on your yes opens one **public** issue on the plugin's GitHub repo (it needs
 the GitHub CLI signed in once, `gh auth login`; without it, it saves the text and gives you a link instead). Nothing is sent automatically: about every two weeks the plugin only *asks* whether you want to look at what it learned, and Claude helps you set up `gh` if it is missing. Turn the reminder off with `python3 scripts/learnings.py share --off`.
 Your first 30 minutes: [`TESTING.md`](TESTING.md).
