@@ -1,0 +1,51 @@
+{
+  "id": "ai-skill",
+  "name": "AI Skill",
+  "version": "1.1.0",
+  "min_core": "1.12.5",
+  "kind": "asset",
+  "status": "stable",
+  "summary": "Prompt templates bound to a model connection the user has permission to use; tested through an API Task.",
+  "triggers": [
+    "ai skill",
+    "prompt template",
+    "classify",
+    "summarize",
+    "extract with ai",
+    "llm",
+    "model connection"
+  ],
+  "docs": [
+    "capabilities/ai-skill/ROLE.md",
+    "capabilities/ai-skill/references/ai-skills.md"
+  ],
+  "entrypoints": {
+    "module": "scripts/aa_assets.py",
+    "functions": [
+      "new_ai_skill",
+      "create_ai_skill",
+      "pick_model_connection",
+      "usable_model_connections",
+      "make_skill_call_node"
+    ]
+  },
+  "requires": {
+    "features": [
+      "model connection with user permission"
+    ]
+  },
+  "alternatives": [],
+  "tests": [
+    "tests/test_aa_assets.py"
+  ],
+  "maintainers": [
+    "Micah Smith"
+  ],
+  "examples": [
+    "A skill that reads a customer complaint and returns the category, the sentiment and a draft reply in our tone-of-voice guide.",
+    "A skill that extracts vendor, invoice number, amount and PO number from invoice text and flags anything it is not sure of."
+  ],
+  "learning_areas": [
+    "ai_skill"
+  ]
+}

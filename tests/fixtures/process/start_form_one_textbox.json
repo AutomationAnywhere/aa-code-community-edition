@@ -1,0 +1,58 @@
+{
+ "form": {
+  "properties": {
+   "title": "Form title",
+   "dimension": {
+    "height": 600,
+    "width": 600,
+    "displayHeight": 600
+   },
+   "font": {
+    "fontType": "System",
+    "fontSize": "MEDIUM"
+   },
+   "closeOnEndMachine": false,
+   "minimizeOnEndMachine": false,
+   "hiddenElements": [],
+   "brandLogos": [],
+   "logoCount": "Zero"
+  },
+  "position": {
+   "isFormPreviewCentered": false,
+   "startX": 650,
+   "startY": 10,
+   "formPlacement": "TOP_LEFT"
+  },
+  "meta": {
+   "version": "2.1"
+  },
+  "rules": [],
+  "documentElement": {},
+  "rows": [
+   {
+    "columns": [
+     {
+      "type": "TextBox",
+      "fieldType": "TextBox",
+      "id": "TextBox0",
+      "label": "Input Number",
+      "defaultValue": "",
+      "toolTip": "",
+      "hintText": "",
+      "mandatory": false,
+      "hidden": false,
+      "readOnly": false,
+      "width": 100,
+      "minLength": -1,
+      "maxLength": -1,
+      "masked": false,
+      "regex": "",
+      "regexErrorMessage": "",
+      "validationType": "standard"
+     }
+    ]
+   }
+  ],
+  "styles": {}
+ }
+}

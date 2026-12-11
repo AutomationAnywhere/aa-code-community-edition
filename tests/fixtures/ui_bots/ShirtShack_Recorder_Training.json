@@ -1,0 +1,4040 @@
+{
+ "triggers": [],
+ "nodes": [
+  {
+   "uid": "c2ad3a41-ebe7-41ae-907c-6524b0fb7027",
+   "commandName": "step",
+   "packageName": "Step",
+   "children": [
+    {
+     "uid": "bf9fa092-f9ea-4a31-8168-da43b8467ced",
+     "commandName": "openbrowser",
+     "packageName": "Browser",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "openOption",
+       "value": {
+        "type": "STRING",
+        "string": "NEW_WIN"
+       }
+      },
+      {
+       "name": "browser",
+       "value": {
+        "type": "STRING",
+        "string": "DEFAULT"
+       }
+      },
+      {
+       "name": "url",
+       "value": {
+        "type": "STRING",
+        "string": "https://shanes-shirt-shack.vercel.app/index.html"
+       }
+      },
+      {
+       "name": "timeoutValue",
+       "value": {
+        "type": "NUMBER",
+        "number": "240"
+       }
+      },
+      {
+       "name": "version",
+       "value": {
+        "type": "NUMBER",
+        "number": "3810"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "d25c9a33-13ca-4f32-b830-9f858e1ceef9",
+     "commandName": "capture",
+     "packageName": "Recorder",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "uiObject",
+       "value": {
+        "type": "UIOBJECT",
+        "uiObject": {
+         "blob": "eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjpudWxsLCJwcm9wZXJ0aWVzIjpbeyJuYW1lIjoiVW5pcXVlSUQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IklEIiwidmFsdWUiOiIifSx7Im5hbWUiOiJOYW1lIiwidmFsdWUiOiJlbWFpbCJ9LHsibmFtZSI6IlZhbHVlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJDbGFzcyIsInZhbHVlIjoiIn0seyJuYW1lIjoiUGFyZW50IiwidmFsdWUiOiIifSx7Im5hbWUiOiJXaW5kb3dUaXRsZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiUm9sZSIsInZhbHVlIjoiVGV4dEJveCJ9LHsibmFtZSI6IlBhdGgiLCJ2YWx1ZSI6IjJ8MXwtMnwxfC0xIn0seyJuYW1lIjoiSW5kZXgiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJMZWZ0IiwidmFsdWUiOiI3NjcifSx7Im5hbWUiOiJUb3AiLCJ2YWx1ZSI6IjQ4NiJ9LHsibmFtZSI6IldpZHRoIiwidmFsdWUiOiIzNzAifSx7Im5hbWUiOiJIZWlnaHQiLCJ2YWx1ZSI6IjQ2In0seyJuYW1lIjoiQ2xpY2tYIiwidmFsdWUiOiI5NCJ9LHsibmFtZSI6IkNsaWNrWSIsInZhbHVlIjoiMjQifSx7Im5hbWUiOiJEZXNjcmlwdGlvbiIsInZhbHVlIjoiIn0seyJuYW1lIjoiU3RhdGVzIiwidmFsdWUiOiIifSx7Im5hbWUiOiJEZWZhdWx0QWN0aW9uIiwidmFsdWUiOiIifSx7Im5hbWUiOiJET01YUGF0aCIsInZhbHVlIjoiLy9pbnB1dFtAaWQ9J2VtYWlsJ10ifSx7Im5hbWUiOiJDU1MgU2VsZWN0b3IiLCJ2YWx1ZSI6ImlucHV0I2VtYWlsIn0seyJuYW1lIjoiSFRNTCBJRCIsInZhbHVlIjoiZW1haWwifSx7Im5hbWUiOiJIVE1MIE5hbWUiLCJ2YWx1ZSI6ImVtYWlsIn0seyJuYW1lIjoiSFRNTCBBbHQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVGFnIiwidmFsdWUiOiJJTlBVVCJ9LHsibmFtZSI6IkhUTUwgQ2xhc3MiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgSW5uZXJUZXh0IiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFNvdXJjZUluZGV4IiwidmFsdWUiOiIwIn0seyJuYW1lIjoiSFRNTCBIcmVmIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFR5cGUiLCJ2YWx1ZSI6ImVtYWlsIn0seyJuYW1lIjoiSFRNTCBWYWx1ZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBDbGFzc0lkIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFRpdGxlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIEhlaWdodCIsInZhbHVlIjoiNDYifSx7Im5hbWUiOiJIVE1MIFdpZHRoIiwidmFsdWUiOiIzNzAifSx7Im5hbWUiOiJIVE1MIFRhZ0luZGV4IiwidmFsdWUiOiIxIn0seyJuYW1lIjoiSFRNTCBUb3AiLCJ2YWx1ZSI6IjM3MCJ9LHsibmFtZSI6IkhUTUwgTGVmdCIsInZhbHVlIjoiNzY4In0seyJuYW1lIjoiSFRNTCBIYXNGcmFtZSIsInZhbHVlIjoiZmFsc2UifSx7Im5hbWUiOiJIVE1MIEZyYW1lU3JjIiwidmFsdWUiOiJodHRwczovL3NoYW5lcy1zaGlydC1zaGFjay52ZXJjZWwuYXBwL2luZGV4Lmh0bWwifSx7Im5hbWUiOiJIVE1MIEZyYW1lTmFtZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBGcmFtZVBhdGgiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6ImlubmVySFRNTCIsInZhbHVlIjoiIn0seyJuYW1lIjoib3V0ZXJIVE1MIiwidmFsdWUiOiI8aW5wdXQgdHlwZT1cImVtYWlsXCIgaWQ9XCJlbWFpbFwiIG5hbWU9XCJlbWFpbFwiIGRhdGEtdGVzdGlkPVwibG9naW4tZW1haWxcIiBhdXRvY29tcGxldGU9XCJ1c2VybmFtZVwiIHBsYWNlaG9sZGVyPVwieW91QGV4YW1wbGUuY29tXCI+In0seyJuYW1lIjoiSXNWaXNpYmxlIiwidmFsdWUiOiJ0cnVlIn0seyJuYW1lIjoiQWR2YW5jZVByb3BlcnRpZXNfQW5jaG9yVGV4dCIsInZhbHVlIjoiRW1haWwifSx7Im5hbWUiOiJDYXB0dXJlVmVyc2lvbiIsInZhbHVlIjoiNTkwMCJ9XSwiY2hpbGRzIjpbXX0sIm9ialBhcmVudCI6eyJ1bmlxdWVJRCI6bnVsbCwicHJvcGVydGllcyI6W10sImNoaWxkcyI6W119LCJvYmpJdGVtIjp7InVuaXF1ZUlEIjpudWxsLCJwcm9wZXJ0aWVzIjpbXSwiY2hpbGRzIjpbXX0sImJyb3dzZXJGcmFtZXdvcmsiOiJ1bmRlZmluZWQiLCJpdGVtcyI6W10sInNlYXJjaENyaXRlcmlhIjpbIlBhdGgiLCJJRVR5cGUiLCJJRU5hbWUiLCJJRUlEIiwiRnJhbWVET01YUGF0aCIsIkRPTVhQYXRoIl0sImVycm9yTnVtYmVyIjoiTm9uZSIsImFkdmFuY2VQcm9wZXJ0aWVzIjp7IkFuY2VzdG9yRWxlbWVudCI6IjxsYWJlbD48c3Bhbj48L3NwYW4+PGlucHV0PjwvbGFiZWw+IiwiQWR2YW5jZURPTVhwYXRoIjoiW1wiKCgvL3NwYW4gfCAvL3RleHQoKSlbbm9ybWFsaXplLXNwYWNlKCk9J0VtYWlsJ10vZm9sbG93aW5nOjppbnB1dFtAdHlwZT0nZW1haWwnIGFuZCBAcGxhY2Vob2xkZXI9J3lvdUBleGFtcGxlLmNvbSddKVsxXVwiLFwiLy9zcGFuW3RleHQoKT0nRW1haWwnXS9mb2xsb3dpbmc6OmlucHV0XCIsXCIvL2xhYmVsW0BjbGFzcz0nZmllbGQnXS8vaW5wdXRcIixcIi8vc3Bhblt0ZXh0KCk9J0VtYWlsJ10vZm9sbG93aW5nLXNpYmxpbmc6OmlucHV0XCIsXCIvL2lucHV0W0B0eXBlPSdlbWFpbCddXCIsXCIvL2lucHV0W0BpZD0nZW1haWwnXVwiLFwiZW1haWxcIixcImVtYWlsXCIsXCIvL2lucHV0W0BkYXRhLXRlc3RpZD0nbG9naW4tZW1haWwnXVwiLFwiLy9pbnB1dFtAcGxhY2Vob2xkZXI9J3lvdUBleGFtcGxlLmNvbSddXCJdIiwiQ3NzUGF0aCI6IltdIiwiUHJlY2VkaW5nVGV4dCI6IkVtYWlsIiwiQWRkaXRpb25hbFByb3BlcnRpZXMiOnsiYWFfZ2VuYWlfc3Vycm91bmRpbmdDb250ZXh0Ijoie1widmVyc2lvblwiOjEsXCJ0YXJnZXRcIjp7XCJ0YWdcIjpcImlucHV0XCIsXCJ0eXBlXCI6XCJlbWFpbFwiLFwiaWRcIjpcImVtYWlsXCIsXCJuYW1lXCI6XCJlbWFpbFwiLFwicGxhY2Vob2xkZXJcIjpcInlvdUBleGFtcGxlLmNvbVwiLFwidmlzaWJsZVwiOnRydWUsXCJkYXRhQXR0cmlidXRlc1wiOntcImRhdGEtdGVzdGlkXCI6XCJsb2dpbi1lbWFpbFwifSxcImlkU3RhYmlsaXR5XCI6XCJzdGFibGVcIixcImlkU3RhYmlsaXR5UmVhc29uXCI6XCJzZW1hbnRpY05hbWVcIixcIm5hbWVTdGFiaWxpdHlcIjpcInN0YWJsZVwiLFwibmFtZVN0YWJpbGl0eVJlYXNvblwiOlwic2VtYW50aWNOYW1lXCIsXCJhc3NvY2lhdGVkTGFiZWxcIjpcIkVtYWlsXCIsXCJoZWxwVGV4dFwiOlwiRGVtbyBsb2dpbiAodGhpcyBpcyBhIGZha2Ugc3RvcmUsIHNvIHRoZXNlIGFyZSBwdWJsaWMpIEVtYWlsc2hhbmVAc2hpcnRzaGFjay50ZXN0IFBhc3N3b3Jkc2hhY2sxMjNcIn0sXCJwcmVjZWRpbmdTaWJsaW5nc1wiOlt7XCJwb3NpdGlvblwiOjEsXCJ0YWdcIjpcInNwYW5cIixcInRleHRcIjpcIkVtYWlsXCIsXCJ2aXNpYmxlXCI6dHJ1ZX0se1wicG9zaXRpb25cIjoyLFwidGFnXCI6XCJkaXZcIixcImlkXCI6XCJsb2dpbi1lcnJvclwiLFwidGV4dFwiOlwiSW52YWxpZCBlbWFpbCBvciBwYXNzd29yZC5cIixcInZpc2libGVcIjpmYWxzZSxcInJvbGVcIjpcImFsZXJ0XCIsXCJkYXRhQXR0cmlidXRlc1wiOntcImRhdGEtdGVzdGlkXCI6XCJsb2dpbi1lcnJvclwifSxcImlkU3RhYmlsaXR5XCI6XCJzdGFibGVcIixcImlkU3RhYmlsaXR5UmVhc29uXCI6XCJzZW1hbnRpY05hbWVcIixcInN0YWJsZUNsYXNzZXNcIjpbXCJhbGVydFwiXSxcImRpc3RhbmNlTGV2ZWxcIjoyfSx7XCJwb3NpdGlvblwiOjMsXCJ0YWdcIjpcInBcIixcInRleHRcIjpcIkxvZyBpbiB0byBicm93c2UgdGhlIFNoYWNrLlwiLFwidmlzaWJsZVwiOnRydWUsXCJzdGFibGVDbGFzc2VzXCI6W1wic3ViXCJdLFwiZGlzdGFuY2VMZXZlbFwiOjJ9LHtcInBvc2l0aW9uXCI6NCxcInRhZ1wiOlwiaDFcIixcInRleHRcIjpcIldlbGNvbWUgYmFja1wiLFwidmlzaWJsZVwiOnRydWUsXCJkaXN0YW5jZUxldmVsXCI6Mn0se1wicG9zaXRpb25cIjo1LFwidGFnXCI6XCJoZWFkZXJcIixcImlkXCI6XCJzaXRlLWhlYWRlclwiLFwidGV4dFwiOlwiU2hhbmUncyBTaGlydCBTaGFja1wiLFwidmlzaWJsZVwiOnRydWUsXCJpZFN0YWJpbGl0eVwiOlwic3RhYmxlXCIsXCJpZFN0YWJpbGl0eVJlYXNvblwiOlwic2VtYW50aWNOYW1lXCIsXCJkaXN0YW5jZUxldmVsXCI6NH1dLFwiZm9sbG93aW5nU2libGluZ3NcIjpbe1wicG9zaXRpb25cIjoxLFwidGFnXCI6XCJsYWJlbFwiLFwidGV4dFwiOlwiUGFzc3dvcmRcIixcInZpc2libGVcIjp0cnVlLFwic3RhYmxlQ2xhc3Nlc1wiOltcImZpZWxkXCJdLFwiaW5uZXJJbnB1dFwiOntcInRhZ1wiOlwiaW5wdXRcIixcInR5cGVcIjpcInBhc3N3b3JkXCIsXCJpZFwiOlwicGFzc3dvcmRcIixcIm5hbWVcIjpcInBhc3N3b3JkXCJ9LFwiZGlzdGFuY2VMZXZlbFwiOjEsXCJpc0R5bmFtaWNcIjpmYWxzZX0se1wicG9zaXRpb25cIjoyLFwidGFnXCI6XCJsYWJlbFwiLFwidGV4dFwiOlwiUmVtZW1iZXIgbXkgZW1haWxcIixcInZpc2libGVcIjp0cnVlLFwic3RhYmxlQ2xhc3Nlc1wiOltcImNoZWNrXCJdLFwiaW5uZXJJbnB1dFwiOntcInRhZ1wiOlwiaW5wdXRcIixcInR5cGVcIjpcImNoZWNrYm94XCIsXCJpZFwiOlwicmVtZW1iZXJcIn0sXCJkaXN0YW5jZUxldmVsXCI6MSxcImlzRHluYW1pY1wiOmZhbHNlfSx7XCJwb3NpdGlvblwiOjMsXCJ0YWdcIjpcImJ1dHRvblwiLFwidHlwZVwiOlwic3VibWl0XCIsXCJpZFwiOlwibG9naW4tc3VibWl0XCIsXCJ0ZXh0XCI6XCJMb2cgaW5cIixcInZpc2libGVcIjp0cnVlLFwiZGF0YUF0dHJpYnV0ZXNcIjp7XCJkYXRhLXRlc3RpZFwiOlwibG9naW4tc3VibWl0XCJ9LFwiaWRTdGFiaWxpdHlcIjpcInN0YWJsZVwiLFwiaWRTdGFiaWxpdHlSZWFzb25cIjpcInNlbWFudGljTmFtZVwiLFwic3RhYmxlQ2xhc3Nlc1wiOltcImJ0blwiLFwiYnRuLWJsb2NrXCJdLFwiZGlzdGFuY2VMZXZlbFwiOjEsXCJpc0R5bmFtaWNcIjpmYWxzZX0se1wicG9zaXRpb25cIjo0LFwidGFnXCI6XCJkaXZcIixcInRleHRcIjpcIkRlbW8gbG9naW4gKHRoaXMgaXMgYSBmYWtlIHN0b3JlLCBzbyB0aGVzZSBhcmUgcHVibGljKSBFbWFpbHNoYW5lQHNoaXJ0c2hhY2sudGVzdFwiLFwidmlzaWJsZVwiOnRydWUsXCJkYXRhQXR0cmlidXRlc1wiOntcImRhdGEtdGVzdGlkXCI6XCJkZW1vLWNyZWRlbnRpYWxzXCJ9LFwic3RhYmxlQ2xhc3Nlc1wiOltcImhpbnRcIl0sXCJkaXN0YW5jZUxldmVsXCI6MixcImlzRHluYW1pY1wiOmZhbHNlfSx7XCJwb3NpdGlvblwiOjUsXCJ0YWdcIjpcInNjcmlwdFwiLFwic3JjXCI6XCJodHRwczovL3NoYW5lcy1zaGlydC1zaGFjay52ZXJjZWwuYXBwL2Fzc2V0cy9hcHAuanNcIixcInZpc2libGVcIjpmYWxzZSxcImRpc3RhbmNlTGV2ZWxcIjo0LFwiaXNEeW5hbWljXCI6ZmFsc2V9XSxcInNwYXRpYWxOZWlnaGJvcnNcIjp7XCJhYm92ZVwiOlt7XCJ0YWdcIjpcInNwYW5cIixcInRleHRcIjpcIkVtYWlsXCIsXCJkaXN0YW5jZVwiOjZ9LHtcInRhZ1wiOlwicFwiLFwidGV4dFwiOlwiTG9nIGluIHRvIGJyb3dzZSB0aGUgU2hhY2suXCIsXCJkaXN0YW5jZVwiOjUyfSx7XCJ0YWdcIjpcImgxXCIsXCJ0ZXh0XCI6XCJXZWxjb21lIGJhY2tcIixcImRpc3RhbmNlXCI6ODJ9XSxcImJlbG93XCI6W3tcInRhZ1wiOlwibGFiZWxcIixcInRleHRcIjpcIlBhc3N3b3JkXCIsXCJkaXN0YW5jZVwiOjE0fSx7XCJ0YWdcIjpcImxhYmVsXCIsXCJ0ZXh0XCI6XCJSZW1lbWJlciBteSBlbWFpbFwiLFwiZGlzdGFuY2VcIjoxMDF9LHtcInRhZ1wiOlwiYnV0dG9uXCIsXCJ0eXBlXCI6XCJzdWJtaXRcIixcInRleHRcIjpcIkxvZyBpblwiLFwiZGlzdGFuY2VcIjoxMzN9LHtcInRhZ1wiOlwic3Ryb25nXCIsXCJ0ZXh0XCI6XCJEZW1vIGxvZ2luXCIsXCJkaXN0YW5jZVwiOjIxM31dfSxcImNvbnRhaW5lckNvbnRleHRcIjpbe1widGFnXCI6XCJmb3JtXCIsXCJpZFwiOlwibG9naW4tZm9ybVwiLFwibmFtZVwiOm51bGwsXCJyb2xlXCI6bnVsbCxcImRhdGFBdHRyaWJ1dGVzXCI6bnVsbCxcInR5cGVcIjpcImZvcm1cIixcImNoaWxkRWxlbWVudENvdW50XCI6OSxcImlkU3RhYmlsaXR5XCI6XCJzdGFibGVcIixcImFjdGlvblwiOlwiaHR0cHM6Ly9zaGFuZXMtc2hpcnQtc2hhY2sudmVyY2VsLmFwcC9pbmRleC5odG1sXCIsXCJtZXRob2RcIjpcImdldFwiLFwiY2xhc3Nlc1wiOm51bGx9XSxcInBvc2l0aW9uQ29udGV4dFwiOntcIm50aE9mVHlwZVwiOjEsXCJ0b3RhbE9mVHlwZVwiOjEsXCJudGhWaXNpYmxlT2ZUeXBlXCI6MSxcInRvdGFsVmlzaWJsZU9mVHlwZVwiOjEsXCJudGhDaGlsZFwiOjIsXCJ0b3RhbENoaWxkcmVuXCI6MixcImlzRmlyc3RPZlR5cGVcIjp0cnVlLFwiaXNMYXN0T2ZUeXBlXCI6dHJ1ZSxcInN0YWJsZVBhcmVudFNlbGVjdG9yXCI6XCIuZmllbGRcIixcInN0YWJsZUFuY2VzdG9yXCI6XCIjbG9naW4tZm9ybVwiLFwicGF0aEZyb21TdGFibGVBbmNlc3RvclwiOlwibGFiZWw6bnRoLW9mLXR5cGUoMSkgPiBpbnB1dFwifSxcImZ1bGxBbmNlc3RvckNoYWluXCI6W3tcImRlcHRoXCI6MSxcInRhZ1wiOlwibGFiZWxcIixcInN0YWJsZUNsYXNzZXNcIjpbXCJmaWVsZFwiXX0se1wiZGVwdGhcIjoyLFwidGFnXCI6XCJmb3JtXCIsXCJpZFwiOlwibG9naW4tZm9ybVwifSx7XCJkZXB0aFwiOjMsXCJ0YWdcIjpcImRpdlwiLFwic3RhYmxlQ2xhc3Nlc1wiOltcImNhcmRcIixcImxvZ2luLWNhcmRcIl19LHtcImRlcHRoXCI6NCxcInRhZ1wiOlwiZGl2XCIsXCJzdGFibGVDbGFzc2VzXCI6W1wibG9naW4td3JhcFwiXX1dLFwibGFiZWxJbmZvXCI6e1widGV4dFwiOlwiRW1haWxcIixcImxhYmVsSWRcIjpudWxsLFwibGFiZWxGb3JcIjpudWxsLFwiYXJpYUxhYmVsbGVkQnlcIjpudWxsLFwibWV0aG9kXCI6XCJwYXJlbnQtbGFiZWxcIn0sXCJzZWN0aW9uQ29udGV4dFwiOlt7XCJ0eXBlXCI6XCJjYXJkXCIsXCJ0aXRsZVwiOm51bGwsXCJpZFwiOm51bGwsXCJjbGFzc1wiOlwiY2FyZFwiLFwiZGVwdGhcIjoyfV0sXCJpZnJhbWVJbmZvXCI6bnVsbCxcInJlY29tbWVuZGVkU2VsZWN0b3JzXCI6W3tcInByaW9yaXR5XCI6MSxcInR5cGVcIjpcImRhdGEtYXR0cmlidXRlXCIsXCJzZWxlY3RvclwiOlwiW2RhdGEtdGVzdGlkPVxcXCJsb2dpbi1lbWFpbFxcXCJdXCIsXCJ4cGF0aFwiOlwiLy8qW0BkYXRhLXRlc3RpZD1cXFwibG9naW4tZW1haWxcXFwiXVwiLFwic3RhYmlsaXR5XCI6XCJzdGFibGVcIixcInJlYXNvblwiOlwiU3RhYmxlIGRhdGEtdGVzdGlkIGF0dHJpYnV0ZVwifSx7XCJwcmlvcml0eVwiOjIsXCJ0eXBlXCI6XCJpZFwiLFwic2VsZWN0b3JcIjpcIiNlbWFpbFwiLFwieHBhdGhcIjpcIi8vKltAaWQ9XFxcImVtYWlsXFxcIl1cIixcInN0YWJpbGl0eVwiOlwic3RhYmxlXCIsXCJyZWFzb25cIjpcIlN0YWJsZSBJRFwifSx7XCJwcmlvcml0eVwiOjQsXCJ0eXBlXCI6XCJsYWJlbC10ZXh0LXNpYmxpbmdcIixcInNlbGVjdG9yXCI6bnVsbCxcInhwYXRoXCI6XCIvL2xhYmVsW2NvbnRhaW5zKC4sIFxcXCJFbWFpbFxcXCIpXS9mb2xsb3dpbmc6OmlucHV0WzFdXCIsXCJzdGFiaWxpdHlcIjpcInNlbWktc3RhYmxlXCIsXCJyZWFzb25cIjpcIkZpcnN0IGlucHV0IGFmdGVyIGxhYmVsIFxcXCJFbWFpbFxcXCJcIn0se1wicHJpb3JpdHlcIjo0LFwidHlwZVwiOlwidGV4dC1jb250ZW50XCIsXCJzZWxlY3RvclwiOm51bGwsXCJ4cGF0aFwiOlwiaW5wdXRbcGxhY2Vob2xkZXI9XFxcInlvdUBleGFtcGxlLmNvbVxcXCJdXCIsXCJzdGFiaWxpdHlcIjpcInNlbWktc3RhYmxlXCIsXCJyZWFzb25cIjpcIlRleHQgY29udGVudDogXFxcInlvdUBleGFtcGxlLmNvbVxcXCJcIn0se1wicHJpb3JpdHlcIjo3LFwidHlwZVwiOlwicG9zaXRpb25cIixcInNlbGVjdG9yXCI6XCIjbG9naW4tZm9ybSA+IGxhYmVsOm50aC1vZi10eXBlKDEpID4gaW5wdXRcIixcInhwYXRoXCI6bnVsbCxcInN0YWJpbGl0eVwiOlwiZnJhZ2lsZVwiLFwicmVhc29uXCI6XCJQb3NpdGlvbjogMSBvZiAxIHdpdGhpbiAjbG9naW4tZm9ybVwifV19IiwiYWFfYWN0aXZlUGFnZUxhbmd1YWdlIjoiZW4ifX19",
+         "controlType": "TEXTBOX",
+         "technologyType": "HTML",
+         "browserType": "CHROME",
+         "criteria": {
+          "HTML Tag": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "INPUT"
+           }
+          },
+          "UniqueID": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "e6f9d98a-a5e5-48cb-ab6e-c863c06c6096"
+           }
+          },
+          "WindowTitle": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Left": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "767"
+           }
+          },
+          "Description": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "innerHTML": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "DOMXPath": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "//input[@id='email']"
+           }
+          },
+          "HTML Top": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "370"
+           }
+          },
+          "Parent": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Left": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "768"
+           }
+          },
+          "ClickY": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "24"
+           }
+          },
+          "HTML ID": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "email"
+           }
+          },
+          "ClickX": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "94"
+           }
+          },
+          "Index": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "outerHTML": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "<input type=\"email\" id=\"email\" name=\"email\" data-testid=\"login-email\" autocomplete=\"username\" placeholder=\"you@example.com\">"
+           }
+          },
+          "HTML Class": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML FrameName": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML HasFrame": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "false"
+           }
+          },
+          "Name": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "email"
+           }
+          },
+          "States": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Type": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "email"
+           }
+          },
+          "HTML FramePath": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML InnerText": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Alt": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Href": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML SourceIndex": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "ItemName": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "Height": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "46"
+           }
+          },
+          "ID": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Width": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "370"
+           }
+          },
+          "HTML Title": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Path": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "2|1|-2|1|-1"
+           }
+          },
+          "HTML Height": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "46"
+           }
+          },
+          "HTML Value": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML TagIndex": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "1"
+           }
+          },
+          "Role": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "TextBox"
+           }
+          },
+          "Top": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "486"
+           }
+          },
+          "DefaultAction": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "ItemValue": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "HTML ClassId": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Width": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "370"
+           }
+          },
+          "Value": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Name": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "email"
+           }
+          },
+          "Class": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML FrameSrc": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "https://shanes-shirt-shack.vercel.app/index.html"
+           }
+          },
+          "IsVisible": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "true"
+           }
+          },
+          "CSS Selector": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "input#email"
+           }
+          }
+         },
+         "isElevated": false,
+         "capture": {
+          "thumbnailMetadataPath": "cef412f9-cbf1-44f3-903c-8cbb8481a4ac.png",
+          "screenshotMetadataPath": "95e3eb40-4313-43d3-a862-f0d5f6c89efa.png",
+          "screenshotRectangle": {
+           "x": 767,
+           "y": 456,
+           "width": 370,
+           "height": 46
+          },
+          "thumbnailRectangle": {
+           "x": 0,
+           "y": 0,
+           "width": 355,
+           "height": 44
+          },
+          "securelyRecorded": false
+         }
+        },
+        "uiObjectWindow": {
+         "type": "WINDOW",
+         "expression": "$Browser2$"
+        }
+       }
+      },
+      {
+       "name": "textboxAction",
+       "value": {
+        "type": "STRING",
+        "string": "SETTEXT"
+       }
+      },
+      {
+       "name": "runInBackground",
+       "value": {
+        "type": "BOOLEAN",
+        "boolean": false
+       }
+      },
+      {
+       "name": "typeOfInput",
+       "value": {
+        "type": "STRING",
+        "string": "VALUE"
+       }
+      },
+      {
+       "name": "value",
+       "value": {
+        "type": "STRING",
+        "string": "shane@shirtshack.test"
+       }
+      },
+      {
+       "name": "advancedWait",
+       "value": {
+        "type": "STRING",
+        "string": "BASIC"
+       }
+      },
+      {
+       "name": "wait",
+       "value": {
+        "type": "NUMBER",
+        "number": "15"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "cb83f510-e700-45e7-9334-494b554c9539",
+     "commandName": "capture",
+     "packageName": "Recorder",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "uiObject",
+       "value": {
+        "type": "UIOBJECT",
+        "uiObject": {
+         "blob": "eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjpudWxsLCJwcm9wZXJ0aWVzIjpbeyJuYW1lIjoiVW5pcXVlSUQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IklEIiwidmFsdWUiOiIifSx7Im5hbWUiOiJOYW1lIiwidmFsdWUiOiJwYXNzd29yZCJ9LHsibmFtZSI6IlZhbHVlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJDbGFzcyIsInZhbHVlIjoiIn0seyJuYW1lIjoiUGFyZW50IiwidmFsdWUiOiIifSx7Im5hbWUiOiJXaW5kb3dUaXRsZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiUm9sZSIsInZhbHVlIjoiVGV4dEJveCJ9LHsibmFtZSI6IlBhdGgiLCJ2YWx1ZSI6IjJ8MXwtMnwyfC0xIn0seyJuYW1lIjoiSW5kZXgiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJMZWZ0IiwidmFsdWUiOiI3NjcifSx7Im5hbWUiOiJUb3AiLCJ2YWx1ZSI6IjU3MyJ9LHsibmFtZSI6IldpZHRoIiwidmFsdWUiOiIzNzAifSx7Im5hbWUiOiJIZWlnaHQiLCJ2YWx1ZSI6IjQ2In0seyJuYW1lIjoiQ2xpY2tYIiwidmFsdWUiOiIxNDMifSx7Im5hbWUiOiJDbGlja1kiLCJ2YWx1ZSI6IjIyIn0seyJuYW1lIjoiRGVzY3JpcHRpb24iLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlN0YXRlcyIsInZhbHVlIjoiUHJvdGVjdGVkIn0seyJuYW1lIjoiRGVmYXVsdEFjdGlvbiIsInZhbHVlIjoiIn0seyJuYW1lIjoiRE9NWFBhdGgiLCJ2YWx1ZSI6Ii8vaW5wdXRbQGlkPSdwYXNzd29yZCddIn0seyJuYW1lIjoiQ1NTIFNlbGVjdG9yIiwidmFsdWUiOiJpbnB1dCNwYXNzd29yZCJ9LHsibmFtZSI6IkhUTUwgSUQiLCJ2YWx1ZSI6InBhc3N3b3JkIn0seyJuYW1lIjoiSFRNTCBOYW1lIiwidmFsdWUiOiJwYXNzd29yZCJ9LHsibmFtZSI6IkhUTUwgQWx0IiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFRhZyIsInZhbHVlIjoiSU5QVVQifSx7Im5hbWUiOiJIVE1MIENsYXNzIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIElubmVyVGV4dCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBTb3VyY2VJbmRleCIsInZhbHVlIjoiMCJ9LHsibmFtZSI6IkhUTUwgSHJlZiIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUeXBlIiwidmFsdWUiOiJwYXNzd29yZCJ9LHsibmFtZSI6IkhUTUwgVmFsdWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgQ2xhc3NJZCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUaXRsZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBIZWlnaHQiLCJ2YWx1ZSI6IjQ2In0seyJuYW1lIjoiSFRNTCBXaWR0aCIsInZhbHVlIjoiMzcwIn0seyJuYW1lIjoiSFRNTCBUYWdJbmRleCIsInZhbHVlIjoiMiJ9LHsibmFtZSI6IkhUTUwgVG9wIiwidmFsdWUiOiI0NTcifSx7Im5hbWUiOiJIVE1MIExlZnQiLCJ2YWx1ZSI6Ijc2OCJ9LHsibmFtZSI6IkhUTUwgSGFzRnJhbWUiLCJ2YWx1ZSI6ImZhbHNlIn0seyJuYW1lIjoiSFRNTCBGcmFtZVNyYyIsInZhbHVlIjoiaHR0cHM6Ly9zaGFuZXMtc2hpcnQtc2hhY2sudmVyY2VsLmFwcC9pbmRleC5odG1sIn0seyJuYW1lIjoiSFRNTCBGcmFtZU5hbWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgRnJhbWVQYXRoIiwidmFsdWUiOiIifSx7Im5hbWUiOiJpbm5lckhUTUwiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6Im91dGVySFRNTCIsInZhbHVlIjoiPGlucHV0IHR5cGU9XCJwYXNzd29yZFwiIGlkPVwicGFzc3dvcmRcIiBuYW1lPVwicGFzc3dvcmRcIiBkYXRhLXRlc3RpZD1cImxvZ2luLXBhc3N3b3JkXCIgYXV0b2NvbXBsZXRlPVwiY3VycmVudC1wYXNzd29yZFwiPiJ9LHsibmFtZSI6IklzVmlzaWJsZSIsInZhbHVlIjoidHJ1ZSJ9LHsibmFtZSI6IkFkdmFuY2VQcm9wZXJ0aWVzX0FuY2hvclRleHQiLCJ2YWx1ZSI6IlBhc3N3b3JkIn0seyJuYW1lIjoiQ2FwdHVyZVZlcnNpb24iLCJ2YWx1ZSI6IjU5MDAifV0sImNoaWxkcyI6W119LCJvYmpQYXJlbnQiOnsidW5pcXVlSUQiOm51bGwsInByb3BlcnRpZXMiOltdLCJjaGlsZHMiOltdfSwib2JqSXRlbSI6eyJ1bmlxdWVJRCI6bnVsbCwicHJvcGVydGllcyI6W10sImNoaWxkcyI6W119LCJicm93c2VyRnJhbWV3b3JrIjoidW5kZWZpbmVkIiwiaXRlbXMiOltdLCJzZWFyY2hDcml0ZXJpYSI6WyJQYXRoIiwiSUVUeXBlIiwiSUVOYW1lIiwiSUVJRCIsIkZyYW1lRE9NWFBhdGgiLCJET01YUGF0aCJdLCJlcnJvck51bWJlciI6Ik5vbmUiLCJhZHZhbmNlUHJvcGVydGllcyI6eyJBbmNlc3RvckVsZW1lbnQiOiI8bGFiZWw+PHNwYW4+PC9zcGFuPjxpbnB1dD48L2xhYmVsPiIsIkFkdmFuY2VET01YcGF0aCI6IltcIigoLy9zcGFuIHwgLy90ZXh0KCkpW25vcm1hbGl6ZS1zcGFjZSgpPSdQYXNzd29yZCddL2ZvbGxvd2luZzo6aW5wdXRbQHR5cGU9J3Bhc3N3b3JkJ10pWzFdXCIsXCIvL3NwYW5bdGV4dCgpPSdQYXNzd29yZCddL2ZvbGxvd2luZzo6aW5wdXRcIixcIigvL2xhYmVsW0BjbGFzcz0nZmllbGQnXS8vaW5wdXQpWzJdXCIsXCIvL3NwYW5bdGV4dCgpPSdQYXNzd29yZCddL2ZvbGxvd2luZy1zaWJsaW5nOjppbnB1dFwiLFwiLy9pbnB1dFtAdHlwZT0ncGFzc3dvcmQnXVwiLFwiLy9pbnB1dFtAaWQ9J3Bhc3N3b3JkJ11cIixcInBhc3N3b3JkXCIsXCJwYXNzd29yZFwiLFwiLy9pbnB1dFtAZGF0YS10ZXN0aWQ9J2xvZ2luLXBhc3N3b3JkJ11cIl0iLCJDc3NQYXRoIjoiW1wiaW5wdXQjZW1haWxcIl0iLCJQcmVjZWRpbmdUZXh0IjoiRW1haWwiLCJBZGRpdGlvbmFsUHJvcGVydGllcyI6eyJhYV9nZW5haV9zdXJyb3VuZGluZ0NvbnRleHQiOiJ7XCJ2ZXJzaW9uXCI6MSxcInRhcmdldFwiOntcInRhZ1wiOlwiaW5wdXRcIixcInR5cGVcIjpcInBhc3N3b3JkXCIsXCJpZFwiOlwicGFzc3dvcmRcIixcIm5hbWVcIjpcInBhc3N3b3JkXCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcImRhdGFBdHRyaWJ1dGVzXCI6e1wiZGF0YS10ZXN0aWRcIjpcImxvZ2luLXBhc3N3b3JkXCJ9LFwiaWRTdGFiaWxpdHlcIjpcInN0YWJsZVwiLFwiaWRTdGFiaWxpdHlSZWFzb25cIjpcInNlbWFudGljTmFtZVwiLFwibmFtZVN0YWJpbGl0eVwiOlwic3RhYmxlXCIsXCJuYW1lU3RhYmlsaXR5UmVhc29uXCI6XCJzZW1hbnRpY05hbWVcIixcImFzc29jaWF0ZWRMYWJlbFwiOlwiUGFzc3dvcmRcIixcImhlbHBUZXh0XCI6XCJEZW1vIGxvZ2luICh0aGlzIGlzIGEgZmFrZSBzdG9yZSwgc28gdGhlc2UgYXJlIHB1YmxpYykgRW1haWxzaGFuZUBzaGlydHNoYWNrLnRlc3QgUGFzc3dvcmRzaGFjazEyM1wifSxcInByZWNlZGluZ1NpYmxpbmdzXCI6W3tcInBvc2l0aW9uXCI6MSxcInRhZ1wiOlwic3BhblwiLFwidGV4dFwiOlwiUGFzc3dvcmRcIixcInZpc2libGVcIjp0cnVlfSx7XCJwb3NpdGlvblwiOjIsXCJ0YWdcIjpcImxhYmVsXCIsXCJ0ZXh0XCI6XCJFbWFpbFwiLFwidmlzaWJsZVwiOnRydWUsXCJzdGFibGVDbGFzc2VzXCI6W1wiZmllbGRcIl0sXCJpbm5lcklucHV0XCI6e1widGFnXCI6XCJpbnB1dFwiLFwidHlwZVwiOlwiZW1haWxcIixcImlkXCI6XCJlbWFpbFwiLFwibmFtZVwiOlwiZW1haWxcIixcInBsYWNlaG9sZGVyXCI6XCJ5b3VAZXhhbXBsZS5jb21cIn0sXCJkaXN0YW5jZUxldmVsXCI6MX0se1wicG9zaXRpb25cIjozLFwidGFnXCI6XCJkaXZcIixcImlkXCI6XCJsb2dpbi1lcnJvclwiLFwidGV4dFwiOlwiSW52YWxpZCBlbWFpbCBvciBwYXNzd29yZC5cIixcInZpc2libGVcIjpmYWxzZSxcInJvbGVcIjpcImFsZXJ0XCIsXCJkYXRhQXR0cmlidXRlc1wiOntcImRhdGEtdGVzdGlkXCI6XCJsb2dpbi1lcnJvclwifSxcImlkU3RhYmlsaXR5XCI6XCJzdGFibGVcIixcImlkU3RhYmlsaXR5UmVhc29uXCI6XCJzZW1hbnRpY05hbWVcIixcInN0YWJsZUNsYXNzZXNcIjpbXCJhbGVydFwiXSxcImRpc3RhbmNlTGV2ZWxcIjoyfSx7XCJwb3NpdGlvblwiOjQsXCJ0YWdcIjpcInBcIixcInRleHRcIjpcIkxvZyBpbiB0byBicm93c2UgdGhlIFNoYWNrLlwiLFwidmlzaWJsZVwiOnRydWUsXCJzdGFibGVDbGFzc2VzXCI6W1wic3ViXCJdLFwiZGlzdGFuY2VMZXZlbFwiOjJ9LHtcInBvc2l0aW9uXCI6NSxcInRhZ1wiOlwiaDFcIixcInRleHRcIjpcIldlbGNvbWUgYmFja1wiLFwidmlzaWJsZVwiOnRydWUsXCJkaXN0YW5jZUxldmVsXCI6Mn1dLFwiZm9sbG93aW5nU2libGluZ3NcIjpbe1wicG9zaXRpb25cIjoxLFwidGFnXCI6XCJsYWJlbFwiLFwidGV4dFwiOlwiUmVtZW1iZXIgbXkgZW1haWxcIixcInZpc2libGVcIjp0cnVlLFwic3RhYmxlQ2xhc3Nlc1wiOltcImNoZWNrXCJdLFwiaW5uZXJJbnB1dFwiOntcInRhZ1wiOlwiaW5wdXRcIixcInR5cGVcIjpcImNoZWNrYm94XCIsXCJpZFwiOlwicmVtZW1iZXJcIn0sXCJkaXN0YW5jZUxldmVsXCI6MSxcImlzRHluYW1pY1wiOmZhbHNlfSx7XCJwb3NpdGlvblwiOjIsXCJ0YWdcIjpcImJ1dHRvblwiLFwidHlwZVwiOlwic3VibWl0XCIsXCJpZFwiOlwibG9naW4tc3VibWl0XCIsXCJ0ZXh0XCI6XCJMb2cgaW5cIixcInZpc2libGVcIjp0cnVlLFwiZGF0YUF0dHJpYnV0ZXNcIjp7XCJkYXRhLXRlc3RpZFwiOlwibG9naW4tc3VibWl0XCJ9LFwiaWRTdGFiaWxpdHlcIjpcInN0YWJsZVwiLFwiaWRTdGFiaWxpdHlSZWFzb25cIjpcInNlbWFudGljTmFtZVwiLFwic3RhYmxlQ2xhc3Nlc1wiOltcImJ0blwiLFwiYnRuLWJsb2NrXCJdLFwiZGlzdGFuY2VMZXZlbFwiOjEsXCJpc0R5bmFtaWNcIjpmYWxzZX0se1wicG9zaXRpb25cIjozLFwidGFnXCI6XCJkaXZcIixcInRleHRcIjpcIkRlbW8gbG9naW4gKHRoaXMgaXMgYSBmYWtlIHN0b3JlLCBzbyB0aGVzZSBhcmUgcHVibGljKSBFbWFpbHNoYW5lQHNoaXJ0c2hhY2sudGVzdFwiLFwidmlzaWJsZVwiOnRydWUsXCJkYXRhQXR0cmlidXRlc1wiOntcImRhdGEtdGVzdGlkXCI6XCJkZW1vLWNyZWRlbnRpYWxzXCJ9LFwic3RhYmxlQ2xhc3Nlc1wiOltcImhpbnRcIl0sXCJkaXN0YW5jZUxldmVsXCI6MixcImlzRHluYW1pY1wiOmZhbHNlfSx7XCJwb3NpdGlvblwiOjQsXCJ0YWdcIjpcInNjcmlwdFwiLFwic3JjXCI6XCJodHRwczovL3NoYW5lcy1zaGlydC1zaGFjay52ZXJjZWwuYXBwL2Fzc2V0cy9hcHAuanNcIixcInZpc2libGVcIjpmYWxzZSxcImRpc3RhbmNlTGV2ZWxcIjo0LFwiaXNEeW5hbWljXCI6ZmFsc2V9LHtcInBvc2l0aW9uXCI6NSxcInRhZ1wiOlwic2NyaXB0XCIsXCJ0ZXh0XCI6XCJpZiAoZ2V0VXNlcigpKSBsb2NhdGlvbi5yZXBsYWNlKCdzaG9wLmh0bWwnKTsgcmVuZGVySGVhZGVyKCdsb2dpbicpOyBjb25zdCBlbWFpbCA9IGRvY3VtZW50LlwiLFwidmlzaWJsZVwiOmZhbHNlLFwiZGlzdGFuY2VMZXZlbFwiOjQsXCJpc0R5bmFtaWNcIjpmYWxzZX1dLFwic3BhdGlhbE5laWdoYm9yc1wiOntcImFib3ZlXCI6W3tcInRhZ1wiOlwic3BhblwiLFwidGV4dFwiOlwiUGFzc3dvcmRcIixcImRpc3RhbmNlXCI6Nn0se1widGFnXCI6XCJsYWJlbFwiLFwidGV4dFwiOlwiRW1haWxcIixcImRpc3RhbmNlXCI6NDJ9LHtcInRhZ1wiOlwicFwiLFwidGV4dFwiOlwiTG9nIGluIHRvIGJyb3dzZSB0aGUgU2hhY2suXCIsXCJkaXN0YW5jZVwiOjEzOX0se1widGFnXCI6XCJoMVwiLFwidGV4dFwiOlwiV2VsY29tZSBiYWNrXCIsXCJkaXN0YW5jZVwiOjE2OX1dLFwiYmVsb3dcIjpbe1widGFnXCI6XCJsYWJlbFwiLFwidGV4dFwiOlwiUmVtZW1iZXIgbXkgZW1haWxcIixcImRpc3RhbmNlXCI6MTR9LHtcInRhZ1wiOlwiYnV0dG9uXCIsXCJ0eXBlXCI6XCJzdWJtaXRcIixcInRleHRcIjpcIkxvZyBpblwiLFwiZGlzdGFuY2VcIjo0Nn0se1widGFnXCI6XCJzdHJvbmdcIixcInRleHRcIjpcIkRlbW8gbG9naW5cIixcImRpc3RhbmNlXCI6MTI2fV19LFwiY29udGFpbmVyQ29udGV4dFwiOlt7XCJ0YWdcIjpcImZvcm1cIixcImlkXCI6XCJsb2dpbi1mb3JtXCIsXCJuYW1lXCI6bnVsbCxcInJvbGVcIjpudWxsLFwiZGF0YUF0dHJpYnV0ZXNcIjpudWxsLFwidHlwZVwiOlwiZm9ybVwiLFwiY2hpbGRFbGVtZW50Q291bnRcIjo5LFwiaWRTdGFiaWxpdHlcIjpcInN0YWJsZVwiLFwiYWN0aW9uXCI6XCJodHRwczovL3NoYW5lcy1zaGlydC1zaGFjay52ZXJjZWwuYXBwL2luZGV4Lmh0bWxcIixcIm1ldGhvZFwiOlwiZ2V0XCIsXCJjbGFzc2VzXCI6bnVsbH1dLFwicG9zaXRpb25Db250ZXh0XCI6e1wibnRoT2ZUeXBlXCI6MSxcInRvdGFsT2ZUeXBlXCI6MSxcIm50aFZpc2libGVPZlR5cGVcIjoxLFwidG90YWxWaXNpYmxlT2ZUeXBlXCI6MSxcIm50aENoaWxkXCI6MixcInRvdGFsQ2hpbGRyZW5cIjoyLFwiaXNGaXJzdE9mVHlwZVwiOnRydWUsXCJpc0xhc3RPZlR5cGVcIjp0cnVlLFwic3RhYmxlUGFyZW50U2VsZWN0b3JcIjpcIi5maWVsZFwiLFwic3RhYmxlQW5jZXN0b3JcIjpcIiNsb2dpbi1mb3JtXCIsXCJwYXRoRnJvbVN0YWJsZUFuY2VzdG9yXCI6XCJsYWJlbDpudGgtb2YtdHlwZSgyKSA+IGlucHV0XCJ9LFwiZnVsbEFuY2VzdG9yQ2hhaW5cIjpbe1wiZGVwdGhcIjoxLFwidGFnXCI6XCJsYWJlbFwiLFwic3RhYmxlQ2xhc3Nlc1wiOltcImZpZWxkXCJdfSx7XCJkZXB0aFwiOjIsXCJ0YWdcIjpcImZvcm1cIixcImlkXCI6XCJsb2dpbi1mb3JtXCJ9LHtcImRlcHRoXCI6MyxcInRhZ1wiOlwiZGl2XCIsXCJzdGFibGVDbGFzc2VzXCI6W1wiY2FyZFwiLFwibG9naW4tY2FyZFwiXX0se1wiZGVwdGhcIjo0LFwidGFnXCI6XCJkaXZcIixcInN0YWJsZUNsYXNzZXNcIjpbXCJsb2dpbi13cmFwXCJdfV0sXCJsYWJlbEluZm9cIjp7XCJ0ZXh0XCI6XCJQYXNzd29yZFwiLFwibGFiZWxJZFwiOm51bGwsXCJsYWJlbEZvclwiOm51bGwsXCJhcmlhTGFiZWxsZWRCeVwiOm51bGwsXCJtZXRob2RcIjpcInBhcmVudC1sYWJlbFwifSxcInNlY3Rpb25Db250ZXh0XCI6W3tcInR5cGVcIjpcImNhcmRcIixcInRpdGxlXCI6bnVsbCxcImlkXCI6bnVsbCxcImNsYXNzXCI6XCJjYXJkXCIsXCJkZXB0aFwiOjJ9XSxcImlmcmFtZUluZm9cIjpudWxsLFwicmVjb21tZW5kZWRTZWxlY3RvcnNcIjpbe1wicHJpb3JpdHlcIjoxLFwidHlwZVwiOlwiZGF0YS1hdHRyaWJ1dGVcIixcInNlbGVjdG9yXCI6XCJbZGF0YS10ZXN0aWQ9XFxcImxvZ2luLXBhc3N3b3JkXFxcIl1cIixcInhwYXRoXCI6XCIvLypbQGRhdGEtdGVzdGlkPVxcXCJsb2dpbi1wYXNzd29yZFxcXCJdXCIsXCJzdGFiaWxpdHlcIjpcInN0YWJsZVwiLFwicmVhc29uXCI6XCJTdGFibGUgZGF0YS10ZXN0aWQgYXR0cmlidXRlXCJ9LHtcInByaW9yaXR5XCI6MixcInR5cGVcIjpcImlkXCIsXCJzZWxlY3RvclwiOlwiI3Bhc3N3b3JkXCIsXCJ4cGF0aFwiOlwiLy8qW0BpZD1cXFwicGFzc3dvcmRcXFwiXVwiLFwic3RhYmlsaXR5XCI6XCJzdGFibGVcIixcInJlYXNvblwiOlwiU3RhYmxlIElEXCJ9LHtcInByaW9yaXR5XCI6NCxcInR5cGVcIjpcImxhYmVsLXRleHQtc2libGluZ1wiLFwic2VsZWN0b3JcIjpudWxsLFwieHBhdGhcIjpcIi8vbGFiZWxbY29udGFpbnMoLiwgXFxcIlBhc3N3b3JkXFxcIildL2ZvbGxvd2luZzo6aW5wdXRbMV1cIixcInN0YWJpbGl0eVwiOlwic2VtaS1zdGFibGVcIixcInJlYXNvblwiOlwiRmlyc3QgaW5wdXQgYWZ0ZXIgbGFiZWwgXFxcIlBhc3N3b3JkXFxcIlwifSx7XCJwcmlvcml0eVwiOjcsXCJ0eXBlXCI6XCJwb3NpdGlvblwiLFwic2VsZWN0b3JcIjpcIiNsb2dpbi1mb3JtID4gbGFiZWw6bnRoLW9mLXR5cGUoMikgPiBpbnB1dFwiLFwieHBhdGhcIjpudWxsLFwic3RhYmlsaXR5XCI6XCJmcmFnaWxlXCIsXCJyZWFzb25cIjpcIlBvc2l0aW9uOiAxIG9mIDEgd2l0aGluICNsb2dpbi1mb3JtXCJ9XX0iLCJhYV9hY3RpdmVQYWdlTGFuZ3VhZ2UiOiJlbiJ9fX0=",
+         "controlType": "PASSWORD_TEXT",
+         "technologyType": "HTML",
+         "browserType": "CHROME",
+         "criteria": {
+          "HTML Tag": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "INPUT"
+           }
+          },
+          "UniqueID": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "b2f17d5a-afe2-4934-80c5-dde5f4762e1e"
+           }
+          },
+          "WindowTitle": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Left": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "767"
+           }
+          },
+          "Description": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "innerHTML": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "DOMXPath": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "//input[@id='password']"
+           }
+          },
+          "HTML Top": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "457"
+           }
+          },
+          "Parent": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Left": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "768"
+           }
+          },
+          "ClickY": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "22"
+           }
+          },
+          "HTML ID": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "password"
+           }
+          },
+          "ClickX": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "143"
+           }
+          },
+          "Index": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "outerHTML": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "<input type=\"password\" id=\"password\" name=\"password\" data-testid=\"login-password\" autocomplete=\"current-password\">"
+           }
+          },
+          "HTML Class": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML FrameName": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML HasFrame": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "false"
+           }
+          },
+          "Name": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "password"
+           }
+          },
+          "States": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "Protected"
+           }
+          },
+          "HTML Type": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "password"
+           }
+          },
+          "HTML FramePath": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML InnerText": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Alt": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Href": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML SourceIndex": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "ItemName": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "Height": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "46"
+           }
+          },
+          "ID": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Width": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "370"
+           }
+          },
+          "HTML Title": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Path": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "2|1|-2|2|-1"
+           }
+          },
+          "HTML Height": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "46"
+           }
+          },
+          "HTML Value": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML TagIndex": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "2"
+           }
+          },
+          "Role": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "TextBox"
+           }
+          },
+          "Top": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "573"
+           }
+          },
+          "DefaultAction": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "ItemValue": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "HTML ClassId": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Width": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "370"
+           }
+          },
+          "Value": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Name": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "password"
+           }
+          },
+          "Class": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML FrameSrc": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "https://shanes-shirt-shack.vercel.app/index.html"
+           }
+          },
+          "IsVisible": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "true"
+           }
+          },
+          "CSS Selector": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "input#password"
+           }
+          }
+         },
+         "isElevated": false,
+         "capture": {
+          "thumbnailMetadataPath": "d76ad956-4daf-42c7-8381-ef1950009277.png",
+          "screenshotMetadataPath": "a41a2396-1099-44ad-8df1-bdfd145f76c6.png",
+          "screenshotRectangle": {
+           "x": 767,
+           "y": 543,
+           "width": 370,
+           "height": 46
+          },
+          "thumbnailRectangle": {
+           "x": 0,
+           "y": 0,
+           "width": 355,
+           "height": 44
+          },
+          "securelyRecorded": false
+         }
+        },
+        "uiObjectWindow": {
+         "type": "WINDOW",
+         "expression": "$Browser2$"
+        }
+       }
+      },
+      {
+       "name": "passwordtextAction",
+       "value": {
+        "type": "STRING",
+        "string": "SETTEXT"
+       }
+      },
+      {
+       "name": "runInBackground",
+       "value": {
+        "type": "BOOLEAN",
+        "boolean": false
+       }
+      },
+      {
+       "name": "valueCV",
+       "value": {
+        "type": "STRING",
+        "string": "shack123"
+       }
+      },
+      {
+       "name": "advancedWait",
+       "value": {
+        "type": "STRING",
+        "string": "BASIC"
+       }
+      },
+      {
+       "name": "wait",
+       "value": {
+        "type": "NUMBER",
+        "number": "15"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "c0fb06aa-d33f-4641-aa11-73ec37047efa",
+     "commandName": "capture",
+     "packageName": "Recorder",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "uiObject",
+       "value": {
+        "type": "UIOBJECT",
+        "uiObject": {
+         "blob": "eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjpudWxsLCJwcm9wZXJ0aWVzIjpbeyJuYW1lIjoiVW5pcXVlSUQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IklEIiwidmFsdWUiOiIifSx7Im5hbWUiOiJOYW1lIiwidmFsdWUiOiIifSx7Im5hbWUiOiJWYWx1ZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiQ2xhc3MiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlBhcmVudCIsInZhbHVlIjoiIn0seyJuYW1lIjoiV2luZG93VGl0bGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlJvbGUiLCJ2YWx1ZSI6IlB1c2hCdXR0b24ifSx7Im5hbWUiOiJQYXRoIiwidmFsdWUiOiIyfDF8LTJ8LTEifSx7Im5hbWUiOiJJbmRleCIsInZhbHVlIjoiMCJ9LHsibmFtZSI6IkxlZnQiLCJ2YWx1ZSI6Ijc2NyJ9LHsibmFtZSI6IlRvcCIsInZhbHVlIjoiNjY0In0seyJuYW1lIjoiV2lkdGgiLCJ2YWx1ZSI6IjM3MCJ9LHsibmFtZSI6IkhlaWdodCIsInZhbHVlIjoiNDgifSx7Im5hbWUiOiJDbGlja1giLCJ2YWx1ZSI6IjI4OSJ9LHsibmFtZSI6IkNsaWNrWSIsInZhbHVlIjoiMjAifSx7Im5hbWUiOiJEZXNjcmlwdGlvbiIsInZhbHVlIjoiIn0seyJuYW1lIjoiU3RhdGVzIiwidmFsdWUiOiIifSx7Im5hbWUiOiJEZWZhdWx0QWN0aW9uIiwidmFsdWUiOiIifSx7Im5hbWUiOiJET01YUGF0aCIsInZhbHVlIjoiLy9idXR0b25bQGlkPSdsb2dpbi1zdWJtaXQnXSJ9LHsibmFtZSI6IkNTUyBTZWxlY3RvciIsInZhbHVlIjoiYnV0dG9uI2xvZ2luLXN1Ym1pdCJ9LHsibmFtZSI6IkhUTUwgSUQiLCJ2YWx1ZSI6ImxvZ2luLXN1Ym1pdCJ9LHsibmFtZSI6IkhUTUwgTmFtZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBBbHQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVGFnIiwidmFsdWUiOiJCVVRUT04ifSx7Im5hbWUiOiJIVE1MIENsYXNzIiwidmFsdWUiOiJidG4gYnRuLWJsb2NrIn0seyJuYW1lIjoiSFRNTCBJbm5lclRleHQiLCJ2YWx1ZSI6IkxvZyBpbiJ9LHsibmFtZSI6IkhUTUwgU291cmNlSW5kZXgiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJIVE1MIEhyZWYiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVHlwZSIsInZhbHVlIjoic3VibWl0In0seyJuYW1lIjoiSFRNTCBWYWx1ZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBDbGFzc0lkIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFRpdGxlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIEhlaWdodCIsInZhbHVlIjoiNDgifSx7Im5hbWUiOiJIVE1MIFdpZHRoIiwidmFsdWUiOiIzNzAifSx7Im5hbWUiOiJIVE1MIFRhZ0luZGV4IiwidmFsdWUiOiIxIn0seyJuYW1lIjoiSFRNTCBUb3AiLCJ2YWx1ZSI6IjU0OCJ9LHsibmFtZSI6IkhUTUwgTGVmdCIsInZhbHVlIjoiNzY4In0seyJuYW1lIjoiSFRNTCBIYXNGcmFtZSIsInZhbHVlIjoiZmFsc2UifSx7Im5hbWUiOiJIVE1MIEZyYW1lU3JjIiwidmFsdWUiOiJodHRwczovL3NoYW5lcy1zaGlydC1zaGFjay52ZXJjZWwuYXBwL2luZGV4Lmh0bWwifSx7Im5hbWUiOiJIVE1MIEZyYW1lTmFtZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBGcmFtZVBhdGgiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6ImlubmVySFRNTCIsInZhbHVlIjoiTG9nIGluIn0seyJuYW1lIjoib3V0ZXJIVE1MIiwidmFsdWUiOiI8YnV0dG9uIHR5cGU9XCJzdWJtaXRcIiBjbGFzcz1cImJ0biBidG4tYmxvY2tcIiBpZD1cImxvZ2luLXN1Ym1pdFwiIGRhdGEtdGVzdGlkPVwibG9naW4tc3VibWl0XCI+TG9nIGluPC9idXR0b24+In0seyJuYW1lIjoiSXNWaXNpYmxlIiwidmFsdWUiOiJ0cnVlIn0seyJuYW1lIjoiQWR2YW5jZVByb3BlcnRpZXNfQW5jaG9yVGV4dCIsInZhbHVlIjoiUmVtZW1iZXIgbXkgZW1haWwifSx7Im5hbWUiOiJDYXB0dXJlVmVyc2lvbiIsInZhbHVlIjoiNTkwMCJ9XSwiY2hpbGRzIjpbXX0sIm9ialBhcmVudCI6eyJ1bmlxdWVJRCI6bnVsbCwicHJvcGVydGllcyI6W10sImNoaWxkcyI6W119LCJvYmpJdGVtIjp7InVuaXF1ZUlEIjpudWxsLCJwcm9wZXJ0aWVzIjpbXSwiY2hpbGRzIjpbXX0sImJyb3dzZXJGcmFtZXdvcmsiOiJ1bmRlZmluZWQiLCJpdGVtcyI6W10sInNlYXJjaENyaXRlcmlhIjpbIlBhdGgiLCJJRVR5cGUiLCJJRUlEIiwiRnJhbWVET01YUGF0aCIsIkRPTVhQYXRoIl0sImVycm9yTnVtYmVyIjoiTm9uZSIsImFkdmFuY2VQcm9wZXJ0aWVzIjp7IkFuY2VzdG9yRWxlbWVudCI6Ijxmb3JtPjxsYWJlbD48c3Bhbj48L3NwYW4+PGlucHV0PjwvbGFiZWw+PGxhYmVsPjxzcGFuPjwvc3Bhbj48aW5wdXQ+PC9sYWJlbD48bGFiZWw+PGlucHV0PjwvbGFiZWw+PGJ1dHRvbj48L2J1dHRvbj48L2Zvcm0+IiwiQWR2YW5jZURPTVhwYXRoIjoiW1wiKCgvL3NwYW4gfCAvL3RleHQoKSlbbm9ybWFsaXplLXNwYWNlKCk9J1JlbWVtYmVyIG15IGVtYWlsJ10vZm9sbG93aW5nOjpidXR0b25bQHR5cGU9J3N1Ym1pdCddKVsxXVwiLFwiLy9mb3JtW0BpZD0nbG9naW4tZm9ybSddLy9idXR0b25bMV1cIixcIi8vbGFiZWxbQGNsYXNzPSdjaGVjayddL2ZvbGxvd2luZy1zaWJsaW5nOjpidXR0b25bMV1cIixcIi8vYnV0dG9uW0B0eXBlPSdzdWJtaXQnXVwiLFwiLy9idXR0b25bQGNsYXNzPSdidG4gYnRuLWJsb2NrJ11cIixcIi8vYnV0dG9uW0BpZD0nbG9naW4tc3VibWl0J11cIixcImxvZ2luLXN1Ym1pdFwiLFwiLy9idXR0b25bQGRhdGEtdGVzdGlkPSdsb2dpbi1zdWJtaXQnXVwiLFwiTG9nIGluXCJdIiwiQ3NzUGF0aCI6IltdIiwiUHJlY2VkaW5nVGV4dCI6IlJlbWVtYmVyIG15IGVtYWlsIiwiQWRkaXRpb25hbFByb3BlcnRpZXMiOnsiYWFfZ2VuYWlfc3Vycm91bmRpbmdDb250ZXh0Ijoie1widmVyc2lvblwiOjIsXCJ0YXJnZXRcIjp7XCJ0YWdcIjpcImJ1dHRvblwiLFwidHlwZVwiOlwic3VibWl0XCIsXCJpZFwiOlwibG9naW4tc3VibWl0XCIsXCJ0ZXh0XCI6XCJMb2cgaW5cIixcInZpc2libGVcIjp0cnVlLFwiZGF0YUF0dHJpYnV0ZXNcIjp7XCJkYXRhLXRlc3RpZFwiOlwibG9naW4tc3VibWl0XCJ9LFwiaWRTdGFiaWxpdHlcIjpcInN0YWJsZVwiLFwiaWRTdGFiaWxpdHlSZWFzb25cIjpcInNlbWFudGljTmFtZVwiLFwic3RhYmxlQ2xhc3Nlc1wiOltcImJ0blwiLFwiYnRuLWJsb2NrXCJdLFwiYXNzb2NpYXRlZExhYmVsXCI6XCJSZW1lbWJlciBteSBlbWFpbFwiLFwiaGVscFRleHRcIjpcIkRlbW8gbG9naW4gKHRoaXMgaXMgYSBmYWtlIHN0b3JlLCBzbyB0aGVzZSBhcmUgcHVibGljKSBFbWFpbHNoYW5lQHNoaXJ0c2hhY2sudGVzdCBQYXNzd29yZHNoYWNrMTIzXCJ9LFwicHJlY2VkaW5nU2libGluZ3NcIjpbe1wicG9zaXRpb25cIjoxLFwidGFnXCI6XCJsYWJlbFwiLFwidGV4dFwiOlwiUmVtZW1iZXIgbXkgZW1haWxcIixcInZpc2libGVcIjp0cnVlLFwic3RhYmxlQ2xhc3Nlc1wiOltcImNoZWNrXCJdLFwiaW5uZXJJbnB1dFwiOntcInRhZ1wiOlwiaW5wdXRcIixcInR5cGVcIjpcImNoZWNrYm94XCIsXCJpZFwiOlwicmVtZW1iZXJcIn19LHtcInBvc2l0aW9uXCI6MixcInRhZ1wiOlwibGFiZWxcIixcInRleHRcIjpcIlBhc3N3b3JkXCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcInN0YWJsZUNsYXNzZXNcIjpbXCJmaWVsZFwiXSxcImlubmVySW5wdXRcIjp7XCJ0YWdcIjpcImlucHV0XCIsXCJ0eXBlXCI6XCJwYXNzd29yZFwiLFwiaWRcIjpcInBhc3N3b3JkXCIsXCJuYW1lXCI6XCJwYXNzd29yZFwifX0se1wicG9zaXRpb25cIjozLFwidGFnXCI6XCJsYWJlbFwiLFwidGV4dFwiOlwiRW1haWxcIixcInZpc2libGVcIjp0cnVlLFwic3RhYmxlQ2xhc3Nlc1wiOltcImZpZWxkXCJdLFwiaW5uZXJJbnB1dFwiOntcInRhZ1wiOlwiaW5wdXRcIixcInR5cGVcIjpcImVtYWlsXCIsXCJpZFwiOlwiZW1haWxcIixcIm5hbWVcIjpcImVtYWlsXCIsXCJwbGFjZWhvbGRlclwiOlwieW91QGV4YW1wbGUuY29tXCJ9fSx7XCJwb3NpdGlvblwiOjQsXCJ0YWdcIjpcImRpdlwiLFwiaWRcIjpcImxvZ2luLWVycm9yXCIsXCJ0ZXh0XCI6XCJJbnZhbGlkIGVtYWlsIG9yIHBhc3N3b3JkLlwiLFwidmlzaWJsZVwiOmZhbHNlLFwicm9sZVwiOlwiYWxlcnRcIixcImRhdGFBdHRyaWJ1dGVzXCI6e1wiZGF0YS10ZXN0aWRcIjpcImxvZ2luLWVycm9yXCJ9LFwiaWRTdGFiaWxpdHlcIjpcInN0YWJsZVwiLFwiaWRTdGFiaWxpdHlSZWFzb25cIjpcInNlbWFudGljTmFtZVwiLFwic3RhYmxlQ2xhc3Nlc1wiOltcImFsZXJ0XCJdLFwiZGlzdGFuY2VMZXZlbFwiOjF9LHtcInBvc2l0aW9uXCI6NSxcInRhZ1wiOlwicFwiLFwidGV4dFwiOlwiTG9nIGluIHRvIGJyb3dzZSB0aGUgU2hhY2suXCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcInN0YWJsZUNsYXNzZXNcIjpbXCJzdWJcIl0sXCJkaXN0YW5jZUxldmVsXCI6MX1dLFwiZm9sbG93aW5nU2libGluZ3NcIjpbe1wicG9zaXRpb25cIjoxLFwidGFnXCI6XCJkaXZcIixcInRleHRcIjpcIkRlbW8gbG9naW4gKHRoaXMgaXMgYSBmYWtlIHN0b3JlLCBzbyB0aGVzZSBhcmUgcHVibGljKSBFbWFpbHNoYW5lQHNoaXJ0c2hhY2sudGVzdFwiLFwidmlzaWJsZVwiOnRydWUsXCJkYXRhQXR0cmlidXRlc1wiOntcImRhdGEtdGVzdGlkXCI6XCJkZW1vLWNyZWRlbnRpYWxzXCJ9LFwic3RhYmxlQ2xhc3Nlc1wiOltcImhpbnRcIl0sXCJkaXN0YW5jZUxldmVsXCI6MSxcImlzRHluYW1pY1wiOmZhbHNlfSx7XCJwb3NpdGlvblwiOjIsXCJ0YWdcIjpcInNjcmlwdFwiLFwic3JjXCI6XCJodHRwczovL3NoYW5lcy1zaGlydC1zaGFjay52ZXJjZWwuYXBwL2Fzc2V0cy9hcHAuanNcIixcInZpc2libGVcIjpmYWxzZSxcImRpc3RhbmNlTGV2ZWxcIjozLFwiaXNEeW5hbWljXCI6ZmFsc2V9LHtcInBvc2l0aW9uXCI6MyxcInRhZ1wiOlwic2NyaXB0XCIsXCJ0ZXh0XCI6XCJpZiAoZ2V0VXNlcigpKSBsb2NhdGlvbi5yZXBsYWNlKCdzaG9wLmh0bWwnKTsgcmVuZGVySGVhZGVyKCdsb2dpbicpOyBjb25zdCBlbWFpbCA9IGRvY3VtZW50LlwiLFwidmlzaWJsZVwiOmZhbHNlLFwiZGlzdGFuY2VMZXZlbFwiOjMsXCJpc0R5bmFtaWNcIjpmYWxzZX1dLFwic3BhdGlhbE5laWdoYm9yc1wiOntcImFib3ZlXCI6W3tcInRhZ1wiOlwibGFiZWxcIixcInRleHRcIjpcIlJlbWVtYmVyIG15IGVtYWlsXCIsXCJkaXN0YW5jZVwiOjh9LHtcInRhZ1wiOlwibGFiZWxcIixcInRleHRcIjpcIlBhc3N3b3JkXCIsXCJkaXN0YW5jZVwiOjQ2fSx7XCJ0YWdcIjpcImxhYmVsXCIsXCJ0ZXh0XCI6XCJFbWFpbFwiLFwiZGlzdGFuY2VcIjoxMzN9LHtcInRhZ1wiOlwicFwiLFwidGV4dFwiOlwiTG9nIGluIHRvIGJyb3dzZSB0aGUgU2hhY2suXCIsXCJkaXN0YW5jZVwiOjIzMH0se1widGFnXCI6XCJoMVwiLFwidGV4dFwiOlwiV2VsY29tZSBiYWNrXCIsXCJkaXN0YW5jZVwiOjI2MH1dLFwiYmVsb3dcIjpbe1widGFnXCI6XCJzdHJvbmdcIixcInRleHRcIjpcIkRlbW8gbG9naW5cIixcImRpc3RhbmNlXCI6MzJ9XX0sXCJjb250YWluZXJDb250ZXh0XCI6W3tcInRhZ1wiOlwiZm9ybVwiLFwiaWRcIjpcImxvZ2luLWZvcm1cIixcIm5hbWVcIjpudWxsLFwicm9sZVwiOm51bGwsXCJkYXRhQXR0cmlidXRlc1wiOm51bGwsXCJ0eXBlXCI6XCJmb3JtXCIsXCJjaGlsZEVsZW1lbnRDb3VudFwiOjksXCJpZFN0YWJpbGl0eVwiOlwic3RhYmxlXCIsXCJhY3Rpb25cIjpcImh0dHBzOi8vc2hhbmVzLXNoaXJ0LXNoYWNrLnZlcmNlbC5hcHAvaW5kZXguaHRtbFwiLFwibWV0aG9kXCI6XCJnZXRcIixcImNsYXNzZXNcIjpudWxsfV0sXCJwb3NpdGlvbkNvbnRleHRcIjp7XCJudGhPZlR5cGVcIjoxLFwidG90YWxPZlR5cGVcIjoxLFwibnRoVmlzaWJsZU9mVHlwZVwiOjEsXCJ0b3RhbFZpc2libGVPZlR5cGVcIjoxLFwibnRoQ2hpbGRcIjo0LFwidG90YWxDaGlsZHJlblwiOjQsXCJpc0ZpcnN0T2ZUeXBlXCI6dHJ1ZSxcImlzTGFzdE9mVHlwZVwiOnRydWUsXCJzdGFibGVQYXJlbnRTZWxlY3RvclwiOlwiI2xvZ2luLWZvcm1cIixcInN0YWJsZUFuY2VzdG9yXCI6XCIjbG9naW4tZm9ybVwiLFwicGF0aEZyb21TdGFibGVBbmNlc3RvclwiOlwiYnV0dG9uXCJ9LFwiZnVsbEFuY2VzdG9yQ2hhaW5cIjpbe1wiZGVwdGhcIjoxLFwidGFnXCI6XCJmb3JtXCIsXCJpZFwiOlwibG9naW4tZm9ybVwifSx7XCJkZXB0aFwiOjIsXCJ0YWdcIjpcImRpdlwiLFwic3RhYmxlQ2xhc3Nlc1wiOltcImNhcmRcIixcImxvZ2luLWNhcmRcIl19LHtcImRlcHRoXCI6MyxcInRhZ1wiOlwiZGl2XCIsXCJzdGFibGVDbGFzc2VzXCI6W1wibG9naW4td3JhcFwiXX1dLFwibGFiZWxJbmZvXCI6e1widGV4dFwiOlwiUmVtZW1iZXIgbXkgZW1haWxcIixcImxhYmVsSWRcIjpudWxsLFwibGFiZWxGb3JcIjpudWxsLFwiYXJpYUxhYmVsbGVkQnlcIjpudWxsLFwibWV0aG9kXCI6XCJwcmVjZWRpbmctc2libGluZy1sYWJlbFwifSxcInNlY3Rpb25Db250ZXh0XCI6W3tcInR5cGVcIjpcImNhcmRcIixcInRpdGxlXCI6bnVsbCxcImlkXCI6bnVsbCxcImNsYXNzXCI6XCJjYXJkXCIsXCJkZXB0aFwiOjF9XSxcImlmcmFtZUluZm9cIjpudWxsLFwicmVjb21tZW5kZWRTZWxlY3RvcnNcIjpbe1wicHJpb3JpdHlcIjoxLFwidHlwZVwiOlwiZGF0YS1hdHRyaWJ1dGVcIixcInNlbGVjdG9yXCI6XCJbZGF0YS10ZXN0aWQ9XFxcImxvZ2luLXN1Ym1pdFxcXCJdXCIsXCJ4cGF0aFwiOlwiLy8qW0BkYXRhLXRlc3RpZD1cXFwibG9naW4tc3VibWl0XFxcIl1cIixcInN0YWJpbGl0eVwiOlwic3RhYmxlXCIsXCJyZWFzb25cIjpcIlN0YWJsZSBkYXRhLXRlc3RpZCBhdHRyaWJ1dGVcIn0se1wicHJpb3JpdHlcIjoyLFwidHlwZVwiOlwiaWRcIixcInNlbGVjdG9yXCI6XCIjbG9naW4tc3VibWl0XCIsXCJ4cGF0aFwiOlwiLy8qW0BpZD1cXFwibG9naW4tc3VibWl0XFxcIl1cIixcInN0YWJpbGl0eVwiOlwic3RhYmxlXCIsXCJyZWFzb25cIjpcIlN0YWJsZSBJRFwifSx7XCJwcmlvcml0eVwiOjQsXCJ0eXBlXCI6XCJsYWJlbC10ZXh0LXNpYmxpbmdcIixcInNlbGVjdG9yXCI6bnVsbCxcInhwYXRoXCI6XCIvL2xhYmVsW2NvbnRhaW5zKC4sIFxcXCJSZW1lbWJlciBteSBlbWFpbFxcXCIpXS9mb2xsb3dpbmc6OmJ1dHRvblsxXVwiLFwic3RhYmlsaXR5XCI6XCJzZW1pLXN0YWJsZVwiLFwicmVhc29uXCI6XCJGaXJzdCBidXR0b24gYWZ0ZXIgbGFiZWwgXFxcIlJlbWVtYmVyIG15IGVtYWlsXFxcIlwifSx7XCJwcmlvcml0eVwiOjQsXCJ0eXBlXCI6XCJ0ZXh0LWNvbnRlbnRcIixcInNlbGVjdG9yXCI6bnVsbCxcInhwYXRoXCI6XCIvL2J1dHRvbltub3JtYWxpemUtc3BhY2UodGV4dCgpKT1cXFwiTG9nIGluXFxcIiBvciBub3JtYWxpemUtc3BhY2UoLik9XFxcIkxvZyBpblxcXCJdXCIsXCJzdGFiaWxpdHlcIjpcInNlbWktc3RhYmxlXCIsXCJyZWFzb25cIjpcIlRleHQgY29udGVudDogXFxcIkxvZyBpblxcXCJcIn0se1wicHJpb3JpdHlcIjo2LFwidHlwZVwiOlwiY2xhc3NcIixcInNlbGVjdG9yXCI6XCIuYnRuXCIsXCJ4cGF0aFwiOlwiLy8qW2NvbnRhaW5zKEBjbGFzcywgXFxcImJ0blxcXCIpXVwiLFwic3RhYmlsaXR5XCI6XCJzZW1pLXN0YWJsZVwiLFwicmVhc29uXCI6XCJTdGFibGUgQ1NTIGNsYXNzOiBidG5cIn1dfSIsImFhX2FjdGl2ZVBhZ2VMYW5ndWFnZSI6ImVuIn19fQ==",
+         "controlType": "BUTTON",
+         "technologyType": "HTML",
+         "browserType": "CHROME",
+         "criteria": {
+          "HTML Tag": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "BUTTON"
+           }
+          },
+          "UniqueID": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "b9fbd429-6d38-4187-80b5-504b71c1111a"
+           }
+          },
+          "WindowTitle": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Left": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "767"
+           }
+          },
+          "Description": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "innerHTML": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "Log in"
+           }
+          },
+          "DOMXPath": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "//button[@id='login-submit']"
+           }
+          },
+          "HTML Top": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "548"
+           }
+          },
+          "Parent": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Left": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "768"
+           }
+          },
+          "ClickY": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "20"
+           }
+          },
+          "HTML ID": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "login-submit"
+           }
+          },
+          "ClickX": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "289"
+           }
+          },
+          "Index": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "outerHTML": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "<button type=\"submit\" class=\"btn btn-block\" id=\"login-submit\" data-testid=\"login-submit\">Log in</button>"
+           }
+          },
+          "HTML Class": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "btn btn-block"
+           }
+          },
+          "HTML FrameName": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML HasFrame": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "false"
+           }
+          },
+          "Name": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "States": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Type": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "submit"
+           }
+          },
+          "HTML FramePath": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML InnerText": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "Log in"
+           }
+          },
+          "HTML Alt": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Href": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML SourceIndex": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "ItemName": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "Height": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "48"
+           }
+          },
+          "ID": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Width": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "370"
+           }
+          },
+          "HTML Title": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Path": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "2|1|-2|-1"
+           }
+          },
+          "HTML Height": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "48"
+           }
+          },
+          "HTML Value": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML TagIndex": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "1"
+           }
+          },
+          "Role": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "PushButton"
+           }
+          },
+          "Top": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "664"
+           }
+          },
+          "DefaultAction": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "ItemValue": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "HTML ClassId": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Width": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "370"
+           }
+          },
+          "Value": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Name": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Class": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML FrameSrc": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "https://shanes-shirt-shack.vercel.app/index.html"
+           }
+          },
+          "IsVisible": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "true"
+           }
+          },
+          "CSS Selector": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "button#login-submit"
+           }
+          }
+         },
+         "isElevated": false,
+         "capture": {
+          "thumbnailMetadataPath": "4bf37e47-e658-4fd1-8bd5-09430105ef98.png",
+          "screenshotMetadataPath": "99c5fc39-9779-441e-b2bd-970c15941e42.png",
+          "screenshotRectangle": {
+           "x": 767,
+           "y": 634,
+           "width": 370,
+           "height": 48
+          },
+          "thumbnailRectangle": {
+           "x": 0,
+           "y": 0,
+           "width": 350,
+           "height": 45
+          },
+          "securelyRecorded": false
+         }
+        },
+        "uiObjectWindow": {
+         "type": "WINDOW",
+         "expression": "$Browser2$"
+        }
+       }
+      },
+      {
+       "name": "buttonAction",
+       "value": {
+        "type": "STRING",
+        "string": "CLICK"
+       }
+      },
+      {
+       "name": "runInBackground",
+       "value": {
+        "type": "BOOLEAN",
+        "boolean": false
+       }
+      },
+      {
+       "name": "advancedWait",
+       "value": {
+        "type": "STRING",
+        "string": "BASIC"
+       }
+      },
+      {
+       "name": "wait",
+       "value": {
+        "type": "NUMBER",
+        "number": "15"
+       }
+      }
+     ]
+    }
+   ],
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Launch & Login"
+     }
+    }
+   ]
+  },
+  {
+   "uid": "9adf7bbb-dc33-44eb-bf1f-5870e0d07051",
+   "commandName": "step",
+   "packageName": "Step",
+   "children": [
+    {
+     "uid": "5e6343d7-6fe0-442f-8788-63656e166dd0",
+     "commandName": "capture",
+     "packageName": "Recorder",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "uiObject",
+       "value": {
+        "type": "UIOBJECT",
+        "uiObject": {
+         "blob": "eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjpudWxsLCJwcm9wZXJ0aWVzIjpbeyJuYW1lIjoiVW5pcXVlSUQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IklEIiwidmFsdWUiOiIifSx7Im5hbWUiOiJOYW1lIiwidmFsdWUiOiIifSx7Im5hbWUiOiJWYWx1ZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiQ2xhc3MiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlBhcmVudCIsInZhbHVlIjoiIn0seyJuYW1lIjoiV2luZG93VGl0bGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlJvbGUiLCJ2YWx1ZSI6IkxpbmsifSx7Im5hbWUiOiJQYXRoIiwidmFsdWUiOiIyfC0yfC01In0seyJuYW1lIjoiSW5kZXgiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJMZWZ0IiwidmFsdWUiOiI0MTIifSx7Im5hbWUiOiJUb3AiLCJ2YWx1ZSI6IjQ1NCJ9LHsibmFtZSI6IldpZHRoIiwidmFsdWUiOiIyNTQifSx7Im5hbWUiOiJIZWlnaHQiLCJ2YWx1ZSI6IjM4OCJ9LHsibmFtZSI6IkNsaWNrWCIsInZhbHVlIjoiMTc1In0seyJuYW1lIjoiQ2xpY2tZIiwidmFsdWUiOiIxOTAifSx7Im5hbWUiOiJEZXNjcmlwdGlvbiIsInZhbHVlIjoiIn0seyJuYW1lIjoiU3RhdGVzIiwidmFsdWUiOiIifSx7Im5hbWUiOiJEZWZhdWx0QWN0aW9uIiwidmFsdWUiOiIifSx7Im5hbWUiOiJET01YUGF0aCIsInZhbHVlIjoiLy9kaXZbQGlkPSdncmlkJ10vYVs5XSJ9LHsibmFtZSI6IkNTUyBTZWxlY3RvciIsInZhbHVlIjoiZGl2I2dyaWQ+YTpudGgtb2YtdHlwZSg5KSJ9LHsibmFtZSI6IkhUTUwgSUQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgTmFtZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBBbHQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVGFnIiwidmFsdWUiOiJBIn0seyJuYW1lIjoiSFRNTCBDbGFzcyIsInZhbHVlIjoicHJvZHVjdCJ9LHsibmFtZSI6IkhUTUwgSW5uZXJUZXh0IiwidmFsdWUiOiJBQ0NFU1NPUklFUyBXb29kZW4gSGFuZ2VycyAoNi1wYWNrKSAkMTguMDAg4piFIDQuNyJ9LHsibmFtZSI6IkhUTUwgU291cmNlSW5kZXgiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJIVE1MIEhyZWYiLCJ2YWx1ZSI6Imh0dHBzOi8vc2hhbmVzLXNoaXJ0LXNoYWNrLnZlcmNlbC5hcHAvcHJvZHVjdC5odG1sP2lkPXdvb2Rlbi1oYW5nZXJzLTYifSx7Im5hbWUiOiJIVE1MIFR5cGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVmFsdWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgQ2xhc3NJZCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUaXRsZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBIZWlnaHQiLCJ2YWx1ZSI6IjM4OCJ9LHsibmFtZSI6IkhUTUwgV2lkdGgiLCJ2YWx1ZSI6IjI1NCJ9LHsibmFtZSI6IkhUTUwgVGFnSW5kZXgiLCJ2YWx1ZSI6IjEyIn0seyJuYW1lIjoiSFRNTCBUb3AiLCJ2YWx1ZSI6IjEwOTUifSx7Im5hbWUiOiJIVE1MIExlZnQiLCJ2YWx1ZSI6IjQxMyJ9LHsibmFtZSI6IkhUTUwgSGFzRnJhbWUiLCJ2YWx1ZSI6ImZhbHNlIn0seyJuYW1lIjoiSFRNTCBGcmFtZVNyYyIsInZhbHVlIjoiaHR0cHM6Ly9zaGFuZXMtc2hpcnQtc2hhY2sudmVyY2VsLmFwcC9zaG9wLmh0bWwifSx7Im5hbWUiOiJIVE1MIEZyYW1lTmFtZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBGcmFtZVBhdGgiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6ImlubmVySFRNTCIsInZhbHVlIjoiICAgICAgICAgICAgIDxpbWcgc3JjPVwiaHR0cHM6Ly9pbWFnZXMudW5zcGxhc2guY29tL3Bob3RvLTE1MjMzODEyMTA0MzQtMjcxZThiZTFmNTJiP3c9NjAwJmg9NjAwJmZpdD1jcm9wJnE9ODBcIiBhbHQ9XCJXb29kZW4gSGFuZ2VycyAoNi1wYWNrKVwiIGxvYWRpbmc9XCJsYXp5XCI+ICAgICAgICAgICAgIDxkaXYgY2xhc3M9XCJpbmZvXCI+ICAgICAgICAgICAgICAgPHNwYW4gY2xhc3M9XCJjYXRcIj5BY2Nlc3Nvcmllczwvc3Bhbj4gICAgICAgICAgICAgICA8c3BhbiBjbGFzcz1cIm5hbWVcIj5Xb29kZW4gSGFuZ2VycyAoNi1wYWNrKTwvc3Bhbj4gICAgICAgICAgICAgICA8ZGl2IGNsYXNzPVwibWV0YVwiPjxzcGFuIGNsYXNzPVwicHJpY2VcIj4kMTguMDA8L3NwYW4+PHNwYW4gY2xhc3M9XCJzdGFyc1wiIGFyaWEtbGFiZWw9XCI0Ljcgb3V0IG9mIDVcIj7imIUgNC43PC9zcGFuPjwvZGl2PiAgICAgICAgICAgICA8L2Rpdj4gICAgICAgICAgICJ9LHsibmFtZSI6Im91dGVySFRNTCIsInZhbHVlIjoiPGEgY2xhc3M9XCJwcm9kdWN0XCIgaHJlZj1cInByb2R1Y3QuaHRtbD9pZD13b29kZW4taGFuZ2Vycy02XCIgZGF0YS10ZXN0aWQ9XCJwcm9kdWN0LWNhcmRcIiBkYXRhLXByb2R1Y3QtaWQ9XCJ3b29kZW4taGFuZ2Vycy02XCI+ICAgICAgICAgICAgIDxpbWcgc3JjPVwiaHR0cHM6Ly9pbWFnZXMudW5zcGxhc2guY29tL3Bob3RvLTE1MjMzODEyMTA0MzQtMjcxZThiZTFmNTJiP3c9NjAwJmg9NjAwJmZpdD1jcm9wJnE9ODBcIiBhbHQ9XCJXb29kZW4gSGFuZ2VycyAoNi1wYWNrKVwiIGxvYWRpbmc9XCJsYXp5XCI+ICAgICAgICAgICAgIDxkaXYgY2xhc3M9XCJpbmZvXCI+ICAgICAgICAgICAgICAgPHNwYW4gY2xhc3M9XCJjYXRcIj5BY2Nlc3Nvcmllczwvc3Bhbj4gICAgICAgICAgICAgICA8c3BhbiBjbGFzcz1cIm5hbWVcIj5Xb29kZW4gSGFuZ2VycyAoNi1wYWNrKTwvc3Bhbj4gICAgICAgICAgICAgICA8ZGl2IGNsYXNzPVwibWV0YVwiPjxzcGFuIGNsYXNzPVwicHJpY2VcIj4kMTguMDA8L3NwYW4+PHNwYW4gY2xhc3M9XCJzdGFyc1wiIGFyaWEtbGFiZWw9XCI0Ljcgb3V0IG9mIDVcIj7imIUgNC43PC9zcGFuPjwvZGl2PiAgICAgICAgICAgICA8L2Rpdj4gICAgICAgICAgIDwvYT4ifSx7Im5hbWUiOiJJc1Zpc2libGUiLCJ2YWx1ZSI6InRydWUifSx7Im5hbWUiOiJBZHZhbmNlUHJvcGVydGllc19BbmNob3JUZXh0IiwidmFsdWUiOiIifSx7Im5hbWUiOiJDYXB0dXJlVmVyc2lvbiIsInZhbHVlIjoiNTkwMCJ9XSwiY2hpbGRzIjpbXX0sIm9ialBhcmVudCI6eyJ1bmlxdWVJRCI6bnVsbCwicHJvcGVydGllcyI6W10sImNoaWxkcyI6W119LCJvYmpJdGVtIjp7InVuaXF1ZUlEIjpudWxsLCJwcm9wZXJ0aWVzIjpbXSwiY2hpbGRzIjpbXX0sImJyb3dzZXJGcmFtZXdvcmsiOiJ1bmRlZmluZWQiLCJpdGVtcyI6W10sInNlYXJjaENyaXRlcmlhIjpbIlBhdGgiLCJJRUhyZWYiLCJJRUlubmVyVGV4dCIsIkZyYW1lRE9NWFBhdGgiLCJET01YUGF0aCJdLCJlcnJvck51bWJlciI6Ik5vbmUiLCJhZHZhbmNlUHJvcGVydGllcyI6eyJBbmNlc3RvckVsZW1lbnQiOiI8ZGl2PjxhPjxpbWc+PGRpdj48c3Bhbj48L3NwYW4+PHNwYW4+PC9zcGFuPjxkaXY+PHNwYW4+PC9zcGFuPjxzcGFuPjwvc3Bhbj48L2Rpdj48L2Rpdj48L2E+PGE+PGltZz48ZGl2PjxzcGFuPjwvc3Bhbj48c3Bhbj48L3NwYW4+PGRpdj48c3Bhbj48L3NwYW4+PHNwYW4+PC9zcGFuPjwvZGl2PjwvZGl2PjwvYT48YT48aW1nPjxkaXY+PHNwYW4+PC9zcGFuPjxzcGFuPjwvc3Bhbj48ZGl2PjxzcGFuPjwvc3Bhbj48c3Bhbj48L3NwYW4+PC9kaXY+PC9kaXY+PC9hPjxhPjxpbWc+PGRpdj48c3Bhbj48L3NwYW4+PHNwYW4+PC9zcGFuPjxkaXY+PHNwYW4+PC9zcGFuPjxzcGFuPjwvc3Bhbj48L2Rpdj48L2Rpdj48L2E+PGE+PGltZz48ZGl2PjxzcGFuPjwvc3Bhbj48c3Bhbj48L3NwYW4+PGRpdj48c3Bhbj48L3NwYW4+PHNwYW4+PC9zcGFuPjwvZGl2PjwvZGl2PjwvYT48YT48aW1nPjxkaXY+PHNwYW4+PC9zcGFuPjxzcGFuPjwvc3Bhbj48ZGl2PjxzcGFuPjwvc3Bhbj48c3Bhbj48L3NwYW4+PC9kaXY+PC9kaXY+PC9hPjxhPjxpbWc+PGRpdj48c3Bhbj48L3NwYW4+PHNwYW4+PC9zcGFuPjxkaXY+PHNwYW4+PC9zcGFuPjxzcGFuPjwvc3Bhbj48L2Rpdj48L2Rpdj48L2E+PGE+PGltZz48ZGl2PjxzcGFuPjwvc3Bhbj48c3Bhbj48L3NwYW4+PGRpdj48c3Bhbj48L3NwYW4+PHNwYW4+PC9zcGFuPjwvZGl2PjwvZGl2PjwvYT48YT48aW1nPjxkaXY+PHNwYW4+PC9zcGFuPjxzcGFuPjwvc3Bhbj48ZGl2PjxzcGFuPjwvc3Bhbj48c3Bhbj48L3NwYW4+PC9kaXY+PC9kaXY+PC9hPjxhPjxpbWc+PGRpdj48c3Bhbj48L3NwYW4+PHNwYW4+PC9zcGFuPjxkaXY+PHNwYW4+PC9zcGFuPjxzcGFuPjwvc3Bhbj48L2Rpdj48L2Rpdj48L2E+PGE+PGltZz48ZGl2PjxzcGFuPjwvc3Bhbj48c3Bhbj48L3NwYW4+PGRpdj48c3Bhbj48L3NwYW4+PHNwYW4+PC9zcGFuPjwvZGl2PjwvZGl2PjwvYT48YT48aW1nPjxkaXY+PHNwYW4+PC9zcGFuPjxzcGFuPjwvc3Bhbj48ZGl2PjxzcGFuPjwvc3Bhbj48c3Bhbj48L3NwYW4+PC9kaXY+PC9kaXY+PC9hPjxhPjxpbWc+PGRpdj48c3Bhbj48L3NwYW4+PHNwYW4+PC9zcGFuPjxkaXY+PHNwYW4+PC9zcGFuPjxzcGFuPjwvc3Bhbj48L2Rpdj48L2Rpdj48L2E+PC9kaXY+IiwiQWR2YW5jZURPTVhwYXRoIjoiW1wiLy9hW0BocmVmPSdwcm9kdWN0Lmh0bWw/aWQ9Y29sb3ItcG9wLTMtcGFjayddL2ZvbGxvd2luZy1zaWJsaW5nOjphWzFdXCIsXCIvL2FbQGRhdGEtcHJvZHVjdC1pZD0nY29sb3ItcG9wLTMtcGFjayddL2ZvbGxvd2luZy1zaWJsaW5nOjphWzFdXCIsXCIvL2FbQGhyZWY9J3Byb2R1Y3QuaHRtbD9pZD13b29kZW4taGFuZ2Vycy02J11cIixcIi8vYVtAZGF0YS1wcm9kdWN0LWlkPSd3b29kZW4taGFuZ2Vycy02J11cIl0iLCJDc3NQYXRoIjoiW10iLCJQcmVjZWRpbmdUZXh0Ijoi4piFIDQuMSIsIkFkZGl0aW9uYWxQcm9wZXJ0aWVzIjp7ImFhX2dlbmFpX3N1cnJvdW5kaW5nQ29udGV4dCI6IntcInZlcnNpb25cIjoyLFwidGFyZ2V0XCI6e1widGFnXCI6XCJhXCIsXCJocmVmXCI6XCJodHRwczovL3NoYW5lcy1zaGlydC1zaGFjay52ZXJjZWwuYXBwL3Byb2R1Y3QuaHRtbD9pZD13b29kZW4taGFuZ2Vycy02XCIsXCJ0ZXh0XCI6XCJBY2Nlc3NvcmllcyBXb29kZW4gSGFuZ2VycyAoNi1wYWNrKSAkMTguMDDimIUgNC43XCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcImRhdGFBdHRyaWJ1dGVzXCI6e1wiZGF0YS10ZXN0aWRcIjpcInByb2R1Y3QtY2FyZFwiLFwiZGF0YS1wcm9kdWN0LWlkXCI6XCJ3b29kZW4taGFuZ2Vycy02XCJ9LFwic3RhYmxlQ2xhc3Nlc1wiOltcInByb2R1Y3RcIl19LFwicHJlY2VkaW5nU2libGluZ3NcIjpbe1wicG9zaXRpb25cIjoxLFwidGFnXCI6XCJhXCIsXCJocmVmXCI6XCJodHRwczovL3NoYW5lcy1zaGlydC1zaGFjay52ZXJjZWwuYXBwL3Byb2R1Y3QuaHRtbD9pZD1jb2xvci1wb3AtMy1wYWNrXCIsXCJ0ZXh0XCI6XCJCdW5kbGVzIENvbG9yIFBvcCBUZWUgMy1QYWNrICQ2OS4wMOKYhSA0LjRcIixcInZpc2libGVcIjp0cnVlLFwiZGF0YUF0dHJpYnV0ZXNcIjp7XCJkYXRhLXRlc3RpZFwiOlwicHJvZHVjdC1jYXJkXCIsXCJkYXRhLXByb2R1Y3QtaWRcIjpcImNvbG9yLXBvcC0zLXBhY2tcIn0sXCJzdGFibGVDbGFzc2VzXCI6W1wicHJvZHVjdFwiXX0se1wicG9zaXRpb25cIjoyLFwidGFnXCI6XCJhXCIsXCJocmVmXCI6XCJodHRwczovL3NoYW5lcy1zaGlydC1zaGFjay52ZXJjZWwuYXBwL3Byb2R1Y3QuaHRtbD9pZD1ldmVyeWRheS00LXBhY2tcIixcInRleHRcIjpcIkJ1bmRsZXMgRXZlcnlkYXkgVGVlIDQtUGFjayAkNzkuMDDimIUgNC44XCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcImRhdGFBdHRyaWJ1dGVzXCI6e1wiZGF0YS10ZXN0aWRcIjpcInByb2R1Y3QtY2FyZFwiLFwiZGF0YS1wcm9kdWN0LWlkXCI6XCJldmVyeWRheS00LXBhY2tcIn0sXCJzdGFibGVDbGFzc2VzXCI6W1wicHJvZHVjdFwiXX0se1wicG9zaXRpb25cIjozLFwidGFnXCI6XCJhXCIsXCJocmVmXCI6XCJodHRwczovL3NoYW5lcy1zaGlydC1zaGFjay52ZXJjZWwuYXBwL3Byb2R1Y3QuaHRtbD9pZD1jbG91ZC1jcmV3bmVja1wiLFwidGV4dFwiOlwiVGVlcyBDbG91ZCBDcmV3bmVjayBTd2VhdHNoaXJ0ICQ0OC4wMOKYhSA0LjlcIixcInZpc2libGVcIjp0cnVlLFwiZGF0YUF0dHJpYnV0ZXNcIjp7XCJkYXRhLXRlc3RpZFwiOlwicHJvZHVjdC1jYXJkXCIsXCJkYXRhLXByb2R1Y3QtaWRcIjpcImNsb3VkLWNyZXduZWNrXCJ9LFwic3RhYmxlQ2xhc3Nlc1wiOltcInByb2R1Y3RcIl19LHtcInBvc2l0aW9uXCI6NCxcInRhZ1wiOlwiYVwiLFwiaHJlZlwiOlwiaHR0cHM6Ly9zaGFuZXMtc2hpcnQtc2hhY2sudmVyY2VsLmFwcC9wcm9kdWN0Lmh0bWw/aWQ9bWluaW1hbC1wcmludC10ZWVcIixcInRleHRcIjpcIkdyYXBoaWMgVGVlcyBNaW5pbWFsIFByaW50IFRlZSAkMzAuMDDimIUgNC42XCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcImRhdGFBdHRyaWJ1dGVzXCI6e1wiZGF0YS10ZXN0aWRcIjpcInByb2R1Y3QtY2FyZFwiLFwiZGF0YS1wcm9kdWN0LWlkXCI6XCJtaW5pbWFsLXByaW50LXRlZVwifSxcInN0YWJsZUNsYXNzZXNcIjpbXCJwcm9kdWN0XCJdfSx7XCJwb3NpdGlvblwiOjUsXCJ0YWdcIjpcImFcIixcImhyZWZcIjpcImh0dHBzOi8vc2hhbmVzLXNoaXJ0LXNoYWNrLnZlcmNlbC5hcHAvcHJvZHVjdC5odG1sP2lkPWhlYXRoZXItY2xvdWQtdGVlXCIsXCJ0ZXh0XCI6XCJUZWVzIEhlYXRoZXIgQ2xvdWQgVGVlICQyNi4wMOKYhSA0LjNcIixcInZpc2libGVcIjp0cnVlLFwiZGF0YUF0dHJpYnV0ZXNcIjp7XCJkYXRhLXRlc3RpZFwiOlwicHJvZHVjdC1jYXJkXCIsXCJkYXRhLXByb2R1Y3QtaWRcIjpcImhlYXRoZXItY2xvdWQtdGVlXCJ9LFwic3RhYmxlQ2xhc3Nlc1wiOltcInByb2R1Y3RcIl19XSxcImZvbGxvd2luZ1NpYmxpbmdzXCI6W3tcInBvc2l0aW9uXCI6MSxcInRhZ1wiOlwiYVwiLFwiaHJlZlwiOlwiaHR0cHM6Ly9zaGFuZXMtc2hpcnQtc2hhY2sudmVyY2VsLmFwcC9wcm9kdWN0Lmh0bWw/aWQ9dmVsdmV0LWhhbmdlcnMtMjBcIixcInRleHRcIjpcIkFjY2Vzc29yaWVzIFNsaW0gVmVsdmV0IEhhbmdlcnMgKDIwLXBhY2spICQyMi4wMOKYhSA0LjZcIixcInZpc2libGVcIjp0cnVlLFwiZGF0YUF0dHJpYnV0ZXNcIjp7XCJkYXRhLXRlc3RpZFwiOlwicHJvZHVjdC1jYXJkXCIsXCJkYXRhLXByb2R1Y3QtaWRcIjpcInZlbHZldC1oYW5nZXJzLTIwXCJ9LFwic3RhYmxlQ2xhc3Nlc1wiOltcInByb2R1Y3RcIl0sXCJpc0R5bmFtaWNcIjpmYWxzZX0se1wicG9zaXRpb25cIjoyLFwidGFnXCI6XCJhXCIsXCJocmVmXCI6XCJodHRwczovL3NoYW5lcy1zaGlydC1zaGFjay52ZXJjZWwuYXBwL3Byb2R1Y3QuaHRtbD9pZD10cmF2ZWwtc3RlYW1lclwiLFwidGV4dFwiOlwiQWNjZXNzb3JpZXMgV3JpbmtsZSBSZWxlYXNlciBUcmF2ZWwgU3RlYW1lciAkMzkuMDDimIUgNC41XCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcImRhdGFBdHRyaWJ1dGVzXCI6e1wiZGF0YS10ZXN0aWRcIjpcInByb2R1Y3QtY2FyZFwiLFwiZGF0YS1wcm9kdWN0LWlkXCI6XCJ0cmF2ZWwtc3RlYW1lclwifSxcInN0YWJsZUNsYXNzZXNcIjpbXCJwcm9kdWN0XCJdLFwiaXNEeW5hbWljXCI6ZmFsc2V9LHtcInBvc2l0aW9uXCI6MyxcInRhZ1wiOlwiYVwiLFwiaHJlZlwiOlwiaHR0cHM6Ly9zaGFuZXMtc2hpcnQtc2hhY2sudmVyY2VsLmFwcC9wcm9kdWN0Lmh0bWw/aWQ9Z2FybWVudC1yYWNrXCIsXCJ0ZXh0XCI6XCJBY2Nlc3NvcmllcyBGb2xkaW5nIEdhcm1lbnQgUmFjayAkNjQuMDDimIUgNC4yXCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcImRhdGFBdHRyaWJ1dGVzXCI6e1wiZGF0YS10ZXN0aWRcIjpcInByb2R1Y3QtY2FyZFwiLFwiZGF0YS1wcm9kdWN0LWlkXCI6XCJnYXJtZW50LXJhY2tcIn0sXCJzdGFibGVDbGFzc2VzXCI6W1wicHJvZHVjdFwiXSxcImlzRHluYW1pY1wiOmZhbHNlfSx7XCJwb3NpdGlvblwiOjQsXCJ0YWdcIjpcImFcIixcImhyZWZcIjpcImh0dHBzOi8vc2hhbmVzLXNoaXJ0LXNoYWNrLnZlcmNlbC5hcHAvcHJvZHVjdC5odG1sP2lkPWNsb3NldC1yYWlsXCIsXCJ0ZXh0XCI6XCJBY2Nlc3NvcmllcyBCb3V0aXF1ZSBDbG9zZXQgUmFpbCAkODkuMDDimIUgNC4xXCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcImRhdGFBdHRyaWJ1dGVzXCI6e1wiZGF0YS10ZXN0aWRcIjpcInByb2R1Y3QtY2FyZFwiLFwiZGF0YS1wcm9kdWN0LWlkXCI6XCJjbG9zZXQtcmFpbFwifSxcInN0YWJsZUNsYXNzZXNcIjpbXCJwcm9kdWN0XCJdLFwiaXNEeW5hbWljXCI6ZmFsc2V9LHtcInBvc2l0aW9uXCI6NSxcInRhZ1wiOlwiZGl2XCIsXCJpZFwiOlwiZW1wdHlcIixcInRleHRcIjpcIk5vIHByb2R1Y3RzIG1hdGNoIHlvdXIgc2VhcmNoLlwiLFwidmlzaWJsZVwiOmZhbHNlLFwiZGF0YUF0dHJpYnV0ZXNcIjp7XCJkYXRhLXRlc3RpZFwiOlwibm8tcmVzdWx0c1wifSxcImlkU3RhYmlsaXR5XCI6XCJzdGFibGVcIixcImlkU3RhYmlsaXR5UmVhc29uXCI6XCJzZW1hbnRpY05hbWVcIixcInN0YWJsZUNsYXNzZXNcIjpbXCJlbXB0eS1zdGF0ZVwiXSxcImRpc3RhbmNlTGV2ZWxcIjoxLFwiaXNEeW5hbWljXCI6ZmFsc2V9XSxcInNwYXRpYWxOZWlnaGJvcnNcIjp7XCJyaWdodFwiOlt7XCJ0YWdcIjpcImFcIixcInRleHRcIjpcIkFjY2Vzc29yaWVzIFNsaW0gVmVsdmV0IEhhbmdlcnMgKDIwLXBhY2spICQyMi4wMOKYhSA0LjZcIixcImRpc3RhbmNlXCI6MjJ9LHtcInRhZ1wiOlwiZGl2XCIsXCJ0ZXh0XCI6XCJUZWVzIENsb3VkIENyZXduZWNrIFN3ZWF0c2hpcnQgJDQ4LjAw4piFIDQuOVwiLFwiZGlzdGFuY2VcIjoyM30se1widGFnXCI6XCJhXCIsXCJ0ZXh0XCI6XCJBY2Nlc3NvcmllcyBXcmlua2xlIFJlbGVhc2VyIFRyYXZlbCBTdGVhbWVyICQzOS4wMOKYhSA0LjVcIixcImRpc3RhbmNlXCI6Mjk4fSx7XCJ0YWdcIjpcImRpdlwiLFwidGV4dFwiOlwiQnVuZGxlcyBFdmVyeWRheSBUZWUgNC1QYWNrICQ3OS4wMOKYhSA0LjhcIixcImRpc3RhbmNlXCI6Mjk5fV0sXCJhYm92ZVwiOlt7XCJ0YWdcIjpcImFcIixcInRleHRcIjpcIkdyYXBoaWMgVGVlcyBNaW5pbWFsIFByaW50IFRlZSAkMzAuMDDimIUgNC42XCIsXCJkaXN0YW5jZVwiOjE5fSx7XCJ0YWdcIjpcImFcIixcInRleHRcIjpcIlNoYW5lJ3MgU2hpcnQgU2hhY2tcIixcImRpc3RhbmNlXCI6MjkyfSx7XCJ0YWdcIjpcImFcIixcInRleHRcIjpcIlRlZXMgQ2xhc3NpYyBXaGl0ZSBDcmV3IFRlZSAkMjQuMDDimIUgNC43XCIsXCJkaXN0YW5jZVwiOjQwNX1dLFwiYmVsb3dcIjpbe1widGFnXCI6XCJhXCIsXCJ0ZXh0XCI6XCJBY2Nlc3NvcmllcyBCb3V0aXF1ZSBDbG9zZXQgUmFpbCAkODkuMDDimIUgNC4xXCIsXCJkaXN0YW5jZVwiOjI1fV19LFwiY29udGFpbmVyQ29udGV4dFwiOlt7XCJ0YWdcIjpcImRpdlwiLFwiaWRcIjpcImdyaWRcIixcIm5hbWVcIjpudWxsLFwicm9sZVwiOm51bGwsXCJkYXRhQXR0cmlidXRlc1wiOntcImRhdGEtdGVzdGlkXCI6XCJwcm9kdWN0LWdyaWRcIn0sXCJ0eXBlXCI6XCJhbmNlc3Rvci1mYWxsYmFja1wiLFwiY2xhc3Nlc1wiOlwiZ3JpZFwiLFwiY2hpbGRFbGVtZW50Q291bnRcIjoxMDR9XSxcInBvc2l0aW9uQ29udGV4dFwiOntcIm50aE9mVHlwZVwiOjksXCJ0b3RhbE9mVHlwZVwiOjEzLFwibnRoVmlzaWJsZU9mVHlwZVwiOjksXCJ0b3RhbFZpc2libGVPZlR5cGVcIjoxMyxcIm50aENoaWxkXCI6OSxcInRvdGFsQ2hpbGRyZW5cIjoxMyxcImlzRmlyc3RPZlR5cGVcIjpmYWxzZSxcImlzTGFzdE9mVHlwZVwiOmZhbHNlLFwic3RhYmxlUGFyZW50U2VsZWN0b3JcIjpcIltkYXRhLXRlc3RpZD1cXFwicHJvZHVjdC1ncmlkXFxcIl1cIixcInN0YWJsZUFuY2VzdG9yXCI6XCJbZGF0YS10ZXN0aWQ9XFxcInByb2R1Y3QtZ3JpZFxcXCJdXCIsXCJwYXRoRnJvbVN0YWJsZUFuY2VzdG9yXCI6XCJhOm50aC1vZi10eXBlKDkpXCJ9LFwiZnVsbEFuY2VzdG9yQ2hhaW5cIjpbe1wiZGVwdGhcIjoxLFwidGFnXCI6XCJkaXZcIixcImlkXCI6XCJncmlkXCIsXCJkYXRhQXR0cmlidXRlc1wiOntcImRhdGEtdGVzdGlkXCI6XCJwcm9kdWN0LWdyaWRcIn0sXCJzdGFibGVDbGFzc2VzXCI6W1wiZ3JpZFwiXX0se1wiZGVwdGhcIjoyLFwidGFnXCI6XCJtYWluXCIsXCJzdGFibGVDbGFzc2VzXCI6W1wid3JhcFwiXX1dLFwibGFiZWxJbmZvXCI6bnVsbCxcInNlY3Rpb25Db250ZXh0XCI6W3tcInR5cGVcIjpcIm1haW5cIixcInRpdGxlXCI6XCJUaGUgU2hhY2tcIixcImlkXCI6bnVsbCxcImFyaWFMYWJlbFwiOm51bGwsXCJkZXB0aFwiOjF9XSxcImlmcmFtZUluZm9cIjpudWxsLFwicmVjb21tZW5kZWRTZWxlY3RvcnNcIjpbe1wicHJpb3JpdHlcIjoxLFwidHlwZVwiOlwiZGF0YS1hdHRyaWJ1dGVcIixcInNlbGVjdG9yXCI6XCJbZGF0YS10ZXN0aWQ9XFxcInByb2R1Y3QtY2FyZFxcXCJdXCIsXCJ4cGF0aFwiOlwiLy8qW0BkYXRhLXRlc3RpZD1cXFwicHJvZHVjdC1jYXJkXFxcIl1cIixcInN0YWJpbGl0eVwiOlwic3RhYmxlXCIsXCJyZWFzb25cIjpcIlN0YWJsZSBkYXRhLXRlc3RpZCBhdHRyaWJ1dGVcIn0se1wicHJpb3JpdHlcIjo0LFwidHlwZVwiOlwidGV4dC1jb250ZW50XCIsXCJzZWxlY3RvclwiOm51bGwsXCJ4cGF0aFwiOlwiLy9hW25vcm1hbGl6ZS1zcGFjZSh0ZXh0KCkpPVxcXCJBY2Nlc3Nvcmllc1xcbiAgICAgICAgICAgICAgV29vZGVuIEhhbmdlcnMgKDYtcGFjaylcXG5cXFwiIG9yIG5vcm1hbGl6ZS1zcGFjZSguKT1cXFwiQWNjZXNzb3JpZXNcXG4gICAgICAgICAgICAgIFdvb2RlbiBIYW5nZXJzICg2LXBhY2spXFxuXFxcIl1cIixcInN0YWJpbGl0eVwiOlwic2VtaS1zdGFibGVcIixcInJlYXNvblwiOlwiVGV4dCBjb250ZW50OiBcXFwiQWNjZXNzb3JpZXNcXG4gICAgICAgICAgICAgIFdvb2RlbiBIYW5nZXJzICg2LXBhY2spXFxuXFxcIlwifSx7XCJwcmlvcml0eVwiOjYsXCJ0eXBlXCI6XCJjbGFzc1wiLFwic2VsZWN0b3JcIjpcIi5wcm9kdWN0XCIsXCJ4cGF0aFwiOlwiLy8qW2NvbnRhaW5zKEBjbGFzcywgXFxcInByb2R1Y3RcXFwiKV1cIixcInN0YWJpbGl0eVwiOlwic2VtaS1zdGFibGVcIixcInJlYXNvblwiOlwiU3RhYmxlIENTUyBjbGFzczogcHJvZHVjdFwifSx7XCJwcmlvcml0eVwiOjcsXCJ0eXBlXCI6XCJwb3NpdGlvblwiLFwic2VsZWN0b3JcIjpcIltkYXRhLXRlc3RpZD1cXFwicHJvZHVjdC1ncmlkXFxcIl0gPiBhOm50aC1vZi10eXBlKDkpXCIsXCJ4cGF0aFwiOm51bGwsXCJzdGFiaWxpdHlcIjpcImZyYWdpbGVcIixcInJlYXNvblwiOlwiUG9zaXRpb246IDkgb2YgMTMgd2l0aGluIFtkYXRhLXRlc3RpZD1cXFwicHJvZHVjdC1ncmlkXFxcIl1cIn1dfSIsImFhX2FjdGl2ZVBhZ2VMYW5ndWFnZSI6ImVuIn19fQ==",
+         "controlType": "LINK",
+         "technologyType": "HTML",
+         "browserType": "CHROME",
+         "criteria": {
+          "HTML Tag": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "A"
+           }
+          },
+          "UniqueID": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "53126e69-075b-469b-a273-732afd580c79"
+           }
+          },
+          "WindowTitle": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Left": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "412"
+           }
+          },
+          "Description": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "innerHTML": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "             <img src=\"https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=600&h=600&fit=crop&q=80\" alt=\"Wooden Hangers (6-pack)\" loading=\"lazy\">             <div class=\"info\">               <span class=\"cat\">Accessories</span>               <span class=\"name\">Wooden Hangers (6-pack)</span>               <div class=\"meta\"><span class=\"price\">$18.00</span><span class=\"stars\" aria-label=\"4.7 out of 5\">★ 4.7</span></div>             </div>           "
+           }
+          },
+          "DOMXPath": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "//div[@id='grid']/a[9]"
+           }
+          },
+          "HTML Top": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "1095"
+           }
+          },
+          "Parent": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Left": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "413"
+           }
+          },
+          "ClickY": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "190"
+           }
+          },
+          "ClickX": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "175"
+           }
+          },
+          "HTML ID": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Index": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "outerHTML": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "<a class=\"product\" href=\"product.html?id=wooden-hangers-6\" data-testid=\"product-card\" data-product-id=\"wooden-hangers-6\">             <img src=\"https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=600&h=600&fit=crop&q=80\" alt=\"Wooden Hangers (6-pack)\" loading=\"lazy\">             <div class=\"info\">               <span class=\"cat\">Accessories</span>               <span class=\"name\">Wooden Hangers (6-pack)</span>               <div class=\"meta\"><span class=\"price\">$18.00</span><span class=\"stars\" aria-label=\"4.7 out of 5\">★ 4.7</span></div>             </div>           </a>"
+           }
+          },
+          "HTML Class": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "product"
+           }
+          },
+          "HTML FrameName": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML HasFrame": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "false"
+           }
+          },
+          "Name": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "States": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Type": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML FramePath": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML InnerText": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "ACCESSORIES Wooden Hangers (6-pack) $18.00 ★ 4.7"
+           }
+          },
+          "HTML Href": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "https://shanes-shirt-shack.vercel.app/product.html?id=wooden-hangers-6"
+           }
+          },
+          "HTML Alt": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML SourceIndex": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "ItemName": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "Height": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "388"
+           }
+          },
+          "ID": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Width": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "254"
+           }
+          },
+          "HTML Title": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Path": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "2|-2|-5"
+           }
+          },
+          "HTML Height": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "388"
+           }
+          },
+          "HTML Value": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML TagIndex": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "12"
+           }
+          },
+          "Role": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "Link"
+           }
+          },
+          "Top": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "454"
+           }
+          },
+          "DefaultAction": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "ItemValue": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "HTML ClassId": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Width": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "254"
+           }
+          },
+          "Value": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Name": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Class": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML FrameSrc": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "https://shanes-shirt-shack.vercel.app/shop.html"
+           }
+          },
+          "IsVisible": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "true"
+           }
+          },
+          "CSS Selector": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "div#grid>a:nth-of-type(9)"
+           }
+          }
+         },
+         "isElevated": false,
+         "capture": {
+          "thumbnailMetadataPath": "6f41161f-2f4f-47a5-83f4-e15b70bc56d1.png",
+          "screenshotMetadataPath": "fb516292-d8ed-41e8-b44e-f7bf80650490.png",
+          "screenshotRectangle": {
+           "x": 412,
+           "y": 424,
+           "width": 254,
+           "height": 388
+          },
+          "thumbnailRectangle": {
+           "x": 0,
+           "y": 0,
+           "width": 73,
+           "height": 111
+          },
+          "securelyRecorded": false
+         }
+        },
+        "uiObjectWindow": {
+         "type": "WINDOW",
+         "expression": "$Browser6$"
+        }
+       }
+      },
+      {
+       "name": "linkAction",
+       "value": {
+        "type": "STRING",
+        "string": "CLICK"
+       }
+      },
+      {
+       "name": "runInBackground",
+       "value": {
+        "type": "BOOLEAN",
+        "boolean": false
+       }
+      },
+      {
+       "name": "advancedWait",
+       "value": {
+        "type": "STRING",
+        "string": "BASIC"
+       }
+      },
+      {
+       "name": "wait",
+       "value": {
+        "type": "NUMBER",
+        "number": "15"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "513cc334-d840-4a15-a7c8-5c5a5c343e1a",
+     "commandName": "capture",
+     "packageName": "Recorder",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "uiObject",
+       "value": {
+        "type": "UIOBJECT",
+        "uiObject": {
+         "blob": "eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjpudWxsLCJwcm9wZXJ0aWVzIjpbeyJuYW1lIjoiVW5pcXVlSUQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IklEIiwidmFsdWUiOiIifSx7Im5hbWUiOiJOYW1lIiwidmFsdWUiOiJjb2xvciJ9LHsibmFtZSI6IlZhbHVlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJDbGFzcyIsInZhbHVlIjoiIn0seyJuYW1lIjoiUGFyZW50IiwidmFsdWUiOiIifSx7Im5hbWUiOiJXaW5kb3dUaXRsZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiUm9sZSIsInZhbHVlIjoiUmFkaW9CdXR0b24ifSx7Im5hbWUiOiJQYXRoIiwidmFsdWUiOiIyfC0xfC0xfC0yfDF8LTF8LTF8MSJ9LHsibmFtZSI6IkluZGV4IiwidmFsdWUiOiIwIn0seyJuYW1lIjoiTGVmdCIsInZhbHVlIjoiMTEyMSJ9LHsibmFtZSI6IlRvcCIsInZhbHVlIjoiNDg2In0seyJuYW1lIjoiV2lkdGgiLCJ2YWx1ZSI6IjkyIn0seyJuYW1lIjoiSGVpZ2h0IiwidmFsdWUiOiIzNyJ9LHsibmFtZSI6IkNsaWNrWCIsInZhbHVlIjoiNzkifSx7Im5hbWUiOiJDbGlja1kiLCJ2YWx1ZSI6IjI3In0seyJuYW1lIjoiRGVzY3JpcHRpb24iLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlN0YXRlcyIsInZhbHVlIjoiRGVzZWxlY3RlZCJ9LHsibmFtZSI6IkRlZmF1bHRBY3Rpb24iLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkRPTVhQYXRoIiwidmFsdWUiOiIoLy9pbnB1dFtAbmFtZT0nY29sb3InXSlbMl0ifSx7Im5hbWUiOiJDU1MgU2VsZWN0b3IiLCJ2YWx1ZSI6ImZvcm0jYWRkLWZvcm0+ZmllbGRzZXQ+ZGl2PmxhYmVsOm50aC1vZi10eXBlKDIpPmlucHV0In0seyJuYW1lIjoiSFRNTCBJRCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBOYW1lIiwidmFsdWUiOiJjb2xvciJ9LHsibmFtZSI6IkhUTUwgQWx0IiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFRhZyIsInZhbHVlIjoiSU5QVVQifSx7Im5hbWUiOiJIVE1MIENsYXNzIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIElubmVyVGV4dCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBTb3VyY2VJbmRleCIsInZhbHVlIjoiMCJ9LHsibmFtZSI6IkhUTUwgSHJlZiIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUeXBlIiwidmFsdWUiOiJyYWRpbyJ9LHsibmFtZSI6IkhUTUwgVmFsdWUiLCJ2YWx1ZSI6IldhbG51dCJ9LHsibmFtZSI6IkhUTUwgQ2xhc3NJZCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUaXRsZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBIZWlnaHQiLCJ2YWx1ZSI6IjM3In0seyJuYW1lIjoiSFRNTCBXaWR0aCIsInZhbHVlIjoiOTIifSx7Im5hbWUiOiJIVE1MIFRhZ0luZGV4IiwidmFsdWUiOiIyIn0seyJuYW1lIjoiSFRNTCBUb3AiLCJ2YWx1ZSI6IjM2OSJ9LHsibmFtZSI6IkhUTUwgTGVmdCIsInZhbHVlIjoiMTEyMiJ9LHsibmFtZSI6IkhUTUwgSGFzRnJhbWUiLCJ2YWx1ZSI6ImZhbHNlIn0seyJuYW1lIjoiSFRNTCBGcmFtZVNyYyIsInZhbHVlIjoiaHR0cHM6Ly9zaGFuZXMtc2hpcnQtc2hhY2sudmVyY2VsLmFwcC9wcm9kdWN0Lmh0bWw/aWQ9d29vZGVuLWhhbmdlcnMtNiJ9LHsibmFtZSI6IkhUTUwgRnJhbWVOYW1lIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIEZyYW1lUGF0aCIsInZhbHVlIjoiIn0seyJuYW1lIjoiaW5uZXJIVE1MIiwidmFsdWUiOiIifSx7Im5hbWUiOiJvdXRlckhUTUwiLCJ2YWx1ZSI6IjxpbnB1dCB0eXBlPVwicmFkaW9cIiBuYW1lPVwiY29sb3JcIiB2YWx1ZT1cIldhbG51dFwiIGRhdGEtdGVzdGlkPVwiY29sb3Itd2FsbnV0XCI+In0seyJuYW1lIjoiSXNWaXNpYmxlIiwidmFsdWUiOiJ0cnVlIn0seyJuYW1lIjoiQWR2YW5jZVByb3BlcnRpZXNfQW5jaG9yVGV4dCIsInZhbHVlIjoiV2FsbnV0In0seyJuYW1lIjoiQ2FwdHVyZVZlcnNpb24iLCJ2YWx1ZSI6IjU5MDAifV0sImNoaWxkcyI6W119LCJvYmpQYXJlbnQiOnsidW5pcXVlSUQiOm51bGwsInByb3BlcnRpZXMiOltdLCJjaGlsZHMiOltdfSwib2JqSXRlbSI6eyJ1bmlxdWVJRCI6bnVsbCwicHJvcGVydGllcyI6W10sImNoaWxkcyI6W119LCJicm93c2VyRnJhbWV3b3JrIjoidW5kZWZpbmVkIiwiaXRlbXMiOltdLCJzZWFyY2hDcml0ZXJpYSI6WyJQYXRoIiwiSUVUeXBlIiwiSUVOYW1lIiwiSUVWYWx1ZSIsIkZyYW1lRE9NWFBhdGgiLCJET01YUGF0aCJdLCJlcnJvck51bWJlciI6Ik5vbmUiLCJhZHZhbmNlUHJvcGVydGllcyI6eyJBbmNlc3RvckVsZW1lbnQiOiI8bGFiZWw+PGlucHV0PjxzcGFuPjxpPjwvaT48L3NwYW4+PC9sYWJlbD4iLCJBZHZhbmNlRE9NWHBhdGgiOiJbXCIoKC8vc3BhbiB8IC8vdGV4dCgpKVtub3JtYWxpemUtc3BhY2UoKT0nV2FsbnV0J10vcHJlY2VkaW5nOjppbnB1dFtAdHlwZT0ncmFkaW8nXSlbbGFzdCgpXVwiLFwiLy9zcGFuW3RleHQoKT0nTmF0dXJhbCddL2ZvbGxvd2luZzo6aW5wdXRcIixcIigvL2xhYmVsW0BjbGFzcz0ncmFkaW8tcGlsbCddLy9pbnB1dClbMl1cIixcIigvL2lucHV0W0B0eXBlPSdyYWRpbyddKVsyXVwiLFwiKC8vaW5wdXRbQG5hbWU9J2NvbG9yJ10pWzJdXCIsXCIvL2lucHV0W0B2YWx1ZT0nV2FsbnV0J11cIixcIi8vaW5wdXRbQGRhdGEtdGVzdGlkPSdjb2xvci13YWxudXQnXVwiXSIsIkNzc1BhdGgiOiJbXSIsIlByZWNlZGluZ1RleHQiOiJOYXR1cmFsIiwiQWRkaXRpb25hbFByb3BlcnRpZXMiOnsiYWFfZ2VuYWlfc3Vycm91bmRpbmdDb250ZXh0Ijoie1widmVyc2lvblwiOjIsXCJ0YXJnZXRcIjp7XCJ0YWdcIjpcImlucHV0XCIsXCJ0eXBlXCI6XCJyYWRpb1wiLFwibmFtZVwiOlwiY29sb3JcIixcInZhbHVlXCI6XCJXYWxudXRcIixcInZpc2libGVcIjp0cnVlLFwiZGF0YUF0dHJpYnV0ZXNcIjp7XCJkYXRhLXRlc3RpZFwiOlwiY29sb3Itd2FsbnV0XCJ9LFwibmFtZVN0YWJpbGl0eVwiOlwic3RhYmxlXCIsXCJuYW1lU3RhYmlsaXR5UmVhc29uXCI6XCJzZW1hbnRpY05hbWVcIixcImFzc29jaWF0ZWRMYWJlbFwiOlwiV2FsbnV0XCJ9LFwicHJlY2VkaW5nU2libGluZ3NcIjpbe1wicG9zaXRpb25cIjoxLFwidGFnXCI6XCJsYWJlbFwiLFwidGV4dFwiOlwiTmF0dXJhbFwiLFwidmlzaWJsZVwiOnRydWUsXCJzdGFibGVDbGFzc2VzXCI6W1wicmFkaW8tcGlsbFwiXSxcImlubmVySW5wdXRcIjp7XCJ0YWdcIjpcImlucHV0XCIsXCJ0eXBlXCI6XCJyYWRpb1wiLFwibmFtZVwiOlwiY29sb3JcIn0sXCJkaXN0YW5jZUxldmVsXCI6MX0se1wicG9zaXRpb25cIjoyLFwidGFnXCI6XCJsZWdlbmRcIixcInRleHRcIjpcIkZpbmlzaFwiLFwidmlzaWJsZVwiOnRydWUsXCJkaXN0YW5jZUxldmVsXCI6Mn0se1wicG9zaXRpb25cIjozLFwidGFnXCI6XCJwXCIsXCJ0ZXh0XCI6XCJTbW9vdGggYmVlY2ggaGFuZ2VycyB3aXRoIHdpZGUgc2hvdWxkZXJzIHRoYXQga2VlcCB0ZWVzIGluIHNoYXBlLlwiLFwidmlzaWJsZVwiOnRydWUsXCJzdGFibGVDbGFzc2VzXCI6W1wic3ViXCJdLFwiZGlzdGFuY2VMZXZlbFwiOjR9LHtcInBvc2l0aW9uXCI6NCxcInRhZ1wiOlwiZGl2XCIsXCJ0ZXh0XCI6XCIkMTguMDBcIixcInZpc2libGVcIjp0cnVlLFwiZGF0YUF0dHJpYnV0ZXNcIjp7XCJkYXRhLXRlc3RpZFwiOlwicHJvZHVjdC1wcmljZVwifSxcInN0YWJsZUNsYXNzZXNcIjpbXCJwcmljZVwiXSxcImRpc3RhbmNlTGV2ZWxcIjo0fSx7XCJwb3NpdGlvblwiOjUsXCJ0YWdcIjpcInNwYW5cIixcInRleHRcIjpcIuKYhSA0LjdcIixcInZpc2libGVcIjp0cnVlLFwiYXJpYUxhYmVsXCI6XCI0Ljcgb3V0IG9mIDVcIixcInN0YWJsZUNsYXNzZXNcIjpbXCJzdGFyc1wiXSxcImRpc3RhbmNlTGV2ZWxcIjo0fV0sXCJmb2xsb3dpbmdTaWJsaW5nc1wiOlt7XCJwb3NpdGlvblwiOjEsXCJ0YWdcIjpcInNwYW5cIixcInRleHRcIjpcIldhbG51dFwiLFwidmlzaWJsZVwiOnRydWUsXCJpc0R5bmFtaWNcIjpmYWxzZX0se1wicG9zaXRpb25cIjoyLFwidGFnXCI6XCJsYWJlbFwiLFwidGV4dFwiOlwiUXVhbnRpdHlcIixcInZpc2libGVcIjp0cnVlLFwic3RhYmxlQ2xhc3Nlc1wiOltcImZpZWxkXCJdLFwiaW5uZXJJbnB1dFwiOntcInRhZ1wiOlwiaW5wdXRcIixcInR5cGVcIjpcIm51bWJlclwiLFwiaWRcIjpcInF0eVwiLFwibmFtZVwiOlwicXR5XCJ9LFwiZGlzdGFuY2VMZXZlbFwiOjMsXCJpc0R5bmFtaWNcIjpmYWxzZX0se1wicG9zaXRpb25cIjozLFwidGFnXCI6XCJidXR0b25cIixcInR5cGVcIjpcInN1Ym1pdFwiLFwiaWRcIjpcImFkZC10by1jYXJ0XCIsXCJ0ZXh0XCI6XCJBZGQgdG8gY2FydFwiLFwidmlzaWJsZVwiOnRydWUsXCJkYXRhQXR0cmlidXRlc1wiOntcImRhdGEtdGVzdGlkXCI6XCJhZGQtdG8tY2FydFwifSxcImlkU3RhYmlsaXR5XCI6XCJzdGFibGVcIixcImlkU3RhYmlsaXR5UmVhc29uXCI6XCJzZW1hbnRpY05hbWVcIixcInN0YWJsZUNsYXNzZXNcIjpbXCJidG5cIixcImJ0bi1ibG9ja1wiXSxcImRpc3RhbmNlTGV2ZWxcIjozLFwiaXNEeW5hbWljXCI6ZmFsc2V9LHtcInBvc2l0aW9uXCI6NCxcInRhZ1wiOlwiZGl2XCIsXCJpZFwiOlwidG9hc3RcIixcInRleHRcIjpcIkFkZGVkIHRvIGNhcnQuIFZpZXcgY2FydFwiLFwidmlzaWJsZVwiOmZhbHNlLFwicm9sZVwiOlwic3RhdHVzXCIsXCJkYXRhQXR0cmlidXRlc1wiOntcImRhdGEtdGVzdGlkXCI6XCJhZGRlZC10b2FzdFwifSxcImlkU3RhYmlsaXR5XCI6XCJzdGFibGVcIixcImlkU3RhYmlsaXR5UmVhc29uXCI6XCJzZW1hbnRpY05hbWVcIixcInN0YWJsZUNsYXNzZXNcIjpbXCJ0b2FzdFwiXSxcImRpc3RhbmNlTGV2ZWxcIjo0LFwiaXNEeW5hbWljXCI6ZmFsc2V9XSxcInNwYXRpYWxOZWlnaGJvcnNcIjp7XCJsZWZ0XCI6W3tcInRhZ1wiOlwibGFiZWxcIixcInRleHRcIjpcIk5hdHVyYWxcIixcImRpc3RhbmNlXCI6MTV9LHtcInRhZ1wiOlwiaW1nXCIsXCJ2aXNpYmxlTGFiZWxcIjpcIldvb2RlbiBIYW5nZXJzICg2LXBhY2spXCIsXCJkaXN0YW5jZVwiOjE1N31dLFwiYWJvdmVcIjpbe1widGFnXCI6XCJwXCIsXCJ0ZXh0XCI6XCJTbW9vdGggYmVlY2ggaGFuZ2VycyB3aXRoIHdpZGUgc2hvdWxkZXJzIHRoYXQga2VlcCB0ZWVzIGluIHNoYXBlLlwiLFwiZGlzdGFuY2VcIjo1N30se1widGFnXCI6XCJoMVwiLFwidGV4dFwiOlwiV29vZGVuIEhhbmdlcnMgKDYtcGFjaylcIixcImRpc3RhbmNlXCI6MTY5fSx7XCJ0YWdcIjpcImFcIixcInRleHRcIjpcIlNob3BcIixcImRpc3RhbmNlXCI6MzI1fV0sXCJiZWxvd1wiOlt7XCJ0YWdcIjpcImJ1dHRvblwiLFwidHlwZVwiOlwic3VibWl0XCIsXCJ0ZXh0XCI6XCJBZGQgdG8gY2FydFwiLFwiZGlzdGFuY2VcIjoxMDV9XX0sXCJjb250YWluZXJDb250ZXh0XCI6W3tcInRhZ1wiOlwiZm9ybVwiLFwiaWRcIjpcImFkZC1mb3JtXCIsXCJuYW1lXCI6bnVsbCxcInJvbGVcIjpudWxsLFwiZGF0YUF0dHJpYnV0ZXNcIjpudWxsLFwidHlwZVwiOlwiZm9ybVwiLFwiY2hpbGRFbGVtZW50Q291bnRcIjoxNSxcImlkU3RhYmlsaXR5XCI6XCJzdGFibGVcIixcImFjdGlvblwiOlwiaHR0cHM6Ly9zaGFuZXMtc2hpcnQtc2hhY2sudmVyY2VsLmFwcC9wcm9kdWN0Lmh0bWw/aWQ9d29vZGVuLWhhbmdlcnMtNlwiLFwibWV0aG9kXCI6XCJnZXRcIixcImNsYXNzZXNcIjpudWxsfV0sXCJwb3NpdGlvbkNvbnRleHRcIjp7XCJudGhPZlR5cGVcIjoxLFwidG90YWxPZlR5cGVcIjoxLFwibnRoVmlzaWJsZU9mVHlwZVwiOjEsXCJ0b3RhbFZpc2libGVPZlR5cGVcIjoxLFwibnRoQ2hpbGRcIjoxLFwidG90YWxDaGlsZHJlblwiOjIsXCJpc0ZpcnN0T2ZUeXBlXCI6dHJ1ZSxcImlzTGFzdE9mVHlwZVwiOnRydWUsXCJzdGFibGVQYXJlbnRTZWxlY3RvclwiOlwiLnJhZGlvLXBpbGxcIixcInN0YWJsZUFuY2VzdG9yXCI6XCJbZGF0YS10ZXN0aWQ9XFxcImNvbG9yLW9wdGlvbnNcXFwiXVwiLFwicGF0aEZyb21TdGFibGVBbmNlc3RvclwiOlwibGFiZWw6bnRoLW9mLXR5cGUoMikgPiBpbnB1dFwifSxcImZ1bGxBbmNlc3RvckNoYWluXCI6W3tcImRlcHRoXCI6MSxcInRhZ1wiOlwibGFiZWxcIixcInN0YWJsZUNsYXNzZXNcIjpbXCJyYWRpby1waWxsXCJdfSx7XCJkZXB0aFwiOjIsXCJ0YWdcIjpcImRpdlwiLFwiZGF0YUF0dHJpYnV0ZXNcIjp7XCJkYXRhLXRlc3RpZFwiOlwiY29sb3Itb3B0aW9uc1wifSxcInN0YWJsZUNsYXNzZXNcIjpbXCJyYWRpb3NcIl19LHtcImRlcHRoXCI6NCxcInRhZ1wiOlwiZm9ybVwiLFwiaWRcIjpcImFkZC1mb3JtXCJ9LHtcImRlcHRoXCI6NixcInRhZ1wiOlwiZGl2XCIsXCJzdGFibGVDbGFzc2VzXCI6W1wiZGV0YWlsXCJdfSx7XCJkZXB0aFwiOjcsXCJ0YWdcIjpcIm1haW5cIixcImlkXCI6XCJtYWluXCIsXCJzdGFibGVDbGFzc2VzXCI6W1wid3JhcFwiXX1dLFwibGFiZWxJbmZvXCI6e1widGV4dFwiOlwiV2FsbnV0XCIsXCJsYWJlbElkXCI6bnVsbCxcImxhYmVsRm9yXCI6bnVsbCxcImFyaWFMYWJlbGxlZEJ5XCI6bnVsbCxcIm1ldGhvZFwiOlwicGFyZW50LWxhYmVsXCJ9LFwic2VjdGlvbkNvbnRleHRcIjpbe1widHlwZVwiOlwiZmllbGRzZXRcIixcInRpdGxlXCI6XCJGaW5pc2hcIixcImlkXCI6bnVsbCxcImRlcHRoXCI6Mn0se1widHlwZVwiOlwibWFpblwiLFwidGl0bGVcIjpcIldvb2RlbiBIYW5nZXJzICg2LXBhY2spXCIsXCJpZFwiOlwibWFpblwiLFwiYXJpYUxhYmVsXCI6bnVsbCxcImRlcHRoXCI6Nn1dLFwiaWZyYW1lSW5mb1wiOm51bGwsXCJyZWNvbW1lbmRlZFNlbGVjdG9yc1wiOlt7XCJwcmlvcml0eVwiOjEsXCJ0eXBlXCI6XCJkYXRhLWF0dHJpYnV0ZVwiLFwic2VsZWN0b3JcIjpcIltkYXRhLXRlc3RpZD1cXFwiY29sb3Itd2FsbnV0XFxcIl1cIixcInhwYXRoXCI6XCIvLypbQGRhdGEtdGVzdGlkPVxcXCJjb2xvci13YWxudXRcXFwiXVwiLFwic3RhYmlsaXR5XCI6XCJzdGFibGVcIixcInJlYXNvblwiOlwiU3RhYmxlIGRhdGEtdGVzdGlkIGF0dHJpYnV0ZVwifSx7XCJwcmlvcml0eVwiOjQsXCJ0eXBlXCI6XCJsYWJlbC10ZXh0LXNpYmxpbmdcIixcInNlbGVjdG9yXCI6bnVsbCxcInhwYXRoXCI6XCIvL2xhYmVsW2NvbnRhaW5zKC4sIFxcXCJXYWxudXRcXFwiKV0vZm9sbG93aW5nOjppbnB1dFsxXVwiLFwic3RhYmlsaXR5XCI6XCJzZW1pLXN0YWJsZVwiLFwicmVhc29uXCI6XCJGaXJzdCBpbnB1dCBhZnRlciBsYWJlbCBcXFwiV2FsbnV0XFxcIlwifSx7XCJwcmlvcml0eVwiOjcsXCJ0eXBlXCI6XCJwb3NpdGlvblwiLFwic2VsZWN0b3JcIjpcIltkYXRhLXRlc3RpZD1cXFwiY29sb3Itb3B0aW9uc1xcXCJdID4gbGFiZWw6bnRoLW9mLXR5cGUoMikgPiBpbnB1dFwiLFwieHBhdGhcIjpudWxsLFwic3RhYmlsaXR5XCI6XCJmcmFnaWxlXCIsXCJyZWFzb25cIjpcIlBvc2l0aW9uOiAxIG9mIDEgd2l0aGluIFtkYXRhLXRlc3RpZD1cXFwiY29sb3Itb3B0aW9uc1xcXCJdXCJ9XX0iLCJhYV9hY3RpdmVQYWdlTGFuZ3VhZ2UiOiJlbiJ9fX0=",
+         "controlType": "RADIO",
+         "technologyType": "HTML",
+         "browserType": "CHROME",
+         "criteria": {
+          "HTML Tag": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "INPUT"
+           }
+          },
+          "UniqueID": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "d11a8233-551e-4f6f-974c-1d6bff45867c"
+           }
+          },
+          "WindowTitle": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Left": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "1121"
+           }
+          },
+          "Description": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "innerHTML": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "DOMXPath": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "(//input[@name='color'])[2]"
+           }
+          },
+          "HTML Top": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "369"
+           }
+          },
+          "Parent": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Left": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "1122"
+           }
+          },
+          "ClickY": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "27"
+           }
+          },
+          "ClickX": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "79"
+           }
+          },
+          "HTML ID": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Index": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "outerHTML": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "<input type=\"radio\" name=\"color\" value=\"Walnut\" data-testid=\"color-walnut\">"
+           }
+          },
+          "HTML Class": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML FrameName": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML HasFrame": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "false"
+           }
+          },
+          "Name": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "color"
+           }
+          },
+          "States": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "Deselected"
+           }
+          },
+          "HTML Type": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "radio"
+           }
+          },
+          "HTML FramePath": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML InnerText": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Alt": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Href": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML SourceIndex": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "ItemName": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "Height": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "37"
+           }
+          },
+          "ID": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Width": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "92"
+           }
+          },
+          "HTML Title": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Path": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "2|-1|-1|-2|1|-1|-1|1"
+           }
+          },
+          "HTML Height": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "37"
+           }
+          },
+          "HTML Value": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "Walnut"
+           }
+          },
+          "HTML TagIndex": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "2"
+           }
+          },
+          "Role": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "RadioButton"
+           }
+          },
+          "Top": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "486"
+           }
+          },
+          "DefaultAction": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "ItemValue": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "HTML ClassId": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Width": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "92"
+           }
+          },
+          "Value": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Name": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "color"
+           }
+          },
+          "Class": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML FrameSrc": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "https://shanes-shirt-shack.vercel.app/product.html?id=wooden-hangers-6"
+           }
+          },
+          "IsVisible": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "true"
+           }
+          },
+          "CSS Selector": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "form#add-form>fieldset>div>label:nth-of-type(2)>input"
+           }
+          }
+         },
+         "isElevated": false,
+         "capture": {
+          "thumbnailMetadataPath": "317aa092-6b82-4750-af82-29d8e85b3fe8.png",
+          "screenshotMetadataPath": "830973f9-aae2-488b-a7fa-c10a18e20c12.png",
+          "screenshotRectangle": {
+           "x": 1121,
+           "y": 456,
+           "width": 92,
+           "height": 37
+          },
+          "thumbnailRectangle": {
+           "x": 0,
+           "y": 0,
+           "width": 92,
+           "height": 37
+          },
+          "securelyRecorded": false
+         }
+        },
+        "uiObjectWindow": {
+         "type": "WINDOW",
+         "expression": "$Browser4$"
+        }
+       }
+      },
+      {
+       "name": "radioAction",
+       "value": {
+        "type": "STRING",
+        "string": "CLICK"
+       }
+      },
+      {
+       "name": "runInBackground",
+       "value": {
+        "type": "BOOLEAN",
+        "boolean": false
+       }
+      },
+      {
+       "name": "advancedWait",
+       "value": {
+        "type": "STRING",
+        "string": "BASIC"
+       }
+      },
+      {
+       "name": "wait",
+       "value": {
+        "type": "NUMBER",
+        "number": "15"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "48a72b67-2c89-459e-ba29-9e1cc8050ca5",
+     "commandName": "capture",
+     "packageName": "Recorder",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "uiObject",
+       "value": {
+        "type": "UIOBJECT",
+        "uiObject": {
+         "blob": "eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjpudWxsLCJwcm9wZXJ0aWVzIjpbeyJuYW1lIjoiVW5pcXVlSUQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IklEIiwidmFsdWUiOiIifSx7Im5hbWUiOiJOYW1lIiwidmFsdWUiOiIifSx7Im5hbWUiOiJWYWx1ZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiQ2xhc3MiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlBhcmVudCIsInZhbHVlIjoiIn0seyJuYW1lIjoiV2luZG93VGl0bGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlJvbGUiLCJ2YWx1ZSI6IlB1c2hCdXR0b24ifSx7Im5hbWUiOiJQYXRoIiwidmFsdWUiOiIyfC0xfC0xfC0yfC0xIn0seyJuYW1lIjoiSW5kZXgiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJMZWZ0IiwidmFsdWUiOiIxMDA0In0seyJuYW1lIjoiVG9wIiwidmFsdWUiOiI2MjgifSx7Im5hbWUiOiJXaWR0aCIsInZhbHVlIjoiNDk1In0seyJuYW1lIjoiSGVpZ2h0IiwidmFsdWUiOiI0OCJ9LHsibmFtZSI6IkNsaWNrWCIsInZhbHVlIjoiMjUxIn0seyJuYW1lIjoiQ2xpY2tZIiwidmFsdWUiOiIyNyJ9LHsibmFtZSI6IkRlc2NyaXB0aW9uIiwidmFsdWUiOiIifSx7Im5hbWUiOiJTdGF0ZXMiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkRlZmF1bHRBY3Rpb24iLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkRPTVhQYXRoIiwidmFsdWUiOiIvL2J1dHRvbltAaWQ9J2FkZC10by1jYXJ0J10ifSx7Im5hbWUiOiJDU1MgU2VsZWN0b3IiLCJ2YWx1ZSI6ImJ1dHRvbiNhZGQtdG8tY2FydCJ9LHsibmFtZSI6IkhUTUwgSUQiLCJ2YWx1ZSI6ImFkZC10by1jYXJ0In0seyJuYW1lIjoiSFRNTCBOYW1lIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIEFsdCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUYWciLCJ2YWx1ZSI6IkJVVFRPTiJ9LHsibmFtZSI6IkhUTUwgQ2xhc3MiLCJ2YWx1ZSI6ImJ0biBidG4tYmxvY2sifSx7Im5hbWUiOiJIVE1MIElubmVyVGV4dCIsInZhbHVlIjoiQWRkIHRvIGNhcnQifSx7Im5hbWUiOiJIVE1MIFNvdXJjZUluZGV4IiwidmFsdWUiOiIwIn0seyJuYW1lIjoiSFRNTCBIcmVmIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFR5cGUiLCJ2YWx1ZSI6InN1Ym1pdCJ9LHsibmFtZSI6IkhUTUwgVmFsdWUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgQ2xhc3NJZCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUaXRsZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBIZWlnaHQiLCJ2YWx1ZSI6IjQ4In0seyJuYW1lIjoiSFRNTCBXaWR0aCIsInZhbHVlIjoiNDk1In0seyJuYW1lIjoiSFRNTCBUYWdJbmRleCIsInZhbHVlIjoiMiJ9LHsibmFtZSI6IkhUTUwgVG9wIiwidmFsdWUiOiI1MTEifSx7Im5hbWUiOiJIVE1MIExlZnQiLCJ2YWx1ZSI6IjEwMDUifSx7Im5hbWUiOiJIVE1MIEhhc0ZyYW1lIiwidmFsdWUiOiJmYWxzZSJ9LHsibmFtZSI6IkhUTUwgRnJhbWVTcmMiLCJ2YWx1ZSI6Imh0dHBzOi8vc2hhbmVzLXNoaXJ0LXNoYWNrLnZlcmNlbC5hcHAvcHJvZHVjdC5odG1sP2lkPXdvb2Rlbi1oYW5nZXJzLTYifSx7Im5hbWUiOiJIVE1MIEZyYW1lTmFtZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBGcmFtZVBhdGgiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6ImlubmVySFRNTCIsInZhbHVlIjoiQWRkIHRvIGNhcnQifSx7Im5hbWUiOiJvdXRlckhUTUwiLCJ2YWx1ZSI6IjxidXR0b24gdHlwZT1cInN1Ym1pdFwiIGNsYXNzPVwiYnRuIGJ0bi1ibG9ja1wiIGlkPVwiYWRkLXRvLWNhcnRcIiBkYXRhLXRlc3RpZD1cImFkZC10by1jYXJ0XCI+QWRkIHRvIGNhcnQ8L2J1dHRvbj4ifSx7Im5hbWUiOiJJc1Zpc2libGUiLCJ2YWx1ZSI6InRydWUifSx7Im5hbWUiOiJBZHZhbmNlUHJvcGVydGllc19BbmNob3JUZXh0IiwidmFsdWUiOiJRdWFudGl0eSJ9LHsibmFtZSI6IkNhcHR1cmVWZXJzaW9uIiwidmFsdWUiOiI1OTAwIn1dLCJjaGlsZHMiOltdfSwib2JqUGFyZW50Ijp7InVuaXF1ZUlEIjpudWxsLCJwcm9wZXJ0aWVzIjpbXSwiY2hpbGRzIjpbXX0sIm9iakl0ZW0iOnsidW5pcXVlSUQiOm51bGwsInByb3BlcnRpZXMiOltdLCJjaGlsZHMiOltdfSwiYnJvd3NlckZyYW1ld29yayI6InVuZGVmaW5lZCIsIml0ZW1zIjpbXSwic2VhcmNoQ3JpdGVyaWEiOlsiUGF0aCIsIklFVHlwZSIsIklFSUQiLCJGcmFtZURPTVhQYXRoIiwiRE9NWFBhdGgiXSwiZXJyb3JOdW1iZXIiOiJOb25lIiwiYWR2YW5jZVByb3BlcnRpZXMiOnsiQW5jZXN0b3JFbGVtZW50IjoiPGZvcm0+PGZpZWxkc2V0PjxsZWdlbmQ+PC9sZWdlbmQ+PGRpdj48bGFiZWw+PGlucHV0PjxzcGFuPjxpPjwvaT48L3NwYW4+PC9sYWJlbD48bGFiZWw+PGlucHV0PjxzcGFuPjxpPjwvaT48L3NwYW4+PC9sYWJlbD48L2Rpdj48L2ZpZWxkc2V0PjxsYWJlbD48c3Bhbj48L3NwYW4+PGlucHV0PjwvbGFiZWw+PGJ1dHRvbj48L2J1dHRvbj48L2Zvcm0+IiwiQWR2YW5jZURPTVhwYXRoIjoiW1wiKCgvL3NwYW4gfCAvL3RleHQoKSlbbm9ybWFsaXplLXNwYWNlKCk9J1F1YW50aXR5J10vZm9sbG93aW5nOjpidXR0b25bQHR5cGU9J3N1Ym1pdCddKVsxXVwiLFwiLy9mb3JtW0BpZD0nYWRkLWZvcm0nXS8vYnV0dG9uWzFdXCIsXCIvL2xhYmVsW0BjbGFzcz0nZmllbGQnXS9mb2xsb3dpbmctc2libGluZzo6YnV0dG9uWzFdXCIsXCIvL2J1dHRvbltAdHlwZT0nc3VibWl0J11cIixcIi8vYnV0dG9uW0BjbGFzcz0nYnRuIGJ0bi1ibG9jayddXCIsXCIvL2J1dHRvbltAaWQ9J2FkZC10by1jYXJ0J11cIixcImFkZC10by1jYXJ0XCIsXCIvL2J1dHRvbltAZGF0YS10ZXN0aWQ9J2FkZC10by1jYXJ0J11cIixcIkFkZCB0byBjYXJ0XCJdIiwiQ3NzUGF0aCI6IltcImZvcm0jYWRkLWZvcm0+ZmllbGRzZXQ+ZGl2PmxhYmVsOm50aC1vZi10eXBlKDIpPmlucHV0XCJdIiwiUHJlY2VkaW5nVGV4dCI6IlF1YW50aXR5IiwiQWRkaXRpb25hbFByb3BlcnRpZXMiOnsiYWFfZ2VuYWlfc3Vycm91bmRpbmdDb250ZXh0Ijoie1widmVyc2lvblwiOjIsXCJ0YXJnZXRcIjp7XCJ0YWdcIjpcImJ1dHRvblwiLFwidHlwZVwiOlwic3VibWl0XCIsXCJpZFwiOlwiYWRkLXRvLWNhcnRcIixcInRleHRcIjpcIkFkZCB0byBjYXJ0XCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcImRhdGFBdHRyaWJ1dGVzXCI6e1wiZGF0YS10ZXN0aWRcIjpcImFkZC10by1jYXJ0XCJ9LFwiaWRTdGFiaWxpdHlcIjpcInN0YWJsZVwiLFwiaWRTdGFiaWxpdHlSZWFzb25cIjpcInNlbWFudGljTmFtZVwiLFwic3RhYmxlQ2xhc3Nlc1wiOltcImJ0blwiLFwiYnRuLWJsb2NrXCJdLFwiYXNzb2NpYXRlZExhYmVsXCI6XCJRdWFudGl0eVwifSxcInByZWNlZGluZ1NpYmxpbmdzXCI6W3tcInBvc2l0aW9uXCI6MSxcInRhZ1wiOlwibGFiZWxcIixcInRleHRcIjpcIlF1YW50aXR5XCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcInN0YWJsZUNsYXNzZXNcIjpbXCJmaWVsZFwiXSxcImlubmVySW5wdXRcIjp7XCJ0YWdcIjpcImlucHV0XCIsXCJ0eXBlXCI6XCJudW1iZXJcIixcImlkXCI6XCJxdHlcIixcIm5hbWVcIjpcInF0eVwifX0se1wicG9zaXRpb25cIjoyLFwidGFnXCI6XCJmaWVsZHNldFwiLFwidGV4dFwiOlwiRmluaXNoIE5hdHVyYWwgV2FsbnV0XCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcImlubmVySW5wdXRcIjp7XCJ0YWdcIjpcImlucHV0XCIsXCJ0eXBlXCI6XCJyYWRpb1wiLFwibmFtZVwiOlwiY29sb3JcIn19LHtcInBvc2l0aW9uXCI6MyxcInRhZ1wiOlwicFwiLFwidGV4dFwiOlwiU21vb3RoIGJlZWNoIGhhbmdlcnMgd2l0aCB3aWRlIHNob3VsZGVycyB0aGF0IGtlZXAgdGVlcyBpbiBzaGFwZS5cIixcInZpc2libGVcIjp0cnVlLFwic3RhYmxlQ2xhc3Nlc1wiOltcInN1YlwiXSxcImRpc3RhbmNlTGV2ZWxcIjoxfSx7XCJwb3NpdGlvblwiOjQsXCJ0YWdcIjpcImRpdlwiLFwidGV4dFwiOlwiJDE4LjAwXCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcImRhdGFBdHRyaWJ1dGVzXCI6e1wiZGF0YS10ZXN0aWRcIjpcInByb2R1Y3QtcHJpY2VcIn0sXCJzdGFibGVDbGFzc2VzXCI6W1wicHJpY2VcIl0sXCJkaXN0YW5jZUxldmVsXCI6MX0se1wicG9zaXRpb25cIjo1LFwidGFnXCI6XCJzcGFuXCIsXCJ0ZXh0XCI6XCLimIUgNC43XCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcImFyaWFMYWJlbFwiOlwiNC43IG91dCBvZiA1XCIsXCJzdGFibGVDbGFzc2VzXCI6W1wic3RhcnNcIl0sXCJkaXN0YW5jZUxldmVsXCI6MX1dLFwiZm9sbG93aW5nU2libGluZ3NcIjpbe1wicG9zaXRpb25cIjoxLFwidGFnXCI6XCJkaXZcIixcImlkXCI6XCJ0b2FzdFwiLFwidGV4dFwiOlwiQWRkZWQgdG8gY2FydC4gVmlldyBjYXJ0XCIsXCJ2aXNpYmxlXCI6ZmFsc2UsXCJyb2xlXCI6XCJzdGF0dXNcIixcImRhdGFBdHRyaWJ1dGVzXCI6e1wiZGF0YS10ZXN0aWRcIjpcImFkZGVkLXRvYXN0XCJ9LFwiaWRTdGFiaWxpdHlcIjpcInN0YWJsZVwiLFwiaWRTdGFiaWxpdHlSZWFzb25cIjpcInNlbWFudGljTmFtZVwiLFwic3RhYmxlQ2xhc3Nlc1wiOltcInRvYXN0XCJdLFwiZGlzdGFuY2VMZXZlbFwiOjEsXCJpc0R5bmFtaWNcIjpmYWxzZX0se1wicG9zaXRpb25cIjoyLFwidGFnXCI6XCJzY3JpcHRcIixcInNyY1wiOlwiaHR0cHM6Ly9zaGFuZXMtc2hpcnQtc2hhY2sudmVyY2VsLmFwcC9hc3NldHMvYXBwLmpzXCIsXCJ2aXNpYmxlXCI6ZmFsc2UsXCJkaXN0YW5jZUxldmVsXCI6NCxcImlzRHluYW1pY1wiOmZhbHNlfSx7XCJwb3NpdGlvblwiOjMsXCJ0YWdcIjpcInNjcmlwdFwiLFwidGV4dFwiOlwiaWYgKHJlcXVpcmVMb2dpbigpKSB7IHJlbmRlckhlYWRlcignc2hvcCcpOyBjb25zdCBwID0gcHJvZHVjdChuZXcgVVJMU2VhcmNoUGFyYW1zKGxvY2F0aVwiLFwidmlzaWJsZVwiOmZhbHNlLFwiZGlzdGFuY2VMZXZlbFwiOjQsXCJpc0R5bmFtaWNcIjpmYWxzZX1dLFwic3BhdGlhbE5laWdoYm9yc1wiOntcImxlZnRcIjpbe1widGFnXCI6XCJpbWdcIixcInZpc2libGVMYWJlbFwiOlwiV29vZGVuIEhhbmdlcnMgKDYtcGFjaylcIixcImRpc3RhbmNlXCI6NDB9XSxcImFib3ZlXCI6W3tcInRhZ1wiOlwibGFiZWxcIixcInRleHRcIjpcIlF1YW50aXR5XCIsXCJkaXN0YW5jZVwiOjE0fSx7XCJ0YWdcIjpcImxhYmVsXCIsXCJ0ZXh0XCI6XCJOYXR1cmFsXCIsXCJkaXN0YW5jZVwiOjEwNX0se1widGFnXCI6XCJsYWJlbFwiLFwidGV4dFwiOlwiV2FsbnV0XCIsXCJkaXN0YW5jZVwiOjEwNX0se1widGFnXCI6XCJsZWdlbmRcIixcInRleHRcIjpcIkZpbmlzaFwiLFwiZGlzdGFuY2VcIjoxNTN9LHtcInRhZ1wiOlwicFwiLFwidGV4dFwiOlwiU21vb3RoIGJlZWNoIGhhbmdlcnMgd2l0aCB3aWRlIHNob3VsZGVycyB0aGF0IGtlZXAgdGVlcyBpbiBzaGFwZS5cIixcImRpc3RhbmNlXCI6MTk4fV19LFwiY29udGFpbmVyQ29udGV4dFwiOlt7XCJ0YWdcIjpcImZvcm1cIixcImlkXCI6XCJhZGQtZm9ybVwiLFwibmFtZVwiOm51bGwsXCJyb2xlXCI6bnVsbCxcImRhdGFBdHRyaWJ1dGVzXCI6bnVsbCxcInR5cGVcIjpcImZvcm1cIixcImNoaWxkRWxlbWVudENvdW50XCI6MTUsXCJpZFN0YWJpbGl0eVwiOlwic3RhYmxlXCIsXCJhY3Rpb25cIjpcImh0dHBzOi8vc2hhbmVzLXNoaXJ0LXNoYWNrLnZlcmNlbC5hcHAvcHJvZHVjdC5odG1sP2lkPXdvb2Rlbi1oYW5nZXJzLTZcIixcIm1ldGhvZFwiOlwiZ2V0XCIsXCJjbGFzc2VzXCI6bnVsbH1dLFwicG9zaXRpb25Db250ZXh0XCI6e1wibnRoT2ZUeXBlXCI6MSxcInRvdGFsT2ZUeXBlXCI6MSxcIm50aFZpc2libGVPZlR5cGVcIjoxLFwidG90YWxWaXNpYmxlT2ZUeXBlXCI6MSxcIm50aENoaWxkXCI6MyxcInRvdGFsQ2hpbGRyZW5cIjozLFwiaXNGaXJzdE9mVHlwZVwiOnRydWUsXCJpc0xhc3RPZlR5cGVcIjp0cnVlLFwic3RhYmxlUGFyZW50U2VsZWN0b3JcIjpcIiNhZGQtZm9ybVwiLFwic3RhYmxlQW5jZXN0b3JcIjpcIiNhZGQtZm9ybVwiLFwicGF0aEZyb21TdGFibGVBbmNlc3RvclwiOlwiYnV0dG9uXCJ9LFwiZnVsbEFuY2VzdG9yQ2hhaW5cIjpbe1wiZGVwdGhcIjoxLFwidGFnXCI6XCJmb3JtXCIsXCJpZFwiOlwiYWRkLWZvcm1cIn0se1wiZGVwdGhcIjozLFwidGFnXCI6XCJkaXZcIixcInN0YWJsZUNsYXNzZXNcIjpbXCJkZXRhaWxcIl19LHtcImRlcHRoXCI6NCxcInRhZ1wiOlwibWFpblwiLFwiaWRcIjpcIm1haW5cIixcInN0YWJsZUNsYXNzZXNcIjpbXCJ3cmFwXCJdfV0sXCJsYWJlbEluZm9cIjp7XCJ0ZXh0XCI6XCJRdWFudGl0eVwiLFwibGFiZWxJZFwiOm51bGwsXCJsYWJlbEZvclwiOm51bGwsXCJhcmlhTGFiZWxsZWRCeVwiOm51bGwsXCJtZXRob2RcIjpcInByZWNlZGluZy1zaWJsaW5nLWxhYmVsXCJ9LFwic2VjdGlvbkNvbnRleHRcIjpbe1widHlwZVwiOlwibWFpblwiLFwidGl0bGVcIjpcIldvb2RlbiBIYW5nZXJzICg2LXBhY2spXCIsXCJpZFwiOlwibWFpblwiLFwiYXJpYUxhYmVsXCI6bnVsbCxcImRlcHRoXCI6M31dLFwiaWZyYW1lSW5mb1wiOm51bGwsXCJyZWNvbW1lbmRlZFNlbGVjdG9yc1wiOlt7XCJwcmlvcml0eVwiOjEsXCJ0eXBlXCI6XCJkYXRhLWF0dHJpYnV0ZVwiLFwic2VsZWN0b3JcIjpcIltkYXRhLXRlc3RpZD1cXFwiYWRkLXRvLWNhcnRcXFwiXVwiLFwieHBhdGhcIjpcIi8vKltAZGF0YS10ZXN0aWQ9XFxcImFkZC10by1jYXJ0XFxcIl1cIixcInN0YWJpbGl0eVwiOlwic3RhYmxlXCIsXCJyZWFzb25cIjpcIlN0YWJsZSBkYXRhLXRlc3RpZCBhdHRyaWJ1dGVcIn0se1wicHJpb3JpdHlcIjoyLFwidHlwZVwiOlwiaWRcIixcInNlbGVjdG9yXCI6XCIjYWRkLXRvLWNhcnRcIixcInhwYXRoXCI6XCIvLypbQGlkPVxcXCJhZGQtdG8tY2FydFxcXCJdXCIsXCJzdGFiaWxpdHlcIjpcInN0YWJsZVwiLFwicmVhc29uXCI6XCJTdGFibGUgSURcIn0se1wicHJpb3JpdHlcIjo0LFwidHlwZVwiOlwibGFiZWwtdGV4dC1zaWJsaW5nXCIsXCJzZWxlY3RvclwiOm51bGwsXCJ4cGF0aFwiOlwiLy9sYWJlbFtjb250YWlucyguLCBcXFwiUXVhbnRpdHlcXFwiKV0vZm9sbG93aW5nOjpidXR0b25bMV1cIixcInN0YWJpbGl0eVwiOlwic2VtaS1zdGFibGVcIixcInJlYXNvblwiOlwiRmlyc3QgYnV0dG9uIGFmdGVyIGxhYmVsIFxcXCJRdWFudGl0eVxcXCJcIn0se1wicHJpb3JpdHlcIjo0LFwidHlwZVwiOlwidGV4dC1jb250ZW50XCIsXCJzZWxlY3RvclwiOm51bGwsXCJ4cGF0aFwiOlwiLy9idXR0b25bbm9ybWFsaXplLXNwYWNlKHRleHQoKSk9XFxcIkFkZCB0byBjYXJ0XFxcIiBvciBub3JtYWxpemUtc3BhY2UoLik9XFxcIkFkZCB0byBjYXJ0XFxcIl1cIixcInN0YWJpbGl0eVwiOlwic2VtaS1zdGFibGVcIixcInJlYXNvblwiOlwiVGV4dCBjb250ZW50OiBcXFwiQWRkIHRvIGNhcnRcXFwiXCJ9LHtcInByaW9yaXR5XCI6NixcInR5cGVcIjpcImNsYXNzXCIsXCJzZWxlY3RvclwiOlwiLmJ0blwiLFwieHBhdGhcIjpcIi8vKltjb250YWlucyhAY2xhc3MsIFxcXCJidG5cXFwiKV1cIixcInN0YWJpbGl0eVwiOlwic2VtaS1zdGFibGVcIixcInJlYXNvblwiOlwiU3RhYmxlIENTUyBjbGFzczogYnRuXCJ9XX0iLCJhYV9hY3RpdmVQYWdlTGFuZ3VhZ2UiOiJlbiJ9fX0=",
+         "controlType": "BUTTON",
+         "technologyType": "HTML",
+         "browserType": "CHROME",
+         "criteria": {
+          "HTML Tag": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "BUTTON"
+           }
+          },
+          "UniqueID": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "ce7c6a4f-2b53-4bcb-8a87-e1d8cfad2b0d"
+           }
+          },
+          "WindowTitle": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Left": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "1004"
+           }
+          },
+          "Description": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "innerHTML": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "Add to cart"
+           }
+          },
+          "DOMXPath": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "//button[@id='add-to-cart']"
+           }
+          },
+          "HTML Top": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "511"
+           }
+          },
+          "Parent": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Left": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "1005"
+           }
+          },
+          "ClickY": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "27"
+           }
+          },
+          "HTML ID": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "add-to-cart"
+           }
+          },
+          "ClickX": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "251"
+           }
+          },
+          "Index": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "outerHTML": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "<button type=\"submit\" class=\"btn btn-block\" id=\"add-to-cart\" data-testid=\"add-to-cart\">Add to cart</button>"
+           }
+          },
+          "HTML Class": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "btn btn-block"
+           }
+          },
+          "HTML FrameName": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML HasFrame": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "false"
+           }
+          },
+          "Name": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "States": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Type": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "submit"
+           }
+          },
+          "HTML FramePath": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML InnerText": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "Add to cart"
+           }
+          },
+          "HTML Alt": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Href": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML SourceIndex": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "ItemName": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "Height": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "48"
+           }
+          },
+          "ID": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Width": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "495"
+           }
+          },
+          "HTML Title": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Path": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "2|-1|-1|-2|-1"
+           }
+          },
+          "HTML Height": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "48"
+           }
+          },
+          "HTML Value": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML TagIndex": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "2"
+           }
+          },
+          "Role": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "PushButton"
+           }
+          },
+          "Top": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "628"
+           }
+          },
+          "DefaultAction": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "ItemValue": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "HTML ClassId": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Width": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "495"
+           }
+          },
+          "Value": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Name": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Class": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML FrameSrc": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "https://shanes-shirt-shack.vercel.app/product.html?id=wooden-hangers-6"
+           }
+          },
+          "IsVisible": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "true"
+           }
+          },
+          "CSS Selector": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "button#add-to-cart"
+           }
+          }
+         },
+         "isElevated": false,
+         "capture": {
+          "thumbnailMetadataPath": "c14f6b95-ad6e-4a9c-ba0d-9fdae9a6f8fb.png",
+          "screenshotMetadataPath": "d6f3c99f-8ee3-4646-a12b-57b3ecd21207.png",
+          "screenshotRectangle": {
+           "x": 1004,
+           "y": 598,
+           "width": 495,
+           "height": 48
+          },
+          "thumbnailRectangle": {
+           "x": 0,
+           "y": 0,
+           "width": 468,
+           "height": 45
+          },
+          "securelyRecorded": false
+         }
+        },
+        "uiObjectWindow": {
+         "type": "WINDOW",
+         "expression": "$Browser4$"
+        }
+       }
+      },
+      {
+       "name": "buttonAction",
+       "value": {
+        "type": "STRING",
+        "string": "CLICK"
+       }
+      },
+      {
+       "name": "runInBackground",
+       "value": {
+        "type": "BOOLEAN",
+        "boolean": false
+       }
+      },
+      {
+       "name": "advancedWait",
+       "value": {
+        "type": "STRING",
+        "string": "BASIC"
+       }
+      },
+      {
+       "name": "wait",
+       "value": {
+        "type": "NUMBER",
+        "number": "15"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "fb416fa3-44df-492a-bcb5-9159e6483a3d",
+     "commandName": "capture",
+     "packageName": "Recorder",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "uiObject",
+       "value": {
+        "type": "UIOBJECT",
+        "uiObject": {
+         "blob": "eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjpudWxsLCJwcm9wZXJ0aWVzIjpbeyJuYW1lIjoiVW5pcXVlSUQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IklEIiwidmFsdWUiOiIifSx7Im5hbWUiOiJOYW1lIiwidmFsdWUiOiIifSx7Im5hbWUiOiJWYWx1ZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiQ2xhc3MiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlBhcmVudCIsInZhbHVlIjoiIn0seyJuYW1lIjoiV2luZG93VGl0bGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlJvbGUiLCJ2YWx1ZSI6IkxpbmsifSx7Im5hbWUiOiJQYXRoIiwidmFsdWUiOiIxfDF8LTF8MiJ9LHsibmFtZSI6IkluZGV4IiwidmFsdWUiOiIwIn0seyJuYW1lIjoiTGVmdCIsInZhbHVlIjoiMTI2MiJ9LHsibmFtZSI6IlRvcCIsInZhbHVlIjoiMTM3In0seyJuYW1lIjoiV2lkdGgiLCJ2YWx1ZSI6IjU2In0seyJuYW1lIjoiSGVpZ2h0IiwidmFsdWUiOiIyNCJ9LHsibmFtZSI6IkNsaWNrWCIsInZhbHVlIjoiMjUifSx7Im5hbWUiOiJDbGlja1kiLCJ2YWx1ZSI6IjEzIn0seyJuYW1lIjoiRGVzY3JpcHRpb24iLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlN0YXRlcyIsInZhbHVlIjoiIn0seyJuYW1lIjoiRGVmYXVsdEFjdGlvbiIsInZhbHVlIjoiIn0seyJuYW1lIjoiRE9NWFBhdGgiLCJ2YWx1ZSI6Ii8vYVtAaWQ9J25hdi1jYXJ0J10ifSx7Im5hbWUiOiJDU1MgU2VsZWN0b3IiLCJ2YWx1ZSI6ImEjbmF2LWNhcnQifSx7Im5hbWUiOiJIVE1MIElEIiwidmFsdWUiOiJuYXYtY2FydCJ9LHsibmFtZSI6IkhUTUwgTmFtZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBBbHQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVGFnIiwidmFsdWUiOiJBIn0seyJuYW1lIjoiSFRNTCBDbGFzcyIsInZhbHVlIjoiY2FydC1saW5rIn0seyJuYW1lIjoiSFRNTCBJbm5lclRleHQiLCJ2YWx1ZSI6IkNhcnQgMSJ9LHsibmFtZSI6IkhUTUwgU291cmNlSW5kZXgiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJIVE1MIEhyZWYiLCJ2YWx1ZSI6Imh0dHBzOi8vc2hhbmVzLXNoaXJ0LXNoYWNrLnZlcmNlbC5hcHAvY2FydC5odG1sIn0seyJuYW1lIjoiSFRNTCBUeXBlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFZhbHVlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIENsYXNzSWQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVGl0bGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgSGVpZ2h0IiwidmFsdWUiOiIyNCJ9LHsibmFtZSI6IkhUTUwgV2lkdGgiLCJ2YWx1ZSI6IjU2In0seyJuYW1lIjoiSFRNTCBUYWdJbmRleCIsInZhbHVlIjoiMyJ9LHsibmFtZSI6IkhUTUwgVG9wIiwidmFsdWUiOiIyMCJ9LHsibmFtZSI6IkhUTUwgTGVmdCIsInZhbHVlIjoiMTI2MyJ9LHsibmFtZSI6IkhUTUwgSGFzRnJhbWUiLCJ2YWx1ZSI6ImZhbHNlIn0seyJuYW1lIjoiSFRNTCBGcmFtZVNyYyIsInZhbHVlIjoiaHR0cHM6Ly9zaGFuZXMtc2hpcnQtc2hhY2sudmVyY2VsLmFwcC9wcm9kdWN0Lmh0bWw/aWQ9d29vZGVuLWhhbmdlcnMtNiJ9LHsibmFtZSI6IkhUTUwgRnJhbWVOYW1lIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIEZyYW1lUGF0aCIsInZhbHVlIjoiIn0seyJuYW1lIjoiaW5uZXJIVE1MIiwidmFsdWUiOiJDYXJ0IDxzcGFuIGNsYXNzPVwiYmFkZ2VcIiBpZD1cImNhcnQtY291bnRcIiBkYXRhLXRlc3RpZD1cImNhcnQtY291bnRcIj4xPC9zcGFuPiJ9LHsibmFtZSI6Im91dGVySFRNTCIsInZhbHVlIjoiPGEgaHJlZj1cImNhcnQuaHRtbFwiIGNsYXNzPVwiY2FydC1saW5rIFwiIGRhdGEtdGVzdGlkPVwibmF2LWNhcnRcIiBpZD1cIm5hdi1jYXJ0XCI+Q2FydCA8c3BhbiBjbGFzcz1cImJhZGdlXCIgaWQ9XCJjYXJ0LWNvdW50XCIgZGF0YS10ZXN0aWQ9XCJjYXJ0LWNvdW50XCI+MTwvc3Bhbj48L2E+In0seyJuYW1lIjoiSXNWaXNpYmxlIiwidmFsdWUiOiJ0cnVlIn0seyJuYW1lIjoiQWR2YW5jZVByb3BlcnRpZXNfQW5jaG9yVGV4dCIsInZhbHVlIjoiIn0seyJuYW1lIjoiQ2FwdHVyZVZlcnNpb24iLCJ2YWx1ZSI6IjU5MDAifV0sImNoaWxkcyI6W119LCJvYmpQYXJlbnQiOnsidW5pcXVlSUQiOm51bGwsInByb3BlcnRpZXMiOltdLCJjaGlsZHMiOltdfSwib2JqSXRlbSI6eyJ1bmlxdWVJRCI6bnVsbCwicHJvcGVydGllcyI6W10sImNoaWxkcyI6W119LCJicm93c2VyRnJhbWV3b3JrIjoidW5kZWZpbmVkIiwiaXRlbXMiOltdLCJzZWFyY2hDcml0ZXJpYSI6WyJQYXRoIiwiSUVJRCIsIklFSHJlZiIsIklFSW5uZXJUZXh0IiwiRnJhbWVET01YUGF0aCIsIkRPTVhQYXRoIl0sImVycm9yTnVtYmVyIjoiTm9uZSIsImFkdmFuY2VQcm9wZXJ0aWVzIjp7IkFuY2VzdG9yRWxlbWVudCI6IjxuYXY+PGE+PC9hPjxhPjxzcGFuPjwvc3Bhbj48L2E+PHNwYW4+PC9zcGFuPjxidXR0b24+PC9idXR0b24+PC9uYXY+IiwiQWR2YW5jZURPTVhwYXRoIjoiW1wiKC8vZGl2W0BjbGFzcz0nd3JhcCBoZWFkZXItaW5uZXInXS8vYSlbM11cIixcIi8vYVtAaHJlZj0nc2hvcC5odG1sJ10vZm9sbG93aW5nLXNpYmxpbmc6OmFbMV1cIixcIi8vYVtAY2xhc3M9J2FjdGl2ZSddL2ZvbGxvd2luZy1zaWJsaW5nOjphWzFdXCIsXCIvL2FbQGRhdGEtdGVzdGlkPSduYXYtc2hvcCddL2ZvbGxvd2luZy1zaWJsaW5nOjphWzFdXCIsXCIvL2FbdGV4dCgpPSdTaG9wJ10vZm9sbG93aW5nLXNpYmxpbmc6OmFcIixcIi8vYVtAaHJlZj0nY2FydC5odG1sJ11cIixcImNhcnQtbGluayBcIixcIi8vYVtAZGF0YS10ZXN0aWQ9J25hdi1jYXJ0J11cIixcIi8vYVtAaWQ9J25hdi1jYXJ0J11cIixcIm5hdi1jYXJ0XCJdIiwiQ3NzUGF0aCI6IltcImJ1dHRvbiNhZGQtdG8tY2FydFwiXSIsIlByZWNlZGluZ1RleHQiOiJTaG9wIiwiQWRkaXRpb25hbFByb3BlcnRpZXMiOnsiYWFfZ2VuYWlfc3Vycm91bmRpbmdDb250ZXh0Ijoie1widmVyc2lvblwiOjIsXCJ0YXJnZXRcIjp7XCJ0YWdcIjpcImFcIixcImlkXCI6XCJuYXYtY2FydFwiLFwiaHJlZlwiOlwiaHR0cHM6Ly9zaGFuZXMtc2hpcnQtc2hhY2sudmVyY2VsLmFwcC9jYXJ0Lmh0bWxcIixcInRleHRcIjpcIkNhcnQgMVwiLFwidmlzaWJsZVwiOnRydWUsXCJkYXRhQXR0cmlidXRlc1wiOntcImRhdGEtdGVzdGlkXCI6XCJuYXYtY2FydFwifSxcImlkU3RhYmlsaXR5XCI6XCJzdGFibGVcIixcImlkU3RhYmlsaXR5UmVhc29uXCI6XCJzZW1hbnRpY05hbWVcIixcInN0YWJsZUNsYXNzZXNcIjpbXCJjYXJ0LWxpbmtcIl19LFwicHJlY2VkaW5nU2libGluZ3NcIjpbe1wicG9zaXRpb25cIjoxLFwidGFnXCI6XCJhXCIsXCJocmVmXCI6XCJodHRwczovL3NoYW5lcy1zaGlydC1zaGFjay52ZXJjZWwuYXBwL3Nob3AuaHRtbFwiLFwidGV4dFwiOlwiU2hvcFwiLFwidmlzaWJsZVwiOnRydWUsXCJkYXRhQXR0cmlidXRlc1wiOntcImRhdGEtdGVzdGlkXCI6XCJuYXYtc2hvcFwifSxcInN0YWJsZUNsYXNzZXNcIjpbXCJhY3RpdmVcIl19LHtcInBvc2l0aW9uXCI6MixcInRhZ1wiOlwiYVwiLFwiaHJlZlwiOlwiaHR0cHM6Ly9zaGFuZXMtc2hpcnQtc2hhY2sudmVyY2VsLmFwcC9zaG9wLmh0bWxcIixcInRleHRcIjpcIlNoYW5lJ3MgU2hpcnQgU2hhY2tcIixcInZpc2libGVcIjp0cnVlLFwiZGF0YUF0dHJpYnV0ZXNcIjp7XCJkYXRhLXRlc3RpZFwiOlwiYnJhbmRcIn0sXCJzdGFibGVDbGFzc2VzXCI6W1wiYnJhbmRcIl0sXCJkaXN0YW5jZUxldmVsXCI6MX1dLFwiZm9sbG93aW5nU2libGluZ3NcIjpbe1wicG9zaXRpb25cIjoxLFwidGFnXCI6XCJzcGFuXCIsXCJ0ZXh0XCI6XCJIaSwgU2hhbmVcIixcInZpc2libGVcIjp0cnVlLFwiZGF0YUF0dHJpYnV0ZXNcIjp7XCJkYXRhLXRlc3RpZFwiOlwibmF2LXVzZXJcIn0sXCJzdGFibGVDbGFzc2VzXCI6W1wid2hvXCJdLFwiaXNEeW5hbWljXCI6ZmFsc2V9LHtcInBvc2l0aW9uXCI6MixcInRhZ1wiOlwiYnV0dG9uXCIsXCJpZFwiOlwibG9nb3V0LWJ0blwiLFwidGV4dFwiOlwiTG9nIG91dFwiLFwidmlzaWJsZVwiOnRydWUsXCJkYXRhQXR0cmlidXRlc1wiOntcImRhdGEtdGVzdGlkXCI6XCJsb2dvdXRcIn0sXCJpZFN0YWJpbGl0eVwiOlwic3RhYmxlXCIsXCJpZFN0YWJpbGl0eVJlYXNvblwiOlwic2VtYW50aWNOYW1lXCIsXCJzdGFibGVDbGFzc2VzXCI6W1wiYnRuXCIsXCJidG4tZ2hvc3RcIixcImJ0bi1zbVwiXSxcImlzRHluYW1pY1wiOmZhbHNlfSx7XCJwb3NpdGlvblwiOjMsXCJ0YWdcIjpcIm1haW5cIixcImlkXCI6XCJtYWluXCIsXCJ0ZXh0XCI6XCJTaG9wIC8gQWNjZXNzb3JpZXMgLyBXb29kZW4gSGFuZ2VycyAoNi1wYWNrKSBBY2NlXCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcImlkU3RhYmlsaXR5XCI6XCJzdGFibGVcIixcImlkU3RhYmlsaXR5UmVhc29uXCI6XCJzZW1hbnRpY05hbWVcIixcInN0YWJsZUNsYXNzZXNcIjpbXCJ3cmFwXCJdLFwiaW5uZXJJbnB1dFwiOntcInRhZ1wiOlwiaW5wdXRcIixcInR5cGVcIjpcInJhZGlvXCIsXCJuYW1lXCI6XCJjb2xvclwifSxcImRpc3RhbmNlTGV2ZWxcIjozLFwiaXNEeW5hbWljXCI6ZmFsc2V9LHtcInBvc2l0aW9uXCI6NCxcInRhZ1wiOlwic2NyaXB0XCIsXCJzcmNcIjpcImh0dHBzOi8vc2hhbmVzLXNoaXJ0LXNoYWNrLnZlcmNlbC5hcHAvYXNzZXRzL2FwcC5qc1wiLFwidmlzaWJsZVwiOmZhbHNlLFwiZGlzdGFuY2VMZXZlbFwiOjMsXCJpc0R5bmFtaWNcIjpmYWxzZX0se1wicG9zaXRpb25cIjo1LFwidGFnXCI6XCJzY3JpcHRcIixcInRleHRcIjpcImlmIChyZXF1aXJlTG9naW4oKSkgeyByZW5kZXJIZWFkZXIoJ3Nob3AnKTsgY29uc3QgcCA9IHByb2R1Y3QobmV3IFVSTFNlYXJjaFBhcmFtcyhsb2NhdGlcIixcInZpc2libGVcIjpmYWxzZSxcImRpc3RhbmNlTGV2ZWxcIjozLFwiaXNEeW5hbWljXCI6ZmFsc2V9XSxcInNwYXRpYWxOZWlnaGJvcnNcIjp7XCJsZWZ0XCI6W3tcInRhZ1wiOlwiYVwiLFwidGV4dFwiOlwiU2hvcFwiLFwiZGlzdGFuY2VcIjoxOH0se1widGFnXCI6XCJhXCIsXCJ0ZXh0XCI6XCJTaGFuZSdzIFNoaXJ0IFNoYWNrXCIsXCJkaXN0YW5jZVwiOjYzOX1dLFwicmlnaHRcIjpbe1widGFnXCI6XCJzcGFuXCIsXCJ0ZXh0XCI6XCJIaSwgU2hhbmVcIixcImRpc3RhbmNlXCI6MTh9LHtcInRhZ1wiOlwiYnV0dG9uXCIsXCJ0ZXh0XCI6XCJMb2cgb3V0XCIsXCJkaXN0YW5jZVwiOjEwMX1dfSxcImNvbnRhaW5lckNvbnRleHRcIjpbe1widGFnXCI6XCJkaXZcIixcImlkXCI6bnVsbCxcIm5hbWVcIjpudWxsLFwicm9sZVwiOm51bGwsXCJkYXRhQXR0cmlidXRlc1wiOm51bGwsXCJ0eXBlXCI6XCJhbmNlc3Rvci1mYWxsYmFja1wiLFwiY2xhc3Nlc1wiOlwid3JhcFwiLFwiY2hpbGRFbGVtZW50Q291bnRcIjoxMH1dLFwicG9zaXRpb25Db250ZXh0XCI6e1wibnRoT2ZUeXBlXCI6MixcInRvdGFsT2ZUeXBlXCI6MixcIm50aFZpc2libGVPZlR5cGVcIjoyLFwidG90YWxWaXNpYmxlT2ZUeXBlXCI6MixcIm50aENoaWxkXCI6MixcInRvdGFsQ2hpbGRyZW5cIjo0LFwiaXNGaXJzdE9mVHlwZVwiOmZhbHNlLFwiaXNMYXN0T2ZUeXBlXCI6dHJ1ZSxcInN0YWJsZVBhcmVudFNlbGVjdG9yXCI6XCJuYXZcIixcInN0YWJsZUFuY2VzdG9yXCI6XCJuYXZcIixcInBhdGhGcm9tU3RhYmxlQW5jZXN0b3JcIjpcImE6bnRoLW9mLXR5cGUoMilcIn0sXCJmdWxsQW5jZXN0b3JDaGFpblwiOlt7XCJkZXB0aFwiOjIsXCJ0YWdcIjpcImRpdlwiLFwic3RhYmxlQ2xhc3Nlc1wiOltcIndyYXBcIixcImhlYWRlci1pbm5lclwiXX0se1wiZGVwdGhcIjozLFwidGFnXCI6XCJoZWFkZXJcIixcImlkXCI6XCJzaXRlLWhlYWRlclwifV0sXCJsYWJlbEluZm9cIjpudWxsLFwic2VjdGlvbkNvbnRleHRcIjpbe1widHlwZVwiOlwibmF2XCIsXCJ0aXRsZVwiOm51bGwsXCJpZFwiOm51bGwsXCJhcmlhTGFiZWxcIjpudWxsLFwiZGVwdGhcIjowfSx7XCJ0eXBlXCI6XCJoZWFkZXJcIixcInRpdGxlXCI6bnVsbCxcImlkXCI6XCJzaXRlLWhlYWRlclwiLFwiYXJpYUxhYmVsXCI6bnVsbCxcImRlcHRoXCI6Mn1dLFwiaWZyYW1lSW5mb1wiOm51bGwsXCJyZWNvbW1lbmRlZFNlbGVjdG9yc1wiOlt7XCJwcmlvcml0eVwiOjEsXCJ0eXBlXCI6XCJkYXRhLWF0dHJpYnV0ZVwiLFwic2VsZWN0b3JcIjpcIltkYXRhLXRlc3RpZD1cXFwibmF2LWNhcnRcXFwiXVwiLFwieHBhdGhcIjpcIi8vKltAZGF0YS10ZXN0aWQ9XFxcIm5hdi1jYXJ0XFxcIl1cIixcInN0YWJpbGl0eVwiOlwic3RhYmxlXCIsXCJyZWFzb25cIjpcIlN0YWJsZSBkYXRhLXRlc3RpZCBhdHRyaWJ1dGVcIn0se1wicHJpb3JpdHlcIjoyLFwidHlwZVwiOlwiaWRcIixcInNlbGVjdG9yXCI6XCIjbmF2LWNhcnRcIixcInhwYXRoXCI6XCIvLypbQGlkPVxcXCJuYXYtY2FydFxcXCJdXCIsXCJzdGFiaWxpdHlcIjpcInN0YWJsZVwiLFwicmVhc29uXCI6XCJTdGFibGUgSURcIn0se1wicHJpb3JpdHlcIjo0LFwidHlwZVwiOlwidGV4dC1jb250ZW50XCIsXCJzZWxlY3RvclwiOm51bGwsXCJ4cGF0aFwiOlwiLy9hW25vcm1hbGl6ZS1zcGFjZSh0ZXh0KCkpPVxcXCJDYXJ0IDFcXFwiIG9yIG5vcm1hbGl6ZS1zcGFjZSguKT1cXFwiQ2FydCAxXFxcIl1cIixcInN0YWJpbGl0eVwiOlwic2VtaS1zdGFibGVcIixcInJlYXNvblwiOlwiVGV4dCBjb250ZW50OiBcXFwiQ2FydCAxXFxcIlwifSx7XCJwcmlvcml0eVwiOjYsXCJ0eXBlXCI6XCJjbGFzc1wiLFwic2VsZWN0b3JcIjpcIi5jYXJ0LWxpbmtcIixcInhwYXRoXCI6XCIvLypbY29udGFpbnMoQGNsYXNzLCBcXFwiY2FydC1saW5rXFxcIildXCIsXCJzdGFiaWxpdHlcIjpcInNlbWktc3RhYmxlXCIsXCJyZWFzb25cIjpcIlN0YWJsZSBDU1MgY2xhc3M6IGNhcnQtbGlua1wifSx7XCJwcmlvcml0eVwiOjcsXCJ0eXBlXCI6XCJwb3NpdGlvblwiLFwic2VsZWN0b3JcIjpcIm5hdiA+IGE6bnRoLW9mLXR5cGUoMilcIixcInhwYXRoXCI6bnVsbCxcInN0YWJpbGl0eVwiOlwiZnJhZ2lsZVwiLFwicmVhc29uXCI6XCJQb3NpdGlvbjogMiBvZiAyIHdpdGhpbiBuYXZcIn1dfSIsImFhX2FjdGl2ZVBhZ2VMYW5ndWFnZSI6ImVuIn19fQ==",
+         "controlType": "LINK",
+         "technologyType": "HTML",
+         "browserType": "CHROME",
+         "criteria": {
+          "HTML Tag": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "A"
+           }
+          },
+          "UniqueID": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "76fdb627-b3ce-427f-b3d1-d4a29649b849"
+           }
+          },
+          "WindowTitle": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Left": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "1262"
+           }
+          },
+          "Description": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "innerHTML": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "Cart <span class=\"badge\" id=\"cart-count\" data-testid=\"cart-count\">1</span>"
+           }
+          },
+          "DOMXPath": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "//a[@id='nav-cart']"
+           }
+          },
+          "HTML Top": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "20"
+           }
+          },
+          "Parent": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Left": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "1263"
+           }
+          },
+          "ClickY": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "13"
+           }
+          },
+          "HTML ID": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "nav-cart"
+           }
+          },
+          "ClickX": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "25"
+           }
+          },
+          "Index": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "outerHTML": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "<a href=\"cart.html\" class=\"cart-link \" data-testid=\"nav-cart\" id=\"nav-cart\">Cart <span class=\"badge\" id=\"cart-count\" data-testid=\"cart-count\">1</span></a>"
+           }
+          },
+          "HTML Class": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "cart-link"
+           }
+          },
+          "HTML FrameName": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML HasFrame": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "false"
+           }
+          },
+          "Name": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "States": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Type": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML FramePath": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML InnerText": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "Cart 1"
+           }
+          },
+          "HTML Href": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "https://shanes-shirt-shack.vercel.app/cart.html"
+           }
+          },
+          "HTML Alt": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML SourceIndex": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "ItemName": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "Height": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "24"
+           }
+          },
+          "ID": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Width": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "56"
+           }
+          },
+          "HTML Title": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Path": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "1|1|-1|2"
+           }
+          },
+          "HTML Height": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "24"
+           }
+          },
+          "HTML Value": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML TagIndex": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "3"
+           }
+          },
+          "Role": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "Link"
+           }
+          },
+          "Top": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "137"
+           }
+          },
+          "DefaultAction": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "ItemValue": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "HTML ClassId": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Width": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "56"
+           }
+          },
+          "Value": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Name": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Class": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML FrameSrc": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "https://shanes-shirt-shack.vercel.app/product.html?id=wooden-hangers-6"
+           }
+          },
+          "IsVisible": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "true"
+           }
+          },
+          "CSS Selector": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "a#nav-cart"
+           }
+          }
+         },
+         "isElevated": false,
+         "capture": {
+          "thumbnailMetadataPath": "c942095a-b620-4576-a08a-db9b02cb5cf6.png",
+          "screenshotMetadataPath": "e49cab41-d27a-46f6-97ce-8d58f16f6205.png",
+          "screenshotRectangle": {
+           "x": 1262,
+           "y": 107,
+           "width": 56,
+           "height": 24
+          },
+          "thumbnailRectangle": {
+           "x": 0,
+           "y": 0,
+           "width": 56,
+           "height": 24
+          },
+          "securelyRecorded": false
+         }
+        },
+        "uiObjectWindow": {
+         "type": "WINDOW",
+         "expression": "$Browser4$"
+        }
+       }
+      },
+      {
+       "name": "linkAction",
+       "value": {
+        "type": "STRING",
+        "string": "CLICK"
+       }
+      },
+      {
+       "name": "runInBackground",
+       "value": {
+        "type": "BOOLEAN",
+        "boolean": false
+       }
+      },
+      {
+       "name": "advancedWait",
+       "value": {
+        "type": "STRING",
+        "string": "BASIC"
+       }
+      },
+      {
+       "name": "wait",
+       "value": {
+        "type": "NUMBER",
+        "number": "15"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "50de1dea-2a53-48e1-9077-f9aae0e3f67c",
+     "commandName": "capture",
+     "packageName": "Recorder",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "uiObject",
+       "value": {
+        "type": "UIOBJECT",
+        "uiObject": {
+         "blob": "eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjpudWxsLCJwcm9wZXJ0aWVzIjpbeyJuYW1lIjoiVW5pcXVlSUQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IklEIiwidmFsdWUiOiIifSx7Im5hbWUiOiJOYW1lIiwidmFsdWUiOiIifSx7Im5hbWUiOiJWYWx1ZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiQ2xhc3MiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlBhcmVudCIsInZhbHVlIjoiIn0seyJuYW1lIjoiV2luZG93VGl0bGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlJvbGUiLCJ2YWx1ZSI6IkxpbmsifSx7Im5hbWUiOiJQYXRoIiwidmFsdWUiOiIyfC0xfDF8LTF8LTIifSx7Im5hbWUiOiJJbmRleCIsInZhbHVlIjoiMCJ9LHsibmFtZSI6IkxlZnQiLCJ2YWx1ZSI6IjExODUifSx7Im5hbWUiOiJUb3AiLCJ2YWx1ZSI6IjUxOSJ9LHsibmFtZSI6IldpZHRoIiwidmFsdWUiOiIyOTAifSx7Im5hbWUiOiJIZWlnaHQiLCJ2YWx1ZSI6IjQ4In0seyJuYW1lIjoiQ2xpY2tYIiwidmFsdWUiOiIxNDMifSx7Im5hbWUiOiJDbGlja1kiLCJ2YWx1ZSI6IjE2In0seyJuYW1lIjoiRGVzY3JpcHRpb24iLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlN0YXRlcyIsInZhbHVlIjoiIn0seyJuYW1lIjoiRGVmYXVsdEFjdGlvbiIsInZhbHVlIjoiIn0seyJuYW1lIjoiRE9NWFBhdGgiLCJ2YWx1ZSI6Ii8vYVtAaWQ9J2NoZWNrb3V0LWJ0biddIn0seyJuYW1lIjoiQ1NTIFNlbGVjdG9yIiwidmFsdWUiOiJhI2NoZWNrb3V0LWJ0biJ9LHsibmFtZSI6IkhUTUwgSUQiLCJ2YWx1ZSI6ImNoZWNrb3V0LWJ0biJ9LHsibmFtZSI6IkhUTUwgTmFtZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBBbHQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IkhUTUwgVGFnIiwidmFsdWUiOiJBIn0seyJuYW1lIjoiSFRNTCBDbGFzcyIsInZhbHVlIjoiYnRuIGJ0bi1ibG9jayJ9LHsibmFtZSI6IkhUTUwgSW5uZXJUZXh0IiwidmFsdWUiOiJDaGVja291dCJ9LHsibmFtZSI6IkhUTUwgU291cmNlSW5kZXgiLCJ2YWx1ZSI6IjAifSx7Im5hbWUiOiJIVE1MIEhyZWYiLCJ2YWx1ZSI6Imh0dHBzOi8vc2hhbmVzLXNoaXJ0LXNoYWNrLnZlcmNlbC5hcHAvY2hlY2tvdXQuaHRtbCJ9LHsibmFtZSI6IkhUTUwgVHlwZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBWYWx1ZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBDbGFzc0lkIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFRpdGxlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIEhlaWdodCIsInZhbHVlIjoiNDgifSx7Im5hbWUiOiJIVE1MIFdpZHRoIiwidmFsdWUiOiIyOTAifSx7Im5hbWUiOiJIVE1MIFRhZ0luZGV4IiwidmFsdWUiOiI1In0seyJuYW1lIjoiSFRNTCBUb3AiLCJ2YWx1ZSI6IjQwMyJ9LHsibmFtZSI6IkhUTUwgTGVmdCIsInZhbHVlIjoiMTE4NSJ9LHsibmFtZSI6IkhUTUwgSGFzRnJhbWUiLCJ2YWx1ZSI6ImZhbHNlIn0seyJuYW1lIjoiSFRNTCBGcmFtZVNyYyIsInZhbHVlIjoiaHR0cHM6Ly9zaGFuZXMtc2hpcnQtc2hhY2sudmVyY2VsLmFwcC9jYXJ0Lmh0bWwifSx7Im5hbWUiOiJIVE1MIEZyYW1lTmFtZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBGcmFtZVBhdGgiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6ImlubmVySFRNTCIsInZhbHVlIjoiQ2hlY2tvdXQifSx7Im5hbWUiOiJvdXRlckhUTUwiLCJ2YWx1ZSI6IjxhIGNsYXNzPVwiYnRuIGJ0bi1ibG9ja1wiIHN0eWxlPVwibWFyZ2luLXRvcDoxNnB4XCIgaHJlZj1cImNoZWNrb3V0Lmh0bWxcIiBpZD1cImNoZWNrb3V0LWJ0blwiIGRhdGEtdGVzdGlkPVwiY2hlY2tvdXRcIj5DaGVja291dDwvYT4ifSx7Im5hbWUiOiJJc1Zpc2libGUiLCJ2YWx1ZSI6InRydWUifSx7Im5hbWUiOiJBZHZhbmNlUHJvcGVydGllc19BbmNob3JUZXh0IiwidmFsdWUiOiIifSx7Im5hbWUiOiJDYXB0dXJlVmVyc2lvbiIsInZhbHVlIjoiNTkwMCJ9XSwiY2hpbGRzIjpbXX0sIm9ialBhcmVudCI6eyJ1bmlxdWVJRCI6bnVsbCwicHJvcGVydGllcyI6W10sImNoaWxkcyI6W119LCJvYmpJdGVtIjp7InVuaXF1ZUlEIjpudWxsLCJwcm9wZXJ0aWVzIjpbXSwiY2hpbGRzIjpbXX0sImJyb3dzZXJGcmFtZXdvcmsiOiJ1bmRlZmluZWQiLCJpdGVtcyI6W10sInNlYXJjaENyaXRlcmlhIjpbIlBhdGgiLCJJRUlEIiwiSUVIcmVmIiwiSUVJbm5lclRleHQiLCJGcmFtZURPTVhQYXRoIiwiRE9NWFBhdGgiXSwiZXJyb3JOdW1iZXIiOiJOb25lIiwiYWR2YW5jZVByb3BlcnRpZXMiOnsiQW5jZXN0b3JFbGVtZW50IjoiPGFzaWRlPjxoMj48L2gyPjxkaXY+PHNwYW4+PC9zcGFuPjxzcGFuPjwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFuPjwvc3Bhbj48c3Bhbj48L3NwYW4+PC9kaXY+PGRpdj48c3Bhbj48L3NwYW4+PHNwYW4+PC9zcGFuPjwvZGl2PjxhPjwvYT48YnV0dG9uPjwvYnV0dG9uPjwvYXNpZGU+IiwiQWR2YW5jZURPTVhwYXRoIjoiW1wiLy9hc2lkZVtAY2xhc3M9J2NhcmQnXS8vYVsxXVwiLFwiLy9kaXZbQGNsYXNzPSdzdW1tYXJ5LXJvdyB0b3RhbCddL2ZvbGxvd2luZy1zaWJsaW5nOjphWzFdXCIsXCIvL2gyW3RleHQoKT0nU3VtbWFyeSddL2ZvbGxvd2luZy1zaWJsaW5nOjphXCIsXCIvL2FbQGNsYXNzPSdidG4gYnRuLWJsb2NrJ11cIixcIi8vYVtAaHJlZj0nY2hlY2tvdXQuaHRtbCddXCIsXCIvL2FbQGlkPSdjaGVja291dC1idG4nXVwiLFwiY2hlY2tvdXQtYnRuXCIsXCIvL2FbQGRhdGEtdGVzdGlkPSdjaGVja291dCddXCJdIiwiQ3NzUGF0aCI6IltdIiwiUHJlY2VkaW5nVGV4dCI6IiQxOC4wMCIsIkFkZGl0aW9uYWxQcm9wZXJ0aWVzIjp7ImFhX2dlbmFpX3N1cnJvdW5kaW5nQ29udGV4dCI6IntcInZlcnNpb25cIjoyLFwidGFyZ2V0XCI6e1widGFnXCI6XCJhXCIsXCJpZFwiOlwiY2hlY2tvdXQtYnRuXCIsXCJocmVmXCI6XCJodHRwczovL3NoYW5lcy1zaGlydC1zaGFjay52ZXJjZWwuYXBwL2NoZWNrb3V0Lmh0bWxcIixcInRleHRcIjpcIkNoZWNrb3V0XCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcImRhdGFBdHRyaWJ1dGVzXCI6e1wiZGF0YS10ZXN0aWRcIjpcImNoZWNrb3V0XCJ9LFwiaWRTdGFiaWxpdHlcIjpcInN0YWJsZVwiLFwiaWRTdGFiaWxpdHlSZWFzb25cIjpcInNlbWFudGljTmFtZVwiLFwic3RhYmxlQ2xhc3Nlc1wiOltcImJ0blwiLFwiYnRuLWJsb2NrXCJdfSxcInByZWNlZGluZ1NpYmxpbmdzXCI6W3tcInBvc2l0aW9uXCI6MSxcInRhZ1wiOlwiZGl2XCIsXCJ0ZXh0XCI6XCJFc3RpbWF0ZWQgdG90YWwkMTguMDBcIixcInZpc2libGVcIjp0cnVlLFwic3RhYmxlQ2xhc3Nlc1wiOltcInN1bW1hcnktcm93XCIsXCJ0b3RhbFwiXX0se1wicG9zaXRpb25cIjoyLFwidGFnXCI6XCJkaXZcIixcInRleHRcIjpcIlNoaXBwaW5nQ2FsY3VsYXRlZCBhdCBjaGVja291dFwiLFwidmlzaWJsZVwiOnRydWUsXCJzdGFibGVDbGFzc2VzXCI6W1wic3VtbWFyeS1yb3dcIl19LHtcInBvc2l0aW9uXCI6MyxcInRhZ1wiOlwiZGl2XCIsXCJ0ZXh0XCI6XCJTdWJ0b3RhbCQxOC4wMFwiLFwidmlzaWJsZVwiOnRydWUsXCJzdGFibGVDbGFzc2VzXCI6W1wic3VtbWFyeS1yb3dcIl19LHtcInBvc2l0aW9uXCI6NCxcInRhZ1wiOlwiaDJcIixcInRleHRcIjpcIlN1bW1hcnlcIixcInZpc2libGVcIjp0cnVlfSx7XCJwb3NpdGlvblwiOjUsXCJ0YWdcIjpcImRpdlwiLFwidGV4dFwiOlwiV29vZGVuIEhhbmdlcnMgKDYtcGFjaykgV2FsbnV0XCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcImRhdGFBdHRyaWJ1dGVzXCI6e1wiZGF0YS10ZXN0aWRcIjpcImNhcnQtaXRlbXNcIn0sXCJzdGFibGVDbGFzc2VzXCI6W1wiY2FyZFwiXSxcImlubmVySW5wdXRcIjp7XCJ0YWdcIjpcImJ1dHRvblwiLFwidHlwZVwiOlwiYnV0dG9uXCIsXCJhcmlhTGFiZWxcIjpcIkRlY3JlYXNlIHF1YW50aXR5XCJ9LFwiZGlzdGFuY2VMZXZlbFwiOjF9XSxcImZvbGxvd2luZ1NpYmxpbmdzXCI6W3tcInBvc2l0aW9uXCI6MSxcInRhZ1wiOlwiYnV0dG9uXCIsXCJ0eXBlXCI6XCJidXR0b25cIixcImlkXCI6XCJjbGVhci1jYXJ0XCIsXCJ0ZXh0XCI6XCJDbGVhciBjYXJ0XCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcImRhdGFBdHRyaWJ1dGVzXCI6e1wiZGF0YS10ZXN0aWRcIjpcImNsZWFyLWNhcnRcIn0sXCJpZFN0YWJpbGl0eVwiOlwic3RhYmxlXCIsXCJpZFN0YWJpbGl0eVJlYXNvblwiOlwic2VtYW50aWNOYW1lXCIsXCJzdGFibGVDbGFzc2VzXCI6W1wiYnRuXCIsXCJidG4tZ2hvc3RcIixcImJ0bi1ibG9ja1wiXSxcImlzRHluYW1pY1wiOmZhbHNlfSx7XCJwb3NpdGlvblwiOjIsXCJ0YWdcIjpcInNjcmlwdFwiLFwic3JjXCI6XCJodHRwczovL3NoYW5lcy1zaGlydC1zaGFjay52ZXJjZWwuYXBwL2Fzc2V0cy9hcHAuanNcIixcInZpc2libGVcIjpmYWxzZSxcImRpc3RhbmNlTGV2ZWxcIjo0LFwiaXNEeW5hbWljXCI6ZmFsc2V9LHtcInBvc2l0aW9uXCI6MyxcInRhZ1wiOlwic2NyaXB0XCIsXCJ0ZXh0XCI6XCJpZiAocmVxdWlyZUxvZ2luKCkpIHsgcmVuZGVySGVhZGVyKCdjYXJ0Jyk7IGNvbnN0IHJvb3QgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnY2FydC1yXCIsXCJ2aXNpYmxlXCI6ZmFsc2UsXCJkaXN0YW5jZUxldmVsXCI6NCxcImlzRHluYW1pY1wiOmZhbHNlfV0sXCJzcGF0aWFsTmVpZ2hib3JzXCI6e1wiYWJvdmVcIjpbe1widGFnXCI6XCJzcGFuXCIsXCJ0ZXh0XCI6XCJFc3RpbWF0ZWQgdG90YWxcIixcImRpc3RhbmNlXCI6MjJ9LHtcInRhZ1wiOlwic3BhblwiLFwidGV4dFwiOlwiU2hpcHBpbmdcIixcImRpc3RhbmNlXCI6Nzl9LHtcInRhZ1wiOlwic3BhblwiLFwidGV4dFwiOlwiQ2FsY3VsYXRlZCBhdCBjaGVja291dFwiLFwiZGlzdGFuY2VcIjo3OX0se1widGFnXCI6XCJzcGFuXCIsXCJ0ZXh0XCI6XCJTdWJ0b3RhbFwiLFwiZGlzdGFuY2VcIjoxMTV9LHtcInRhZ1wiOlwiaDJcIixcInRleHRcIjpcIlN1bW1hcnlcIixcImRpc3RhbmNlXCI6MTU5fV0sXCJiZWxvd1wiOlt7XCJ0YWdcIjpcImJ1dHRvblwiLFwidHlwZVwiOlwiYnV0dG9uXCIsXCJ0ZXh0XCI6XCJDbGVhciBjYXJ0XCIsXCJkaXN0YW5jZVwiOjEwfV19LFwiY29udGFpbmVyQ29udGV4dFwiOlt7XCJ0YWdcIjpcImFzaWRlXCIsXCJpZFwiOm51bGwsXCJuYW1lXCI6bnVsbCxcInJvbGVcIjpudWxsLFwiZGF0YUF0dHJpYnV0ZXNcIjpudWxsLFwidHlwZVwiOlwiYW5jZXN0b3ItZmFsbGJhY2tcIixcImNsYXNzZXNcIjpcImNhcmRcIixcImNoaWxkRWxlbWVudENvdW50XCI6MTJ9XSxcInBvc2l0aW9uQ29udGV4dFwiOntcIm50aE9mVHlwZVwiOjEsXCJ0b3RhbE9mVHlwZVwiOjEsXCJudGhWaXNpYmxlT2ZUeXBlXCI6MSxcInRvdGFsVmlzaWJsZU9mVHlwZVwiOjEsXCJudGhDaGlsZFwiOjUsXCJ0b3RhbENoaWxkcmVuXCI6NixcImlzRmlyc3RPZlR5cGVcIjp0cnVlLFwiaXNMYXN0T2ZUeXBlXCI6dHJ1ZSxcInN0YWJsZVBhcmVudFNlbGVjdG9yXCI6XCJhc2lkZVwiLFwic3RhYmxlQW5jZXN0b3JcIjpcImFzaWRlXCIsXCJwYXRoRnJvbVN0YWJsZUFuY2VzdG9yXCI6XCJhXCJ9LFwiZnVsbEFuY2VzdG9yQ2hhaW5cIjpbe1wiZGVwdGhcIjoxLFwidGFnXCI6XCJhc2lkZVwiLFwic3RhYmxlQ2xhc3Nlc1wiOltcImNhcmRcIl19LHtcImRlcHRoXCI6MixcInRhZ1wiOlwiZGl2XCIsXCJzdGFibGVDbGFzc2VzXCI6W1wiY2FydC1sYXlvdXRcIl19LHtcImRlcHRoXCI6MyxcInRhZ1wiOlwiZGl2XCIsXCJpZFwiOlwiY2FydC1yb290XCJ9LHtcImRlcHRoXCI6NCxcInRhZ1wiOlwibWFpblwiLFwic3RhYmxlQ2xhc3Nlc1wiOltcIndyYXBcIl19XSxcImxhYmVsSW5mb1wiOm51bGwsXCJzZWN0aW9uQ29udGV4dFwiOlt7XCJ0eXBlXCI6XCJhc2lkZVwiLFwidGl0bGVcIjpcIlN1bW1hcnlcIixcImlkXCI6bnVsbCxcImFyaWFMYWJlbFwiOm51bGwsXCJkZXB0aFwiOjB9LHtcInR5cGVcIjpcIm1haW5cIixcInRpdGxlXCI6XCJZb3VyIGNhcnRcIixcImlkXCI6bnVsbCxcImFyaWFMYWJlbFwiOm51bGwsXCJkZXB0aFwiOjN9XSxcImlmcmFtZUluZm9cIjpudWxsLFwicmVjb21tZW5kZWRTZWxlY3RvcnNcIjpbe1wicHJpb3JpdHlcIjoxLFwidHlwZVwiOlwiZGF0YS1hdHRyaWJ1dGVcIixcInNlbGVjdG9yXCI6XCJbZGF0YS10ZXN0aWQ9XFxcImNoZWNrb3V0XFxcIl1cIixcInhwYXRoXCI6XCIvLypbQGRhdGEtdGVzdGlkPVxcXCJjaGVja291dFxcXCJdXCIsXCJzdGFiaWxpdHlcIjpcInN0YWJsZVwiLFwicmVhc29uXCI6XCJTdGFibGUgZGF0YS10ZXN0aWQgYXR0cmlidXRlXCJ9LHtcInByaW9yaXR5XCI6MixcInR5cGVcIjpcImlkXCIsXCJzZWxlY3RvclwiOlwiI2NoZWNrb3V0LWJ0blwiLFwieHBhdGhcIjpcIi8vKltAaWQ9XFxcImNoZWNrb3V0LWJ0blxcXCJdXCIsXCJzdGFiaWxpdHlcIjpcInN0YWJsZVwiLFwicmVhc29uXCI6XCJTdGFibGUgSURcIn0se1wicHJpb3JpdHlcIjo0LFwidHlwZVwiOlwidGV4dC1jb250ZW50XCIsXCJzZWxlY3RvclwiOm51bGwsXCJ4cGF0aFwiOlwiLy9hW25vcm1hbGl6ZS1zcGFjZSh0ZXh0KCkpPVxcXCJDaGVja291dFxcXCIgb3Igbm9ybWFsaXplLXNwYWNlKC4pPVxcXCJDaGVja291dFxcXCJdXCIsXCJzdGFiaWxpdHlcIjpcInNlbWktc3RhYmxlXCIsXCJyZWFzb25cIjpcIlRleHQgY29udGVudDogXFxcIkNoZWNrb3V0XFxcIlwifSx7XCJwcmlvcml0eVwiOjYsXCJ0eXBlXCI6XCJjbGFzc1wiLFwic2VsZWN0b3JcIjpcIi5idG5cIixcInhwYXRoXCI6XCIvLypbY29udGFpbnMoQGNsYXNzLCBcXFwiYnRuXFxcIildXCIsXCJzdGFiaWxpdHlcIjpcInNlbWktc3RhYmxlXCIsXCJyZWFzb25cIjpcIlN0YWJsZSBDU1MgY2xhc3M6IGJ0blwifSx7XCJwcmlvcml0eVwiOjcsXCJ0eXBlXCI6XCJwb3NpdGlvblwiLFwic2VsZWN0b3JcIjpcImFzaWRlID4gYVwiLFwieHBhdGhcIjpudWxsLFwic3RhYmlsaXR5XCI6XCJmcmFnaWxlXCIsXCJyZWFzb25cIjpcIlBvc2l0aW9uOiAxIG9mIDEgd2l0aGluIGFzaWRlXCJ9XX0iLCJhYV9hY3RpdmVQYWdlTGFuZ3VhZ2UiOiJlbiJ9fX0=",
+         "controlType": "LINK",
+         "technologyType": "HTML",
+         "browserType": "CHROME",
+         "criteria": {
+          "HTML Tag": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "A"
+           }
+          },
+          "UniqueID": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "2a7bee71-a880-4990-8a8f-e1eedbdc8b89"
+           }
+          },
+          "WindowTitle": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Left": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "1185"
+           }
+          },
+          "Description": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "innerHTML": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "Checkout"
+           }
+          },
+          "DOMXPath": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "//a[@id='checkout-btn']"
+           }
+          },
+          "HTML Top": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "403"
+           }
+          },
+          "Parent": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Left": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "1185"
+           }
+          },
+          "ClickY": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "16"
+           }
+          },
+          "HTML ID": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "checkout-btn"
+           }
+          },
+          "ClickX": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "143"
+           }
+          },
+          "Index": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "outerHTML": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "<a class=\"btn btn-block\" style=\"margin-top:16px\" href=\"checkout.html\" id=\"checkout-btn\" data-testid=\"checkout\">Checkout</a>"
+           }
+          },
+          "HTML Class": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "btn btn-block"
+           }
+          },
+          "HTML FrameName": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML HasFrame": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "false"
+           }
+          },
+          "Name": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "States": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Type": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML FramePath": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML InnerText": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "Checkout"
+           }
+          },
+          "HTML Href": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "https://shanes-shirt-shack.vercel.app/checkout.html"
+           }
+          },
+          "HTML Alt": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML SourceIndex": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "ItemName": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "Height": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "48"
+           }
+          },
+          "ID": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Width": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "290"
+           }
+          },
+          "HTML Title": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Path": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "2|-1|1|-1|-2"
+           }
+          },
+          "HTML Height": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "48"
+           }
+          },
+          "HTML Value": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML TagIndex": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "5"
+           }
+          },
+          "Role": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "Link"
+           }
+          },
+          "Top": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "519"
+           }
+          },
+          "DefaultAction": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "ItemValue": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "HTML ClassId": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Width": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "290"
+           }
+          },
+          "Value": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Name": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Class": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML FrameSrc": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "https://shanes-shirt-shack.vercel.app/cart.html"
+           }
+          },
+          "IsVisible": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "true"
+           }
+          },
+          "CSS Selector": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "a#checkout-btn"
+           }
+          }
+         },
+         "isElevated": false,
+         "capture": {
+          "thumbnailMetadataPath": "d032f75b-3415-4212-a784-02af364c6a68.png",
+          "screenshotMetadataPath": "000f0947-e228-47b0-82a1-88f8810041cc.png",
+          "screenshotRectangle": {
+           "x": 1185,
+           "y": 489,
+           "width": 290,
+           "height": 48
+          },
+          "thumbnailRectangle": {
+           "x": 0,
+           "y": 0,
+           "width": 274,
+           "height": 45
+          },
+          "securelyRecorded": false
+         }
+        },
+        "uiObjectWindow": {
+         "type": "WINDOW",
+         "expression": "$Browser6$"
+        }
+       }
+      },
+      {
+       "name": "linkAction",
+       "value": {
+        "type": "STRING",
+        "string": "CLICK"
+       }
+      },
+      {
+       "name": "runInBackground",
+       "value": {
+        "type": "BOOLEAN",
+        "boolean": false
+       }
+      },
+      {
+       "name": "advancedWait",
+       "value": {
+        "type": "STRING",
+        "string": "BASIC"
+       }
+      },
+      {
+       "name": "wait",
+       "value": {
+        "type": "NUMBER",
+        "number": "15"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "2393531d-62e8-4b42-938e-60f6c07d69ee",
+     "commandName": "capture",
+     "packageName": "Recorder",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "uiObject",
+       "value": {
+        "type": "UIOBJECT",
+        "uiObject": {
+         "blob": "eyJvYmpOb2RlIjp7InVuaXF1ZUlEIjpudWxsLCJwcm9wZXJ0aWVzIjpbeyJuYW1lIjoiVW5pcXVlSUQiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IklEIiwidmFsdWUiOiIifSx7Im5hbWUiOiJOYW1lIiwidmFsdWUiOiJmaXJzdE5hbWUifSx7Im5hbWUiOiJWYWx1ZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiQ2xhc3MiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlBhcmVudCIsInZhbHVlIjoiIn0seyJuYW1lIjoiV2luZG93VGl0bGUiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6IlJvbGUiLCJ2YWx1ZSI6IlRleHRCb3gifSx7Im5hbWUiOiJQYXRoIiwidmFsdWUiOiIyfC0xfDF8MXwyfDF8LTEifSx7Im5hbWUiOiJJbmRleCIsInZhbHVlIjoiMCJ9LHsibmFtZSI6IkxlZnQiLCJ2YWx1ZSI6IjQzNyJ9LHsibmFtZSI6IlRvcCIsInZhbHVlIjoiNDAyIn0seyJuYW1lIjoiV2lkdGgiLCJ2YWx1ZSI6IjMyNCJ9LHsibmFtZSI6IkhlaWdodCIsInZhbHVlIjoiNDYifSx7Im5hbWUiOiJDbGlja1giLCJ2YWx1ZSI6IjE3OCJ9LHsibmFtZSI6IkNsaWNrWSIsInZhbHVlIjoiMjQifSx7Im5hbWUiOiJEZXNjcmlwdGlvbiIsInZhbHVlIjoiIn0seyJuYW1lIjoiU3RhdGVzIiwidmFsdWUiOiIifSx7Im5hbWUiOiJEZWZhdWx0QWN0aW9uIiwidmFsdWUiOiIifSx7Im5hbWUiOiJET01YUGF0aCIsInZhbHVlIjoiLy9pbnB1dFtAaWQ9J2ZpcnN0TmFtZSddIn0seyJuYW1lIjoiQ1NTIFNlbGVjdG9yIiwidmFsdWUiOiJpbnB1dCNmaXJzdE5hbWUifSx7Im5hbWUiOiJIVE1MIElEIiwidmFsdWUiOiJmaXJzdE5hbWUifSx7Im5hbWUiOiJIVE1MIE5hbWUiLCJ2YWx1ZSI6ImZpcnN0TmFtZSJ9LHsibmFtZSI6IkhUTUwgQWx0IiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFRhZyIsInZhbHVlIjoiSU5QVVQifSx7Im5hbWUiOiJIVE1MIENsYXNzIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIElubmVyVGV4dCIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBTb3VyY2VJbmRleCIsInZhbHVlIjoiMCJ9LHsibmFtZSI6IkhUTUwgSHJlZiIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBUeXBlIiwidmFsdWUiOiJ0ZXh0In0seyJuYW1lIjoiSFRNTCBWYWx1ZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBDbGFzc0lkIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIFRpdGxlIiwidmFsdWUiOiIifSx7Im5hbWUiOiJIVE1MIEhlaWdodCIsInZhbHVlIjoiNDYifSx7Im5hbWUiOiJIVE1MIFdpZHRoIiwidmFsdWUiOiIzMjQifSx7Im5hbWUiOiJIVE1MIFRhZ0luZGV4IiwidmFsdWUiOiIxIn0seyJuYW1lIjoiSFRNTCBUb3AiLCJ2YWx1ZSI6IjI4NiJ9LHsibmFtZSI6IkhUTUwgTGVmdCIsInZhbHVlIjoiNDM4In0seyJuYW1lIjoiSFRNTCBIYXNGcmFtZSIsInZhbHVlIjoiZmFsc2UifSx7Im5hbWUiOiJIVE1MIEZyYW1lU3JjIiwidmFsdWUiOiJodHRwczovL3NoYW5lcy1zaGlydC1zaGFjay52ZXJjZWwuYXBwL2NoZWNrb3V0Lmh0bWwifSx7Im5hbWUiOiJIVE1MIEZyYW1lTmFtZSIsInZhbHVlIjoiIn0seyJuYW1lIjoiSFRNTCBGcmFtZVBhdGgiLCJ2YWx1ZSI6IiJ9LHsibmFtZSI6ImlubmVySFRNTCIsInZhbHVlIjoiIn0seyJuYW1lIjoib3V0ZXJIVE1MIiwidmFsdWUiOiI8aW5wdXQgdHlwZT1cInRleHRcIiBuYW1lPVwiZmlyc3ROYW1lXCIgaWQ9XCJmaXJzdE5hbWVcIiBkYXRhLXRlc3RpZD1cInNoaXAtZmlyc3QtbmFtZVwiIGRhdGEtcmVxdWlyZWQ9XCJcIiBhdXRvY29tcGxldGU9XCJnaXZlbi1uYW1lXCI+In0seyJuYW1lIjoiSXNWaXNpYmxlIiwidmFsdWUiOiJ0cnVlIn0seyJuYW1lIjoiQWR2YW5jZVByb3BlcnRpZXNfQW5jaG9yVGV4dCIsInZhbHVlIjoiRmlyc3QgbmFtZSJ9LHsibmFtZSI6IkNhcHR1cmVWZXJzaW9uIiwidmFsdWUiOiI1OTAwIn1dLCJjaGlsZHMiOltdfSwib2JqUGFyZW50Ijp7InVuaXF1ZUlEIjpudWxsLCJwcm9wZXJ0aWVzIjpbXSwiY2hpbGRzIjpbXX0sIm9iakl0ZW0iOnsidW5pcXVlSUQiOm51bGwsInByb3BlcnRpZXMiOltdLCJjaGlsZHMiOltdfSwiYnJvd3NlckZyYW1ld29yayI6InVuZGVmaW5lZCIsIml0ZW1zIjpbXSwic2VhcmNoQ3JpdGVyaWEiOlsiUGF0aCIsIklFVHlwZSIsIklFTmFtZSIsIklFSUQiLCJGcmFtZURPTVhQYXRoIiwiRE9NWFBhdGgiXSwiZXJyb3JOdW1iZXIiOiJOb25lIiwiYWR2YW5jZVByb3BlcnRpZXMiOnsiQW5jZXN0b3JFbGVtZW50IjoiPGxhYmVsPjxzcGFuPjwvc3Bhbj48aW5wdXQ+PC9sYWJlbD4iLCJBZHZhbmNlRE9NWHBhdGgiOiJbXCIoKC8vc3BhbiB8IC8vdGV4dCgpKVtub3JtYWxpemUtc3BhY2UoKT0nRmlyc3QgbmFtZSddL2ZvbGxvd2luZzo6aW5wdXRbQHR5cGU9J3RleHQnXSlbMV1cIixcIi8vc3Bhblt0ZXh0KCk9J0ZpcnN0IG5hbWUnXS9mb2xsb3dpbmc6OmlucHV0XCIsXCIvL2xhYmVsW0BjbGFzcz0nZmllbGQnXS8vaW5wdXRcIixcIi8vc3Bhblt0ZXh0KCk9J0ZpcnN0IG5hbWUnXS9mb2xsb3dpbmctc2libGluZzo6aW5wdXRcIixcImZpcnN0TmFtZVwiLFwiLy9pbnB1dFtAaWQ9J2ZpcnN0TmFtZSddXCIsXCJmaXJzdE5hbWVcIixcIi8vaW5wdXRbQGRhdGEtdGVzdGlkPSdzaGlwLWZpcnN0LW5hbWUnXVwiXSIsIkNzc1BhdGgiOiJbXSIsIlByZWNlZGluZ1RleHQiOiJGaXJzdCBuYW1lIiwiQWRkaXRpb25hbFByb3BlcnRpZXMiOnsiYWFfZ2VuYWlfc3Vycm91bmRpbmdDb250ZXh0Ijoie1widmVyc2lvblwiOjIsXCJ0YXJnZXRcIjp7XCJ0YWdcIjpcImlucHV0XCIsXCJ0eXBlXCI6XCJ0ZXh0XCIsXCJpZFwiOlwiZmlyc3ROYW1lXCIsXCJuYW1lXCI6XCJmaXJzdE5hbWVcIixcInZpc2libGVcIjp0cnVlLFwiZGF0YUF0dHJpYnV0ZXNcIjp7XCJkYXRhLXRlc3RpZFwiOlwic2hpcC1maXJzdC1uYW1lXCIsXCJkYXRhLXJlcXVpcmVkXCI6XCJcIn0sXCJpZFN0YWJpbGl0eVwiOlwic3RhYmxlXCIsXCJpZFN0YWJpbGl0eVJlYXNvblwiOlwic2VtYW50aWNOYW1lXCIsXCJuYW1lU3RhYmlsaXR5XCI6XCJzdGFibGVcIixcIm5hbWVTdGFiaWxpdHlSZWFzb25cIjpcInNlbWFudGljTmFtZVwiLFwiYXNzb2NpYXRlZExhYmVsXCI6XCJGaXJzdCBuYW1lXCJ9LFwicHJlY2VkaW5nU2libGluZ3NcIjpbe1wicG9zaXRpb25cIjoxLFwidGFnXCI6XCJzcGFuXCIsXCJ0ZXh0XCI6XCJGaXJzdCBuYW1lXCIsXCJ2aXNpYmxlXCI6dHJ1ZX0se1wicG9zaXRpb25cIjoyLFwidGFnXCI6XCJoMlwiLFwidGV4dFwiOlwiU2hpcHBpbmcgZGV0YWlsc1wiLFwidmlzaWJsZVwiOnRydWUsXCJkaXN0YW5jZUxldmVsXCI6Mn0se1wicG9zaXRpb25cIjozLFwidGFnXCI6XCJwXCIsXCJ0ZXh0XCI6XCJFdmVyeXRoaW5nIGhlcmUgaXMgZmFrZS4gVXNlIGFueSBkZXRhaWxzIHlvdSBsaWtlLlwiLFwidmlzaWJsZVwiOnRydWUsXCJzdGFibGVDbGFzc2VzXCI6W1wic3ViXCJdLFwiZGlzdGFuY2VMZXZlbFwiOjV9LHtcInBvc2l0aW9uXCI6NCxcInRhZ1wiOlwiaDFcIixcInRleHRcIjpcIkNoZWNrb3V0XCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcImRpc3RhbmNlTGV2ZWxcIjo1fV0sXCJmb2xsb3dpbmdTaWJsaW5nc1wiOlt7XCJwb3NpdGlvblwiOjEsXCJ0YWdcIjpcImxhYmVsXCIsXCJ0ZXh0XCI6XCJMYXN0IG5hbWVcIixcInZpc2libGVcIjp0cnVlLFwic3RhYmxlQ2xhc3Nlc1wiOltcImZpZWxkXCJdLFwiaW5uZXJJbnB1dFwiOntcInRhZ1wiOlwiaW5wdXRcIixcInR5cGVcIjpcInRleHRcIixcImlkXCI6XCJsYXN0TmFtZVwiLFwibmFtZVwiOlwibGFzdE5hbWVcIn0sXCJkaXN0YW5jZUxldmVsXCI6MSxcImlzRHluYW1pY1wiOmZhbHNlfSx7XCJwb3NpdGlvblwiOjIsXCJ0YWdcIjpcImRpdlwiLFwidGV4dFwiOlwiRW1haWwgUGhvbmUgKG9wdGlvbmFsKVwiLFwidmlzaWJsZVwiOnRydWUsXCJpbm5lcklucHV0XCI6e1widGFnXCI6XCJpbnB1dFwiLFwidHlwZVwiOlwiZW1haWxcIixcImlkXCI6XCJzaGlwLWVtYWlsXCIsXCJuYW1lXCI6XCJlbWFpbFwifSxcImRpc3RhbmNlTGV2ZWxcIjoyLFwiaXNEeW5hbWljXCI6ZmFsc2V9LHtcInBvc2l0aW9uXCI6MyxcInRhZ1wiOlwibGFiZWxcIixcInRleHRcIjpcIkFkZHJlc3NcIixcInZpc2libGVcIjp0cnVlLFwic3RhYmxlQ2xhc3Nlc1wiOltcImZpZWxkXCJdLFwiaW5uZXJJbnB1dFwiOntcInRhZ1wiOlwiaW5wdXRcIixcInR5cGVcIjpcInRleHRcIixcImlkXCI6XCJhZGRyZXNzXCIsXCJuYW1lXCI6XCJhZGRyZXNzXCJ9LFwiZGlzdGFuY2VMZXZlbFwiOjIsXCJpc0R5bmFtaWNcIjpmYWxzZX0se1wicG9zaXRpb25cIjo0LFwidGFnXCI6XCJsYWJlbFwiLFwidGV4dFwiOlwiQXBhcnRtZW50LCBzdWl0ZSwgZXRjLiAob3B0aW9uYWwpXCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcInN0YWJsZUNsYXNzZXNcIjpbXCJmaWVsZFwiXSxcImlubmVySW5wdXRcIjp7XCJ0YWdcIjpcImlucHV0XCIsXCJ0eXBlXCI6XCJ0ZXh0XCIsXCJpZFwiOlwiYWRkcmVzczJcIixcIm5hbWVcIjpcImFkZHJlc3MyXCJ9LFwiZGlzdGFuY2VMZXZlbFwiOjIsXCJpc0R5bmFtaWNcIjpmYWxzZX0se1wicG9zaXRpb25cIjo1LFwidGFnXCI6XCJkaXZcIixcInRleHRcIjpcIkNpdHkgU3RhdGUgU2VsZWN0QUxBS0FaQVJDQUNPQ1RERUZMR0FISUlESUxJTklBS1NLWUxBTUVNRE1BTUlNTk1TTU9NVE5FTlZOXCIsXCJ2aXNpYmxlXCI6dHJ1ZSxcImlubmVySW5wdXRcIjp7XCJ0YWdcIjpcImlucHV0XCIsXCJ0eXBlXCI6XCJ0ZXh0XCIsXCJpZFwiOlwiY2l0eVwiLFwibmFtZVwiOlwiY2l0eVwifSxcImRpc3RhbmNlTGV2ZWxcIjoyLFwiaXNEeW5hbWljXCI6ZmFsc2V9XSxcInNwYXRpYWxOZWlnaGJvcnNcIjp7XCJyaWdodFwiOlt7XCJ0YWdcIjpcImxhYmVsXCIsXCJ0ZXh0XCI6XCJMYXN0IG5hbWVcIixcImRpc3RhbmNlXCI6MTR9LHtcInRhZ1wiOlwic3BhblwiLFwidGV4dFwiOlwiMSDDlyBXb29kZW4gSGFuZ2VycyAoNi1wYWNrKSAoV2FsbnV0KVwiLFwiZGlzdGFuY2VcIjo0MTZ9LHtcInRhZ1wiOlwic3BhblwiLFwidGV4dFwiOlwiU3VidG90YWxcIixcImRpc3RhbmNlXCI6NDE2fV0sXCJhYm92ZVwiOlt7XCJ0YWdcIjpcInNwYW5cIixcInRleHRcIjpcIkZpcnN0IG5hbWVcIixcImRpc3RhbmNlXCI6Nn0se1widGFnXCI6XCJoMlwiLFwidGV4dFwiOlwiU2hpcHBpbmcgZGV0YWlsc1wiLFwiZGlzdGFuY2VcIjo0Mn0se1widGFnXCI6XCJwXCIsXCJ0ZXh0XCI6XCJFdmVyeXRoaW5nIGhlcmUgaXMgZmFrZS4gVXNlIGFueSBkZXRhaWxzIHlvdSBsaWtlLlwiLFwiZGlzdGFuY2VcIjoxMTh9LHtcInRhZ1wiOlwiaDFcIixcInRleHRcIjpcIkNoZWNrb3V0XCIsXCJkaXN0YW5jZVwiOjE0OH0se1widGFnXCI6XCJhXCIsXCJ0ZXh0XCI6XCJTaGFuZSdzIFNoaXJ0IFNoYWNrXCIsXCJkaXN0YW5jZVwiOjI0MH1dLFwiYmVsb3dcIjpbe1widGFnXCI6XCJsYWJlbFwiLFwidGV4dFwiOlwiRW1haWxcIixcImRpc3RhbmNlXCI6MTR9LHtcInRhZ1wiOlwibGFiZWxcIixcInRleHRcIjpcIkFkZHJlc3NcIixcImRpc3RhbmNlXCI6MTAxfSx7XCJ0YWdcIjpcImxhYmVsXCIsXCJ0ZXh0XCI6XCJBcGFydG1lbnQsIHN1aXRlLCBldGMuIChvcHRpb25hbClcIixcImRpc3RhbmNlXCI6MTg4fSx7XCJ0YWdcIjpcImxhYmVsXCIsXCJ0ZXh0XCI6XCJDaXR5XCIsXCJkaXN0YW5jZVwiOjI3Nn0se1widGFnXCI6XCJsYWJlbFwiLFwidmlzaWJsZUxhYmVsXCI6XCJDaXR5XCIsXCJkaXN0YW5jZVwiOjI3Nn1dfSxcImNvbnRhaW5lckNvbnRleHRcIjpbe1widGFnXCI6XCJmb3JtXCIsXCJpZFwiOlwiY2hlY2tvdXQtZm9ybVwiLFwibmFtZVwiOm51bGwsXCJyb2xlXCI6bnVsbCxcImRhdGFBdHRyaWJ1dGVzXCI6bnVsbCxcInR5cGVcIjpcImZvcm1cIixcImNoaWxkRWxlbWVudENvdW50XCI6MTk4LFwiaWRTdGFiaWxpdHlcIjpcInN0YWJsZVwiLFwiYWN0aW9uXCI6XCJodHRwczovL3NoYW5lcy1zaGlydC1zaGFjay52ZXJjZWwuYXBwL2NoZWNrb3V0Lmh0bWxcIixcIm1ldGhvZFwiOlwiZ2V0XCIsXCJjbGFzc2VzXCI6XCJjaGVja291dC1sYXlvdXRcIn1dLFwicG9zaXRpb25Db250ZXh0XCI6e1wibnRoT2ZUeXBlXCI6MSxcInRvdGFsT2ZUeXBlXCI6MSxcIm50aFZpc2libGVPZlR5cGVcIjoxLFwidG90YWxWaXNpYmxlT2ZUeXBlXCI6MSxcIm50aENoaWxkXCI6MixcInRvdGFsQ2hpbGRyZW5cIjoyLFwiaXNGaXJzdE9mVHlwZVwiOnRydWUsXCJpc0xhc3RPZlR5cGVcIjp0cnVlLFwic3RhYmxlUGFyZW50U2VsZWN0b3JcIjpcIi5maWVsZFwiLFwic3RhYmxlQW5jZXN0b3JcIjpcInNlY3Rpb25cIixcInBhdGhGcm9tU3RhYmxlQW5jZXN0b3JcIjpcImRpdjpudGgtb2YtdHlwZSgxKSA+IGxhYmVsOm50aC1vZi10eXBlKDEpID4gaW5wdXRcIn0sXCJmdWxsQW5jZXN0b3JDaGFpblwiOlt7XCJkZXB0aFwiOjEsXCJ0YWdcIjpcImxhYmVsXCIsXCJzdGFibGVDbGFzc2VzXCI6W1wiZmllbGRcIl19LHtcImRlcHRoXCI6MyxcInRhZ1wiOlwic2VjdGlvblwiLFwic3RhYmxlQ2xhc3Nlc1wiOltcImNhcmRcIixcInNlY3Rpb25cIl19LHtcImRlcHRoXCI6NSxcInRhZ1wiOlwiZm9ybVwiLFwiaWRcIjpcImNoZWNrb3V0LWZvcm1cIixcInN0YWJsZUNsYXNzZXNcIjpbXCJjaGVja291dC1sYXlvdXRcIl19LHtcImRlcHRoXCI6NixcInRhZ1wiOlwibWFpblwiLFwic3RhYmxlQ2xhc3Nlc1wiOltcIndyYXBcIl19XSxcImxhYmVsSW5mb1wiOntcInRleHRcIjpcIkZpcnN0IG5hbWVcIixcImxhYmVsSWRcIjpudWxsLFwibGFiZWxGb3JcIjpudWxsLFwiYXJpYUxhYmVsbGVkQnlcIjpudWxsLFwibWV0aG9kXCI6XCJwYXJlbnQtbGFiZWxcIn0sXCJzZWN0aW9uQ29udGV4dFwiOlt7XCJ0eXBlXCI6XCJzZWN0aW9uXCIsXCJ0aXRsZVwiOlwiU2hpcHBpbmcgZGV0YWlsc1wiLFwiaWRcIjpudWxsLFwiYXJpYUxhYmVsXCI6bnVsbCxcImRlcHRoXCI6Mn0se1widHlwZVwiOlwibWFpblwiLFwidGl0bGVcIjpcIkNoZWNrb3V0XCIsXCJpZFwiOm51bGwsXCJhcmlhTGFiZWxcIjpudWxsLFwiZGVwdGhcIjo1fV0sXCJpZnJhbWVJbmZvXCI6bnVsbCxcInJlY29tbWVuZGVkU2VsZWN0b3JzXCI6W3tcInByaW9yaXR5XCI6MSxcInR5cGVcIjpcImRhdGEtYXR0cmlidXRlXCIsXCJzZWxlY3RvclwiOlwiW2RhdGEtdGVzdGlkPVxcXCJzaGlwLWZpcnN0LW5hbWVcXFwiXVwiLFwieHBhdGhcIjpcIi8vKltAZGF0YS10ZXN0aWQ9XFxcInNoaXAtZmlyc3QtbmFtZVxcXCJdXCIsXCJzdGFiaWxpdHlcIjpcInN0YWJsZVwiLFwicmVhc29uXCI6XCJTdGFibGUgZGF0YS10ZXN0aWQgYXR0cmlidXRlXCJ9LHtcInByaW9yaXR5XCI6MixcInR5cGVcIjpcImlkXCIsXCJzZWxlY3RvclwiOlwiI2ZpcnN0TmFtZVwiLFwieHBhdGhcIjpcIi8vKltAaWQ9XFxcImZpcnN0TmFtZVxcXCJdXCIsXCJzdGFiaWxpdHlcIjpcInN0YWJsZVwiLFwicmVhc29uXCI6XCJTdGFibGUgSURcIn0se1wicHJpb3JpdHlcIjo0LFwidHlwZVwiOlwibGFiZWwtdGV4dC1zaWJsaW5nXCIsXCJzZWxlY3RvclwiOm51bGwsXCJ4cGF0aFwiOlwiLy9sYWJlbFtjb250YWlucyguLCBcXFwiRmlyc3QgbmFtZVxcXCIpXS9mb2xsb3dpbmc6OmlucHV0WzFdXCIsXCJzdGFiaWxpdHlcIjpcInNlbWktc3RhYmxlXCIsXCJyZWFzb25cIjpcIkZpcnN0IGlucHV0IGFmdGVyIGxhYmVsIFxcXCJGaXJzdCBuYW1lXFxcIlwifSx7XCJwcmlvcml0eVwiOjcsXCJ0eXBlXCI6XCJwb3NpdGlvblwiLFwic2VsZWN0b3JcIjpcInNlY3Rpb24gPiBkaXY6bnRoLW9mLXR5cGUoMSkgPiBsYWJlbDpudGgtb2YtdHlwZSgxKSA+IGlucHV0XCIsXCJ4cGF0aFwiOm51bGwsXCJzdGFiaWxpdHlcIjpcImZyYWdpbGVcIixcInJlYXNvblwiOlwiUG9zaXRpb246IDEgb2YgMSB3aXRoaW4gc2VjdGlvblwifV19IiwiYWFfYWN0aXZlUGFnZUxhbmd1YWdlIjoiZW4ifX19",
+         "controlType": "TEXTBOX",
+         "technologyType": "HTML",
+         "browserType": "CHROME",
+         "criteria": {
+          "HTML Tag": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "INPUT"
+           }
+          },
+          "UniqueID": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "8eae36b6-33af-4d09-8581-894b12764af0"
+           }
+          },
+          "WindowTitle": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Left": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "437"
+           }
+          },
+          "Description": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "innerHTML": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "DOMXPath": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "//input[@id='firstName']"
+           }
+          },
+          "HTML Top": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "286"
+           }
+          },
+          "Parent": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Left": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "438"
+           }
+          },
+          "ClickY": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "24"
+           }
+          },
+          "HTML ID": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "firstName"
+           }
+          },
+          "ClickX": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "178"
+           }
+          },
+          "Index": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "outerHTML": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "<input type=\"text\" name=\"firstName\" id=\"firstName\" data-testid=\"ship-first-name\" data-required=\"\" autocomplete=\"given-name\">"
+           }
+          },
+          "HTML Class": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML FrameName": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML HasFrame": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "false"
+           }
+          },
+          "Name": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "firstName"
+           }
+          },
+          "States": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Type": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "text"
+           }
+          },
+          "HTML FramePath": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML InnerText": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Alt": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Href": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML SourceIndex": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "ItemName": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "Height": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "46"
+           }
+          },
+          "ID": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Width": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "324"
+           }
+          },
+          "HTML Title": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "Path": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "2|-1|1|1|2|1|-1"
+           }
+          },
+          "HTML Height": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "46"
+           }
+          },
+          "HTML Value": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML TagIndex": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "1"
+           }
+          },
+          "Role": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "TextBox"
+           }
+          },
+          "Top": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "402"
+           }
+          },
+          "DefaultAction": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "ItemValue": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "0"
+           }
+          },
+          "HTML ClassId": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Width": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "324"
+           }
+          },
+          "Value": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML Name": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "firstName"
+           }
+          },
+          "Class": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": ""
+           }
+          },
+          "HTML FrameSrc": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "https://shanes-shirt-shack.vercel.app/checkout.html"
+           }
+          },
+          "IsVisible": {
+           "enabled": false,
+           "value": {
+            "type": "STRING",
+            "string": "true"
+           }
+          },
+          "CSS Selector": {
+           "enabled": true,
+           "value": {
+            "type": "STRING",
+            "string": "input#firstName"
+           }
+          }
+         },
+         "isElevated": false,
+         "capture": {
+          "thumbnailMetadataPath": "7d7ff5f1-ca84-4303-80b0-0afc04dd3a57.png",
+          "screenshotMetadataPath": "a65a43fd-4eda-46d4-814a-0527deea6d0d.png",
+          "screenshotRectangle": {
+           "x": 437,
+           "y": 372,
+           "width": 324,
+           "height": 46
+          },
+          "thumbnailRectangle": {
+           "x": 0,
+           "y": 0,
+           "width": 311,
+           "height": 44
+          },
+          "securelyRecorded": false
+         }
+        },
+        "uiObjectWindow": {
+         "type": "WINDOW",
+         "expression": "$Browser6$"
+        }
+       }
+      },
+      {
+       "name": "textboxAction",
+       "value": {
+        "type": "STRING",
+        "string": "SETTEXT"
+       }
+      },
+      {
+       "name": "runInBackground",
+       "value": {
+        "type": "BOOLEAN",
+        "boolean": false
+       }
+      },
+      {
+       "name": "typeOfInput",
+       "value": {
+        "type": "STRING",
+        "string": "VALUE"
+       }
+      },
+      {
+       "name": "value",
+       "value": {
+        "type": "STRING",
+        "string": "Steve"
+       }
+      },
+      {
+       "name": "advancedWait",
+       "value": {
+        "type": "STRING",
+        "string": "BASIC"
+       }
+      },
+      {
+       "name": "wait",
+       "value": {
+        "type": "NUMBER",
+        "number": "15"
+       }
+      }
+     ]
+    }
+   ],
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Navigate"
+     }
+    }
+   ]
+  },
+  {
+   "uid": "b30e7775-5690-41c9-908d-45719a792128",
+   "commandName": "step",
+   "packageName": "Step",
+   "children": [
+    {
+     "uid": "de37d0f6-94d5-447b-8b87-c4e347c23b21",
+     "commandName": "close",
+     "packageName": "Browser",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "whatToClose",
+       "value": {
+        "type": "STRING",
+        "string": "Tab"
+       }
+      },
+      {
+       "name": "tabValue",
+       "value": {
+        "type": "WINDOW",
+        "expression": "$Browser6$"
+       }
+      },
+      {
+       "name": "timeoutValue",
+       "value": {
+        "type": "NUMBER",
+        "number": "240"
+       }
+      },
+      {
+       "name": "version",
+       "value": {
+        "type": "NUMBER",
+        "number": "3810"
+       }
+      }
+     ]
+    }
+   ],
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Close Browser"
+     }
+    }
+   ]
+  }
+ ],
+ "variables": [
+  {
+   "type": "NUMBER",
+   "subtype": "UNDEFINED",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "name": "SampleNumber"
+  },
+  {
+   "type": "STRING",
+   "subtype": "UNDEFINED",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "name": "SampleString"
+  },
+  {
+   "name": "Browser1",
+   "description": "",
+   "type": "WINDOW",
+   "readOnly": true,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "WINDOW",
+    "window": {
+     "name": "Swag Labs",
+     "path": "",
+     "class": "com.google.Chrome",
+     "handle": "0",
+     "isChild": false,
+     "presetType": "NONE",
+     "windowType": "BROWSER_CHROME",
+     "browserTabUrl": "https://www.saucedemo.com/",
+     "browserTabOpenNewWindow": false,
+     "nameCaseInsensitive": false,
+     "virtualType": "VIRTUAL_TYPE_NONE",
+     "virtualPath": ""
+    }
+   }
+  },
+  {
+   "name": "Window1",
+   "description": "",
+   "type": "WINDOW",
+   "readOnly": true,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "WINDOW",
+    "window": {
+     "name": "Swag Labs - Google Chrome",
+     "path": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+     "class": "com.google.Chrome",
+     "handle": "105553142390944",
+     "isChild": false,
+     "location": {
+      "top": 30,
+      "left": -51
+     },
+     "size": {
+      "height": 994,
+      "width": 1920
+     },
+     "presetType": "NONE",
+     "windowType": "NATIVE",
+     "browserTabUrl": "",
+     "browserTabOpenNewWindow": false,
+     "nameCaseInsensitive": false,
+     "virtualType": "VIRTUAL_TYPE_NONE",
+     "virtualPath": ""
+    }
+   }
+  },
+  {
+   "name": "Browser2",
+   "description": "",
+   "type": "WINDOW",
+   "readOnly": true,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "WINDOW",
+    "window": {
+     "name": "Log in · Shane's Shirt Shack",
+     "path": "",
+     "class": "com.google.Chrome",
+     "handle": "0",
+     "isChild": false,
+     "presetType": "NONE",
+     "windowType": "BROWSER_CHROME",
+     "browserTabUrl": "https://shanes-shirt-shack.vercel.app/index.html",
+     "browserTabOpenNewWindow": false,
+     "nameCaseInsensitive": false,
+     "virtualType": "VIRTUAL_TYPE_NONE",
+     "virtualPath": ""
+    }
+   }
+  },
+  {
+   "name": "Browser3",
+   "description": "",
+   "type": "WINDOW",
+   "readOnly": true,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "WINDOW",
+    "window": {
+     "name": "Shop · Shane's Shirt Shack",
+     "path": "",
+     "class": "com.google.Chrome",
+     "handle": "0",
+     "isChild": false,
+     "presetType": "NONE",
+     "windowType": "BROWSER_CHROME",
+     "browserTabUrl": "https://shanes-shirt-shack.vercel.app/shop.html",
+     "browserTabOpenNewWindow": false,
+     "nameCaseInsensitive": false,
+     "virtualType": "VIRTUAL_TYPE_NONE",
+     "virtualPath": ""
+    }
+   }
+  },
+  {
+   "name": "Browser4",
+   "description": "",
+   "type": "WINDOW",
+   "readOnly": true,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "WINDOW",
+    "window": {
+     "name": "Wooden Hangers (6-pack) · Shane's Shirt Shack",
+     "path": "",
+     "class": "com.google.Chrome",
+     "handle": "0",
+     "isChild": false,
+     "presetType": "NONE",
+     "windowType": "BROWSER_CHROME",
+     "browserTabUrl": "https://shanes-shirt-shack.vercel.app/product.html?id=wooden-hangers-6",
+     "browserTabOpenNewWindow": false,
+     "nameCaseInsensitive": false,
+     "virtualType": "VIRTUAL_TYPE_NONE",
+     "virtualPath": ""
+    }
+   }
+  },
+  {
+   "name": "Browser5",
+   "description": "",
+   "type": "WINDOW",
+   "readOnly": true,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "WINDOW",
+    "window": {
+     "name": "Cart · Shane's Shirt Shack",
+     "path": "",
+     "class": "com.google.Chrome",
+     "handle": "0",
+     "isChild": false,
+     "presetType": "NONE",
+     "windowType": "BROWSER_CHROME",
+     "browserTabUrl": "https://shanes-shirt-shack.vercel.app/cart.html",
+     "browserTabOpenNewWindow": false,
+     "nameCaseInsensitive": false,
+     "virtualType": "VIRTUAL_TYPE_NONE",
+     "virtualPath": ""
+    }
+   }
+  },
+  {
+   "name": "Browser6",
+   "description": "",
+   "type": "WINDOW",
+   "readOnly": true,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "WINDOW",
+    "window": {
+     "name": "*Shane's Shirt Shack*",
+     "path": "",
+     "class": "com.google.Chrome",
+     "handle": "0",
+     "isChild": false,
+     "presetType": "NONE",
+     "windowType": "BROWSER_CHROME",
+     "browserTabUrl": "https://shanes-shirt-shack.vercel.app/cart.html",
+     "browserTabOpenNewWindow": false,
+     "nameCaseInsensitive": false,
+     "virtualType": "VIRTUAL_TYPE_NONE",
+     "virtualPath": ""
+    }
+   }
+  },
+  {
+   "name": "sOrderNumber",
+   "description": "",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  }
+ ],
+ "packages": [
+  {
+   "name": "Browser",
+   "version": "4.4.4",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Recorder",
+   "version": "5.11.0-20260916-081602",
+   "settingsAttributes": [
+    {
+     "name": "recorderNativeFallbackOption",
+     "value": {
+      "type": "BOOLEAN",
+      "boolean": true
+     }
+    },
+    {
+     "name": "genAIVisionBasedFallbackOption",
+     "value": {
+      "type": "BOOLEAN",
+      "boolean": false
+     }
+    },
+    {
+     "name": "genAIFallbackOption",
+     "value": {
+      "type": "BOOLEAN",
+      "boolean": false
+     }
+    }
+   ]
+  },
+  {
+   "name": "Step",
+   "version": "2.7.0",
+   "settingsAttributes": []
+  }
+ ],
+ "properties": {
+  "botCodeVersion": "7",
+  "improvedNumberSupport": true,
+  "timeout": "0s",
+  "automationPriority": "PRIORITY_MEDIUM",
+  "runInChildWindow": false,
+  "runInChildWindowMode": "DESKTOP"
+ },
+ "workItemTemplateName": null
+}

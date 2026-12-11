@@ -1,0 +1,55 @@
+{
+  "id": "taskbot",
+  "name": "TaskBot",
+  "version": "1.1.0",
+  "min_core": "1.12.5",
+  "kind": "asset",
+  "status": "stable",
+  "summary": "Windows and macOS automations that run on a user's own connected device: files, desktop, browser, Excel.",
+  "triggers": [
+    "taskbot",
+    "task bot",
+    "windows bot",
+    "mac bot",
+    "macos",
+    "on my device",
+    "desktop",
+    "excel"
+  ],
+  "docs": [
+    "capabilities/taskbot/ROLE.md",
+    "capabilities/api-task/ROLE.md",
+    "skills/build/references/confirmed-node-shapes.md",
+    "skills/build/references/self-testing.md"
+  ],
+  "entrypoints": {
+    "module": "scripts/bot_builder.py",
+    "functions": [
+      "taskbot_win",
+      "taskbot_mac"
+    ]
+  },
+  "requires": {
+    "features": [
+      "connected device"
+    ]
+  },
+  "alternatives": [
+    "api-task"
+  ],
+  "tests": [
+    "tests/test_bot_builder.py",
+    "tests/test_preflight.py",
+    "tests/test_build_flow.py"
+  ],
+  "maintainers": [
+    "Micah Smith"
+  ],
+  "examples": [
+    "On Windows, open the month-end workbook, reconcile the GL export against the bank statement, and add a sheet listing every mismatch.",
+    "On my Mac, read the new rows from the vendor spreadsheet, look up each vendor's status, and write the result back into the same workbook."
+  ],
+  "learning_areas": [
+    "taskbot"
+  ]
+}

@@ -1,0 +1,402 @@
+{
+ "metadata": {
+  "id": "67428084-20f7-4b46-8616-c3d29832d5b5",
+  "name": "TemplateSkill",
+  "description": "",
+  "enableLogging": true,
+  "connectionDetails": {
+   "name": "AIAE - Skills",
+   "model": "claude-sonnet-4.5",
+   "vendor": "Automation Anywhere",
+   "customSettings": {
+    "arguments": {
+     "type": "STRING",
+     "string": "",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "assistant": {
+     "type": "STRING",
+     "string": "",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "max_tokens": {
+     "type": "NUMBER",
+     "string": "",
+     "number": "64000",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "node_id": {
+     "type": "STRING",
+     "string": "",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "prompt": {
+     "type": "STRING",
+     "string": "",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "response_completion_tokens": {
+     "type": "STRING",
+     "string": "",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "response_content": {
+     "type": "STRING",
+     "string": "",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "response_model": {
+     "type": "STRING",
+     "string": "",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "response_prompt_tokens": {
+     "type": "STRING",
+     "string": "",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "response_total_tokens": {
+     "type": "STRING",
+     "string": "",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "system_prompt": {
+     "type": "STRING",
+     "string": "",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "temperature": {
+     "type": "NUMBER",
+     "string": "",
+     "number": "1",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "tool_choice": {
+     "type": "STRING",
+     "string": "auto",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "tools": {
+     "type": "STRING",
+     "string": "",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "data_filter": {
+     "type": "LIST",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    }
+   }
+  }
+ },
+ "query": {
+  "id": "__client-id-0b465bfb-e07e-4a20-b77b-1b7ca9113c51",
+  "type": "PROMPT",
+  "attributes": [],
+  "children": [
+   {
+    "id": "__client-id-08eac189-23ee-41bb-b5a1-dd2e52e104df",
+    "type": "PLAIN_TEXT",
+    "attributes": [
+     {
+      "id": "",
+      "name": "text",
+      "value": {
+       "type": "STRING",
+       "string": "<PLACEHOLDER>",
+       "list": [],
+       "dictionary": [],
+       "properties": [],
+       "variableMapFilter": [],
+       "variableMapNames": []
+      },
+      "attributes": [],
+      "operator": "NONE"
+     }
+    ],
+    "children": []
+   }
+  ]
+ },
+ "messages": [
+  {
+   "id": "__client-id-764e6597-9a38-457a-b907-8d80e26c11c4",
+   "type": "SYSTEM_PROMPT",
+   "attributes": [],
+   "children": [
+    {
+     "id": "__client-id-f1b3aeb3-952f-467d-902b-5821649ce486",
+     "type": "PLAIN_TEXT",
+     "attributes": [
+      {
+       "id": "",
+       "name": "text",
+       "value": {
+        "type": "STRING",
+        "string": "<PLACEHOLDER>",
+        "list": [],
+        "dictionary": [],
+        "properties": [],
+        "variableMapFilter": [],
+        "variableMapNames": []
+       },
+       "attributes": [],
+       "operator": "NONE"
+      }
+     ],
+     "children": []
+    }
+   ]
+  },
+  {
+   "id": "__client-id-c5d5033b-5c8a-4498-8321-ec2988b4b315",
+   "type": "PROMPT",
+   "attributes": [],
+   "children": [
+    {
+     "id": "__client-id-d8e59226-7d08-483e-a982-3fb5f7a49324",
+     "type": "PLAIN_TEXT",
+     "attributes": [
+      {
+       "id": "",
+       "name": "text",
+       "value": {
+        "type": "STRING",
+        "string": "<PLACEHOLDER>",
+        "list": [],
+        "dictionary": [],
+        "properties": [],
+        "variableMapFilter": [],
+        "variableMapNames": []
+       },
+       "attributes": [],
+       "operator": "NONE"
+      }
+     ],
+     "children": []
+    }
+   ]
+  }
+ ],
+ "variables": [
+  {
+   "variable": {
+    "key": "",
+    "name": "result_response",
+    "description": "If the AI Skill responded successfully, then this will include the response content from the AI Skill",
+    "type": "STRING",
+    "subtype": "UNDEFINED",
+    "defaultValue": {
+     "type": "STRING",
+     "string": "",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "input": false,
+    "output": true,
+    "workItem": false,
+    "schema": [],
+    "sessionType": "",
+    "inputRequired": false,
+    "readOnly": false,
+    "outputAnnotationTypes": [
+     "REQUIRED"
+    ]
+   },
+   "sampleValue": {
+    "type": "STRING",
+    "string": "",
+    "list": [],
+    "dictionary": [],
+    "properties": [],
+    "variableMapFilter": [],
+    "variableMapNames": []
+   }
+  },
+  {
+   "variable": {
+    "key": "",
+    "name": "result_error",
+    "description": "If there is an error, this will include the reason for the error.",
+    "type": "STRING",
+    "subtype": "UNDEFINED",
+    "defaultValue": {
+     "type": "STRING",
+     "string": "",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "input": false,
+    "output": true,
+    "workItem": false,
+    "schema": [],
+    "sessionType": "",
+    "inputRequired": false,
+    "readOnly": false,
+    "outputAnnotationTypes": [
+     "REQUIRED",
+     "READ_ONLY"
+    ]
+   },
+   "sampleValue": {
+    "type": "STRING",
+    "string": "",
+    "list": [],
+    "dictionary": [],
+    "properties": [],
+    "variableMapFilter": [],
+    "variableMapNames": []
+   }
+  },
+  {
+   "variable": {
+    "key": "",
+    "name": "result_success_status",
+    "description": "If the AI Skill successfully got a response this will be True otherwise it will be False",
+    "type": "BOOLEAN",
+    "subtype": "UNDEFINED",
+    "defaultValue": {
+     "type": "BOOLEAN",
+     "boolean": "true",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "input": false,
+    "output": true,
+    "workItem": false,
+    "schema": [],
+    "sessionType": "",
+    "inputRequired": false,
+    "readOnly": false,
+    "outputAnnotationTypes": [
+     "REQUIRED",
+     "READ_ONLY"
+    ]
+   },
+   "sampleValue": {
+    "type": "BOOLEAN",
+    "string": "",
+    "list": [],
+    "dictionary": [],
+    "properties": [],
+    "variableMapFilter": [],
+    "variableMapNames": []
+   }
+  },
+  {
+   "variable": {
+    "key": "",
+    "name": "result_citations",
+    "description": "This is the citations from LLM",
+    "type": "TABLE",
+    "subtype": "UNDEFINED",
+    "defaultValue": {
+     "type": "TABLE",
+     "string": "",
+     "list": [],
+     "dictionary": [],
+     "properties": [],
+     "variableMapFilter": [],
+     "variableMapNames": []
+    },
+    "input": false,
+    "output": true,
+    "workItem": false,
+    "schema": [],
+    "sessionType": "",
+    "inputRequired": false,
+    "readOnly": false,
+    "outputAnnotationTypes": [
+     "NOT_ALLOWED"
+    ]
+   },
+   "sampleValue": {
+    "type": "TABLE",
+    "string": "",
+    "list": [],
+    "dictionary": [],
+    "properties": [],
+    "variableMapFilter": [],
+    "variableMapNames": []
+   }
+  }
+ ],
+ "outputVariables": [],
+ "desktopOperationInput": {
+  "files": []
+ },
+ "packages": [
+  {
+   "name": "GenAIPrompt",
+   "version": "13.1.1"
+  }
+ ]
+}

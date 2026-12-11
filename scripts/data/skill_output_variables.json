@@ -1,0 +1,152 @@
+[
+ {
+  "variable": {
+   "key": "",
+   "name": "result_response",
+   "description": "If the AI Skill responded successfully, then this will include the response content from the AI Skill",
+   "type": "STRING",
+   "subtype": "UNDEFINED",
+   "defaultValue": {
+    "type": "STRING",
+    "string": "",
+    "list": [],
+    "dictionary": [],
+    "properties": [],
+    "variableMapFilter": [],
+    "variableMapNames": []
+   },
+   "input": false,
+   "output": true,
+   "workItem": false,
+   "schema": [],
+   "sessionType": "",
+   "inputRequired": false,
+   "readOnly": false,
+   "outputAnnotationTypes": [
+    "REQUIRED"
+   ]
+  },
+  "sampleValue": {
+   "type": "STRING",
+   "string": "",
+   "list": [],
+   "dictionary": [],
+   "properties": [],
+   "variableMapFilter": [],
+   "variableMapNames": []
+  }
+ },
+ {
+  "variable": {
+   "key": "",
+   "name": "result_error",
+   "description": "If there is an error, this will include the reason for the error.",
+   "type": "STRING",
+   "subtype": "UNDEFINED",
+   "defaultValue": {
+    "type": "STRING",
+    "string": "",
+    "list": [],
+    "dictionary": [],
+    "properties": [],
+    "variableMapFilter": [],
+    "variableMapNames": []
+   },
+   "input": false,
+   "output": true,
+   "workItem": false,
+   "schema": [],
+   "sessionType": "",
+   "inputRequired": false,
+   "readOnly": false,
+   "outputAnnotationTypes": [
+    "REQUIRED",
+    "READ_ONLY"
+   ]
+  },
+  "sampleValue": {
+   "type": "STRING",
+   "string": "",
+   "list": [],
+   "dictionary": [],
+   "properties": [],
+   "variableMapFilter": [],
+   "variableMapNames": []
+  }
+ },
+ {
+  "variable": {
+   "key": "",
+   "name": "result_success_status",
+   "description": "If the AI Skill successfully got a response this will be True otherwise it will be False",
+   "type": "BOOLEAN",
+   "subtype": "UNDEFINED",
+   "defaultValue": {
+    "type": "BOOLEAN",
+    "boolean": "true",
+    "list": [],
+    "dictionary": [],
+    "properties": [],
+    "variableMapFilter": [],
+    "variableMapNames": []
+   },
+   "input": false,
+   "output": true,
+   "workItem": false,
+   "schema": [],
+   "sessionType": "",
+   "inputRequired": false,
+   "readOnly": false,
+   "outputAnnotationTypes": [
+    "REQUIRED",
+    "READ_ONLY"
+   ]
+  },
+  "sampleValue": {
+   "type": "BOOLEAN",
+   "string": "",
+   "list": [],
+   "dictionary": [],
+   "properties": [],
+   "variableMapFilter": [],
+   "variableMapNames": []
+  }
+ },
+ {
+  "variable": {
+   "key": "",
+   "name": "result_citations",
+   "description": "This is the citations from LLM",
+   "type": "TABLE",
+   "subtype": "UNDEFINED",
+   "defaultValue": {
+    "type": "TABLE",
+    "string": "",
+    "list": [],
+    "dictionary": [],
+    "properties": [],
+    "variableMapFilter": [],
+    "variableMapNames": []
+   },
+   "input": false,
+   "output": true,
+   "workItem": false,
+   "schema": [],
+   "sessionType": "",
+   "inputRequired": false,
+   "readOnly": false,
+   "outputAnnotationTypes": [
+    "NOT_ALLOWED"
+   ]
+  },
+  "sampleValue": {
+   "type": "TABLE",
+   "string": "",
+   "list": [],
+   "dictionary": [],
+   "properties": [],
+   "variableMapFilter": [],
+   "variableMapNames": []
+  }
+ }
+]

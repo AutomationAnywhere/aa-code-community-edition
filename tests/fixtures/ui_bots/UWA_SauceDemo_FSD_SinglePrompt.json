@@ -1,0 +1,1485 @@
+{
+ "triggers": [],
+ "nodes": [
+  {
+   "uid": "c75a474b-5716-4523-be5e-0744c914b7da",
+   "commandName": "step",
+   "packageName": "Step",
+   "children": [
+    {
+     "uid": "27567a35-29ac-4b15-8b0a-b2c15551ffd6",
+     "commandName": "Comment",
+     "packageName": "Comment",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "comment",
+       "value": {
+        "type": "STRING",
+        "string": "Outputs are set first so a failed run still leaves well-defined values. The FSD TypeSafe action takes ONE goal in plain English and works out every click and keystroke itself, so this bot never names a CSS selector. It returns a dictionary with the stop reason, the extracted data and token counts."
+       }
+      }
+     ]
+    },
+    {
+     "uid": "fd9b77b4-f917-4f21-8a3d-c477a5854696",
+     "commandName": "assign",
+     "packageName": "Boolean",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "source",
+       "value": {
+        "type": "STRING",
+        "string": "constant"
+       }
+      },
+      {
+       "name": "userDefined",
+       "value": {
+        "type": "STRING",
+        "string": "true"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "bSuccess"
+     }
+    },
+    {
+     "uid": "1267e980-54fd-466e-9d5d-04acb677fcb3",
+     "commandName": "assign",
+     "packageName": "String",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "sourceString",
+       "value": {
+        "type": "STRING",
+        "string": ""
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "sErrorMessage"
+     }
+    }
+   ],
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Initialize outputs"
+     }
+    }
+   ]
+  },
+  {
+   "uid": "73eedaf4-fe73-4719-92a3-e8b9a8089022",
+   "commandName": "try",
+   "packageName": "ErrorHandler",
+   "children": [
+    {
+     "uid": "ecdf9127-4f1b-4f9f-afb1-576a5d308127",
+     "commandName": "step",
+     "packageName": "Step",
+     "children": [
+      {
+       "uid": "dc0fd59e-56cd-4efc-872e-e9c48db76468",
+       "commandName": "Comment",
+       "packageName": "Comment",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "comment",
+         "value": {
+          "type": "STRING",
+          "string": "FSD acts on an already-open browser session, so Launch Browser comes first. It is the only step here that is not part of the FSD goal."
+         }
+        }
+       ]
+      },
+      {
+       "uid": "a8b58d8d-3088-420d-8ebd-2b7e7de04fcd",
+       "commandName": "LaunchBrowser",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "pageURL",
+         "value": {
+          "type": "STRING",
+          "string": "https://www.saucedemo.com"
+         }
+        },
+        {
+         "name": "visibleMode",
+         "value": {
+          "type": "STRING",
+          "string": "false"
+         }
+        },
+        {
+         "name": "browserType",
+         "value": {
+          "type": "STRING",
+          "string": "chromium"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "a91b38c5-3fcc-4d9a-894c-f47fdb291507",
+       "commandName": "MaximizeBrowser",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      }
+     ],
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "title",
+       "value": {
+        "type": "STRING",
+        "string": "1. Launch the browser and open SauceDemo"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "ad297968-f41c-43d4-a809-1eef0e018a15",
+     "commandName": "step",
+     "packageName": "Step",
+     "children": [
+      {
+       "uid": "be27ea60-f352-4753-9f31-d23bff89da7f",
+       "commandName": "Comment",
+       "packageName": "Comment",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "comment",
+         "value": {
+          "type": "STRING",
+          "string": "A single plain-English goal covers login, sorting, the cart, the checkout form and placing the order. TypeSafe picks each next action; OpenAI only writes the field values and, at the end, reads the final page into the JSON shape given by the output format schema. The final page only shows the confirmation message, so that is the one value this version can read; the two-goal version reads the order total as well because it stops on the overview page first."
+         }
+        }
+       ]
+      },
+      {
+       "uid": "d1d17c42-726e-42f0-857e-39c1afc02020",
+       "commandName": "FullSelfDrivingTypeSafe",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "typeSafeApiKeySS",
+         "value": {
+          "type": "CREDENTIAL",
+          "credential": {
+           "name": "TypeSafe",
+           "lockerName": "ExampleLocker",
+           "attributeName": "API_KEY"
+          }
+         }
+        },
+        {
+         "name": "openAiApiKeySS",
+         "value": {
+          "type": "CREDENTIAL",
+          "credential": {
+           "name": "OpenAI",
+           "lockerName": "ExampleLocker",
+           "attributeName": "OpenAI API Key"
+          }
+         }
+        },
+        {
+         "name": "writerModel",
+         "value": {
+          "type": "STRING",
+          "string": "gpt-4.1-mini"
+         }
+        },
+        {
+         "name": "request",
+         "value": {
+          "type": "STRING",
+          "expression": "On this SauceDemo shop, log in with username \"$sUsername$\" and password \"$sPassword$\". Then sort the products by $sSortDescription$. Add the first product in the list to the cart, open the cart, click Checkout, and fill in first name \"$sShopperFirstName$\", last name \"$sShopperLastName$\" and postal code \"$sPostalCode$\", click Continue, and then click Finish to place the order. Stop only once the order confirmation message (Thank you for your order!) is showing. Do this once, do not repeat."
+         }
+        },
+        {
+         "name": "outputFormatSchema",
+         "value": {
+          "type": "STRING",
+          "string": "{\"confirmation\": \"string\"}"
+         }
+        },
+        {
+         "name": "maxSteps",
+         "value": {
+          "type": "NUMBER",
+          "number": "40"
+         }
+        },
+        {
+         "name": "maxRunSeconds",
+         "value": {
+          "type": "NUMBER",
+          "number": "180"
+         }
+        },
+        {
+         "name": "minConfidence",
+         "value": {
+          "type": "NUMBER",
+          "number": "0.3"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dFsd"
+       }
+      },
+      {
+       "uid": "d5772caa-6687-4506-8865-58df65b11463",
+       "commandName": "assign",
+       "packageName": "String",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sourceString",
+         "value": {
+          "type": "STRING",
+          "expression": "$dFsd{stopReason}$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "sStopReason"
+       }
+      },
+      {
+       "uid": "a342686b-0864-42c7-9c39-6fbc416e1ef5",
+       "commandName": "assign",
+       "packageName": "String",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sourceString",
+         "value": {
+          "type": "STRING",
+          "expression": "$dFsd{numberOfSteps}$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "sStepsTaken"
+       }
+      },
+      {
+       "uid": "651602e7-7ba0-4b26-aa80-9a0498d7d849",
+       "commandName": "if",
+       "packageName": "If",
+       "children": [],
+       "branches": [
+        {
+         "uid": "40b427b9-1110-4ae8-91d5-1413696efb62",
+         "commandName": "else",
+         "packageName": "If",
+         "children": [
+          {
+           "uid": "95164c10-beb0-4e7f-ba5e-161f55b1b094",
+           "commandName": "assign",
+           "packageName": "Boolean",
+           "disabled": false,
+           "attributes": [
+            {
+             "name": "source",
+             "value": {
+              "type": "STRING",
+              "string": "constant"
+             }
+            },
+            {
+             "name": "userDefined",
+             "value": {
+              "type": "STRING",
+              "string": "false"
+             }
+            }
+           ],
+           "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "bSuccess"
+           }
+          },
+          {
+           "uid": "423a31c2-2eff-4233-a615-ea6b60ab1424",
+           "commandName": "assign",
+           "packageName": "String",
+           "disabled": false,
+           "attributes": [
+            {
+             "name": "sourceString",
+             "value": {
+              "type": "STRING",
+              "string": "The FSD run did not finish its goal; its stop reason is in the sStopReason output."
+             }
+            }
+           ],
+           "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "sErrorMessage"
+           }
+          }
+         ],
+         "disabled": false
+        }
+       ],
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "condition",
+         "attributes": [
+          {
+           "name": "variable",
+           "value": {
+            "type": "STRING",
+            "expression": "$sStopReason$"
+           }
+          },
+          {
+           "name": "operator",
+           "value": {
+            "type": "STRING",
+            "string": "EQ"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "STRING",
+            "string": "done"
+           }
+          },
+          {
+           "name": "matchCase",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": true
+           }
+          },
+          {
+           "name": "isIgnoreCarriage",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": false
+           }
+          }
+         ],
+         "value": {
+          "type": "CONDITIONAL",
+          "conditionalName": "stringVariable",
+          "packageName": "String"
+         }
+        }
+       ]
+      },
+      {
+       "uid": "dbfda729-19d2-45e9-bbc8-87ef8fd997a0",
+       "commandName": "Comment",
+       "packageName": "Comment",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "comment",
+         "value": {
+          "type": "STRING",
+          "string": "Trust but verify: FSD can say done when the goal was not actually met, and the data it extracts is only as good as the page it read. This Wait checks the order confirmation really is showing and fails the run if not."
+         }
+        }
+       ]
+      },
+      {
+       "uid": "634be60f-211f-4936-92ef-836af689d038",
+       "commandName": "Wait",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        },
+        {
+         "name": "waitType",
+         "value": {
+          "type": "STRING",
+          "string": "element_visible"
+         }
+        },
+        {
+         "name": "seconds",
+         "value": {
+          "type": "NUMBER",
+          "number": "5"
+         }
+        },
+        {
+         "name": "selectorType",
+         "value": {
+          "type": "STRING",
+          "string": "css"
+         }
+        },
+        {
+         "name": "condition",
+         "value": {
+          "type": "STRING",
+          "string": ".complete-header"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "dResult"
+       }
+      },
+      {
+       "uid": "19f2214f-d329-4d58-92f6-2bbf22321976",
+       "commandName": "assign",
+       "packageName": "String",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sourceString",
+         "value": {
+          "type": "STRING",
+          "expression": "$dFsd{data}$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "sFsdJson"
+       }
+      },
+      {
+       "uid": "6cec112c-cad0-4dfb-afed-bb5e8cd9183a",
+       "commandName": "assign",
+       "packageName": "String",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sourceString",
+         "value": {
+          "type": "STRING",
+          "expression": "$dFsd{typeSafeInputTokens}$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "sTsIn"
+       }
+      },
+      {
+       "uid": "ddd0b3fe-757e-40a1-b8e1-3718fe4017b4",
+       "commandName": "assign",
+       "packageName": "String",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sourceString",
+         "value": {
+          "type": "STRING",
+          "expression": "$dFsd{openAiInputTokens}$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "sOaIn"
+       }
+      },
+      {
+       "uid": "e17af0c5-9749-4592-8fd7-e97785d0ab84",
+       "commandName": "assign",
+       "packageName": "String",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sourceString",
+         "value": {
+          "type": "STRING",
+          "expression": "$dFsd{openAiOutputTokens}$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "sOaOut"
+       }
+      },
+      {
+       "uid": "dfdfbfec-5e04-4646-bff5-2d02ceaa89e4",
+       "commandName": "StartSession",
+       "packageName": "Json",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "inputType",
+         "value": {
+          "type": "STRING",
+          "string": "text"
+         }
+        },
+        {
+         "name": "data",
+         "value": {
+          "type": "STRING",
+          "expression": "$sFsdJson$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "SESSION",
+        "sessionName": {
+         "type": "STRING",
+         "string": "Fsd"
+        },
+        "sessionTarget": "LOCAL"
+       }
+      },
+      {
+       "uid": "c42c3ea2-ff76-44c1-b1b2-759cf97d7405",
+       "commandName": "GetNodeValue",
+       "packageName": "Json",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "session",
+         "value": {
+          "type": "SESSION",
+          "sessionName": {
+           "type": "STRING",
+           "string": "Fsd"
+          }
+         }
+        },
+        {
+         "name": "nodePath",
+         "value": {
+          "type": "STRING",
+          "string": "$.confirmation"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "sConfirmation"
+       }
+      },
+      {
+       "uid": "82ef6c0e-12e1-4601-a011-f262f287ea58",
+       "commandName": "EndSession",
+       "packageName": "Json",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "session",
+         "value": {
+          "type": "SESSION",
+          "sessionName": {
+           "type": "STRING",
+           "string": "Fsd"
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "title",
+       "value": {
+        "type": "STRING",
+        "string": "2. FSD run: one goal for the whole shop flow"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "cfa226d4-6f32-4512-8a7f-d5200c727287",
+     "commandName": "step",
+     "packageName": "Step",
+     "children": [
+      {
+       "uid": "9fe5280c-a1e2-4519-8160-ccaefaf09021",
+       "commandName": "Comment",
+       "packageName": "Comment",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "comment",
+         "value": {
+          "type": "STRING",
+          "string": "The FSD result reports how many tokens each model used, as text. Converting them gives numeric outputs a caller can add up or compare."
+         }
+        }
+       ]
+      },
+      {
+       "uid": "85cedaad-d653-4978-9560-bc39e0083948",
+       "commandName": "assignToNumber",
+       "packageName": "Number",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "input",
+         "value": {
+          "type": "NUMBER",
+          "expression": "$sTsIn.String:toNumber$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "nTypeSafeInputTokens"
+       }
+      },
+      {
+       "uid": "ba534f7d-6d7d-4f29-8c68-ec57bf966ea8",
+       "commandName": "assignToNumber",
+       "packageName": "Number",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "input",
+         "value": {
+          "type": "NUMBER",
+          "expression": "$sOaIn.String:toNumber$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "nOpenAiInputTokens"
+       }
+      },
+      {
+       "uid": "e4051533-423e-4f22-8ff0-3b6eb8472173",
+       "commandName": "assignToNumber",
+       "packageName": "Number",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "input",
+         "value": {
+          "type": "NUMBER",
+          "expression": "$sOaOut.String:toNumber$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "nOpenAiOutputTokens"
+       }
+      }
+     ],
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "title",
+       "value": {
+        "type": "STRING",
+        "string": "3. Turn the token counts into numbers"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "1b1abea9-c366-4d21-9c55-1db8022ffb1b",
+     "commandName": "step",
+     "packageName": "Step",
+     "children": [
+      {
+       "uid": "2bdb233a-6d2f-458c-9b92-d1258a4ceff1",
+       "commandName": "Comment",
+       "packageName": "Comment",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "comment",
+         "value": {
+          "type": "STRING",
+          "string": "Close Browser ends the session. It is also called from the catch block so a failure never leaves a browser open."
+         }
+        }
+       ]
+      },
+      {
+       "uid": "4633a64d-51cb-4a37-9574-3551498938a5",
+       "commandName": "CloseBrowser",
+       "packageName": "Universal Web Automation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sessionName",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSessionName$"
+         }
+        }
+       ]
+      }
+     ],
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "title",
+       "value": {
+        "type": "STRING",
+        "string": "4. Close the browser"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "98aa7cba-ae42-4bd6-9d17-e57106c22a18",
+     "commandName": "step",
+     "packageName": "Step",
+     "children": [
+      {
+       "uid": "69a96945-140c-42e7-b775-f207379d503a",
+       "commandName": "Comment",
+       "packageName": "Comment",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "comment",
+         "value": {
+          "type": "STRING",
+          "string": "The summary text is built once into the sTokenSummary output, then shown in a message box. With nSummaryBoxSeconds at 0 the box stays open until someone clicks OK (best for a live demo); above 0 it closes itself after that many seconds so an unattended run never waits."
+         }
+        }
+       ]
+      },
+      {
+       "uid": "baf347aa-0b7f-4b3c-bf94-8fc2afb9d4ab",
+       "commandName": "assign",
+       "packageName": "String",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sourceString",
+         "value": {
+          "type": "STRING",
+          "expression": "FSD TypeSafe demo (single prompt): token usage\n\nSteps: $sStepsTaken$ (stop reason: $sStopReason$)\n  TypeSafe input tokens: $sTsIn$\n  OpenAI input tokens: $sOaIn$\n  OpenAI output tokens: $sOaOut$"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "sTokenSummary"
+       }
+      },
+      {
+       "uid": "70734e21-bde9-4455-8486-24d5732efdc7",
+       "commandName": "if",
+       "packageName": "If",
+       "children": [
+        {
+         "uid": "3f94cb54-e757-44d4-8b32-06806ec0bb21",
+         "commandName": "messageBox",
+         "packageName": "MessageBox",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "title",
+           "value": {
+            "type": "STRING",
+            "string": "Universal Web Automation demo"
+           }
+          },
+          {
+           "name": "content",
+           "value": {
+            "type": "STRING",
+            "expression": "$sTokenSummary$"
+           }
+          },
+          {
+           "name": "scrollLines",
+           "value": {
+            "type": "NUMBER",
+            "number": "30"
+           }
+          },
+          {
+           "name": "closeMsgBox",
+           "value": {
+            "type": "BOOLEAN",
+            "boolean": false
+           }
+          }
+         ]
+        }
+       ],
+       "branches": [
+        {
+         "uid": "d758357f-ba9d-4ae3-9686-4ac4133f5691",
+         "commandName": "else",
+         "packageName": "If",
+         "children": [
+          {
+           "uid": "ee1fce89-c9e4-452b-8d9f-900dc06a5b8f",
+           "commandName": "messageBox",
+           "packageName": "MessageBox",
+           "disabled": false,
+           "attributes": [
+            {
+             "name": "title",
+             "value": {
+              "type": "STRING",
+              "string": "Universal Web Automation demo"
+             }
+            },
+            {
+             "name": "content",
+             "value": {
+              "type": "STRING",
+              "expression": "$sTokenSummary$"
+             }
+            },
+            {
+             "name": "scrollLines",
+             "value": {
+              "type": "NUMBER",
+              "number": "30"
+             }
+            },
+            {
+             "name": "closeMsgBox",
+             "value": {
+              "type": "BOOLEAN",
+              "boolean": false
+             }
+            }
+           ]
+          }
+         ],
+         "disabled": false
+        }
+       ],
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "condition",
+         "attributes": [
+          {
+           "name": "variable",
+           "value": {
+            "type": "NUMBER",
+            "expression": "$nSummaryBoxSeconds$"
+           }
+          },
+          {
+           "name": "operator",
+           "value": {
+            "type": "STRING",
+            "string": "GT"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "NUMBER",
+            "number": "0"
+           }
+          }
+         ],
+         "value": {
+          "type": "CONDITIONAL",
+          "conditionalName": "numberVariable",
+          "packageName": "Number"
+         }
+        }
+       ]
+      }
+     ],
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "title",
+       "value": {
+        "type": "STRING",
+        "string": "5. Show the token usage summary"
+       }
+      }
+     ]
+    }
+   ],
+   "branches": [
+    {
+     "uid": "b67833c4-84d8-43d7-aa82-74166495722e",
+     "commandName": "catch",
+     "packageName": "ErrorHandler",
+     "children": [
+      {
+       "uid": "1b081f79-3520-42a1-98ef-1ca95cfd7d24",
+       "commandName": "assign",
+       "packageName": "Boolean",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "source",
+         "value": {
+          "type": "STRING",
+          "string": "constant"
+         }
+        },
+        {
+         "name": "userDefined",
+         "value": {
+          "type": "STRING",
+          "string": "false"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "bSuccess"
+       }
+      },
+      {
+       "uid": "5f6c9c33-c967-407b-9029-67703f2ea457",
+       "commandName": "assign",
+       "packageName": "String",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sourceString",
+         "value": {
+          "type": "STRING",
+          "string": "The SauceDemo single-prompt FSD demo failed, or FSD stopped without reaching the order confirmation; see this run's log and the sStopReason output."
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "sErrorMessage"
+       }
+      },
+      {
+       "uid": "eb9fbc8f-0d80-4276-8d29-fcef0afa8a74",
+       "commandName": "try",
+       "packageName": "ErrorHandler",
+       "children": [
+        {
+         "uid": "ccc57868-98f7-4079-ae82-e7a16b3f47d0",
+         "commandName": "CloseBrowser",
+         "packageName": "Universal Web Automation",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "sessionName",
+           "value": {
+            "type": "STRING",
+            "expression": "$sSessionName$"
+           }
+          }
+         ]
+        }
+       ],
+       "branches": [
+        {
+         "uid": "d80cd301-bd7b-468c-b8c3-43688ca0f215",
+         "commandName": "catch",
+         "packageName": "ErrorHandler",
+         "children": [
+          {
+           "uid": "50ed7277-edd7-406d-b5c7-23848c934f79",
+           "commandName": "Comment",
+           "packageName": "Comment",
+           "disabled": false,
+           "attributes": [
+            {
+             "name": "comment",
+             "value": {
+              "type": "STRING",
+              "string": "No browser session was open."
+             }
+            }
+           ]
+          }
+         ],
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "exceptionType",
+           "value": {
+            "type": "EXCEPTION",
+            "exceptionName": "BotException",
+            "packageName": "ErrorHandler"
+           }
+          }
+         ]
+        }
+       ],
+       "disabled": false
+      },
+      {
+       "uid": "b3ca5289-acd5-4f89-8bde-be8490b4873f",
+       "commandName": "try",
+       "packageName": "ErrorHandler",
+       "children": [
+        {
+         "uid": "9950df3a-f40a-48a1-abc1-87804cbafa32",
+         "commandName": "EndSession",
+         "packageName": "Json",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "session",
+           "value": {
+            "type": "SESSION",
+            "sessionName": {
+             "type": "STRING",
+             "string": "Fsd"
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "branches": [
+        {
+         "uid": "2cbc78a1-e834-4060-9d6f-f3c61c47b53c",
+         "commandName": "catch",
+         "packageName": "ErrorHandler",
+         "children": [
+          {
+           "uid": "3dd17d92-409d-4b57-bc82-36849f0084c0",
+           "commandName": "Comment",
+           "packageName": "Comment",
+           "disabled": false,
+           "attributes": [
+            {
+             "name": "comment",
+             "value": {
+              "type": "STRING",
+              "string": "Session was not open."
+             }
+            }
+           ]
+          }
+         ],
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "exceptionType",
+           "value": {
+            "type": "EXCEPTION",
+            "exceptionName": "BotException",
+            "packageName": "ErrorHandler"
+           }
+          }
+         ]
+        }
+       ],
+       "disabled": false
+      }
+     ],
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "exceptionType",
+       "value": {
+        "type": "EXCEPTION",
+        "exceptionName": "BotException",
+        "packageName": "ErrorHandler"
+       }
+      }
+     ]
+    }
+   ],
+   "disabled": false
+  }
+ ],
+ "variables": [
+  {
+   "name": "sUsername",
+   "description": "SauceDemo login name, sent to the FSD action inside its plain-English goal. SauceDemo publishes this test account on its login page (e.g. standard_user).",
+   "type": "STRING",
+   "readOnly": false,
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": "standard_user"
+   }
+  },
+  {
+   "name": "sPassword",
+   "description": "Password for the SauceDemo test account, published on saucedemo.com (e.g. secret_sauce). Public demo credential, not a real secret.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": "secret_sauce"
+   }
+  },
+  {
+   "name": "sSortDescription",
+   "description": "How to sort the products, in plain English, used inside the FSD goal. Example: price from low to high.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": "price from low to high"
+   }
+  },
+  {
+   "name": "sShopperFirstName",
+   "description": "First name for the checkout form, used inside the FSD goal. Example: Ada.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": "Ada"
+   }
+  },
+  {
+   "name": "sShopperLastName",
+   "description": "Last name for the checkout form, used inside the FSD goal. Example: Lovelace.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": "Lovelace"
+   }
+  },
+  {
+   "name": "sPostalCode",
+   "description": "Postal code for the checkout form, used inside the FSD goal. Example: 94105.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": "94105"
+   }
+  },
+  {
+   "name": "nSummaryBoxSeconds",
+   "description": "Seconds before the token usage message box at the end closes by itself. 0 keeps it open until someone clicks OK. Example: 0 for a live demo, 10 for an unattended run.",
+   "type": "NUMBER",
+   "readOnly": false,
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "NUMBER",
+    "number": "0"
+   }
+  },
+  {
+   "name": "bSuccess",
+   "description": "True if the FSD run finished (stop reason done) and the order confirmation really is on the page. False means sErrorMessage says what stopped it.",
+   "type": "BOOLEAN",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "BOOLEAN",
+    "boolean": "true"
+   }
+  },
+  {
+   "name": "sErrorMessage",
+   "description": "Reason the run failed, or an empty string when everything worked.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sStopReason",
+   "description": "Why the FSD run stopped: done, stalled, low_confidence, timeout or step_limit. FSD can say done even when the goal was not met, so trust bSuccess. Example: done.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sStepsTaken",
+   "description": "How many decision steps the FSD run took (each is one click, keystroke or pause). Example: 14.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sConfirmation",
+   "description": "Order confirmation message, extracted by FSD from the final page. Example: Thank you for your order!",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "nTypeSafeInputTokens",
+   "description": "TypeSafe input tokens used by the FSD run (TypeSafe makes each step decision). Example: 8000.",
+   "type": "NUMBER",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "NUMBER",
+    "number": "0"
+   }
+  },
+  {
+   "name": "nOpenAiInputTokens",
+   "description": "OpenAI input tokens used by the FSD run (OpenAI only writes text and the final answer). Example: 6000.",
+   "type": "NUMBER",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "NUMBER",
+    "number": "0"
+   }
+  },
+  {
+   "name": "nOpenAiOutputTokens",
+   "description": "OpenAI output tokens used by the FSD run. Example: 400.",
+   "type": "NUMBER",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "NUMBER",
+    "number": "0"
+   }
+  },
+  {
+   "name": "sTokenSummary",
+   "description": "The token usage summary shown in the message box at the end: steps, stop reason and TypeSafe/OpenAI token counts.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sSessionName",
+   "description": "Internal: name of the browser session shared by every action.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": "SauceDemoFSDOne"
+   }
+  },
+  {
+   "name": "dResult",
+   "description": "Internal: result dictionary of the non-FSD actions (result, status, elapsed_ms, error_message).",
+   "type": "DICTIONARY",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "subtype": "STRING"
+  },
+  {
+   "name": "dFsd",
+   "description": "Internal: result dictionary of the FSD run (status, stopReason, numberOfSteps, data, token counts, step1..stepN).",
+   "type": "DICTIONARY",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "subtype": "STRING"
+  },
+  {
+   "name": "sFsdJson",
+   "description": "Internal: the FSD run's extracted data, a JSON text.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sTsIn",
+   "description": "Internal: TypeSafe input token count as text, copied from the FSD result.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sOaIn",
+   "description": "Internal: OpenAI input token count as text, copied from the FSD result.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sOaOut",
+   "description": "Internal: OpenAI output token count as text, copied from the FSD result.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  }
+ ],
+ "packages": [
+  {
+   "name": "Boolean",
+   "version": "2.13.3",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Comment",
+   "version": "2.17.0",
+   "settingsAttributes": []
+  },
+  {
+   "name": "ErrorHandler",
+   "version": "2.13.0-20241115-120032",
+   "settingsAttributes": []
+  },
+  {
+   "name": "If",
+   "version": "3.8.0-20241115-115929",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Json",
+   "version": "1.12.0",
+   "settingsAttributes": []
+  },
+  {
+   "name": "MessageBox",
+   "version": "3.8.1",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Number",
+   "version": "3.11.5",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Step",
+   "version": "2.7.0",
+   "settingsAttributes": []
+  },
+  {
+   "name": "String",
+   "version": "5.13.0",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Universal Web Automation",
+   "version": "2.11.196",
+   "settingsAttributes": []
+  }
+ ],
+ "properties": {
+  "botCodeVersion": "7",
+  "improvedNumberSupport": true,
+  "timeout": "0s",
+  "automationPriority": "PRIORITY_MEDIUM",
+  "runInChildWindow": false,
+  "runInChildWindowMode": "DESKTOP"
+ },
+ "workItemTemplateName": null
+}

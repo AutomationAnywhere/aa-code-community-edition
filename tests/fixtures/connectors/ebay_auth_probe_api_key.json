@@ -1,0 +1,36 @@
+{
+ "name": "Claude eBay Auth Probe",
+ "description": "Probe for authentication shape",
+ "version": "",
+ "icon": {
+  "name": "SYSTEM DEFAULT ICON.svg",
+  "format": "svg",
+  "data": "(default icon image stripped)",
+  "isSystemDefault": true
+ },
+ "baseUrl": {
+  "raw": "https://api.ebay.com",
+  "protocol": "",
+  "host": "",
+  "port": 0
+ },
+ "authAction": {
+  "authType": "API_KEY",
+  "apiAuth": {
+   "location": "HEADER",
+   "header": [
+    {
+     "keyName": "Authorization",
+     "prefix": "Bearer "
+    }
+   ]
+  },
+  "error": {
+   "hasError": false,
+   "errors": []
+  }
+ },
+ "apiType": "REST",
+ "actions": [],
+ "connectorVersion": 1
+}

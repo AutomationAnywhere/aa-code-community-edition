@@ -1,0 +1,675 @@
+{
+ "triggers": [],
+ "nodes": [
+  {
+   "uid": "6de94c5e-45a0-4f00-8f78-e4455b2a2ab3",
+   "commandName": "step",
+   "packageName": "Step",
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Get a post"
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "a47b51f3-91cc-479c-9307-82c976442ccb",
+     "commandName": "GetAPost",
+     "packageName": "Claude JSONPlaceholder",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "session",
+       "value": {
+        "type": "STRING",
+        "string": "Default"
+       }
+      },
+      {
+       "name": "baseUrl",
+       "value": {
+        "type": "STRING",
+        "string": "https://jsonplaceholder.typicode.com"
+       }
+      },
+      {
+       "name": "id3",
+       "value": {
+        "type": "STRING",
+        "string": "3"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "dPost"
+     }
+    },
+    {
+     "uid": "db74c993-e9a7-45c5-96e7-0561200311d0",
+     "commandName": "assign",
+     "packageName": "String",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "sourceString",
+       "value": {
+        "type": "STRING",
+        "expression": "$dPost{title}$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "sPostTitle"
+     }
+    },
+    {
+     "uid": "aaacb896-c987-4d2d-a6b7-1f8e336f19e1",
+     "commandName": "assignToNumber",
+     "packageName": "Number",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "input",
+       "value": {
+        "type": "NUMBER",
+        "expression": "$dPost{statusCode}$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "nGetStatus"
+     }
+    }
+   ]
+  },
+  {
+   "uid": "b95c3765-68e3-4ea7-86f9-04ffc7241ae1",
+   "commandName": "step",
+   "packageName": "Step",
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Create a post"
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "6dc7fc52-be94-45d3-b952-92fe5b8fa6d2",
+     "commandName": "CreateAPost",
+     "packageName": "Claude JSONPlaceholder",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "session",
+       "value": {
+        "type": "STRING",
+        "string": "Default"
+       }
+      },
+      {
+       "name": "baseUrl",
+       "value": {
+        "type": "STRING",
+        "string": "https://jsonplaceholder.typicode.com"
+       }
+      },
+      {
+       "name": "userid3",
+       "value": {
+        "type": "NUMBER",
+        "number": "7"
+       }
+      },
+      {
+       "name": "title4",
+       "value": {
+        "type": "STRING",
+        "string": "Hello from the plugin"
+       }
+      },
+      {
+       "name": "body5",
+       "value": {
+        "type": "STRING",
+        "string": "A body"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "dCreated"
+     }
+    },
+    {
+     "uid": "ac2b13d2-b587-48ee-9dd4-9506b2461df4",
+     "commandName": "assignToNumber",
+     "packageName": "Number",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "input",
+       "value": {
+        "type": "NUMBER",
+        "expression": "$dCreated{id}$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "nCreatedId"
+     }
+    },
+    {
+     "uid": "1af585af-02a5-4d97-b4bd-5ff0e4628491",
+     "commandName": "assignToNumber",
+     "packageName": "Number",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "input",
+       "value": {
+        "type": "NUMBER",
+        "expression": "$dCreated{statusCode}$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "nCreateStatus"
+     }
+    }
+   ]
+  },
+  {
+   "uid": "8dfb3851-f3df-4fdc-a196-6c2c5cfc4dd8",
+   "commandName": "step",
+   "packageName": "Step",
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "List one user's posts"
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "59aa08c2-a96b-4cd3-9643-2245324068a2",
+     "commandName": "ListPosts",
+     "packageName": "Claude JSONPlaceholder",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "session",
+       "value": {
+        "type": "STRING",
+        "string": "Default"
+       }
+      },
+      {
+       "name": "baseUrl",
+       "value": {
+        "type": "STRING",
+        "string": "https://jsonplaceholder.typicode.com"
+       }
+      },
+      {
+       "name": "userid3",
+       "value": {
+        "type": "STRING",
+        "string": "2"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "dList"
+     }
+    },
+    {
+     "uid": "b157f4d4-040d-481b-a009-a91f81bea7bd",
+     "commandName": "assignToNumber",
+     "packageName": "Number",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "input",
+       "value": {
+        "type": "NUMBER",
+        "expression": "$dList{statusCode}$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "nListStatus"
+     }
+    }
+   ]
+  },
+  {
+   "uid": "6929b823-53b9-4fd1-b46a-f09059a261ac",
+   "commandName": "step",
+   "packageName": "Step",
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Get a user"
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "f80658e8-6978-4e7e-979e-2e8850d49252",
+     "commandName": "GetAUser",
+     "packageName": "Claude JSONPlaceholder",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "session",
+       "value": {
+        "type": "STRING",
+        "string": "Default"
+       }
+      },
+      {
+       "name": "baseUrl",
+       "value": {
+        "type": "STRING",
+        "string": "https://jsonplaceholder.typicode.com"
+       }
+      },
+      {
+       "name": "id3",
+       "value": {
+        "type": "STRING",
+        "string": "5"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "dUser"
+     }
+    },
+    {
+     "uid": "b5859b0d-fd42-4994-9bce-cd9b7e78aee5",
+     "commandName": "assign",
+     "packageName": "String",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "sourceString",
+       "value": {
+        "type": "STRING",
+        "expression": "$dUser{email}$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "sUserEmail"
+     }
+    }
+   ]
+  },
+  {
+   "uid": "cca4b132-ddd3-48ad-a25f-f339855be9ee",
+   "commandName": "step",
+   "packageName": "Step",
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Update a post"
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "fdcc66f0-71f4-4aad-9121-c69683d08c99",
+     "commandName": "UpdateAPost",
+     "packageName": "Claude JSONPlaceholder",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "session",
+       "value": {
+        "type": "STRING",
+        "string": "Default"
+       }
+      },
+      {
+       "name": "baseUrl",
+       "value": {
+        "type": "STRING",
+        "string": "https://jsonplaceholder.typicode.com"
+       }
+      },
+      {
+       "name": "id3",
+       "value": {
+        "type": "STRING",
+        "string": "3"
+       }
+      },
+      {
+       "name": "userid4",
+       "value": {
+        "type": "NUMBER",
+        "number": "1"
+       }
+      },
+      {
+       "name": "title5",
+       "value": {
+        "type": "STRING",
+        "string": "New title"
+       }
+      },
+      {
+       "name": "body6",
+       "value": {
+        "type": "STRING",
+        "string": "New body"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "dUpdated"
+     }
+    },
+    {
+     "uid": "0f3d5382-d84c-4d66-98aa-e45873ee5c53",
+     "commandName": "assign",
+     "packageName": "String",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "sourceString",
+       "value": {
+        "type": "STRING",
+        "expression": "$dUpdated{title}$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "sUpdatedTitle"
+     }
+    }
+   ]
+  },
+  {
+   "uid": "ccefd1b8-685e-484d-a451-64c6cf44bb2f",
+   "commandName": "step",
+   "packageName": "Step",
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Delete a post"
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "829c75f4-4e77-4392-a8b6-19a39fed1bf3",
+     "commandName": "DeleteAPost",
+     "packageName": "Claude JSONPlaceholder",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "session",
+       "value": {
+        "type": "STRING",
+        "string": "Default"
+       }
+      },
+      {
+       "name": "baseUrl",
+       "value": {
+        "type": "STRING",
+        "string": "https://jsonplaceholder.typicode.com"
+       }
+      },
+      {
+       "name": "id3",
+       "value": {
+        "type": "STRING",
+        "string": "3"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "dDeleted"
+     }
+    },
+    {
+     "uid": "f2d91504-d6ea-4c21-b197-54ec3d9d8e7c",
+     "commandName": "assignToNumber",
+     "packageName": "Number",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "input",
+       "value": {
+        "type": "NUMBER",
+        "expression": "$dDeleted{statusCode}$"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "nDeleteStatus"
+     }
+    }
+   ]
+  }
+ ],
+ "variables": [
+  {
+   "name": "dPost",
+   "description": "Internal: connector response.",
+   "type": "DICTIONARY",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "subtype": "ANY"
+  },
+  {
+   "name": "dCreated",
+   "description": "Internal: connector response.",
+   "type": "DICTIONARY",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "subtype": "ANY"
+  },
+  {
+   "name": "dList",
+   "description": "Internal: connector response.",
+   "type": "DICTIONARY",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "subtype": "ANY"
+  },
+  {
+   "name": "dUser",
+   "description": "Internal: connector response.",
+   "type": "DICTIONARY",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "subtype": "ANY"
+  },
+  {
+   "name": "dUpdated",
+   "description": "Internal: connector response.",
+   "type": "DICTIONARY",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "subtype": "ANY"
+  },
+  {
+   "name": "dDeleted",
+   "description": "Internal: connector response.",
+   "type": "DICTIONARY",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "subtype": "ANY"
+  },
+  {
+   "name": "sPostTitle",
+   "description": "Output: PostTitle.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "nGetStatus",
+   "description": "Output: GetStatus.",
+   "type": "NUMBER",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "NUMBER",
+    "number": "0"
+   }
+  },
+  {
+   "name": "nCreatedId",
+   "description": "Output: CreatedId.",
+   "type": "NUMBER",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "NUMBER",
+    "number": "0"
+   }
+  },
+  {
+   "name": "nCreateStatus",
+   "description": "Output: CreateStatus.",
+   "type": "NUMBER",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "NUMBER",
+    "number": "0"
+   }
+  },
+  {
+   "name": "nListStatus",
+   "description": "Output: ListStatus.",
+   "type": "NUMBER",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "NUMBER",
+    "number": "0"
+   }
+  },
+  {
+   "name": "sUserEmail",
+   "description": "Output: UserEmail.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sUpdatedTitle",
+   "description": "Output: UpdatedTitle.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "nDeleteStatus",
+   "description": "Output: DeleteStatus.",
+   "type": "NUMBER",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "NUMBER",
+    "number": "0"
+   }
+  }
+ ],
+ "packages": [
+  {
+   "name": "Claude JSONPlaceholder",
+   "version": "1.0.1",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Number",
+   "version": "3.11.5",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Step",
+   "version": "2.7.0",
+   "settingsAttributes": []
+  },
+  {
+   "name": "String",
+   "version": "5.13.0",
+   "settingsAttributes": []
+  }
+ ],
+ "properties": {
+  "botCodeVersion": "7",
+  "improvedNumberSupport": true,
+  "timeout": "0s",
+  "automationPriority": "PRIORITY_MEDIUM",
+  "runInChildWindow": false,
+  "runInChildWindowMode": "DESKTOP"
+ },
+ "workItemTemplateName": null
+}

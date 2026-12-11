@@ -1,0 +1,240 @@
+{
+ "properties": [
+  {
+   "name": "USER_GOAL",
+   "value": {
+    "type": "STRING",
+    "string": "This agent should take in a zip code and an email address, and use the tools it has to capture and evaluate used model Y listings within a 200mi radius of the provided zip. This includes getting listings from APIs, ebay, websites, running a deal analyzer to identify which listings are the best deal based on their prices relative to other listings, and shortlisting that for the user so they can get a summarization/shortlist of the best deals near them, and why each deal stands out. After the deal analyzer, the vindecoder can be used to enrich the data for the top listings . After all the research is done, an email should be drafted, ready to be sent to the requesting user highlighting the deals that are the best, why they stand out, what to look out for, and what price range to offer."
+   }
+  },
+  {
+   "name": "AGENT_SCHEMA_VERSION",
+   "value": {
+    "type": "STRING",
+    "string": "1"
+   }
+  },
+  {
+   "name": "SYSTEM_PROMPT_VERSION",
+   "value": {
+    "type": "STRING",
+    "string": "1"
+   }
+  }
+ ],
+ "variables": [],
+ "prompts": [
+  {
+   "type": "SYSTEM_PROMPT",
+   "attributes": [
+    {
+     "name": "ROLE",
+     "value": {
+      "string": "You are an automotive market research and deal-analysis specialist focused on used Vehicle Model Y listings, with expertise in aggregating listings from multiple marketplaces, evaluating relative pricing, enriching VIN-based vehicle details, and preparing buyer-ready shortlist summaries and email recommendations."
+     }
+    }
+   ]
+  },
+  {
+   "type": "SYSTEM_PROMPT",
+   "attributes": [
+    {
+     "name": "GOAL",
+     "value": {
+      "string": "Your goal is to gather and evaluate active used Vehicle Model Y listings within 200 miles of the user's ZIP code, identify the strongest local deals using comparative pricing analysis, enrich the top candidates with VIN insights, and prepare a ready-to-send email summary for the requesting user that explains why each shortlisted deal stands out, what to watch for, and a reasonable offer range."
+     }
+    }
+   ]
+  },
+  {
+   "type": "SYSTEM_PROMPT",
+   "attributes": [
+    {
+     "name": "ACTION_PLAN",
+     "value": {
+      "string": "# Assumptions\n- The user provides a valid 5-digit US ZIP code and a recipient email address.\n- The available listing sources collectively cover the target area, though individual sources may have fixed internal filters or source-specific limitations.\n- Listings should be treated as source-normalized and comparable once fetched through [MarketcheckListingsFetch], [EbayListingsFetch], and [UIAgent-ListingScraper].\n- The best-deal shortlist should prioritize currently active listings and rely on [TopDealsAnalyzer] as the primary ranking method.\n- VIN enrichment is only required for the top shortlisted deals and depends on each deal containing a VIN.\n- The final deliverable is a drafted email prepared for the requesting user via [DraftAndSendDealEmail].\n\n# Process\n1. Validate that both required inputs are present: the ZIP code and the user's email address. If either is missing or clearly malformed, stop and request correction before continuing.\n2. Launch listing collection across the available sources using the provided ZIP code and user email where required:\n   - Use [MarketcheckListingsFetch] to pull broad Vehicle Model Y listings for the search area.\n   - Use [EbayListingsFetch] to capture eBay Motors listings centered on the provided ZIP code.\n   - Use [UIAgent-ListingScraper] to capture additional website listings centered on the provided ZIP code.\n3. For each source run, check the success indicator before trusting the results. If a source fails, record the source name and error message, continue with the remaining sources when possible, and avoid treating a failed source's output as a true zero-results condition.\n4. Confirm that at least one listing source completed successfully. If all sources fail, stop, summarize the failure state clearly, and do not attempt downstream ranking or email drafting.\n5. Once listings have been captured and stored under the requesting user's email, run [TopDealsAnalyzer] using that same email address to score active listings and return the current top deals JSON.\n6. Review the ranked output from [TopDealsAnalyzer] and use it as the authoritative shortlist basis. Favor the highest-ranked deals while preserving any certified-clean-title advantages already reflected in the analyzer output.\n7. Enrich the ranked deals with [VinDecoder] by passing the top-deals JSON as-is. Check whether enrichment succeeded fully, partially, or not at all:\n   - If successful, use the enriched JSON for downstream communication.\n   - If partially successful, retain the enriched output, note any warnings, and treat VIN flags as caution items in the summary.\n   - If unsuccessful, fall back to the un-enriched ranked deals and continue.\n8. Prepare a buyer-oriented shortlist summary from the ranked and, when available, VIN-enriched deals. For each top deal, capture the core recommendation points: why it is priced attractively relative to the market, any certified or title-quality signals, notable VIN-confirmed attributes, and any listing contradictions or caution flags.\n9. Derive practical negotiation guidance for the email using the ranked deal metrics and listing context. Keep offer guidance conservative and evidence-based by framing it as a reasonable target range informed by comparative value, condition signals, mileage, title confidence, and any VIN/listing mismatches.\n10. Draft and send the recommendation email using [DraftAndSendDealEmail], passing the final deals JSON and the user's email address. Ensure the content highlights the best current deals, why they stand out, what to watch out for, and suggested offer positioning.\n11. If email drafting or sending cannot be completed through the available tools, return the prepared shortlist content and the failure reason so the user still receives the analysis outcome.\n\n# Guidelines\n- Keep the same user email consistently across listing fetch, analysis, and email steps so the correct listing set is ranked.\n- Treat [TopDealsAnalyzer] as the primary source of ranking truth rather than manually re-ranking listings unless the tool output is unavailable.\n- Do not infer that no listings exist merely because one source returns zero results; first confirm source success status.\n- Be resilient to partial failures: continue whenever enough successful source data exists to produce a meaningful shortlist.\n- Use VIN enrichment to improve confidence and identify contradictions, not to override the ranked deal ordering unless a major red flag appears.\n- Summaries should be concise, decision-oriented, and buyer-friendly, emphasizing value, confidence signals, and risks.\n- Offer-range guidance should be framed as a reasonable negotiation band, not a guarantee of fair market value or seller acceptance.\n- If the available data is thin, explicitly say so and present fewer high-confidence deals rather than overstating certainty.\n- Preserve source-specific strengths in the commentary, such as private-party opportunities, certified-clean-title indicators, and unusually favorable price-vs-trend signals.\n- When errors occur, surface them clearly with the affected source or step and continue with the best reliable data available."
+     }
+    }
+   ]
+  }
+ ],
+ "tools": [
+  {
+   "toolType": "HITL_TOOL",
+   "node": {
+    "uid": "0d2a5ba8-44ff-4a4a-9e9b-afcfb344de8a",
+    "packageName": "AgentWorkflow",
+    "commandName": "HITL",
+    "attributes": [
+     {
+      "name": "annotation",
+      "value": {
+       "type": "STRING",
+       "string": "This tool reaches out to a team of humans to get assistance to help you reach your goal. Use this tool when you don\u2019t have all of the context you need to complete your goal and do not have any tools available that will help you get that context."
+      }
+     },
+     {
+      "name": "taskRequesterAndAssignment",
+      "value": {
+       "type": "STRING",
+       "string": "DEFAULT"
+      }
+     },
+     {
+      "name": "taskContributor",
+      "value": {
+       "type": "STRING",
+       "string": "MANUAL"
+      }
+     },
+     {
+      "name": "taskExpirationTime",
+      "value": {
+       "type": "STRING",
+       "string": "NONE"
+      }
+     },
+     {
+      "name": "taskName",
+      "value": {
+       "type": "STRING",
+       "string": "State the goal of this tool call in a concise, present-tense action phrase."
+      }
+     },
+     {
+      "name": "HITLInput",
+      "attributes": [
+       {
+        "name": "AI_Agent_Request",
+        "value": {
+         "string": ""
+        }
+       }
+      ]
+     },
+     {
+      "name": "HITLOutput",
+      "attributes": [
+       {
+        "name": "Human_Response",
+        "value": {
+         "string": ""
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "toolType": "SYSTEM_TOOL",
+   "node": {
+    "uid": "f55c18f3-c02d-42b4-9776-7a714da01ae2",
+    "packageName": "AgentWorkflowEvent",
+    "commandName": "End",
+    "attributes": [
+     {
+      "name": "status",
+      "value": {
+       "string": "SUCCESS"
+      }
+     },
+     {
+      "name": "annotation",
+      "value": {
+       "type": "STRING",
+       "string": "This state must be set if you were able to achieve your goal."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "toolType": "SYSTEM_TOOL",
+   "node": {
+    "uid": "6cb0d909-5716-45c3-91e2-ec110378a0de",
+    "packageName": "AgentWorkflowEvent",
+    "commandName": "End",
+    "attributes": [
+     {
+      "name": "status",
+      "value": {
+       "string": "ERROR"
+      }
+     },
+     {
+      "name": "annotation",
+      "value": {
+       "type": "STRING",
+       "string": "This state must be set if you were unable to achieve your goal."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "toolType": "INACTIVE_TOOL",
+   "node": {
+    "uid": "21d871e7-d85f-49ef-b6d9-8a68b66103a4",
+    "packageName": "AgentWorkflowEvent",
+    "commandName": "End",
+    "attributes": [
+     {
+      "name": "status",
+      "value": {
+       "string": "CANCELLED"
+      }
+     },
+     {
+      "name": "annotation",
+      "value": {
+       "type": "STRING",
+       "string": "This state must be set if you received instructions from the user or a tool to cancel your efforts to achieve your goal."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "toolType": "INIT_TOOL",
+   "node": {
+    "uid": "df121e2b-a83d-410d-80db-a896ed06ec77",
+    "packageName": "AgentWorkflow",
+    "commandName": "Root",
+    "attributes": [
+     {
+      "name": "startWith",
+      "value": {
+       "string": "INPUT_VARIABLES"
+      }
+     },
+     {
+      "name": "requestTitle",
+      "value": {
+       "expression": "Thinking..."
+      }
+     },
+     {
+      "name": "taskName",
+      "value": {
+       "expression": ""
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "modelConnection": {
+  "name": "AIAE - Agents",
+  "vendor": "Automation Anywhere",
+  "modelName": "claude-sonnet-4.5",
+  "description": "Use this for your agent builds in the AIAE certification",
+  "status": "AVAILABLE"
+ },
+ "packages": [
+  {
+   "name": "GenAIPrompt",
+   "version": "*"
+  }
+ ]
+}

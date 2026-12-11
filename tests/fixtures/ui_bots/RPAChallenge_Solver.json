@@ -1,0 +1,1482 @@
+{
+ "triggers": [],
+ "nodes": [
+  {
+   "uid": "c35907b9-0645-427c-907a-0aad608b6d7d",
+   "commandName": "step",
+   "packageName": "Step",
+   "disabled": false,
+   "attributes": [
+    {
+     "name": "title",
+     "value": {
+      "type": "STRING",
+      "string": "Initialize outputs, counters and file path"
+     }
+    }
+   ],
+   "children": [
+    {
+     "uid": "c0ceef6d-6100-4d1c-a0a5-0e0a640f1026",
+     "commandName": "assign",
+     "packageName": "Boolean",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "source",
+       "value": {
+        "type": "STRING",
+        "string": "constant"
+       }
+      },
+      {
+       "name": "userDefined",
+       "value": {
+        "type": "STRING",
+        "string": "true"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "bSuccess"
+     }
+    },
+    {
+     "uid": "155f04a5-49d4-4383-b5dd-fbf389d725c1",
+     "commandName": "assign",
+     "packageName": "String",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "sourceString",
+       "value": {
+        "type": "STRING",
+        "string": ""
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "sErrorMessage"
+     }
+    },
+    {
+     "uid": "36b85b4e-5c6a-4093-9127-225ab40abe09",
+     "commandName": "assign",
+     "packageName": "String",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "sourceString",
+       "value": {
+        "type": "STRING",
+        "string": ""
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "sResultMessage"
+     }
+    },
+    {
+     "uid": "2d388dcc-9de2-4a47-8a81-3d426e2f5dc3",
+     "commandName": "assignToNumber",
+     "packageName": "Number",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "input",
+       "value": {
+        "type": "NUMBER",
+        "number": "2"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "nRow"
+     }
+    },
+    {
+     "uid": "d2be63d9-2bef-46b0-8014-77dacbf6349c",
+     "commandName": "assignToNumber",
+     "packageName": "Number",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "input",
+       "value": {
+        "type": "NUMBER",
+        "number": "10"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "nRemaining"
+     }
+    },
+    {
+     "uid": "f6d6ae81-1f10-41c7-9a73-377f0a7a1f16",
+     "commandName": "systemInformation",
+     "packageName": "System",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "variableOption",
+       "value": {
+        "type": "STRING",
+        "string": "BY_TEXT"
+       }
+      },
+      {
+       "name": "systemNameByText",
+       "value": {
+        "type": "STRING",
+        "string": "USERPROFILE"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "sUserProfile"
+     }
+    },
+    {
+     "uid": "dd849dbc-a653-4ea6-a033-df98b36f21f4",
+     "commandName": "assign",
+     "packageName": "String",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "sourceString",
+       "value": {
+        "type": "STRING",
+        "expression": "$sUserProfile$\\Downloads\\rpachallenge.xlsx"
+       }
+      }
+     ],
+     "returnTo": {
+      "type": "VARIABLE",
+      "variableName": "sExcelPath"
+     }
+    }
+   ]
+  },
+  {
+   "uid": "51fddcea-ac0c-4c88-925f-4f42ba966af1",
+   "commandName": "try",
+   "packageName": "ErrorHandler",
+   "children": [
+    {
+     "uid": "ceffa345-1f3c-40b4-9b90-0e9636e719b5",
+     "commandName": "step",
+     "packageName": "Step",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "title",
+       "value": {
+        "type": "STRING",
+        "string": "Open the site in Chrome"
+       }
+      }
+     ],
+     "children": [
+      {
+       "uid": "6ef0e3b8-5041-42ed-912b-b5f0fbe6aad9",
+       "commandName": "StartSessionWebAutomation",
+       "packageName": "BrowserAutomation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "browser",
+         "value": {
+          "type": "STRING",
+          "string": "CHROME"
+         }
+        },
+        {
+         "name": "headless",
+         "value": {
+          "type": "BOOLEAN",
+          "boolean": false
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "SESSION",
+        "sessionName": {
+         "type": "STRING",
+         "string": "Browser"
+        },
+        "sessionTarget": "LOCAL"
+       }
+      },
+      {
+       "uid": "332e6f03-e1d7-4d57-b6e5-05f87fb07324",
+       "commandName": "openurl",
+       "packageName": "BrowserAutomation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "session",
+         "value": {
+          "type": "SESSION",
+          "sessionName": {
+           "type": "STRING",
+           "string": "Browser"
+          }
+         }
+        },
+        {
+         "name": "url",
+         "value": {
+          "type": "STRING",
+          "expression": "$sSiteUrl$"
+         }
+        },
+        {
+         "name": "selectMethod",
+         "value": {
+          "type": "STRING",
+          "string": "maximized"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "uid": "e39015b8-e68e-462c-ba12-009317fae4e7",
+     "commandName": "step",
+     "packageName": "Step",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "title",
+       "value": {
+        "type": "STRING",
+        "string": "Download the Excel workbook"
+       }
+      }
+     ],
+     "children": [
+      {
+       "uid": "56741218-6dcc-4c97-9fb0-b41f51103a55",
+       "commandName": "downloadFile",
+       "packageName": "Browser",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "url",
+         "value": {
+          "type": "STRING",
+          "expression": "$sExcelUrl$"
+         }
+        },
+        {
+         "name": "filePath",
+         "value": {
+          "type": "FILE",
+          "expression": "file://$sExcelPath$"
+         }
+        },
+        {
+         "name": "overwrite",
+         "value": {
+          "type": "BOOLEAN",
+          "boolean": true
+         }
+        },
+        {
+         "name": "version",
+         "value": {
+          "type": "NUMBER",
+          "number": "3810"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "uid": "42aaef9a-4ef1-4219-9e6e-c21c5c4a20f4",
+     "commandName": "step",
+     "packageName": "Step",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "title",
+       "value": {
+        "type": "STRING",
+        "string": "Click Start on the challenge page"
+       }
+      }
+     ],
+     "children": [
+      {
+       "uid": "1f9d6d89-6d52-4563-aff2-057e45ad9d3c",
+       "commandName": "elementloaded",
+       "packageName": "BrowserAutomation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "session",
+         "value": {
+          "type": "SESSION",
+          "sessionName": {
+           "type": "STRING",
+           "string": "Browser"
+          }
+         }
+        },
+        {
+         "name": "search",
+         "value": {
+          "type": "STRING",
+          "string": "button.uiColorButton"
+         }
+        },
+        {
+         "name": "type",
+         "value": {
+          "type": "STRING",
+          "string": "CSS"
+         }
+        },
+        {
+         "name": "timeout",
+         "value": {
+          "type": "NUMBER",
+          "number": "30"
+         }
+        },
+        {
+         "name": "attribute",
+         "value": {
+          "type": "STRING",
+          "string": "id"
+         }
+        }
+       ]
+      },
+      {
+       "uid": "cecfd1d9-faa4-4a3e-9d9f-adbf294f39a7",
+       "commandName": "executejs",
+       "packageName": "BrowserAutomation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "session",
+         "value": {
+          "type": "SESSION",
+          "sessionName": {
+           "type": "STRING",
+           "string": "Browser"
+          }
+         }
+        },
+        {
+         "name": "js",
+         "value": {
+          "type": "STRING",
+          "string": "document.querySelector('button.uiColorButton').click(); return true;"
+         }
+        }
+       ]
+      },
+      {
+       "uid": "1b56c2e7-d91b-4aa6-b004-f558d77c24f6",
+       "commandName": "elementloaded",
+       "packageName": "BrowserAutomation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "session",
+         "value": {
+          "type": "SESSION",
+          "sessionName": {
+           "type": "STRING",
+           "string": "Browser"
+          }
+         }
+        },
+        {
+         "name": "search",
+         "value": {
+          "type": "STRING",
+          "string": "input[ng-reflect-name=\"labelFirstName\"]"
+         }
+        },
+        {
+         "name": "type",
+         "value": {
+          "type": "STRING",
+          "string": "CSS"
+         }
+        },
+        {
+         "name": "timeout",
+         "value": {
+          "type": "NUMBER",
+          "number": "30"
+         }
+        },
+        {
+         "name": "attribute",
+         "value": {
+          "type": "STRING",
+          "string": "id"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "uid": "17e8517b-82be-4416-8b5f-99dd93d91fd3",
+     "commandName": "step",
+     "packageName": "Step",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "title",
+       "value": {
+        "type": "STRING",
+        "string": "Open the workbook"
+       }
+      }
+     ],
+     "children": [
+      {
+       "uid": "661a4e7f-9e13-4f49-a66f-20c7b7857ebe",
+       "commandName": "OpenSpreadsheet",
+       "packageName": "Excel_MS",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "excelSourceOption",
+         "value": {
+          "type": "STRING",
+          "string": "desktopfilepath"
+         }
+        },
+        {
+         "name": "filePath",
+         "value": {
+          "type": "FILE",
+          "expression": "file://$sExcelPath$"
+         }
+        },
+        {
+         "name": "containsHeader",
+         "value": {
+          "type": "BOOLEAN",
+          "boolean": false
+         }
+        },
+        {
+         "name": "isSpecificSheet",
+         "value": {
+          "type": "BOOLEAN",
+          "boolean": false
+         }
+        },
+        {
+         "name": "fileAccessMode",
+         "value": {
+          "type": "STRING",
+          "string": "READ_ONLY"
+         }
+        },
+        {
+         "name": "isSecure",
+         "value": {
+          "type": "BOOLEAN",
+          "boolean": false
+         }
+        },
+        {
+         "name": "loadAddIns",
+         "value": {
+          "type": "BOOLEAN",
+          "boolean": false
+         }
+        },
+        {
+         "name": "setSensitivity",
+         "value": {
+          "type": "BOOLEAN",
+          "boolean": false
+         }
+        },
+        {
+         "name": "disableUpdateLinks",
+         "value": {
+          "type": "BOOLEAN",
+          "boolean": false
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "SESSION",
+        "sessionName": {
+         "type": "STRING",
+         "string": "Challenge"
+        },
+        "sessionTarget": "LOCAL"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "77c77919-2951-41da-abff-4f163d4ac3f0",
+     "commandName": "step",
+     "packageName": "Step",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "title",
+       "value": {
+        "type": "STRING",
+        "string": "Enter all 10 rows"
+       }
+      }
+     ],
+     "children": [
+      {
+       "uid": "4b4140fd-9554-426e-9ce9-44609c36e9e4",
+       "commandName": "loop.commands.start",
+       "packageName": "Loop",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "loopType",
+         "value": {
+          "type": "STRING",
+          "string": "WHILE"
+         }
+        },
+        {
+         "name": "condition",
+         "attributes": [
+          {
+           "name": "variable",
+           "value": {
+            "type": "NUMBER",
+            "expression": "$nRemaining$"
+           }
+          },
+          {
+           "name": "operator",
+           "value": {
+            "type": "STRING",
+            "string": "GT"
+           }
+          },
+          {
+           "name": "value",
+           "value": {
+            "type": "NUMBER",
+            "number": "0"
+           }
+          }
+         ],
+         "value": {
+          "type": "CONDITIONAL",
+          "conditionalName": "numberVariable",
+          "packageName": "Number"
+         }
+        }
+       ],
+       "children": [
+        {
+         "uid": "53eaffd6-b194-480d-a639-1d98615e418b",
+         "commandName": "step",
+         "packageName": "Step",
+         "disabled": false,
+         "attributes": [
+          {
+           "name": "title",
+           "value": {
+            "type": "STRING",
+            "string": "Enter one row"
+           }
+          }
+         ],
+         "children": [
+          {
+           "uid": "3fc94c70-db55-4f1f-90a5-f65ccb5032b2",
+           "commandName": "GetSingleCell",
+           "packageName": "Excel_MS",
+           "disabled": false,
+           "attributes": [
+            {
+             "name": "activeCell",
+             "value": {
+              "type": "STRING",
+              "string": "false"
+             }
+            },
+            {
+             "name": "cell",
+             "value": {
+              "type": "STRING",
+              "expression": "A$nRow.Number:toString$"
+             }
+            },
+            {
+             "name": "readOption",
+             "value": {
+              "type": "STRING",
+              "string": "READ_CELL_TEXT"
+             }
+            },
+            {
+             "name": "session",
+             "value": {
+              "type": "SESSION",
+              "sessionName": {
+               "type": "STRING",
+               "string": "Challenge"
+              }
+             }
+            }
+           ],
+           "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "sFirstName"
+           }
+          },
+          {
+           "uid": "537378d1-e9bd-4df9-a015-eec8c9c90023",
+           "commandName": "GetSingleCell",
+           "packageName": "Excel_MS",
+           "disabled": false,
+           "attributes": [
+            {
+             "name": "activeCell",
+             "value": {
+              "type": "STRING",
+              "string": "false"
+             }
+            },
+            {
+             "name": "cell",
+             "value": {
+              "type": "STRING",
+              "expression": "B$nRow.Number:toString$"
+             }
+            },
+            {
+             "name": "readOption",
+             "value": {
+              "type": "STRING",
+              "string": "READ_CELL_TEXT"
+             }
+            },
+            {
+             "name": "session",
+             "value": {
+              "type": "SESSION",
+              "sessionName": {
+               "type": "STRING",
+               "string": "Challenge"
+              }
+             }
+            }
+           ],
+           "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "sLastName"
+           }
+          },
+          {
+           "uid": "fcf7a010-322c-4049-ad52-75696fe51ab1",
+           "commandName": "GetSingleCell",
+           "packageName": "Excel_MS",
+           "disabled": false,
+           "attributes": [
+            {
+             "name": "activeCell",
+             "value": {
+              "type": "STRING",
+              "string": "false"
+             }
+            },
+            {
+             "name": "cell",
+             "value": {
+              "type": "STRING",
+              "expression": "C$nRow.Number:toString$"
+             }
+            },
+            {
+             "name": "readOption",
+             "value": {
+              "type": "STRING",
+              "string": "READ_CELL_TEXT"
+             }
+            },
+            {
+             "name": "session",
+             "value": {
+              "type": "SESSION",
+              "sessionName": {
+               "type": "STRING",
+               "string": "Challenge"
+              }
+             }
+            }
+           ],
+           "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "sCompanyName"
+           }
+          },
+          {
+           "uid": "cf102ff7-af35-4b97-bb55-d416001251fc",
+           "commandName": "GetSingleCell",
+           "packageName": "Excel_MS",
+           "disabled": false,
+           "attributes": [
+            {
+             "name": "activeCell",
+             "value": {
+              "type": "STRING",
+              "string": "false"
+             }
+            },
+            {
+             "name": "cell",
+             "value": {
+              "type": "STRING",
+              "expression": "D$nRow.Number:toString$"
+             }
+            },
+            {
+             "name": "readOption",
+             "value": {
+              "type": "STRING",
+              "string": "READ_CELL_TEXT"
+             }
+            },
+            {
+             "name": "session",
+             "value": {
+              "type": "SESSION",
+              "sessionName": {
+               "type": "STRING",
+               "string": "Challenge"
+              }
+             }
+            }
+           ],
+           "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "sRole"
+           }
+          },
+          {
+           "uid": "40d08b8c-69b1-4358-a714-2352b71c287c",
+           "commandName": "GetSingleCell",
+           "packageName": "Excel_MS",
+           "disabled": false,
+           "attributes": [
+            {
+             "name": "activeCell",
+             "value": {
+              "type": "STRING",
+              "string": "false"
+             }
+            },
+            {
+             "name": "cell",
+             "value": {
+              "type": "STRING",
+              "expression": "E$nRow.Number:toString$"
+             }
+            },
+            {
+             "name": "readOption",
+             "value": {
+              "type": "STRING",
+              "string": "READ_CELL_TEXT"
+             }
+            },
+            {
+             "name": "session",
+             "value": {
+              "type": "SESSION",
+              "sessionName": {
+               "type": "STRING",
+               "string": "Challenge"
+              }
+             }
+            }
+           ],
+           "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "sAddress"
+           }
+          },
+          {
+           "uid": "103b3520-f20c-4686-8435-3d5b6018ab04",
+           "commandName": "GetSingleCell",
+           "packageName": "Excel_MS",
+           "disabled": false,
+           "attributes": [
+            {
+             "name": "activeCell",
+             "value": {
+              "type": "STRING",
+              "string": "false"
+             }
+            },
+            {
+             "name": "cell",
+             "value": {
+              "type": "STRING",
+              "expression": "F$nRow.Number:toString$"
+             }
+            },
+            {
+             "name": "readOption",
+             "value": {
+              "type": "STRING",
+              "string": "READ_CELL_TEXT"
+             }
+            },
+            {
+             "name": "session",
+             "value": {
+              "type": "SESSION",
+              "sessionName": {
+               "type": "STRING",
+               "string": "Challenge"
+              }
+             }
+            }
+           ],
+           "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "sEmail"
+           }
+          },
+          {
+           "uid": "ccfbd2c1-60fc-469f-bfee-6ec3477c23ae",
+           "commandName": "GetSingleCell",
+           "packageName": "Excel_MS",
+           "disabled": false,
+           "attributes": [
+            {
+             "name": "activeCell",
+             "value": {
+              "type": "STRING",
+              "string": "false"
+             }
+            },
+            {
+             "name": "cell",
+             "value": {
+              "type": "STRING",
+              "expression": "G$nRow.Number:toString$"
+             }
+            },
+            {
+             "name": "readOption",
+             "value": {
+              "type": "STRING",
+              "string": "READ_CELL_TEXT"
+             }
+            },
+            {
+             "name": "session",
+             "value": {
+              "type": "SESSION",
+              "sessionName": {
+               "type": "STRING",
+               "string": "Challenge"
+              }
+             }
+            }
+           ],
+           "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "sPhone"
+           }
+          },
+          {
+           "uid": "e471db2f-57e3-4996-a98b-d54f78288654",
+           "commandName": "executejs",
+           "packageName": "BrowserAutomation",
+           "disabled": false,
+           "attributes": [
+            {
+             "name": "session",
+             "value": {
+              "type": "SESSION",
+              "sessionName": {
+               "type": "STRING",
+               "string": "Browser"
+              }
+             }
+            },
+            {
+             "name": "js",
+             "value": {
+              "type": "STRING",
+              "expression": "return (function(){function s(n,v){var e=document.querySelector('input[ng-reflect-name=\"'+n+'\"]');e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));}s('labelFirstName','$sFirstName$');s('labelLastName','$sLastName$');s('labelCompanyName','$sCompanyName$');s('labelRole','$sRole$');s('labelAddress','$sAddress$');s('labelEmail','$sEmail$');s('labelPhone','$sPhone$');document.querySelector('input[type=submit]').click();return true;})();"
+             }
+            }
+           ]
+          },
+          {
+           "uid": "31d906bf-7db9-4d58-af97-ea8dae1ce6ac",
+           "commandName": "assignToNumber",
+           "packageName": "Number",
+           "disabled": false,
+           "attributes": [
+            {
+             "name": "input",
+             "value": {
+              "type": "NUMBER",
+              "expression": "$nRow$ + 1"
+             }
+            }
+           ],
+           "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "nRow"
+           }
+          },
+          {
+           "uid": "092a96a2-d14f-46f2-bbd4-9ff7ff98cd48",
+           "commandName": "assignToNumber",
+           "packageName": "Number",
+           "disabled": false,
+           "attributes": [
+            {
+             "name": "input",
+             "value": {
+              "type": "NUMBER",
+              "expression": "$nRemaining$ + -1"
+             }
+            }
+           ],
+           "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "nRemaining"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "uid": "310ac869-6186-44ac-92fa-c99c3ac6e061",
+     "commandName": "step",
+     "packageName": "Step",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "title",
+       "value": {
+        "type": "STRING",
+        "string": "Read the result message and close"
+       }
+      }
+     ],
+     "children": [
+      {
+       "uid": "47ff728c-37f3-4ad5-88a2-2fb37ea0e425",
+       "commandName": "CloseSpreadsheet",
+       "packageName": "Excel_MS",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "session",
+         "value": {
+          "type": "SESSION",
+          "sessionName": {
+           "type": "STRING",
+           "string": "Challenge"
+          }
+         }
+        },
+        {
+         "name": "isSave",
+         "value": {
+          "type": "BOOLEAN",
+          "boolean": false
+         }
+        },
+        {
+         "name": "isDisplayErrorEnabled",
+         "value": {
+          "type": "BOOLEAN",
+          "boolean": false
+         }
+        }
+       ]
+      },
+      {
+       "uid": "92ab2cda-96d4-4849-b3e4-ab2a2414c7af",
+       "commandName": "gettextelement",
+       "packageName": "BrowserAutomation",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "session",
+         "value": {
+          "type": "SESSION",
+          "sessionName": {
+           "type": "STRING",
+           "string": "Browser"
+          }
+         }
+        },
+        {
+         "name": "search",
+         "value": {
+          "type": "STRING",
+          "string": "div.message2"
+         }
+        },
+        {
+         "name": "type",
+         "value": {
+          "type": "STRING",
+          "string": "CSS"
+         }
+        },
+        {
+         "name": "timeout",
+         "value": {
+          "type": "NUMBER",
+          "number": "10"
+         }
+        },
+        {
+         "name": "attribute",
+         "value": {
+          "type": "STRING",
+          "string": "innerText"
+         }
+        },
+        {
+         "name": "interactionMode",
+         "value": {
+          "type": "STRING",
+          "string": "JAVASCRIPT"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "sResultMessage"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "263edd44-aa8e-4034-a096-c01455e78c6b",
+     "commandName": "step",
+     "packageName": "Step",
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "title",
+       "value": {
+        "type": "STRING",
+        "string": "Keep the browser open for review"
+       }
+      }
+     ],
+     "children": [
+      {
+       "uid": "d6f41028-1b8f-4db8-ac74-7afecac985df",
+       "commandName": "Comment",
+       "packageName": "Comment",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "comment",
+         "value": {
+          "type": "STRING",
+          "string": "The browser session ends when the bot ends, which closes Chrome. A message box holds the bot open until the user clicks OK."
+         }
+        }
+       ]
+      },
+      {
+       "uid": "f2c7e154-3499-4d67-aca8-1abd8f557f85",
+       "commandName": "messageBox",
+       "packageName": "MessageBox",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "title",
+         "value": {
+          "type": "STRING",
+          "string": "RPA Challenge finished"
+         }
+        },
+        {
+         "name": "content",
+         "value": {
+          "type": "STRING",
+          "expression": "$sResultMessage$ -- Review the results in the browser, then click OK. Clicking OK ends the bot and closes the browser."
+         }
+        },
+        {
+         "name": "scrollLines",
+         "value": {
+          "type": "NUMBER",
+          "number": "10"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "disabled": false,
+   "branches": [
+    {
+     "uid": "e5041c2e-67ad-4136-9dec-e589ed5cf693",
+     "commandName": "catch",
+     "packageName": "ErrorHandler",
+     "children": [
+      {
+       "uid": "e6a8af4d-6152-4943-b211-0d06b5a5ecef",
+       "commandName": "assign",
+       "packageName": "Boolean",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "source",
+         "value": {
+          "type": "STRING",
+          "string": "constant"
+         }
+        },
+        {
+         "name": "userDefined",
+         "value": {
+          "type": "STRING",
+          "string": "false"
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "bSuccess"
+       }
+      },
+      {
+       "uid": "04dae86e-e36e-4fe0-9d56-f722ccaca01e",
+       "commandName": "assign",
+       "packageName": "String",
+       "disabled": false,
+       "attributes": [
+        {
+         "name": "sourceString",
+         "value": {
+          "type": "STRING",
+          "string": "The challenge run failed; see this run's log for the underlying error."
+         }
+        }
+       ],
+       "returnTo": {
+        "type": "VARIABLE",
+        "variableName": "sErrorMessage"
+       }
+      }
+     ],
+     "disabled": false,
+     "attributes": [
+      {
+       "name": "exceptionType",
+       "value": {
+        "type": "EXCEPTION",
+        "exceptionName": "BotException",
+        "packageName": "ErrorHandler"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "variables": [
+  {
+   "name": "sSiteUrl",
+   "description": "Address of the RPA Challenge site to open (default https://rpachallenge.com).",
+   "type": "STRING",
+   "readOnly": false,
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": "https://rpachallenge.com"
+   }
+  },
+  {
+   "name": "sExcelUrl",
+   "description": "Direct URL of the challenge workbook to download (default https://rpachallenge.com/assets/downloadFiles/challenge.xlsx).",
+   "type": "STRING",
+   "readOnly": false,
+   "input": true,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": "https://rpachallenge.com/assets/downloadFiles/challenge.xlsx"
+   }
+  },
+  {
+   "name": "bSuccess",
+   "description": "True if every step completed. False means sErrorMessage says what failed and the other outputs may be empty.",
+   "type": "BOOLEAN",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "BOOLEAN",
+    "boolean": "true"
+   }
+  },
+  {
+   "name": "sErrorMessage",
+   "description": "Human-readable failure reason when bSuccess is false; empty string when everything worked.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sResultMessage",
+   "description": "The success-rate message the site shows after the last submit (e.g. 'Your success rate is 100%'); empty if it could not be read.",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": true,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sUserProfile",
+   "description": "Internal: the Windows user's profile folder (USERPROFILE).",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sExcelPath",
+   "description": "Internal: where the workbook is saved (Downloads\\rpachallenge.xlsx).",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "nRow",
+   "description": "Internal: Excel row currently being entered (data starts on row 2).",
+   "type": "NUMBER",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "NUMBER",
+    "number": "0"
+   }
+  },
+  {
+   "name": "nRemaining",
+   "description": "Internal: how many rows are still to be entered.",
+   "type": "NUMBER",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "NUMBER",
+    "number": "0"
+   }
+  },
+  {
+   "name": "sFirstName",
+   "description": "Internal: Excel column A of the current row (form field labelFirstName).",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sLastName",
+   "description": "Internal: Excel column B of the current row (form field labelLastName).",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sCompanyName",
+   "description": "Internal: Excel column C of the current row (form field labelCompanyName).",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sRole",
+   "description": "Internal: Excel column D of the current row (form field labelRole).",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sAddress",
+   "description": "Internal: Excel column E of the current row (form field labelAddress).",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sEmail",
+   "description": "Internal: Excel column F of the current row (form field labelEmail).",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  },
+  {
+   "name": "sPhone",
+   "description": "Internal: Excel column G of the current row (form field labelPhone).",
+   "type": "STRING",
+   "readOnly": false,
+   "input": false,
+   "output": false,
+   "defaultValue": {
+    "type": "STRING",
+    "string": ""
+   }
+  }
+ ],
+ "packages": [
+  {
+   "name": "Boolean",
+   "version": "2.13.3",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Browser",
+   "version": "4.4.4",
+   "settingsAttributes": []
+  },
+  {
+   "name": "BrowserAutomation",
+   "version": "3.4.4",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Comment",
+   "version": "2.17.0",
+   "settingsAttributes": []
+  },
+  {
+   "name": "ErrorHandler",
+   "version": "2.13.0-20241115-120032",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Excel_MS",
+   "version": "6.23.20",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Loop",
+   "version": "3.10.0-20251030-061555",
+   "settingsAttributes": []
+  },
+  {
+   "name": "MessageBox",
+   "version": "3.8.1",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Number",
+   "version": "3.11.5",
+   "settingsAttributes": []
+  },
+  {
+   "name": "Step",
+   "version": "2.7.0",
+   "settingsAttributes": []
+  },
+  {
+   "name": "String",
+   "version": "5.12.6",
+   "settingsAttributes": []
+  },
+  {
+   "name": "System",
+   "version": "3.18.2",
+   "settingsAttributes": []
+  }
+ ],
+ "properties": {
+  "botCodeVersion": "7",
+  "improvedNumberSupport": true,
+  "timeout": "0s",
+  "automationPriority": "PRIORITY_MEDIUM",
+  "runInChildWindow": false,
+  "runInChildWindowMode": "DESKTOP"
+ },
+ "workItemTemplateName": null
+}

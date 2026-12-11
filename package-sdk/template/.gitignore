@@ -1,0 +1,12 @@
+build/
+.gradle/
+out/
+# AA SDK jars are proprietary: copy them into libs/ (new_package.py does this)
+libs/*.jar
+!gradle/wrapper/gradle-wrapper.jar
+.env
+.env.*
+.idea/
+*.iml
+.vscode/
+.DS_Store

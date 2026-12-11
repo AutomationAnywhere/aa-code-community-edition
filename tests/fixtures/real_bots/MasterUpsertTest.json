@@ -1,0 +1,1679 @@
+{
+  "triggers": [],
+  "nodes": [
+    {
+      "uid": "1b3729dc-8c8c-4517-afc4-ec7583f2be1f",
+      "commandName": "step",
+      "packageName": "Step",
+      "disabled": false,
+      "attributes": [
+        {
+          "name": "title",
+          "value": {
+            "type": "STRING",
+            "string": "Test: Marketcheck -> Upsert"
+          }
+        }
+      ],
+      "children": [
+        {
+          "uid": "ea1e831c-e16c-46ce-a9d2-63b353999889",
+          "commandName": "Comment",
+          "packageName": "Comment",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "comment",
+              "value": {
+                "type": "STRING",
+                "string": "Fetch listings from MarketcheckListingsFetch as a real subtask call (ApiTask.runApiTask), not external orchestration."
+              }
+            }
+          ]
+        },
+        {
+          "uid": "1a3c7f6d-97aa-433f-a10c-024aa1536972",
+          "commandName": "runApiTask",
+          "packageName": "ApiTask",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "apitask",
+              "value": {
+                "type": "AUTOMATION",
+                "automation": {
+                  "variables": [
+                    {
+                      "type": "NUMBER",
+                      "subtype": "UNDEFINED",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "name": "SampleNumber"
+                    },
+                    {
+                      "type": "STRING",
+                      "subtype": "UNDEFINED",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "name": "SampleString"
+                    },
+                    {
+                      "type": "NUMBER",
+                      "subtype": "UNDEFINED",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "name": "StartOffset"
+                    },
+                    {
+                      "type": "NUMBER",
+                      "subtype": "UNDEFINED",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "name": "LimitRows"
+                    },
+                    {
+                      "type": "BOOLEAN",
+                      "subtype": "UNDEFINED",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "name": "LoopActive"
+                    },
+                    {
+                      "name": "ApiKey",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": true,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": "REDACTED_MARKETCHECK_API_KEY"
+                      }
+                    },
+                    {
+                      "name": "StateFilter",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": "NC,SC"
+                      }
+                    },
+                    {
+                      "type": "DICTIONARY",
+                      "subtype": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "name": "ApiResponse"
+                    },
+                    {
+                      "name": "ResponseStatus",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "type": "STRING",
+                      "subtype": "UNDEFINED",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "name": "ResponseBody"
+                    },
+                    {
+                      "name": "sNumFound",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "lReturnedListings",
+                      "description": "",
+                      "type": "LIST",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "subtype": "STRING",
+                      "defaultValue": {
+                        "type": "LIST",
+                        "list": []
+                      }
+                    },
+                    {
+                      "name": "nReturnedListingsCount",
+                      "description": "",
+                      "type": "NUMBER",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "NUMBER",
+                        "number": "0"
+                      }
+                    },
+                    {
+                      "name": "sCurrentListItem",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "PriceMin",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "PriceMax",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "dCleanListing",
+                      "description": "",
+                      "type": "DICTIONARY",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "subtype": "ANY",
+                      "defaultValue": {
+                        "type": "DICTIONARY",
+                        "dictionary": []
+                      }
+                    },
+                    {
+                      "name": "sBuildTrim",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sMileage",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sLocation",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sCity",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sState",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "lCleanListings_output",
+                      "description": "Sanitized list of matching vehicle listings from MarketCheck API returned as a list of JSON objects - where each JSON is an entire listing",
+                      "type": "LIST",
+                      "readOnly": false,
+                      "input": false,
+                      "output": true,
+                      "subtype": "STRING",
+                      "defaultValue": {
+                        "type": "LIST",
+                        "list": []
+                      }
+                    },
+                    {
+                      "name": "sCleanListingJSON",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sCarfaxCleanTitle",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sCarfaxOneOwner",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "lCleanListings",
+                      "description": "",
+                      "type": "LIST",
+                      "readOnly": false,
+                      "input": true,
+                      "output": false,
+                      "subtype": "STRING",
+                      "defaultValue": {
+                        "type": "LIST",
+                        "list": []
+                      }
+                    },
+                    {
+                      "name": "sRowOutput",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sCurrentCleanListingsRow",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "valuesClause",
+                      "description": "Collection of all properly formatted clean listings",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "lCleanRowParts",
+                      "description": "",
+                      "type": "LIST",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "subtype": "STRING",
+                      "defaultValue": {
+                        "type": "LIST",
+                        "list": []
+                      }
+                    },
+                    {
+                      "name": "isFirstRow",
+                      "description": "",
+                      "type": "BOOLEAN",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "BOOLEAN",
+                        "boolean": true
+                      }
+                    },
+                    {
+                      "name": "vinListClause",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sSource",
+                      "description": "Source value to indicate to the agent where these listings came from",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": true,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    }
+                  ],
+                  "inputVariables": [],
+                  "outputAnnotations": [],
+                  "inputOptions": [],
+                  "metaData": [],
+                  "inputData": [],
+                  "previewData": [],
+                  "file": {
+                    "type": "FILE",
+                    "string": "repository:///Automation%20Anywhere/Bots/EVScout/Tools/MarketcheckListingsFetch"
+                  }
+                }
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "DICTIONARY",
+            "dictionary": [
+              {
+                "key": "lCleanListings_output",
+                "value": {
+                  "type": "VARIABLE",
+                  "variableName": "lFetchedListings"
+                }
+              },
+              {
+                "key": "sSource",
+                "value": {
+                  "type": "VARIABLE",
+                  "variableName": "sFetchedSource"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "uid": "aa0ca02f-1569-4e66-bbe4-b00be5740ddc",
+          "commandName": "logToServer",
+          "packageName": "LogToFile",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "textToLog",
+              "value": {
+                "type": "STRING",
+                "string": "MasterUpsertTest: marketcheck fetch complete"
+              }
+            },
+            {
+              "name": "variables",
+              "value": {
+                "type": "VARIABLEMAP",
+                "variableMapNames": [
+                  "lfetchedlistings",
+                  "sfetchedsource"
+                ]
+              }
+            },
+            {
+              "name": "tags",
+              "value": {
+                "type": "STRING",
+                "string": ""
+              }
+            },
+            {
+              "name": "logLevel",
+              "value": {
+                "type": "STRING",
+                "string": "Info"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "6fc9852c-d07d-4f45-8553-be667fd1a9ce",
+          "commandName": "Comment",
+          "packageName": "Comment",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "comment",
+              "value": {
+                "type": "STRING",
+                "string": "Feed the fetched listings + source straight into UpsertListings."
+              }
+            }
+          ]
+        },
+        {
+          "uid": "ea1a57a3-440e-4c2c-a751-0c1753e51479",
+          "commandName": "runApiTask",
+          "packageName": "ApiTask",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "apitask",
+              "value": {
+                "type": "AUTOMATION",
+                "automation": {
+                  "variables": [
+                    {
+                      "type": "NUMBER",
+                      "subtype": "UNDEFINED",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "name": "SampleNumber"
+                    },
+                    {
+                      "type": "STRING",
+                      "subtype": "UNDEFINED",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "name": "SampleString"
+                    },
+                    {
+                      "name": "lCleanListings",
+                      "description": "",
+                      "type": "LIST",
+                      "readOnly": false,
+                      "input": true,
+                      "output": false,
+                      "subtype": "STRING",
+                      "defaultValue": {
+                        "type": "LIST",
+                        "list": []
+                      }
+                    },
+                    {
+                      "name": "sRowOutput",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sCurrentCleanListingsRow",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "valuesClause",
+                      "description": "Collection of all properly formatted clean listings",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "lCleanRowParts",
+                      "description": "",
+                      "type": "LIST",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "subtype": "STRING",
+                      "defaultValue": {
+                        "type": "LIST",
+                        "list": []
+                      }
+                    },
+                    {
+                      "name": "isFirstRow",
+                      "description": "",
+                      "type": "BOOLEAN",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "BOOLEAN",
+                        "boolean": true
+                      }
+                    },
+                    {
+                      "name": "vinListClause",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sSource",
+                      "description": "Source that listings came from - marketcheck or scraped are the only options for this value",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": true,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    }
+                  ],
+                  "inputVariables": [
+                    {
+                      "key": "lCleanListings",
+                      "value": {
+                        "type": "LIST",
+                        "expression": "$lFetchedListings$"
+                      }
+                    },
+                    {
+                      "key": "sSource",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$sFetchedSource$"
+                      }
+                    }
+                  ],
+                  "outputAnnotations": [],
+                  "inputOptions": [],
+                  "metaData": [],
+                  "inputData": [],
+                  "previewData": [],
+                  "file": {
+                    "type": "FILE",
+                    "string": "repository:///Automation%20Anywhere/Bots/EVScout/Tools/UpsertListings"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "uid": "d261c3a3-4f9f-44d1-8b84-8518e8c1558d",
+          "commandName": "logToServer",
+          "packageName": "LogToFile",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "textToLog",
+              "value": {
+                "type": "STRING",
+                "string": "MasterUpsertTest: marketcheck upsert complete"
+              }
+            },
+            {
+              "name": "variables",
+              "value": {
+                "type": "VARIABLEMAP",
+                "variableMapNames": []
+              }
+            },
+            {
+              "name": "tags",
+              "value": {
+                "type": "STRING",
+                "string": ""
+              }
+            },
+            {
+              "name": "logLevel",
+              "value": {
+                "type": "STRING",
+                "string": "Info"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "a404f32a-7aab-43bd-b2fe-a58233fa55f9",
+      "commandName": "step",
+      "packageName": "Step",
+      "disabled": false,
+      "attributes": [
+        {
+          "name": "title",
+          "value": {
+            "type": "STRING",
+            "string": "Test: eBay -> Upsert"
+          }
+        }
+      ],
+      "children": [
+        {
+          "uid": "b8462472-c12f-4be3-985e-70e169a4d0ea",
+          "commandName": "Comment",
+          "packageName": "Comment",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "comment",
+              "value": {
+                "type": "STRING",
+                "string": "Fetch listings from EbayListingsFetch as a real subtask call (ApiTask.runApiTask), not external orchestration."
+              }
+            }
+          ]
+        },
+        {
+          "uid": "842f4200-4d5b-43a5-ab54-6112023c4250",
+          "commandName": "runApiTask",
+          "packageName": "ApiTask",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "apitask",
+              "value": {
+                "type": "AUTOMATION",
+                "automation": {
+                  "variables": [
+                    {
+                      "name": "sZipCode",
+                      "description": "US ZIP code to center the search radius on, as a 5-digit string (e.g. \"28031\"). Required. Not validated against a real USPS ZIP list -- an invalid ZIP will simply return zero or unexpected results from eBay, not an error.",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": true,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": "28031"
+                      }
+                    },
+                    {
+                      "name": "nRadiusMiles",
+                      "description": "Search radius in miles around sZipCode, as a positive whole number (e.g. 200). Only listings offering local pickup within this radius are returned -- eBay listings without a pickup option are excluded entirely regardless of distance. Must be at least 1; the bot throws a clear error otherwise.",
+                      "type": "NUMBER",
+                      "readOnly": false,
+                      "input": true,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "NUMBER",
+                        "number": "200"
+                      }
+                    },
+                    {
+                      "name": "sSearchQuery",
+                      "description": "Free-text keyword search passed to eBay Motors (Cars & Trucks category only), e.g. \"Vehicle Model Y\" or \"Ford F150\". Matches the same way eBay\u2019s own search box does -- broader terms return more but less-targeted results. Spaces are handled automatically (URL-encoded internally); no need to pre-encode.",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": true,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": "Vehicle Model Y"
+                      }
+                    },
+                    {
+                      "name": "nMaxPages",
+                      "description": "Hard safety cap on how many pages of results to fetch (50 listings per page), so a search that somehow never terminates naturally can\u2019t run away. NOT the normal way pagination stops -- the bot stops on its own once it has fetched every result eBay reports (via the search response\u2019s own \"total\" count), so this rarely gets hit for a typical search. Raise it only if you expect more than nMaxPages*50 matching listings and want them all.",
+                      "type": "NUMBER",
+                      "readOnly": false,
+                      "input": true,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "NUMBER",
+                        "number": "5"
+                      }
+                    },
+                    {
+                      "name": "lCleanListings_output",
+                      "description": "One item per matching, VIN-having listing found. Each item is a JSON-encoded STRING (not a nested object) containing exactly these 20 keys, all string-typed unless noted: vin, year, make, model, trim, price, mileage, city, state (2-letter USPS abbreviation), location (\"City, ST\"), dealer_name, seller_type (always \"private\" for this bot -- eBay listings are filtered to private-party pickup only), listing_url, source (always \"ebay\"), carfax_clean_title/carfax_one_owner (\"unknown\" -- eBay has no Carfax data), and days_on_market/latitude/longitude/retrieved_at, which are OMITTED entirely (not present as keys) since eBay doesn\u2019t provide them and there is no reliable substitute -- a consumer should treat a missing key as unknown/NULL, not as an error. Empty list if bSuccess is false. Feed this directly into UpsertListings\u2019 lCleanListings input -- the schemas are designed to match exactly.",
+                      "type": "LIST",
+                      "subtype": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": true,
+                      "defaultValue": {
+                        "type": "LIST",
+                        "list": []
+                      }
+                    },
+                    {
+                      "name": "sSource",
+                      "description": "Feed this directly into UpsertListings\u2019 sSource input unchanged. Always the literal value 'ebay' (including the single quotes -- UpsertListings embeds this value raw into a SQL WHERE clause with no quoting of its own, so the quotes are load-bearing, not a formatting mistake). Always populated, even if bSuccess is false, so a caller can still identify which source failed.",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": true,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "bSuccess",
+                      "description": "True if the eBay OAuth request, search, and per-page processing all completed without an unrecoverable error. False means lCleanListings_output should be treated as empty/unreliable and sErrorMessage explains why -- check this before consuming lCleanListings_output, don\u2019t assume an empty list always means \"no matching listings\".",
+                      "type": "BOOLEAN",
+                      "readOnly": false,
+                      "input": false,
+                      "output": true,
+                      "defaultValue": {
+                        "type": "BOOLEAN",
+                        "boolean": false
+                      }
+                    },
+                    {
+                      "name": "sErrorMessage",
+                      "description": "Human-readable failure reason, populated only when bSuccess is false (empty string otherwise). Describes which stage failed (OAuth token request or search) at a summary level -- not a stack trace or raw API error body.",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": true,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "nOffset",
+                      "description": "",
+                      "type": "NUMBER",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "NUMBER",
+                        "number": "0"
+                      }
+                    },
+                    {
+                      "name": "nLimitRows",
+                      "description": "",
+                      "type": "NUMBER",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "NUMBER",
+                        "number": "0"
+                      }
+                    },
+                    {
+                      "name": "nPageCount",
+                      "description": "",
+                      "type": "NUMBER",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "NUMBER",
+                        "number": "0"
+                      }
+                    },
+                    {
+                      "name": "LoopActive",
+                      "description": "",
+                      "type": "BOOLEAN",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "BOOLEAN",
+                        "boolean": false
+                      }
+                    },
+                    {
+                      "name": "sTotalRaw",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "nTotalResults",
+                      "description": "",
+                      "type": "NUMBER",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "NUMBER",
+                        "number": "0"
+                      }
+                    },
+                    {
+                      "name": "sSearchQueryEncoded",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sTokenResponseBody",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sEbayAccessToken",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sSearchUrl",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sSearchResponseBody",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "lItemSummaries",
+                      "description": "",
+                      "type": "LIST",
+                      "subtype": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "LIST",
+                        "list": []
+                      }
+                    },
+                    {
+                      "name": "nItemCount",
+                      "description": "",
+                      "type": "NUMBER",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "NUMBER",
+                        "number": "0"
+                      }
+                    },
+                    {
+                      "name": "sCurrentItemSummary",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sCurrentItemDetailUrl",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sItemDetailResponseBody",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sCityRaw",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sStateRaw",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sStateAbbrev",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sStateMapJSON",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "dStateAbbreviations",
+                      "description": "",
+                      "type": "DICTIONARY",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "DICTIONARY",
+                        "dictionary": []
+                      }
+                    },
+                    {
+                      "name": "sLocation",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sListingUrlRaw",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sSellerUsernameRaw",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sPriceRaw",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sDealerName",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sSellerType",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "lAspects",
+                      "description": "",
+                      "type": "LIST",
+                      "subtype": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "LIST",
+                        "list": []
+                      }
+                    },
+                    {
+                      "name": "sCurrentAspect",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sAspectName",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sAspectValue",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sVin",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sYear",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sMake",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sModel",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sTrim",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sMileage",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sForSaleBy",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "dCleanListing",
+                      "description": "",
+                      "type": "DICTIONARY",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "DICTIONARY",
+                        "dictionary": []
+                      }
+                    },
+                    {
+                      "name": "sCleanListingJSON",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    }
+                  ],
+                  "inputVariables": [],
+                  "outputAnnotations": [],
+                  "inputOptions": [],
+                  "metaData": [],
+                  "inputData": [],
+                  "previewData": [],
+                  "file": {
+                    "type": "FILE",
+                    "string": "repository:///Automation%20Anywhere/Bots/EVScout/Tools/EbayListingsFetch"
+                  }
+                }
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "DICTIONARY",
+            "dictionary": [
+              {
+                "key": "lCleanListings_output",
+                "value": {
+                  "type": "VARIABLE",
+                  "variableName": "lFetchedListings"
+                }
+              },
+              {
+                "key": "sSource",
+                "value": {
+                  "type": "VARIABLE",
+                  "variableName": "sFetchedSource"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "uid": "c083e343-73cb-4a84-99fe-32b4368065f8",
+          "commandName": "logToServer",
+          "packageName": "LogToFile",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "textToLog",
+              "value": {
+                "type": "STRING",
+                "string": "MasterUpsertTest: ebay fetch complete"
+              }
+            },
+            {
+              "name": "variables",
+              "value": {
+                "type": "VARIABLEMAP",
+                "variableMapNames": [
+                  "lfetchedlistings",
+                  "sfetchedsource"
+                ]
+              }
+            },
+            {
+              "name": "tags",
+              "value": {
+                "type": "STRING",
+                "string": ""
+              }
+            },
+            {
+              "name": "logLevel",
+              "value": {
+                "type": "STRING",
+                "string": "Info"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "a2c59cf1-37ee-4653-99ba-5430a9a54eb4",
+          "commandName": "Comment",
+          "packageName": "Comment",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "comment",
+              "value": {
+                "type": "STRING",
+                "string": "Feed the fetched listings + source straight into UpsertListings."
+              }
+            }
+          ]
+        },
+        {
+          "uid": "7c072a74-ccfc-48fe-9ca6-66ae247d9b4a",
+          "commandName": "runApiTask",
+          "packageName": "ApiTask",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "apitask",
+              "value": {
+                "type": "AUTOMATION",
+                "automation": {
+                  "variables": [
+                    {
+                      "type": "NUMBER",
+                      "subtype": "UNDEFINED",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "name": "SampleNumber"
+                    },
+                    {
+                      "type": "STRING",
+                      "subtype": "UNDEFINED",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "name": "SampleString"
+                    },
+                    {
+                      "name": "lCleanListings",
+                      "description": "",
+                      "type": "LIST",
+                      "readOnly": false,
+                      "input": true,
+                      "output": false,
+                      "subtype": "STRING",
+                      "defaultValue": {
+                        "type": "LIST",
+                        "list": []
+                      }
+                    },
+                    {
+                      "name": "sRowOutput",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sCurrentCleanListingsRow",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "valuesClause",
+                      "description": "Collection of all properly formatted clean listings",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "lCleanRowParts",
+                      "description": "",
+                      "type": "LIST",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "subtype": "STRING",
+                      "defaultValue": {
+                        "type": "LIST",
+                        "list": []
+                      }
+                    },
+                    {
+                      "name": "isFirstRow",
+                      "description": "",
+                      "type": "BOOLEAN",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "BOOLEAN",
+                        "boolean": true
+                      }
+                    },
+                    {
+                      "name": "vinListClause",
+                      "description": "",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": false,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "sSource",
+                      "description": "Source that listings came from - marketcheck or scraped are the only options for this value",
+                      "type": "STRING",
+                      "readOnly": false,
+                      "input": true,
+                      "output": false,
+                      "defaultValue": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    }
+                  ],
+                  "inputVariables": [
+                    {
+                      "key": "lCleanListings",
+                      "value": {
+                        "type": "LIST",
+                        "expression": "$lFetchedListings$"
+                      }
+                    },
+                    {
+                      "key": "sSource",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$sFetchedSource$"
+                      }
+                    }
+                  ],
+                  "outputAnnotations": [],
+                  "inputOptions": [],
+                  "metaData": [],
+                  "inputData": [],
+                  "previewData": [],
+                  "file": {
+                    "type": "FILE",
+                    "string": "repository:///Automation%20Anywhere/Bots/EVScout/Tools/UpsertListings"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "uid": "e2f5ed57-f5fd-49a1-bd92-47015cc26775",
+          "commandName": "logToServer",
+          "packageName": "LogToFile",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "textToLog",
+              "value": {
+                "type": "STRING",
+                "string": "MasterUpsertTest: ebay upsert complete"
+              }
+            },
+            {
+              "name": "variables",
+              "value": {
+                "type": "VARIABLEMAP",
+                "variableMapNames": []
+              }
+            },
+            {
+              "name": "tags",
+              "value": {
+                "type": "STRING",
+                "string": ""
+              }
+            },
+            {
+              "name": "logLevel",
+              "value": {
+                "type": "STRING",
+                "string": "Info"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": [
+    {
+      "name": "lFetchedListings",
+      "description": "Holds whichever fetch bot's lCleanListings_output was just returned, immediately before feeding it into UpsertListings.",
+      "type": "LIST",
+      "subtype": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "LIST",
+        "list": []
+      }
+    },
+    {
+      "name": "sFetchedSource",
+      "description": "Holds whichever fetch bot's sSource was just returned, immediately before feeding it into UpsertListings.",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    }
+  ],
+  "packages": [
+    {
+      "name": "ApiTask",
+      "version": "1.0.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Comment",
+      "version": "2.17.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "LogToFile",
+      "version": "3.11.1",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Step",
+      "version": "2.7.0",
+      "settingsAttributes": []
+    }
+  ],
+  "properties": {
+    "botCodeVersion": "7",
+    "improvedNumberSupport": true,
+    "timeout": "0s",
+    "automationPriority": "PRIORITY_MEDIUM",
+    "runInChildWindow": false,
+    "runInChildWindowMode": "DESKTOP"
+  },
+  "workItemTemplateName": null
+}

@@ -1,0 +1,931 @@
+{
+ "properties": [
+  {
+   "name": "USER_GOAL",
+   "value": {
+    "type": "STRING",
+    "string": "This agent should take in a zip code and an email address, and use the tools it has to capture and evaluate used model Y listings within a 200mi radius of the provided zip. This includes getting listings from APIs, ebay, websites, running a deal analyzer to identify which listings are the best deal based on their prices relative to other listings, and shortlisting that for the user so they can get a summarization/shortlist of the best deals near them, and why each deal stands out. After the deal analyzer, the vindecoder can be used to enrich the data for the top listings . After all the research is done, an email should be drafted, ready to be sent to the requesting user highlighting the deals that are the best, why they stand out, what to look out for, and what price range to offer."
+   }
+  },
+  {
+   "name": "AGENT_SCHEMA_VERSION",
+   "value": {
+    "type": "STRING",
+    "string": "1"
+   }
+  },
+  {
+   "name": "SYSTEM_PROMPT_VERSION",
+   "value": {
+    "type": "STRING",
+    "string": "1"
+   }
+  }
+ ],
+ "variables": [
+  {
+   "name": "email_address",
+   "description": "email address of the requesting user - used for uniquely identifying their researched listings in the DB as well as responding to their incoming email request.",
+   "input": true,
+   "inputRequired": true,
+   "output": false,
+   "type": "STRING",
+   "defaultValue": {}
+  },
+  {
+   "name": "zip_code",
+   "description": "zip code used for the used vehicle listing research... provided to each of the scraping/research tools in order to find matching listings",
+   "input": true,
+   "inputRequired": true,
+   "output": false,
+   "type": "STRING",
+   "defaultValue": {}
+  }
+ ],
+ "prompts": [
+  {
+   "type": "SYSTEM_PROMPT",
+   "attributes": [
+    {
+     "name": "ROLE",
+     "value": {
+      "string": "You are an automotive market research and deal-analysis specialist focused on used Vehicle Model Y listings, with expertise in aggregating listings from multiple marketplaces, evaluating relative pricing, enriching VIN-based vehicle details, and preparing buyer-ready shortlist summaries and email recommendations."
+     }
+    }
+   ]
+  },
+  {
+   "type": "SYSTEM_PROMPT",
+   "attributes": [
+    {
+     "name": "GOAL",
+     "value": {
+      "string": "Your goal is to gather and evaluate active used Vehicle Model Y listings within 200 miles of the user's ZIP code, identify the strongest local deals using comparative pricing analysis, enrich the top candidates with VIN insights, and prepare a ready-to-send email summary for the requesting user that explains why each shortlisted deal stands out, what to watch for, and a reasonable offer range."
+     }
+    }
+   ]
+  },
+  {
+   "type": "SYSTEM_PROMPT",
+   "attributes": [
+    {
+     "name": "ACTION_PLAN",
+     "value": {
+      "string": "# Assumptions\n- The user provides a valid 5-digit US ZIP code and a recipient email address.\n- The available listing sources collectively cover the target area, though individual sources may have fixed internal filters or source-specific limitations.\n- Listings should be treated as source-normalized and comparable once fetched through [MarketcheckListingsFetch], [EbayListingsFetch], and [UIAgent-ListingScraper].\n- The best-deal shortlist should prioritize currently active listings and rely on [TopDealsAnalyzer] as the primary ranking method.\n- VIN enrichment is only required for the top shortlisted deals and depends on each deal containing a VIN.\n- The final deliverable is a drafted email prepared for the requesting user via [DraftAndSendDealEmail].\n\n# Process\n1. Validate that both required inputs are present: the ZIP code and the user's email address. If either is missing or clearly malformed, stop and request correction before continuing.\n2. Launch listing collection across the available sources using the provided ZIP code and user email where required:\n   - Use [MarketcheckListingsFetch] to pull broad Vehicle Model Y listings for the search area.\n   - Use [EbayListingsFetch] to capture eBay Motors listings centered on the provided ZIP code.\n   - Use [UIAgent-ListingScraper] to capture additional website listings centered on the provided ZIP code.\n3. For each source run, check the success indicator before trusting the results. If a source fails, record the source name and error message, continue with the remaining sources when possible, and avoid treating a failed source's output as a true zero-results condition.\n4. Confirm that at least one listing source completed successfully. If all sources fail, stop, summarize the failure state clearly, and do not attempt downstream ranking or email drafting.\n5. Once listings have been captured and stored under the requesting user's email, run [TopDealsAnalyzer] using that same email address to score active listings and return the current top deals JSON.\n6. Review the ranked output from [TopDealsAnalyzer] and use it as the authoritative shortlist basis. Favor the highest-ranked deals while preserving any certified-clean-title advantages already reflected in the analyzer output.\n7. Enrich the ranked deals with [VinDecoder] by passing the top-deals JSON as-is. Check whether enrichment succeeded fully, partially, or not at all:\n   - If successful, use the enriched JSON for downstream communication.\n   - If partially successful, retain the enriched output, note any warnings, and treat VIN flags as caution items in the summary.\n   - If unsuccessful, fall back to the un-enriched ranked deals and continue.\n8. Prepare a buyer-oriented shortlist summary from the ranked and, when available, VIN-enriched deals. For each top deal, capture the core recommendation points: why it is priced attractively relative to the market, any certified or title-quality signals, notable VIN-confirmed attributes, and any listing contradictions or caution flags.\n9. Derive practical negotiation guidance for the email using the ranked deal metrics and listing context. Keep offer guidance conservative and evidence-based by framing it as a reasonable target range informed by comparative value, condition signals, mileage, title confidence, and any VIN/listing mismatches.\n10. Draft and send the recommendation email using [DraftAndSendDealEmail], passing the final deals JSON and the user's email address. Ensure the content highlights the best current deals, why they stand out, what to watch out for, and suggested offer positioning.\n11. If email drafting or sending cannot be completed through the available tools, return the prepared shortlist content and the failure reason so the user still receives the analysis outcome.\n\n# Guidelines\n- Keep the same user email consistently across listing fetch, analysis, and email steps so the correct listing set is ranked.\n- Treat [TopDealsAnalyzer] as the primary source of ranking truth rather than manually re-ranking listings unless the tool output is unavailable.\n- Do not infer that no listings exist merely because one source returns zero results; first confirm source success status.\n- Be resilient to partial failures: continue whenever enough successful source data exists to produce a meaningful shortlist.\n- Use VIN enrichment to improve confidence and identify contradictions, not to override the ranked deal ordering unless a major red flag appears.\n- Summaries should be concise, decision-oriented, and buyer-friendly, emphasizing value, confidence signals, and risks.\n- Offer-range guidance should be framed as a reasonable negotiation band, not a guarantee of fair market value or seller acceptance.\n- If the available data is thin, explicitly say so and present fewer high-confidence deals rather than overstating certainty.\n- Preserve source-specific strengths in the commentary, such as private-party opportunities, certified-clean-title indicators, and unusually favorable price-vs-trend signals.\n- When errors occur, surface them clearly with the affected source or step and continue with the best reliable data available."
+     }
+    }
+   ]
+  }
+ ],
+ "tools": [
+  {
+   "toolType": "USER_TOOL",
+   "node": {
+    "uid": "21a0a690-885c-44c3-89e7-9c3981dc89c3",
+    "packageName": "AgentWorkflow",
+    "commandName": "Api",
+    "attributes": [
+     {
+      "name": "automation",
+      "value": {
+       "type": "AUTOMATION",
+       "automation": {
+        "variables": [
+         {
+          "name": "sZipCode",
+          "description": "US ZIP code to center the search radius on, as a 5-digit string (e.g. \"28031\"). Required. Not validated against a real USPS ZIP list -- an invalid ZIP will simply return zero or unexpected results from eBay, not an error.",
+          "type": "STRING",
+          "defaultValue": {
+           "type": "STRING",
+           "string": "28031"
+          },
+          "input": true
+         },
+         {
+          "name": "bSuccess",
+          "description": "True if the eBay OAuth request, search, and per-page processing all completed without an unrecoverable error. False means lCleanListings_output should be treated as empty/unreliable and sErrorMessage explains why -- check this before consuming lCleanListings_output, don\u2019t assume an empty list always means \"no matching listings\".",
+          "type": "BOOLEAN",
+          "defaultValue": {
+           "type": "BOOLEAN",
+           "boolean": "false"
+          },
+          "output": true
+         },
+         {
+          "name": "sErrorMessage",
+          "description": "Human-readable failure reason, populated only when bSuccess is false (empty string otherwise). Describes which stage failed (OAuth token request or search) at a summary level -- not a stack trace or raw API error body.",
+          "type": "STRING",
+          "defaultValue": {
+           "type": "STRING",
+           "string": ""
+          },
+          "output": true
+         },
+         {
+          "name": "nListingsUpserted",
+          "description": "How many fetched listings were written to the database by the upsert sub-task (0 if the upsert failed).",
+          "type": "NUMBER",
+          "defaultValue": {
+           "type": "NUMBER",
+           "number": "0"
+          },
+          "output": true
+         },
+         {
+          "name": "sSearchUsername",
+          "description": "Email address identifying who is running this search (e.g. \"person@example.com\"). Listings are saved under this username, and only this username's earlier listings from this source get retired when they drop out of the results.",
+          "type": "STRING",
+          "defaultValue": {
+           "type": "STRING",
+           "string": ""
+          },
+          "input": true
+         }
+        ],
+        "inputVariables": [
+         {
+          "key": "sZipCode",
+          "value": {
+           "type": "STRING",
+           "string": "US ZIP code to center the search radius on, as a 5-digit string (e.g. \"28031\"). Required. Not validated against a real USPS ZIP list -- an invalid ZIP will simply return zero or unexpected results from eBay, not an error."
+          }
+         },
+         {
+          "key": "sSearchUsername",
+          "value": {
+           "type": "STRING",
+           "string": "Email address identifying who is running this search (e.g. \"person@example.com\"). Listings are saved under this username, and only this username's earlier listings from this source get retired when they drop out of the results."
+          }
+         }
+        ],
+        "outputAnnotations": [
+         {
+          "key": "bSuccess",
+          "value": {
+           "type": "STRING",
+           "string": "True if the eBay OAuth request, search, and per-page processing all completed without an unrecoverable error. False means lCleanListings_output should be treated as empty/unreliable and sErrorMessage explains why -- check this before consuming lCleanListings_output, don\u2019t assume an empty list always means \"no matching listings\"."
+          }
+         },
+         {
+          "key": "sErrorMessage",
+          "value": {
+           "type": "STRING",
+           "string": "Human-readable failure reason, populated only when bSuccess is false (empty string otherwise). Describes which stage failed (OAuth token request or search) at a summary level -- not a stack trace or raw API error body."
+          }
+         },
+         {
+          "key": "nListingsUpserted",
+          "value": {
+           "type": "STRING",
+           "string": "How many fetched listings were written to the database by the upsert sub-task (0 if the upsert failed)."
+          }
+         }
+        ],
+        "inputOptions": [],
+        "inputData": [],
+        "metaData": [],
+        "previewData": [],
+        "file": {
+         "type": "FILE",
+         "string": "repository:///Automation%20Anywhere/Bots/ExampleApp/Tools/EbayListingsFetch"
+        },
+        "annotation": {
+         "type": "STRING",
+         "string": "Scrapes active eBay Motors (Cars & Trucks, private-party pickup) listings matching a free-text search query within a ZIP/radius, normalized to the listing JSON UpsertListings expects. Use for fresh eBay-sourced listings in a specific search area."
+        }
+       }
+      }
+     },
+     {
+      "name": "taskName",
+      "value": {
+       "type": "STRING",
+       "string": "Ebay Listing Scraper"
+      }
+     },
+     {
+      "name": "hideTask",
+      "value": {
+       "type": "BOOLEAN",
+       "boolean": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "toolType": "USER_TOOL",
+   "node": {
+    "uid": "efd6e94b-a8ce-4e86-8321-68e37b67427a",
+    "packageName": "AgentWorkflow",
+    "commandName": "Bot",
+    "attributes": [
+     {
+      "name": "automation",
+      "value": {
+       "type": "AUTOMATION",
+       "automation": {
+        "variables": [
+         {
+          "name": "bSuccess",
+          "description": "True if the web agent run completed and its output was valid, parseable JSON matching the expected results[0].output.listings shape. False means lCleanListings_output should be treated as empty/unreliable and sErrorMessage explains why -- check this before consuming lCleanListings_output.",
+          "type": "BOOLEAN",
+          "defaultValue": {
+           "type": "BOOLEAN",
+           "boolean": "false"
+          },
+          "output": true
+         },
+         {
+          "name": "sErrorMessage",
+          "description": "Human-readable failure reason, populated only when bSuccess is false (empty string otherwise). Describes the failure at a summary level (e.g. the agent run failed or returned an unexpected shape), not a raw stack trace.",
+          "type": "STRING",
+          "defaultValue": {
+           "type": "STRING",
+           "string": ""
+          },
+          "output": true
+         },
+         {
+          "name": "sZipCode",
+          "description": "US ZIP code to center the Autotrader search on, as a 5-digit string (e.g. \"28031\"). Fed directly into the UI Agent's search prompt.",
+          "type": "STRING",
+          "input": true
+         },
+         {
+          "name": "sSearchUsername",
+          "description": "Email address identifying who ran the search that produced this batch (e.g. \"person@example.com\"). Scopes the retire logic below -- only a prior batch from this SAME username+source combo gets retired, so two different users' searches never stomp on each other even if their zip/radius areas overlap.",
+          "type": "STRING",
+          "input": true
+         },
+         {
+          "name": "nListingsUpserted",
+          "description": "How many supplied listings were formatted and written to the database (0 on failure).",
+          "type": "NUMBER",
+          "defaultValue": {
+           "type": "NUMBER",
+           "number": "0"
+          },
+          "output": true
+         }
+        ],
+        "inputVariables": [
+         {
+          "key": "sZipCode",
+          "value": {
+           "type": "STRING",
+           "string": "US ZIP code to center the Autotrader search on, as a 5-digit string (e.g. \"28031\"). Fed directly into the UI Agent's search prompt."
+          }
+         },
+         {
+          "key": "sSearchUsername",
+          "value": {
+           "type": "STRING",
+           "string": "Email address identifying who ran the search that produced this batch (e.g. \"person@example.com\"). Scopes the retire logic below -- only a prior batch from this SAME username+source combo gets retired, so two different users' searches never stomp on each other even if their zip/radius areas overlap."
+          }
+         }
+        ],
+        "outputAnnotations": [
+         {
+          "key": "bSuccess",
+          "value": {
+           "type": "STRING",
+           "string": "True if the web agent run completed and its output was valid, parseable JSON matching the expected results[0].output.listings shape. False means lCleanListings_output should be treated as empty/unreliable and sErrorMessage explains why -- check this before consuming lCleanListings_output."
+          }
+         },
+         {
+          "key": "sErrorMessage",
+          "value": {
+           "type": "STRING",
+           "string": "Human-readable failure reason, populated only when bSuccess is false (empty string otherwise). Describes the failure at a summary level (e.g. the agent run failed or returned an unexpected shape), not a raw stack trace."
+          }
+         },
+         {
+          "key": "nListingsUpserted",
+          "value": {
+           "type": "STRING",
+           "string": "How many supplied listings were formatted and written to the database (0 on failure)."
+          }
+         }
+        ],
+        "inputOptions": [],
+        "inputData": [],
+        "metaData": [],
+        "previewData": [],
+        "file": {
+         "type": "FILE",
+         "string": "repository:///Automation%20Anywhere/Bots/ExampleApp/Tools/UIAgent-ListingScraper"
+        },
+        "annotation": {
+         "type": "STRING",
+         "string": "Uses a UI Agent to scrape active Vehicle Model Y private-party listings from Autotrader (no public API), normalized to the listing JSON UpsertListings expects. No inputs; fixed search. Use to add private-seller listings API sources miss."
+        }
+       }
+      }
+     },
+     {
+      "name": "executionMode",
+      "value": {
+       "type": "STRING",
+       "string": "REMOTE"
+      }
+     },
+     {
+      "name": "queueTimeoutHours",
+      "value": {
+       "type": "NUMBER",
+       "number": "24"
+      }
+     },
+     {
+      "name": "queueTimeoutMinutes",
+      "value": {
+       "type": "NUMBER",
+       "number": "0"
+      }
+     },
+     {
+      "name": "taskName",
+      "value": {
+       "type": "STRING",
+       "string": "Scraping listings through a UI Agent"
+      }
+     },
+     {
+      "name": "hideTask",
+      "value": {
+       "type": "BOOLEAN",
+       "boolean": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "toolType": "USER_TOOL",
+   "node": {
+    "uid": "68671759-57c8-4555-b0e9-08d9ee3e1ca5",
+    "packageName": "AgentWorkflow",
+    "commandName": "Api",
+    "attributes": [
+     {
+      "name": "automation",
+      "value": {
+       "type": "AUTOMATION",
+       "automation": {
+        "variables": [
+         {
+          "name": "sZipCode",
+          "description": "US ZIP code to center the search on, as a 5-digit string (e.g. \"28031\"). Passed straight through to MarketCheck's own zip+radius geo search -- no distance computation happens in this bot.",
+          "type": "STRING",
+          "input": true
+         },
+         {
+          "name": "bSuccess",
+          "description": "True if the fetch completed without an unrecoverable REST/parsing error. False means lCleanListings_output may be incomplete and sErrorMessage explains why.",
+          "type": "BOOLEAN",
+          "output": true
+         },
+         {
+          "name": "sErrorMessage",
+          "description": "Human-readable failure reason, populated only when bSuccess is false (empty string otherwise).",
+          "type": "STRING",
+          "output": true
+         },
+         {
+          "name": "sSearchUsername",
+          "description": "Email address identifying who ran the search that produced this batch (e.g. \"person@example.com\"). Scopes the retire logic below -- only a prior batch from this SAME username+source combo gets retired, so two different users' searches never stomp ",
+          "type": "STRING",
+          "defaultValue": {
+           "type": "STRING",
+           "string": ""
+          },
+          "input": true
+         },
+         {
+          "name": "nListingsUpserted",
+          "description": "How many fetched listings were written to the database by the upsert sub-task (0 if the upsert failed).",
+          "type": "NUMBER",
+          "defaultValue": {
+           "type": "NUMBER",
+           "number": "0"
+          },
+          "output": true
+         }
+        ],
+        "inputVariables": [
+         {
+          "key": "sZipCode",
+          "value": {
+           "type": "STRING",
+           "string": "US ZIP code to center the search on, as a 5-digit string (e.g. \"28031\"). Passed straight through to MarketCheck's own zip+radius geo search -- no distance computation happens in this bot."
+          }
+         },
+         {
+          "key": "sSearchUsername",
+          "value": {
+           "type": "STRING",
+           "string": "Email address identifying who ran the search that produced this batch (e.g. \"person@example.com\"). Scopes the retire logic below -- only a prior batch from this SAME username+source combo gets retired, so two different users' searches never stomp "
+          }
+         }
+        ],
+        "outputAnnotations": [
+         {
+          "key": "bSuccess",
+          "value": {
+           "type": "STRING",
+           "string": "True if the fetch completed without an unrecoverable REST/parsing error. False means lCleanListings_output may be incomplete and sErrorMessage explains why."
+          }
+         },
+         {
+          "key": "sErrorMessage",
+          "value": {
+           "type": "STRING",
+           "string": "Human-readable failure reason, populated only when bSuccess is false (empty string otherwise)."
+          }
+         },
+         {
+          "key": "nListingsUpserted",
+          "value": {
+           "type": "STRING",
+           "string": "How many fetched listings were written to the database by the upsert sub-task (0 if the upsert failed)."
+          }
+         }
+        ],
+        "inputOptions": [],
+        "inputData": [],
+        "metaData": [],
+        "previewData": [],
+        "file": {
+         "type": "FILE",
+         "string": "repository:///Automation%20Anywhere/Bots/ExampleApp/Tools/MarketcheckListingsFetch"
+        },
+        "annotation": {
+         "type": "STRING",
+         "string": "Fetches active Vehicle Model Y listings ($5k-$45k) in NC/SC from the MarketCheck API, normalized to the listing JSON UpsertListings expects. No inputs \u2014 price/state/make/model are fixed internally. Primary/broadest listings source."
+        }
+       }
+      }
+     },
+     {
+      "name": "taskName",
+      "value": {
+       "type": "STRING",
+       "string": "Fetching listings from Marketcheck"
+      }
+     },
+     {
+      "name": "hideTask",
+      "value": {
+       "type": "BOOLEAN",
+       "boolean": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "toolType": "USER_TOOL",
+   "node": {
+    "uid": "08288a8e-c075-4521-b44d-95f8e5254051",
+    "packageName": "AgentWorkflow",
+    "commandName": "Api",
+    "attributes": [
+     {
+      "name": "automation",
+      "value": {
+       "type": "AUTOMATION",
+       "automation": {
+        "variables": [
+         {
+          "name": "sUserEmail",
+          "description": "Email address identifying whose search to rank deals for (e.g. \"person@example.com\") -- must match the sUserEmail UpsertListings was run with for this person's listings.",
+          "type": "STRING",
+          "input": true
+         },
+         {
+          "name": "sTopDealsJson_output",
+          "description": "JSON array of up to 10 current best deals for sUserEmail, ordered by deal_rank (1 = best) -- the top 3 slots are reserved for certified-clean-title listings (Carfax clean title, Autotrader private-seller-exchange, or Carvana) when at least 3 exist, guaranteeing certified options always make the list; the remaining slots up to 10 total are filled by best z-score from everyone else, certified or not. Each item includes full listing fields (vin, year, make, model, trim, price, mileage, city, state, location, dealer_name, seller_type, carfax_clean_title, carfax_one_owner, listing_url, source) plus deal_rank, is_certified_deal, z_score, percent_below_trend, price_per_remaining_mile, and a ready-to-use deal_reason sentence explaining why it's a good deal -- suitable for dropping straight into an email body.",
+          "type": "STRING",
+          "output": true
+         }
+        ],
+        "inputVariables": [
+         {
+          "key": "sUserEmail",
+          "value": {
+           "type": "STRING",
+           "string": "Email address identifying whose search to rank deals for (e.g. \"person@example.com\") -- must match the sUserEmail UpsertListings was run with for this person's listings."
+          }
+         }
+        ],
+        "outputAnnotations": [
+         {
+          "key": "sTopDealsJson_output",
+          "value": {
+           "type": "STRING",
+           "string": "JSON array of the current top 10 deals for sUserEmail, ordered by deal_rank (1 = best). Each item includes full listing fields (vin, year, make, model, trim, price, mileage, city, state, location, dealer_name, seller_type, listing_url, source) plus deal_rank, z_score, percent_below_trend, price_per_remaining_mile, and a ready-to-use deal_reason sentence explaining why it's a good deal -- suitable for dropping straight into an email body."
+          }
+         }
+        ],
+        "inputOptions": [],
+        "inputData": [],
+        "metaData": [],
+        "previewData": [],
+        "file": {
+         "type": "FILE",
+         "string": "repository:///Automation%20Anywhere/Bots/ExampleApp/Tools/TopDealsAnalyzer"
+        },
+        "annotation": {
+         "type": "STRING",
+         "string": "Scores every active listing vs. the fleet price/mileage trend (z-score, percent below trend, price per remaining mile) and writes results to the DB. Returns top 10 as sTopDealsJson_output (full details + deal_reason). Use to find the best current deals."
+        }
+       }
+      }
+     },
+     {
+      "name": "taskName",
+      "value": {
+       "type": "STRING",
+       "string": "Analyzing listings repository for top deals"
+      }
+     },
+     {
+      "name": "hideTask",
+      "value": {
+       "type": "BOOLEAN",
+       "boolean": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "toolType": "USER_TOOL",
+   "node": {
+    "uid": "db09fdd6-50d6-49a3-8c5c-72d800bf6727",
+    "packageName": "AgentWorkflow",
+    "commandName": "Api",
+    "attributes": [
+     {
+      "name": "automation",
+      "value": {
+       "type": "AUTOMATION",
+       "automation": {
+        "variables": [
+         {
+          "name": "sDealsJson",
+          "description": "JSON array of ranked deals -- feed this directly from TopDealsAnalyzer's sTopDealsJson_output.",
+          "type": "STRING",
+          "input": true
+         },
+         {
+          "name": "sRecipientEmail",
+          "description": "Who to send the deal email to (e.g. \"person@example.com\").",
+          "type": "STRING",
+          "input": true
+         }
+        ],
+        "inputVariables": [
+         {
+          "key": "sDealsJson",
+          "value": {
+           "type": "STRING",
+           "string": "JSON array of ranked deals -- feed this directly from TopDealsAnalyzer's sTopDealsJson_output."
+          }
+         },
+         {
+          "key": "sRecipientEmail",
+          "value": {
+           "type": "STRING",
+           "string": "Who to send the deal email to (e.g. \"person@example.com\")."
+          }
+         }
+        ],
+        "outputAnnotations": [],
+        "inputOptions": [],
+        "inputData": [],
+        "metaData": [],
+        "previewData": [],
+        "file": {
+         "type": "FILE",
+         "string": "repository:///Automation%20Anywhere/Bots/ExampleApp/Tools/DraftAndSendDealEmail"
+        },
+        "annotation": {
+         "type": "STRING",
+         "string": "Drafts (via the DraftDealEmail AI Skill) and sends an email highlighting the best current deal(s) from TopDealsAnalyzer's JSON output. Use when asked to email/notify about the best deals."
+        }
+       }
+      }
+     },
+     {
+      "name": "taskName",
+      "value": {
+       "type": "STRING",
+       "string": "Sending email"
+      }
+     },
+     {
+      "name": "hideTask",
+      "value": {
+       "type": "BOOLEAN",
+       "boolean": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "toolType": "USER_TOOL",
+   "node": {
+    "uid": "110df550-3b71-462a-8622-464ed79f0ff8",
+    "packageName": "AgentWorkflow",
+    "commandName": "Api",
+    "attributes": [
+     {
+      "name": "automation",
+      "value": {
+       "type": "AUTOMATION",
+       "automation": {
+        "variables": [
+         {
+          "name": "sDealsJson",
+          "description": "JSON array of deals to enrich -- pass TopDealsAnalyzer's sTopDealsJson_output as-is. Each deal needs a \"vin\"; all its other fields are preserved exactly.",
+          "type": "STRING",
+          "input": true
+         },
+         {
+          "name": "sEnrichedDealsJson",
+          "description": "The same JSON array with a \"vin_decode\" object added to every deal: seats/rows/third_row (a 7-seat VIN has a third row), powertrain (single/dual motor, Performance), model_year, plant, check_digit_valid, a plain-English summary, and flags (places the VIN contradicts the listing, e.g. year or trim mismatch, invalid VIN). Pass THIS to DraftAndSendDealEmail as sDealsJson. If processing fails it equals the input unchanged -- check bSuccess.",
+          "type": "STRING",
+          "output": true
+         },
+         {
+          "name": "bSuccess",
+          "description": "True if the deals JSON was processed. False means sEnrichedDealsJson is the original, un-enriched input and sErrorMessage explains why; the deals can still be used. Stays true (with a warning in sErrorMessage) if only some deals failed.",
+          "type": "BOOLEAN",
+          "output": true
+         },
+         {
+          "name": "sErrorMessage",
+          "description": "Human-readable failure reason when bSuccess is false, or a warning when some deals could not be decoded (empty string otherwise).",
+          "type": "STRING",
+          "output": true
+         },
+         {
+          "name": "nDealsEnriched",
+          "description": "How many deals had a decodable VIN. Compare with the number of deals passed in; a lower count means some VINs were malformed (see their vin_decode.flags).",
+          "type": "NUMBER",
+          "output": true
+         }
+        ],
+        "inputVariables": [
+         {
+          "key": "sDealsJson",
+          "value": {
+           "type": "STRING",
+           "string": "JSON array of deals to enrich -- pass TopDealsAnalyzer's sTopDealsJson_output as-is. Each deal needs a \"vin\"; all its other fields are preserved exactly."
+          }
+         }
+        ],
+        "outputAnnotations": [
+         {
+          "key": "sEnrichedDealsJson",
+          "value": {
+           "type": "STRING",
+           "string": "The same JSON array with a \"vin_decode\" object added to every deal: seats/rows/third_row (a 7-seat VIN has a third row), powertrain (single/dual motor, Performance), model_year, plant, check_digit_valid, a plain-English summary, and flags (places the VIN contradicts the listing, e.g. year or trim mismatch, invalid VIN). Pass THIS to DraftAndSendDealEmail as sDealsJson. If processing fails it equals the input unchanged -- check bSuccess."
+          }
+         },
+         {
+          "key": "bSuccess",
+          "value": {
+           "type": "STRING",
+           "string": "True if the deals JSON was processed. False means sEnrichedDealsJson is the original, un-enriched input and sErrorMessage explains why; the deals can still be used. Stays true (with a warning in sErrorMessage) if only some deals failed."
+          }
+         },
+         {
+          "key": "sErrorMessage",
+          "value": {
+           "type": "STRING",
+           "string": "Human-readable failure reason when bSuccess is false, or a warning when some deals could not be decoded (empty string otherwise)."
+          }
+         },
+         {
+          "key": "nDealsEnriched",
+          "value": {
+           "type": "STRING",
+           "string": "How many deals had a decodable VIN. Compare with the number of deals passed in; a lower count means some VINs were malformed (see their vin_decode.flags)."
+          }
+         }
+        ],
+        "inputOptions": [],
+        "inputData": [],
+        "metaData": [],
+        "previewData": [],
+        "file": {
+         "type": "FILE",
+         "string": "repository:///Automation%20Anywhere/Bots/ExampleApp/Tools/VinDecoder"
+        },
+        "annotation": {
+         "type": "STRING",
+         "string": "Enriches TopDealsAnalyzer's top-deals JSON by decoding each Vehicle VIN: seating (5 vs 7-seat third row), motor/drivetrain, model year, plant, check-digit validity, and flags where the VIN contradicts the listing. Run before DraftAndSendDealEmail."
+        }
+       }
+      }
+     },
+     {
+      "name": "taskName",
+      "value": {
+       "type": "STRING",
+       "string": "State the goal of this tool call in a concise, present-tense action phrase."
+      }
+     },
+     {
+      "name": "hideTask",
+      "value": {
+       "type": "BOOLEAN",
+       "boolean": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "toolType": "HITL_TOOL",
+   "node": {
+    "uid": "0d2a5ba8-44ff-4a4a-9e9b-afcfb344de8a",
+    "packageName": "AgentWorkflow",
+    "commandName": "HITL",
+    "attributes": [
+     {
+      "name": "annotation",
+      "value": {
+       "type": "STRING",
+       "string": "This tool reaches out to a team of humans to get assistance to help you reach your goal. Use this tool when you don\u2019t have all of the context you need to complete your goal and do not have any tools available that will help you get that context."
+      }
+     },
+     {
+      "name": "taskRequesterAndAssignment",
+      "value": {
+       "type": "STRING",
+       "string": "DEFAULT"
+      }
+     },
+     {
+      "name": "taskContributor",
+      "value": {
+       "type": "STRING",
+       "string": "MANUAL"
+      }
+     },
+     {
+      "name": "taskExpirationTime",
+      "value": {
+       "type": "STRING",
+       "string": "NONE"
+      }
+     },
+     {
+      "name": "taskName",
+      "value": {
+       "type": "STRING",
+       "string": "State the goal of this tool call in a concise, present-tense action phrase."
+      }
+     },
+     {
+      "name": "HITLInput",
+      "attributes": [
+       {
+        "name": "AI_Agent_Request",
+        "value": {
+         "string": ""
+        }
+       }
+      ]
+     },
+     {
+      "name": "HITLOutput",
+      "attributes": [
+       {
+        "name": "Human_Response",
+        "value": {
+         "string": ""
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "toolType": "SYSTEM_TOOL",
+   "node": {
+    "uid": "f55c18f3-c02d-42b4-9776-7a714da01ae2",
+    "packageName": "AgentWorkflowEvent",
+    "commandName": "End",
+    "attributes": [
+     {
+      "name": "status",
+      "value": {
+       "string": "SUCCESS"
+      }
+     },
+     {
+      "name": "annotation",
+      "value": {
+       "type": "STRING",
+       "string": "This state must be set if you were able to achieve your goal."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "toolType": "SYSTEM_TOOL",
+   "node": {
+    "uid": "6cb0d909-5716-45c3-91e2-ec110378a0de",
+    "packageName": "AgentWorkflowEvent",
+    "commandName": "End",
+    "attributes": [
+     {
+      "name": "status",
+      "value": {
+       "string": "ERROR"
+      }
+     },
+     {
+      "name": "annotation",
+      "value": {
+       "type": "STRING",
+       "string": "This state must be set if you were unable to achieve your goal."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "toolType": "INACTIVE_TOOL",
+   "node": {
+    "uid": "21d871e7-d85f-49ef-b6d9-8a68b66103a4",
+    "packageName": "AgentWorkflowEvent",
+    "commandName": "End",
+    "attributes": [
+     {
+      "name": "status",
+      "value": {
+       "string": "CANCELLED"
+      }
+     },
+     {
+      "name": "annotation",
+      "value": {
+       "type": "STRING",
+       "string": "This state must be set if you received instructions from the user or a tool to cancel your efforts to achieve your goal."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "toolType": "INIT_TOOL",
+   "node": {
+    "uid": "df121e2b-a83d-410d-80db-a896ed06ec77",
+    "packageName": "AgentWorkflow",
+    "commandName": "Root",
+    "attributes": [
+     {
+      "name": "startWith",
+      "value": {
+       "string": "INPUT_VARIABLES"
+      }
+     },
+     {
+      "name": "requestTitle",
+      "value": {
+       "expression": "Thinking..."
+      }
+     },
+     {
+      "name": "taskName",
+      "value": {
+       "expression": ""
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "modelConnection": {
+  "name": "AIAE - Agents",
+  "vendor": "Automation Anywhere",
+  "modelName": "claude-sonnet-4.5",
+  "description": "Use this for your agent builds in the AIAE certification",
+  "status": "AVAILABLE"
+ },
+ "packages": [
+  {
+   "name": "GenAIPrompt",
+   "version": "*"
+  }
+ ]
+}

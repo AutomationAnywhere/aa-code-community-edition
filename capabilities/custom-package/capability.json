@@ -1,0 +1,46 @@
+{
+  "id": "custom-package",
+  "name": "Custom package",
+  "version": "1.0.0",
+  "min_core": "1.12.5",
+  "kind": "asset",
+  "status": "experimental",
+  "summary": "Java SDK packages for a capability no out-of-the-box package covers. Only on request or for a platform used repeatedly.",
+  "triggers": [
+    "custom package",
+    "new package",
+    "sdk",
+    "build a package",
+    "java package",
+    "action that doesn't exist",
+    "no action for",
+    "missing action",
+    "need a new action",
+    "no package for",
+    "connector or package"
+  ],
+  "docs": [
+    "skills/build/references/package-development.md",
+    "skills/build/references/package-best-practices.md"
+  ],
+  "entrypoints": {
+    "module": "scripts/new_package.py",
+    "functions": [
+      "main"
+    ]
+  },
+  "requires": {
+    "features": [
+      "JDK 11"
+    ]
+  },
+  "alternatives": [
+    "custom-connector"
+  ],
+  "maintainers": [
+    "Micah Smith"
+  ],
+  "examples": [
+    "Wrap our in-house Java licensing library as an action that TaskBots can use."
+  ]
+}

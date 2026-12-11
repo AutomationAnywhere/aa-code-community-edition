@@ -1,0 +1,229 @@
+{
+ "Claude JSONPlaceholder": {
+  "packageKey": "claude jsonplaceholder",
+  "packageVersion": "1.0.0",
+  "commands": {
+   "claude jsonplaceholder#listposts": {
+    "commandName": "ListPosts",
+    "label": "List posts",
+    "allowedAgentTargets": [
+     "HEADLESS",
+     "MAC_OS"
+    ],
+    "attributes": [
+     {
+      "name": "session",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "baseUrl",
+      "type": "CREDENTIAL",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "userid3",
+      "type": "TEXT",
+      "required": false,
+      "attributes": [],
+      "options": []
+     }
+    ]
+   },
+   "claude jsonplaceholder#createapost": {
+    "commandName": "CreateAPost",
+    "label": "Create a post",
+    "allowedAgentTargets": [
+     "HEADLESS",
+     "MAC_OS"
+    ],
+    "attributes": [
+     {
+      "name": "session",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "baseUrl",
+      "type": "CREDENTIAL",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "userid3",
+      "type": "NUMBER",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "title4",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "body5",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     }
+    ]
+   },
+   "claude jsonplaceholder#getapost": {
+    "commandName": "GetAPost",
+    "label": "Get a post",
+    "allowedAgentTargets": [
+     "HEADLESS",
+     "MAC_OS"
+    ],
+    "attributes": [
+     {
+      "name": "session",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "baseUrl",
+      "type": "CREDENTIAL",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "id3",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     }
+    ]
+   },
+   "claude jsonplaceholder#updateapost": {
+    "commandName": "UpdateAPost",
+    "label": "Update a post",
+    "allowedAgentTargets": [
+     "HEADLESS",
+     "MAC_OS"
+    ],
+    "attributes": [
+     {
+      "name": "session",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "baseUrl",
+      "type": "CREDENTIAL",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "id3",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "userid4",
+      "type": "NUMBER",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "title5",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "body6",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     }
+    ]
+   },
+   "claude jsonplaceholder#deleteapost": {
+    "commandName": "DeleteAPost",
+    "label": "Delete a post",
+    "allowedAgentTargets": [
+     "HEADLESS",
+     "MAC_OS"
+    ],
+    "attributes": [
+     {
+      "name": "session",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "baseUrl",
+      "type": "CREDENTIAL",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "id3",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     }
+    ]
+   },
+   "claude jsonplaceholder#getauser": {
+    "commandName": "GetAUser",
+    "label": "Get a user",
+    "allowedAgentTargets": [
+     "HEADLESS",
+     "MAC_OS"
+    ],
+    "attributes": [
+     {
+      "name": "session",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "baseUrl",
+      "type": "CREDENTIAL",
+      "required": true,
+      "attributes": [],
+      "options": []
+     },
+     {
+      "name": "id3",
+      "type": "TEXT",
+      "required": true,
+      "attributes": [],
+      "options": []
+     }
+    ]
+   }
+  }
+ }
+}

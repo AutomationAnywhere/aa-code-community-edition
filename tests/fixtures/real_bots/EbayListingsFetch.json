@@ -1,0 +1,4395 @@
+{
+  "triggers": [],
+  "nodes": [
+    {
+      "uid": "469c286a-5683-4059-8345-851fb993d444",
+      "commandName": "step",
+      "packageName": "Step",
+      "children": [
+        {
+          "uid": "8289d21a-5b04-4009-b499-6ba0fc89c837",
+          "commandName": "Comment",
+          "packageName": "Comment",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "comment",
+              "value": {
+                "type": "STRING",
+                "string": "Fail fast on obviously-bad input rather than burning an OAuth call and search request on it."
+              }
+            }
+          ]
+        },
+        {
+          "uid": "0b424db7-6143-40b0-a09e-e5da39bdf32e",
+          "commandName": "if",
+          "packageName": "If",
+          "children": [
+            {
+              "uid": "91ab7ec6-b324-4922-af08-ca29bc83d735",
+              "commandName": "throw",
+              "packageName": "ErrorHandler",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "exceptionType",
+                  "value": {
+                    "type": "EXCEPTION",
+                    "exceptionName": "BotException",
+                    "packageName": "ErrorHandler"
+                  }
+                },
+                {
+                  "name": "message",
+                  "value": {
+                    "type": "STRING",
+                    "string": "sZipCode must not be empty."
+                  }
+                }
+              ]
+            }
+          ],
+          "branches": [],
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "condition",
+              "attributes": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "STRING",
+                    "expression": "$sZipCode$"
+                  }
+                },
+                {
+                  "name": "operator",
+                  "value": {
+                    "type": "STRING",
+                    "string": "EQ"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "STRING",
+                    "string": ""
+                  }
+                }
+              ],
+              "value": {
+                "type": "CONDITIONAL",
+                "conditionalName": "stringVariable",
+                "packageName": "String"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "e30d942a-426a-46aa-9ae8-900eff6b7891",
+          "commandName": "if",
+          "packageName": "If",
+          "children": [
+            {
+              "uid": "25f86b9a-00a5-48b8-869a-ee0b69c11ec8",
+              "commandName": "throw",
+              "packageName": "ErrorHandler",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "exceptionType",
+                  "value": {
+                    "type": "EXCEPTION",
+                    "exceptionName": "BotException",
+                    "packageName": "ErrorHandler"
+                  }
+                },
+                {
+                  "name": "message",
+                  "value": {
+                    "type": "STRING",
+                    "string": "nRadiusMiles must be at least 1."
+                  }
+                }
+              ]
+            }
+          ],
+          "branches": [],
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "condition",
+              "attributes": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "NUMBER",
+                    "expression": "$nRadiusMiles$"
+                  }
+                },
+                {
+                  "name": "operator",
+                  "value": {
+                    "type": "STRING",
+                    "string": "LT"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "NUMBER",
+                    "number": "1"
+                  }
+                }
+              ],
+              "value": {
+                "type": "CONDITIONAL",
+                "conditionalName": "numberVariable",
+                "packageName": "Number"
+              }
+            }
+          ]
+        },
+        {
+          "uid": "c4180246-7e8a-4e73-b843-25b4fa9b0a9a",
+          "commandName": "Comment",
+          "packageName": "Comment",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "comment",
+              "value": {
+                "type": "STRING",
+                "string": "eBay App ID/Cert ID come from Credential Vault (ExampleLocker/EVScout) -- no empty-string check needed; a vault-backed CREDENTIAL field can't be blank the way a plain input variable could."
+              }
+            }
+          ]
+        }
+      ],
+      "disabled": false,
+      "attributes": [
+        {
+          "name": "title",
+          "value": {
+            "type": "STRING",
+            "string": "Validate inputs"
+          }
+        }
+      ]
+    },
+    {
+      "uid": "02e2329b-9289-48fe-b035-a91e5204296d",
+      "commandName": "step",
+      "packageName": "Step",
+      "children": [
+        {
+          "uid": "2ccbfd04-cace-474d-8244-477e65ccd332",
+          "commandName": "assignToNumber",
+          "packageName": "Number",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "input",
+              "value": {
+                "type": "NUMBER",
+                "number": "0"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "nOffset"
+          }
+        },
+        {
+          "uid": "94f837e3-3603-4c52-bc4f-1c380ee9b0a9",
+          "commandName": "assignToNumber",
+          "packageName": "Number",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "input",
+              "value": {
+                "type": "NUMBER",
+                "number": "50"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "nLimitRows"
+          }
+        },
+        {
+          "uid": "28276906-40e7-4a0d-940f-ec79ece62c51",
+          "commandName": "assignToNumber",
+          "packageName": "Number",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "input",
+              "value": {
+                "type": "NUMBER",
+                "number": "0"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "nPageCount"
+          }
+        },
+        {
+          "uid": "58c081d0-2425-4635-9514-c1705b011eb3",
+          "commandName": "assign",
+          "packageName": "Boolean",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "source",
+              "value": {
+                "type": "STRING",
+                "string": "constant"
+              }
+            },
+            {
+              "name": "userDefined",
+              "value": {
+                "type": "STRING",
+                "string": "true"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "LoopActive"
+          }
+        },
+        {
+          "uid": "5ca5f374-5d7d-494a-88f9-0b29cb0953b7",
+          "commandName": "replace",
+          "packageName": "String",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "sourceString",
+              "value": {
+                "type": "STRING",
+                "expression": "$sSearchQuery$"
+              }
+            },
+            {
+              "name": "find",
+              "value": {
+                "type": "STRING",
+                "string": " "
+              }
+            },
+            {
+              "name": "isCaseSensitive",
+              "value": {
+                "type": "STRING",
+                "string": "false"
+              }
+            },
+            {
+              "name": "isRegularExpression",
+              "value": {
+                "type": "STRING",
+                "string": "false"
+              }
+            },
+            {
+              "name": "replaceWith",
+              "value": {
+                "type": "STRING",
+                "string": "+"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "sSearchQueryEncoded"
+          }
+        },
+        {
+          "uid": "5bde6e4f-5173-4c46-8090-0d69ec20ec02",
+          "commandName": "Comment",
+          "packageName": "Comment",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "comment",
+              "value": {
+                "type": "STRING",
+                "string": "Load the state-name -> USPS-abbreviation map once; the DB's state column is VARCHAR(2) and eBay only ever gives full names."
+              }
+            }
+          ]
+        },
+        {
+          "uid": "228502dd-828d-4e05-a607-111b80119170",
+          "commandName": "assign",
+          "packageName": "String",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "sourceString",
+              "value": {
+                "type": "STRING",
+                "string": "{\"Alabama\": \"AL\", \"Alaska\": \"AK\", \"Arizona\": \"AZ\", \"Arkansas\": \"AR\", \"California\": \"CA\", \"Colorado\": \"CO\", \"Connecticut\": \"CT\", \"Delaware\": \"DE\", \"Florida\": \"FL\", \"Georgia\": \"GA\", \"Hawaii\": \"HI\", \"Idaho\": \"ID\", \"Illinois\": \"IL\", \"Indiana\": \"IN\", \"Iowa\": \"IA\", \"Kansas\": \"KS\", \"Kentucky\": \"KY\", \"Louisiana\": \"LA\", \"Maine\": \"ME\", \"Maryland\": \"MD\", \"Massachusetts\": \"MA\", \"Michigan\": \"MI\", \"Minnesota\": \"MN\", \"Mississippi\": \"MS\", \"Missouri\": \"MO\", \"Montana\": \"MT\", \"Nebraska\": \"NE\", \"Nevada\": \"NV\", \"New Hampshire\": \"NH\", \"New Jersey\": \"NJ\", \"New Mexico\": \"NM\", \"New York\": \"NY\", \"North Carolina\": \"NC\", \"North Dakota\": \"ND\", \"Ohio\": \"OH\", \"Oklahoma\": \"OK\", \"Oregon\": \"OR\", \"Pennsylvania\": \"PA\", \"Rhode Island\": \"RI\", \"South Carolina\": \"SC\", \"South Dakota\": \"SD\", \"Tennessee\": \"TN\", \"Texas\": \"TX\", \"Utah\": \"UT\", \"Vermont\": \"VT\", \"Virginia\": \"VA\", \"Washington\": \"WA\", \"West Virginia\": \"WV\", \"Wisconsin\": \"WI\", \"Wyoming\": \"WY\", \"District of Columbia\": \"DC\"}"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "sStateMapJSON"
+          }
+        },
+        {
+          "uid": "ecc34e32-90f0-4ff8-b406-d19b368e2492",
+          "commandName": "StartSession",
+          "packageName": "Json",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "inputType",
+              "value": {
+                "type": "STRING",
+                "string": "text"
+              }
+            },
+            {
+              "name": "data",
+              "value": {
+                "type": "STRING",
+                "expression": "$sStateMapJSON$"
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "SESSION",
+            "sessionName": {
+              "type": "STRING",
+              "string": "StateMapSession"
+            },
+            "sessionTarget": "LOCAL"
+          }
+        },
+        {
+          "uid": "e8c22868-e62c-4437-82a4-d12f38e5dbea",
+          "commandName": "JSONToDictionary",
+          "packageName": "Json",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "session",
+              "value": {
+                "type": "SESSION",
+                "sessionName": {
+                  "type": "STRING",
+                  "string": "StateMapSession"
+                }
+              }
+            }
+          ],
+          "returnTo": {
+            "type": "VARIABLE",
+            "variableName": "dStateAbbreviations"
+          }
+        },
+        {
+          "uid": "e46231cb-798f-49a9-b9be-529e652d5a05",
+          "commandName": "EndSession",
+          "packageName": "Json",
+          "disabled": false,
+          "attributes": [
+            {
+              "name": "session",
+              "value": {
+                "type": "SESSION",
+                "sessionName": {
+                  "type": "STRING",
+                  "string": "StateMapSession"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "disabled": false,
+      "attributes": [
+        {
+          "name": "title",
+          "value": {
+            "type": "STRING",
+            "string": "Establish starting values"
+          }
+        }
+      ]
+    },
+    {
+      "uid": "37a513d0-55a8-4420-9d60-d5e24a34ffb3",
+      "commandName": "step",
+      "packageName": "Step",
+      "children": [
+        {
+          "uid": "f03ed4df-fb1d-4321-9eee-974353eb4fa5",
+          "commandName": "try",
+          "packageName": "ErrorHandler",
+          "children": [
+            {
+              "uid": "73d54b95-244c-4338-b142-2c95bf0f26a2",
+              "commandName": "Comment",
+              "packageName": "Comment",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "comment",
+                  "value": {
+                    "type": "STRING",
+                    "string": "Get an eBay OAuth application access token (client_credentials grant) -- confirmed live against production this session."
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "3a11b9f1-6b32-4c82-94d2-29a890079e30",
+              "commandName": "restPost",
+              "packageName": "Rest",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "uriOption",
+                  "value": {
+                    "type": "STRING",
+                    "string": "text"
+                  }
+                },
+                {
+                  "name": "uri",
+                  "value": {
+                    "type": "STRING",
+                    "string": "https://api.ebay.com/identity/v1/oauth2/token"
+                  }
+                },
+                {
+                  "name": "proxyType",
+                  "value": {
+                    "type": "STRING",
+                    "string": "SYSTEM"
+                  }
+                },
+                {
+                  "name": "authenticationMode",
+                  "value": {
+                    "type": "STRING",
+                    "string": "Basic"
+                  }
+                },
+                {
+                  "name": "basicUserName",
+                  "value": {
+                    "type": "CREDENTIAL",
+                    "credential": {
+                      "name": "EVScout",
+                      "lockerName": "ExampleLocker",
+                      "attributeName": "EBAY_APP_ID"
+                    }
+                  }
+                },
+                {
+                  "name": "basicPassword",
+                  "value": {
+                    "type": "CREDENTIAL",
+                    "credential": {
+                      "name": "EVScout",
+                      "lockerName": "ExampleLocker",
+                      "attributeName": "EBAY_CERT_ID"
+                    }
+                  }
+                },
+                {
+                  "name": "headerContentType",
+                  "value": {
+                    "type": "STRING",
+                    "string": "application/x-www-form-urlencoded"
+                  }
+                },
+                {
+                  "name": "urlEncodedPostParameters",
+                  "value": {
+                    "type": "LIST",
+                    "list": [
+                      {
+                        "type": "DICTIONARY",
+                        "dictionary": [
+                          {
+                            "key": "enabled",
+                            "value": {
+                              "type": "BOOLEAN",
+                              "boolean": true
+                            }
+                          },
+                          {
+                            "key": "name",
+                            "value": {
+                              "type": "STRING",
+                              "string": "grant_type"
+                            }
+                          },
+                          {
+                            "key": "value",
+                            "value": {
+                              "type": "STRING",
+                              "string": "client_credentials"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "DICTIONARY",
+                        "dictionary": [
+                          {
+                            "key": "enabled",
+                            "value": {
+                              "type": "BOOLEAN",
+                              "boolean": true
+                            }
+                          },
+                          {
+                            "key": "name",
+                            "value": {
+                              "type": "STRING",
+                              "string": "scope"
+                            }
+                          },
+                          {
+                            "key": "value",
+                            "value": {
+                              "type": "STRING",
+                              "string": "https://api.ebay.com/oauth/api_scope"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "captureFailureResponse",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": false
+                  }
+                },
+                {
+                  "name": "allowInsecureConnection",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": false
+                  }
+                },
+                {
+                  "name": "acceptCookies",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": false
+                  }
+                },
+                {
+                  "name": "timeOut",
+                  "value": {
+                    "type": "NUMBER",
+                    "number": "30000"
+                  }
+                }
+              ],
+              "returnTo": {
+                "type": "DICTIONARY",
+                "dictionary": [
+                  {
+                    "key": "Body",
+                    "value": {
+                      "type": "VARIABLE",
+                      "variableName": "sTokenResponseBody"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "uid": "7dda27a0-a1ff-4d7a-95e0-fa852e7acece",
+              "commandName": "StartSession",
+              "packageName": "Json",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "inputType",
+                  "value": {
+                    "type": "STRING",
+                    "string": "text"
+                  }
+                },
+                {
+                  "name": "data",
+                  "value": {
+                    "type": "STRING",
+                    "expression": "$sTokenResponseBody$"
+                  }
+                }
+              ],
+              "returnTo": {
+                "type": "SESSION",
+                "sessionName": {
+                  "type": "STRING",
+                  "string": "TokenSession"
+                },
+                "sessionTarget": "LOCAL"
+              }
+            },
+            {
+              "uid": "c8c59a08-da9c-4873-80fd-f65608e8e6ff",
+              "commandName": "GetNodeValue",
+              "packageName": "Json",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "session",
+                  "value": {
+                    "type": "SESSION",
+                    "sessionName": {
+                      "type": "STRING",
+                      "string": "TokenSession"
+                    }
+                  }
+                },
+                {
+                  "name": "nodePath",
+                  "value": {
+                    "type": "STRING",
+                    "string": "access_token"
+                  }
+                }
+              ],
+              "returnTo": {
+                "type": "VARIABLE",
+                "variableName": "sEbayAccessToken"
+              }
+            },
+            {
+              "uid": "cbd54226-da5f-4aed-93c8-3938d8a642bb",
+              "commandName": "EndSession",
+              "packageName": "Json",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "session",
+                  "value": {
+                    "type": "SESSION",
+                    "sessionName": {
+                      "type": "STRING",
+                      "string": "TokenSession"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "ef7f9dd5-b32f-417a-81cc-b904a2f2d2ac",
+              "commandName": "Comment",
+              "packageName": "Comment",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "comment",
+                  "value": {
+                    "type": "STRING",
+                    "string": "Page through eBay Browse API results while nOffset hasn't reached the reported total, capped at nMaxPages as a safety bound."
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "8c16aa6c-54ee-44e0-9866-4c098074c26f",
+              "commandName": "loop.commands.start",
+              "packageName": "Loop",
+              "children": [
+                {
+                  "uid": "07632da4-526e-4f31-9607-33655bf8e35b",
+                  "commandName": "assign",
+                  "packageName": "String",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "sourceString",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "https://api.ebay.com/buy/browse/v1/item_summary/search?q=$sSearchQueryEncoded$&category_ids=6001&filter=pickupCountry:US,pickupPostalCode:$sZipCode$,pickupRadius:$nRadiusMiles.Number:toString$,pickupRadiusUnit:mi,deliveryOptions:{SELLER_ARRANGED_LOCAL_PICKUP}&limit=$nLimitRows.Number:toString$&offset=$nOffset.Number:toString$"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "sSearchUrl"
+                  }
+                },
+                {
+                  "uid": "7bb8109c-ad4e-4bc0-88bb-7ee0dc1ff90a",
+                  "commandName": "restGet",
+                  "packageName": "Rest",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "uriOption",
+                      "value": {
+                        "type": "STRING",
+                        "string": "text"
+                      }
+                    },
+                    {
+                      "name": "uri",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$sSearchUrl$"
+                      }
+                    },
+                    {
+                      "name": "proxyType",
+                      "value": {
+                        "type": "STRING",
+                        "string": "SYSTEM"
+                      }
+                    },
+                    {
+                      "name": "authenticationMode",
+                      "value": {
+                        "type": "STRING",
+                        "string": "NoAuthentication"
+                      }
+                    },
+                    {
+                      "name": "customHeaders",
+                      "value": {
+                        "type": "LIST",
+                        "list": [
+                          {
+                            "type": "DICTIONARY",
+                            "dictionary": [
+                              {
+                                "key": "enabled",
+                                "value": {
+                                  "type": "BOOLEAN",
+                                  "boolean": true
+                                }
+                              },
+                              {
+                                "key": "name",
+                                "value": {
+                                  "type": "STRING",
+                                  "string": "Authorization"
+                                }
+                              },
+                              {
+                                "key": "value",
+                                "value": {
+                                  "type": "STRING",
+                                  "expression": "Bearer $sEbayAccessToken$"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "captureFailureResponse",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": false
+                      }
+                    },
+                    {
+                      "name": "allowInsecureConnection",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": false
+                      }
+                    },
+                    {
+                      "name": "acceptCookies",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": false
+                      }
+                    },
+                    {
+                      "name": "timeOut",
+                      "value": {
+                        "type": "NUMBER",
+                        "number": "30000"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "DICTIONARY",
+                    "dictionary": [
+                      {
+                        "key": "Body",
+                        "value": {
+                          "type": "VARIABLE",
+                          "variableName": "sSearchResponseBody"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "uid": "88b105d4-aaa0-4968-ab03-b5c8dfc00f5d",
+                  "commandName": "StartSession",
+                  "packageName": "Json",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "inputType",
+                      "value": {
+                        "type": "STRING",
+                        "string": "text"
+                      }
+                    },
+                    {
+                      "name": "data",
+                      "value": {
+                        "type": "STRING",
+                        "expression": "$sSearchResponseBody$"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "SESSION",
+                    "sessionName": {
+                      "type": "STRING",
+                      "string": "SearchSession"
+                    },
+                    "sessionTarget": "LOCAL"
+                  }
+                },
+                {
+                  "uid": "20acf405-d45b-4cde-a149-166170283a24",
+                  "commandName": "GetNodeValue",
+                  "packageName": "Json",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "session",
+                      "value": {
+                        "type": "SESSION",
+                        "sessionName": {
+                          "type": "STRING",
+                          "string": "SearchSession"
+                        }
+                      }
+                    },
+                    {
+                      "name": "nodePath",
+                      "value": {
+                        "type": "STRING",
+                        "string": "total"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "sTotalRaw"
+                  }
+                },
+                {
+                  "uid": "415dc67c-017a-45bb-88a9-ee8786e12dd5",
+                  "commandName": "GetNodeList",
+                  "packageName": "Json",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "session",
+                      "value": {
+                        "type": "SESSION",
+                        "sessionName": {
+                          "type": "STRING",
+                          "string": "SearchSession"
+                        }
+                      }
+                    },
+                    {
+                      "name": "nodePath",
+                      "value": {
+                        "type": "STRING",
+                        "string": "itemSummaries"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "lItemSummaries"
+                  }
+                },
+                {
+                  "uid": "dba37a83-ae68-4b9a-a1e0-a6eeb568ab41",
+                  "commandName": "EndSession",
+                  "packageName": "Json",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "session",
+                      "value": {
+                        "type": "SESSION",
+                        "sessionName": {
+                          "type": "STRING",
+                          "string": "SearchSession"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "uid": "ab5cd837-191c-4a0c-a240-db0471c17bb9",
+                  "commandName": "assignToNumber",
+                  "packageName": "Number",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "input",
+                      "value": {
+                        "type": "NUMBER",
+                        "expression": "$sTotalRaw.String:toNumber$"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "nTotalResults"
+                  }
+                },
+                {
+                  "uid": "588e7f37-3872-495d-98c9-5f61b8dbc2c5",
+                  "commandName": "listSize",
+                  "packageName": "List",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "sourceList",
+                      "value": {
+                        "type": "VARIABLE",
+                        "variableName": "lItemSummaries"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "nItemCount"
+                  }
+                },
+                {
+                  "uid": "e468b813-cf51-48a4-ae34-fd8725a9e751",
+                  "commandName": "assignToNumber",
+                  "packageName": "Number",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "input",
+                      "value": {
+                        "type": "NUMBER",
+                        "expression": "$nPageCount$ + 1"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "nPageCount"
+                  }
+                },
+                {
+                  "uid": "1469287a-4fb2-4945-befe-ba6ec162afce",
+                  "commandName": "logToServer",
+                  "packageName": "LogToFile",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "textToLog",
+                      "value": {
+                        "type": "STRING",
+                        "string": "REST Call Made"
+                      }
+                    },
+                    {
+                      "name": "variables",
+                      "value": {
+                        "type": "VARIABLEMAP",
+                        "variableMapNames": [
+                          "nitemcount",
+                          "ssearchresponsebody",
+                          "npagecount",
+                          "nlimitrows",
+                          "nmaxpages"
+                        ]
+                      }
+                    },
+                    {
+                      "name": "tags",
+                      "value": {
+                        "type": "STRING",
+                        "string": ""
+                      }
+                    },
+                    {
+                      "name": "logLevel",
+                      "value": {
+                        "type": "STRING",
+                        "string": "Info"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "uid": "b6279310-20a6-4b3c-853f-fe52633d2645",
+                  "commandName": "if",
+                  "packageName": "If",
+                  "children": [
+                    {
+                      "uid": "931abc2d-a4c3-495c-aa83-326157ffc6f7",
+                      "commandName": "loop.commands.start",
+                      "packageName": "Loop",
+                      "children": [
+                        {
+                          "uid": "c5256924-eea4-4ca3-8ead-0d55b1ff46f3",
+                          "commandName": "try",
+                          "packageName": "ErrorHandler",
+                          "children": [
+                            {
+                              "uid": "55df39c0-5980-4290-b032-5d51093ed533",
+                              "commandName": "StartSession",
+                              "packageName": "Json",
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "inputType",
+                                  "value": {
+                                    "type": "STRING",
+                                    "string": "text"
+                                  }
+                                },
+                                {
+                                  "name": "data",
+                                  "value": {
+                                    "type": "STRING",
+                                    "expression": "$sCurrentItemSummary$"
+                                  }
+                                }
+                              ],
+                              "returnTo": {
+                                "type": "SESSION",
+                                "sessionName": {
+                                  "type": "STRING",
+                                  "string": "ItemSummarySession"
+                                },
+                                "sessionTarget": "LOCAL"
+                              }
+                            },
+                            {
+                              "uid": "b9f0c3c1-2648-4a64-ae3e-a31f088f5d1c",
+                              "commandName": "GetNodeValue",
+                              "packageName": "Json",
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "session",
+                                  "value": {
+                                    "type": "SESSION",
+                                    "sessionName": {
+                                      "type": "STRING",
+                                      "string": "ItemSummarySession"
+                                    }
+                                  }
+                                },
+                                {
+                                  "name": "nodePath",
+                                  "value": {
+                                    "type": "STRING",
+                                    "string": "itemHref"
+                                  }
+                                }
+                              ],
+                              "returnTo": {
+                                "type": "VARIABLE",
+                                "variableName": "sCurrentItemDetailUrl"
+                              }
+                            },
+                            {
+                              "uid": "3b919631-b389-4e28-88f1-079bc6fc11b3",
+                              "commandName": "EndSession",
+                              "packageName": "Json",
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "session",
+                                  "value": {
+                                    "type": "SESSION",
+                                    "sessionName": {
+                                      "type": "STRING",
+                                      "string": "ItemSummarySession"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "branches": [
+                            {
+                              "uid": "f9f68f88-52e6-406a-952b-02e70e1e8bcc",
+                              "commandName": "catch",
+                              "packageName": "ErrorHandler",
+                              "children": [
+                                {
+                                  "uid": "9ca5134e-5f36-419b-b86f-3ba59af6a075",
+                                  "commandName": "EndSession",
+                                  "packageName": "Json",
+                                  "disabled": false,
+                                  "attributes": [
+                                    {
+                                      "name": "session",
+                                      "value": {
+                                        "type": "SESSION",
+                                        "sessionName": {
+                                          "type": "STRING",
+                                          "string": "ItemSummarySession"
+                                        }
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "uid": "90672297-a54f-4f94-999b-400eaf724c34",
+                                  "commandName": "loop.commands.continue",
+                                  "packageName": "Loop",
+                                  "disabled": false,
+                                  "attributes": []
+                                }
+                              ],
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "exceptionType",
+                                  "value": {
+                                    "type": "EXCEPTION",
+                                    "exceptionName": "BotException",
+                                    "packageName": "ErrorHandler"
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "disabled": false
+                        },
+                        {
+                          "uid": "4720cce9-2445-4359-b921-588d63fa7f04",
+                          "commandName": "try",
+                          "packageName": "ErrorHandler",
+                          "children": [
+                            {
+                              "uid": "04ee42a2-8b84-4d8f-9213-b8fc114584a5",
+                              "commandName": "restGet",
+                              "packageName": "Rest",
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "uriOption",
+                                  "value": {
+                                    "type": "STRING",
+                                    "string": "text"
+                                  }
+                                },
+                                {
+                                  "name": "uri",
+                                  "value": {
+                                    "type": "STRING",
+                                    "expression": "$sCurrentItemDetailUrl$"
+                                  }
+                                },
+                                {
+                                  "name": "proxyType",
+                                  "value": {
+                                    "type": "STRING",
+                                    "string": "SYSTEM"
+                                  }
+                                },
+                                {
+                                  "name": "authenticationMode",
+                                  "value": {
+                                    "type": "STRING",
+                                    "string": "NoAuthentication"
+                                  }
+                                },
+                                {
+                                  "name": "customHeaders",
+                                  "value": {
+                                    "type": "LIST",
+                                    "list": [
+                                      {
+                                        "type": "DICTIONARY",
+                                        "dictionary": [
+                                          {
+                                            "key": "enabled",
+                                            "value": {
+                                              "type": "BOOLEAN",
+                                              "boolean": true
+                                            }
+                                          },
+                                          {
+                                            "key": "name",
+                                            "value": {
+                                              "type": "STRING",
+                                              "string": "Authorization"
+                                            }
+                                          },
+                                          {
+                                            "key": "value",
+                                            "value": {
+                                              "type": "STRING",
+                                              "expression": "Bearer $sEbayAccessToken$"
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "name": "captureFailureResponse",
+                                  "value": {
+                                    "type": "BOOLEAN",
+                                    "boolean": false
+                                  }
+                                },
+                                {
+                                  "name": "allowInsecureConnection",
+                                  "value": {
+                                    "type": "BOOLEAN",
+                                    "boolean": false
+                                  }
+                                },
+                                {
+                                  "name": "acceptCookies",
+                                  "value": {
+                                    "type": "BOOLEAN",
+                                    "boolean": false
+                                  }
+                                },
+                                {
+                                  "name": "timeOut",
+                                  "value": {
+                                    "type": "NUMBER",
+                                    "number": "30000"
+                                  }
+                                }
+                              ],
+                              "returnTo": {
+                                "type": "DICTIONARY",
+                                "dictionary": [
+                                  {
+                                    "key": "Body",
+                                    "value": {
+                                      "type": "VARIABLE",
+                                      "variableName": "sItemDetailResponseBody"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ],
+                          "branches": [
+                            {
+                              "uid": "014c6c35-8c7b-4582-b7fd-1645880f8497",
+                              "commandName": "catch",
+                              "packageName": "ErrorHandler",
+                              "children": [
+                                {
+                                  "uid": "0f521170-df2b-4f34-8dad-cef2789b7a2a",
+                                  "commandName": "loop.commands.continue",
+                                  "packageName": "Loop",
+                                  "disabled": false,
+                                  "attributes": []
+                                }
+                              ],
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "exceptionType",
+                                  "value": {
+                                    "type": "EXCEPTION",
+                                    "exceptionName": "BotException",
+                                    "packageName": "ErrorHandler"
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "disabled": false
+                        },
+                        {
+                          "uid": "645b3337-b996-44b8-a75f-fb7cbe07c498",
+                          "commandName": "try",
+                          "packageName": "ErrorHandler",
+                          "children": [
+                            {
+                              "uid": "9f00066b-5139-4cc2-9046-3aab2104e8be",
+                              "commandName": "StartSession",
+                              "packageName": "Json",
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "inputType",
+                                  "value": {
+                                    "type": "STRING",
+                                    "string": "text"
+                                  }
+                                },
+                                {
+                                  "name": "data",
+                                  "value": {
+                                    "type": "STRING",
+                                    "expression": "$sItemDetailResponseBody$"
+                                  }
+                                }
+                              ],
+                              "returnTo": {
+                                "type": "SESSION",
+                                "sessionName": {
+                                  "type": "STRING",
+                                  "string": "DetailSession"
+                                },
+                                "sessionTarget": "LOCAL"
+                              }
+                            },
+                            {
+                              "uid": "fc163092-02e0-4e4e-a76d-245ab7547561",
+                              "commandName": "GetNodeValue",
+                              "packageName": "Json",
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "session",
+                                  "value": {
+                                    "type": "SESSION",
+                                    "sessionName": {
+                                      "type": "STRING",
+                                      "string": "DetailSession"
+                                    }
+                                  }
+                                },
+                                {
+                                  "name": "nodePath",
+                                  "value": {
+                                    "type": "STRING",
+                                    "string": "itemLocation.city"
+                                  }
+                                }
+                              ],
+                              "returnTo": {
+                                "type": "VARIABLE",
+                                "variableName": "sCityRaw"
+                              }
+                            },
+                            {
+                              "uid": "280c55c2-16dc-4914-8f5e-43ccfe88d066",
+                              "commandName": "GetNodeValue",
+                              "packageName": "Json",
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "session",
+                                  "value": {
+                                    "type": "SESSION",
+                                    "sessionName": {
+                                      "type": "STRING",
+                                      "string": "DetailSession"
+                                    }
+                                  }
+                                },
+                                {
+                                  "name": "nodePath",
+                                  "value": {
+                                    "type": "STRING",
+                                    "string": "itemLocation.stateOrProvince"
+                                  }
+                                }
+                              ],
+                              "returnTo": {
+                                "type": "VARIABLE",
+                                "variableName": "sStateRaw"
+                              }
+                            },
+                            {
+                              "uid": "7b8ee630-b554-4a5c-9500-9faa84efa02b",
+                              "commandName": "GetNodeValue",
+                              "packageName": "Json",
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "session",
+                                  "value": {
+                                    "type": "SESSION",
+                                    "sessionName": {
+                                      "type": "STRING",
+                                      "string": "DetailSession"
+                                    }
+                                  }
+                                },
+                                {
+                                  "name": "nodePath",
+                                  "value": {
+                                    "type": "STRING",
+                                    "string": "itemWebUrl"
+                                  }
+                                }
+                              ],
+                              "returnTo": {
+                                "type": "VARIABLE",
+                                "variableName": "sListingUrlRaw"
+                              }
+                            },
+                            {
+                              "uid": "96d6fc41-88df-425e-9e56-6610125d7760",
+                              "commandName": "GetNodeValue",
+                              "packageName": "Json",
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "session",
+                                  "value": {
+                                    "type": "SESSION",
+                                    "sessionName": {
+                                      "type": "STRING",
+                                      "string": "DetailSession"
+                                    }
+                                  }
+                                },
+                                {
+                                  "name": "nodePath",
+                                  "value": {
+                                    "type": "STRING",
+                                    "string": "seller.username"
+                                  }
+                                }
+                              ],
+                              "returnTo": {
+                                "type": "VARIABLE",
+                                "variableName": "sSellerUsernameRaw"
+                              }
+                            },
+                            {
+                              "uid": "051fcb7b-64b4-4196-8c76-d872f4b2dff0",
+                              "commandName": "GetNodeValue",
+                              "packageName": "Json",
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "session",
+                                  "value": {
+                                    "type": "SESSION",
+                                    "sessionName": {
+                                      "type": "STRING",
+                                      "string": "DetailSession"
+                                    }
+                                  }
+                                },
+                                {
+                                  "name": "nodePath",
+                                  "value": {
+                                    "type": "STRING",
+                                    "string": "price.value"
+                                  }
+                                }
+                              ],
+                              "returnTo": {
+                                "type": "VARIABLE",
+                                "variableName": "sPriceRaw"
+                              }
+                            },
+                            {
+                              "uid": "f495f339-466a-4e7f-814b-168cd6c2467e",
+                              "commandName": "GetNodeList",
+                              "packageName": "Json",
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "session",
+                                  "value": {
+                                    "type": "SESSION",
+                                    "sessionName": {
+                                      "type": "STRING",
+                                      "string": "DetailSession"
+                                    }
+                                  }
+                                },
+                                {
+                                  "name": "nodePath",
+                                  "value": {
+                                    "type": "STRING",
+                                    "string": "localizedAspects"
+                                  }
+                                }
+                              ],
+                              "returnTo": {
+                                "type": "VARIABLE",
+                                "variableName": "lAspects"
+                              }
+                            },
+                            {
+                              "uid": "e182a277-6ccf-42d6-9b80-488b4637455a",
+                              "commandName": "EndSession",
+                              "packageName": "Json",
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "session",
+                                  "value": {
+                                    "type": "SESSION",
+                                    "sessionName": {
+                                      "type": "STRING",
+                                      "string": "DetailSession"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "branches": [
+                            {
+                              "uid": "99963f5d-68dc-42a1-b307-e8ee45828f65",
+                              "commandName": "catch",
+                              "packageName": "ErrorHandler",
+                              "children": [
+                                {
+                                  "uid": "03f44250-9da7-43bb-9fb6-817a7e1fee94",
+                                  "commandName": "EndSession",
+                                  "packageName": "Json",
+                                  "disabled": false,
+                                  "attributes": [
+                                    {
+                                      "name": "session",
+                                      "value": {
+                                        "type": "SESSION",
+                                        "sessionName": {
+                                          "type": "STRING",
+                                          "string": "DetailSession"
+                                        }
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "uid": "8c6e03e4-ead6-41bd-a254-9bf268e8b663",
+                                  "commandName": "loop.commands.continue",
+                                  "packageName": "Loop",
+                                  "disabled": false,
+                                  "attributes": []
+                                }
+                              ],
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "exceptionType",
+                                  "value": {
+                                    "type": "EXCEPTION",
+                                    "exceptionName": "BotException",
+                                    "packageName": "ErrorHandler"
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "disabled": false
+                        },
+                        {
+                          "uid": "4e0a4323-416c-4495-b5c7-957f045129fc",
+                          "commandName": "try",
+                          "packageName": "ErrorHandler",
+                          "children": [
+                            {
+                              "uid": "73cd107a-8b0b-4a8c-840d-af9b45c9b5e8",
+                              "commandName": "get",
+                              "packageName": "Dictionary",
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "sourceMap",
+                                  "value": {
+                                    "type": "VARIABLE",
+                                    "variableName": "dStateAbbreviations"
+                                  }
+                                },
+                                {
+                                  "name": "key",
+                                  "value": {
+                                    "type": "STRING",
+                                    "expression": "$sStateRaw$"
+                                  }
+                                }
+                              ],
+                              "returnTo": {
+                                "type": "VARIABLE",
+                                "variableName": "sStateAbbrev"
+                              }
+                            }
+                          ],
+                          "branches": [
+                            {
+                              "uid": "fa87e643-2d46-4240-b2d2-7d47a8b97062",
+                              "commandName": "catch",
+                              "packageName": "ErrorHandler",
+                              "children": [
+                                {
+                                  "uid": "536385ca-4c82-4f00-bc7c-e42797f2d078",
+                                  "commandName": "assign",
+                                  "packageName": "String",
+                                  "disabled": false,
+                                  "attributes": [
+                                    {
+                                      "name": "sourceString",
+                                      "value": {
+                                        "type": "STRING",
+                                        "string": ""
+                                      }
+                                    }
+                                  ],
+                                  "returnTo": {
+                                    "type": "VARIABLE",
+                                    "variableName": "sStateAbbrev"
+                                  }
+                                }
+                              ],
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "exceptionType",
+                                  "value": {
+                                    "type": "EXCEPTION",
+                                    "exceptionName": "BotException",
+                                    "packageName": "ErrorHandler"
+                                  }
+                                }
+                              ]
+                            }
+                          ],
+                          "disabled": false
+                        },
+                        {
+                          "uid": "30f7bd48-f9da-4648-a40b-8b5e7e7edeeb",
+                          "commandName": "Comment",
+                          "packageName": "Comment",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "comment",
+                              "value": {
+                                "type": "STRING",
+                                "string": "Reset per-item aspect holders -- not every listing has every aspect (e.g. Trim), so a stale value from a previous item must never leak forward."
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "78e982d8-61ed-459e-8ef5-9b71bbdd8766",
+                          "commandName": "assign",
+                          "packageName": "String",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceString",
+                              "value": {
+                                "type": "STRING",
+                                "string": ""
+                              }
+                            }
+                          ],
+                          "returnTo": {
+                            "type": "VARIABLE",
+                            "variableName": "sVin"
+                          }
+                        },
+                        {
+                          "uid": "b39b4178-49d3-42a7-901b-e8fe22b639e7",
+                          "commandName": "assign",
+                          "packageName": "String",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceString",
+                              "value": {
+                                "type": "STRING",
+                                "string": ""
+                              }
+                            }
+                          ],
+                          "returnTo": {
+                            "type": "VARIABLE",
+                            "variableName": "sYear"
+                          }
+                        },
+                        {
+                          "uid": "20dd2967-97e0-4680-9c79-8f9825d9c956",
+                          "commandName": "assign",
+                          "packageName": "String",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceString",
+                              "value": {
+                                "type": "STRING",
+                                "string": ""
+                              }
+                            }
+                          ],
+                          "returnTo": {
+                            "type": "VARIABLE",
+                            "variableName": "sMake"
+                          }
+                        },
+                        {
+                          "uid": "c5105b09-ac90-400f-aa8b-4095831be414",
+                          "commandName": "assign",
+                          "packageName": "String",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceString",
+                              "value": {
+                                "type": "STRING",
+                                "string": ""
+                              }
+                            }
+                          ],
+                          "returnTo": {
+                            "type": "VARIABLE",
+                            "variableName": "sModel"
+                          }
+                        },
+                        {
+                          "uid": "00a93704-1546-4890-b9c3-906345ff2484",
+                          "commandName": "assign",
+                          "packageName": "String",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceString",
+                              "value": {
+                                "type": "STRING",
+                                "string": ""
+                              }
+                            }
+                          ],
+                          "returnTo": {
+                            "type": "VARIABLE",
+                            "variableName": "sTrim"
+                          }
+                        },
+                        {
+                          "uid": "660bef3b-bf78-4215-bbb1-7bf1250dfa84",
+                          "commandName": "assign",
+                          "packageName": "String",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceString",
+                              "value": {
+                                "type": "STRING",
+                                "string": ""
+                              }
+                            }
+                          ],
+                          "returnTo": {
+                            "type": "VARIABLE",
+                            "variableName": "sMileage"
+                          }
+                        },
+                        {
+                          "uid": "d0b010ef-12ca-40d4-b7aa-8be72d611784",
+                          "commandName": "assign",
+                          "packageName": "String",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceString",
+                              "value": {
+                                "type": "STRING",
+                                "string": ""
+                              }
+                            }
+                          ],
+                          "returnTo": {
+                            "type": "VARIABLE",
+                            "variableName": "sForSaleBy"
+                          }
+                        },
+                        {
+                          "uid": "b0827286-9828-4c88-80c3-e9d237eb50b2",
+                          "commandName": "loop.commands.start",
+                          "packageName": "Loop",
+                          "children": [
+                            {
+                              "uid": "d5860af5-629d-4f88-a584-66742c715b36",
+                              "commandName": "try",
+                              "packageName": "ErrorHandler",
+                              "children": [
+                                {
+                                  "uid": "48905e64-22b5-495d-abd5-6fc60af72817",
+                                  "commandName": "StartSession",
+                                  "packageName": "Json",
+                                  "disabled": false,
+                                  "attributes": [
+                                    {
+                                      "name": "inputType",
+                                      "value": {
+                                        "type": "STRING",
+                                        "string": "text"
+                                      }
+                                    },
+                                    {
+                                      "name": "data",
+                                      "value": {
+                                        "type": "STRING",
+                                        "expression": "$sCurrentAspect$"
+                                      }
+                                    }
+                                  ],
+                                  "returnTo": {
+                                    "type": "SESSION",
+                                    "sessionName": {
+                                      "type": "STRING",
+                                      "string": "AspectSession"
+                                    },
+                                    "sessionTarget": "LOCAL"
+                                  }
+                                },
+                                {
+                                  "uid": "138ca40d-5b9b-429f-b5d4-5906e6d22930",
+                                  "commandName": "GetNodeValue",
+                                  "packageName": "Json",
+                                  "disabled": false,
+                                  "attributes": [
+                                    {
+                                      "name": "session",
+                                      "value": {
+                                        "type": "SESSION",
+                                        "sessionName": {
+                                          "type": "STRING",
+                                          "string": "AspectSession"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "name": "nodePath",
+                                      "value": {
+                                        "type": "STRING",
+                                        "string": "name"
+                                      }
+                                    }
+                                  ],
+                                  "returnTo": {
+                                    "type": "VARIABLE",
+                                    "variableName": "sAspectName"
+                                  }
+                                },
+                                {
+                                  "uid": "a31d30c5-1905-4400-a5aa-fc443f5d3d34",
+                                  "commandName": "GetNodeValue",
+                                  "packageName": "Json",
+                                  "disabled": false,
+                                  "attributes": [
+                                    {
+                                      "name": "session",
+                                      "value": {
+                                        "type": "SESSION",
+                                        "sessionName": {
+                                          "type": "STRING",
+                                          "string": "AspectSession"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "name": "nodePath",
+                                      "value": {
+                                        "type": "STRING",
+                                        "string": "value"
+                                      }
+                                    }
+                                  ],
+                                  "returnTo": {
+                                    "type": "VARIABLE",
+                                    "variableName": "sAspectValue"
+                                  }
+                                },
+                                {
+                                  "uid": "61a1cfbf-cacb-43d4-a335-1928491c6614",
+                                  "commandName": "EndSession",
+                                  "packageName": "Json",
+                                  "disabled": false,
+                                  "attributes": [
+                                    {
+                                      "name": "session",
+                                      "value": {
+                                        "type": "SESSION",
+                                        "sessionName": {
+                                          "type": "STRING",
+                                          "string": "AspectSession"
+                                        }
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "uid": "c93f265d-2406-4d29-a1e6-48770a7d0cec",
+                                  "commandName": "if",
+                                  "packageName": "If",
+                                  "children": [
+                                    {
+                                      "uid": "fba14768-9004-43c9-910f-a506aa6b3e18",
+                                      "commandName": "assign",
+                                      "packageName": "String",
+                                      "disabled": false,
+                                      "attributes": [
+                                        {
+                                          "name": "sourceString",
+                                          "value": {
+                                            "type": "STRING",
+                                            "expression": "$sAspectValue$"
+                                          }
+                                        }
+                                      ],
+                                      "returnTo": {
+                                        "type": "VARIABLE",
+                                        "variableName": "sVin"
+                                      }
+                                    }
+                                  ],
+                                  "branches": [],
+                                  "disabled": false,
+                                  "attributes": [
+                                    {
+                                      "name": "condition",
+                                      "attributes": [
+                                        {
+                                          "name": "variable",
+                                          "value": {
+                                            "type": "STRING",
+                                            "expression": "$sAspectName$"
+                                          }
+                                        },
+                                        {
+                                          "name": "operator",
+                                          "value": {
+                                            "type": "STRING",
+                                            "string": "EQ"
+                                          }
+                                        },
+                                        {
+                                          "name": "value",
+                                          "value": {
+                                            "type": "STRING",
+                                            "string": "VIN (Vehicle Identification Number)"
+                                          }
+                                        }
+                                      ],
+                                      "value": {
+                                        "type": "CONDITIONAL",
+                                        "conditionalName": "stringVariable",
+                                        "packageName": "String"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "uid": "df0d0d16-8aa0-4bc8-a03b-93c7752b8d4f",
+                                  "commandName": "if",
+                                  "packageName": "If",
+                                  "children": [
+                                    {
+                                      "uid": "a0f24eeb-4042-4f67-8ed8-cb0c10ccb84c",
+                                      "commandName": "assign",
+                                      "packageName": "String",
+                                      "disabled": false,
+                                      "attributes": [
+                                        {
+                                          "name": "sourceString",
+                                          "value": {
+                                            "type": "STRING",
+                                            "expression": "$sAspectValue$"
+                                          }
+                                        }
+                                      ],
+                                      "returnTo": {
+                                        "type": "VARIABLE",
+                                        "variableName": "sYear"
+                                      }
+                                    }
+                                  ],
+                                  "branches": [],
+                                  "disabled": false,
+                                  "attributes": [
+                                    {
+                                      "name": "condition",
+                                      "attributes": [
+                                        {
+                                          "name": "variable",
+                                          "value": {
+                                            "type": "STRING",
+                                            "expression": "$sAspectName$"
+                                          }
+                                        },
+                                        {
+                                          "name": "operator",
+                                          "value": {
+                                            "type": "STRING",
+                                            "string": "EQ"
+                                          }
+                                        },
+                                        {
+                                          "name": "value",
+                                          "value": {
+                                            "type": "STRING",
+                                            "string": "Year"
+                                          }
+                                        }
+                                      ],
+                                      "value": {
+                                        "type": "CONDITIONAL",
+                                        "conditionalName": "stringVariable",
+                                        "packageName": "String"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "uid": "38b6dce4-2af6-4d33-a764-756c464bc00f",
+                                  "commandName": "if",
+                                  "packageName": "If",
+                                  "children": [
+                                    {
+                                      "uid": "7cc9cb2d-473e-4ba0-a466-6f788acb64df",
+                                      "commandName": "assign",
+                                      "packageName": "String",
+                                      "disabled": false,
+                                      "attributes": [
+                                        {
+                                          "name": "sourceString",
+                                          "value": {
+                                            "type": "STRING",
+                                            "expression": "$sAspectValue$"
+                                          }
+                                        }
+                                      ],
+                                      "returnTo": {
+                                        "type": "VARIABLE",
+                                        "variableName": "sMake"
+                                      }
+                                    }
+                                  ],
+                                  "branches": [],
+                                  "disabled": false,
+                                  "attributes": [
+                                    {
+                                      "name": "condition",
+                                      "attributes": [
+                                        {
+                                          "name": "variable",
+                                          "value": {
+                                            "type": "STRING",
+                                            "expression": "$sAspectName$"
+                                          }
+                                        },
+                                        {
+                                          "name": "operator",
+                                          "value": {
+                                            "type": "STRING",
+                                            "string": "EQ"
+                                          }
+                                        },
+                                        {
+                                          "name": "value",
+                                          "value": {
+                                            "type": "STRING",
+                                            "string": "Make"
+                                          }
+                                        }
+                                      ],
+                                      "value": {
+                                        "type": "CONDITIONAL",
+                                        "conditionalName": "stringVariable",
+                                        "packageName": "String"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "uid": "457fecc2-09fd-419f-ac1b-e761bbd2f1cb",
+                                  "commandName": "if",
+                                  "packageName": "If",
+                                  "children": [
+                                    {
+                                      "uid": "187e014d-4e59-40a9-8fac-559f1f0d1d9f",
+                                      "commandName": "assign",
+                                      "packageName": "String",
+                                      "disabled": false,
+                                      "attributes": [
+                                        {
+                                          "name": "sourceString",
+                                          "value": {
+                                            "type": "STRING",
+                                            "expression": "$sAspectValue$"
+                                          }
+                                        }
+                                      ],
+                                      "returnTo": {
+                                        "type": "VARIABLE",
+                                        "variableName": "sModel"
+                                      }
+                                    }
+                                  ],
+                                  "branches": [],
+                                  "disabled": false,
+                                  "attributes": [
+                                    {
+                                      "name": "condition",
+                                      "attributes": [
+                                        {
+                                          "name": "variable",
+                                          "value": {
+                                            "type": "STRING",
+                                            "expression": "$sAspectName$"
+                                          }
+                                        },
+                                        {
+                                          "name": "operator",
+                                          "value": {
+                                            "type": "STRING",
+                                            "string": "EQ"
+                                          }
+                                        },
+                                        {
+                                          "name": "value",
+                                          "value": {
+                                            "type": "STRING",
+                                            "string": "Model"
+                                          }
+                                        }
+                                      ],
+                                      "value": {
+                                        "type": "CONDITIONAL",
+                                        "conditionalName": "stringVariable",
+                                        "packageName": "String"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "uid": "4ef6c1c0-af04-423c-8247-a51ab42b79f6",
+                                  "commandName": "if",
+                                  "packageName": "If",
+                                  "children": [
+                                    {
+                                      "uid": "74255594-f102-4c7f-bd98-c10ec708a9ea",
+                                      "commandName": "assign",
+                                      "packageName": "String",
+                                      "disabled": false,
+                                      "attributes": [
+                                        {
+                                          "name": "sourceString",
+                                          "value": {
+                                            "type": "STRING",
+                                            "expression": "$sAspectValue$"
+                                          }
+                                        }
+                                      ],
+                                      "returnTo": {
+                                        "type": "VARIABLE",
+                                        "variableName": "sTrim"
+                                      }
+                                    }
+                                  ],
+                                  "branches": [],
+                                  "disabled": false,
+                                  "attributes": [
+                                    {
+                                      "name": "condition",
+                                      "attributes": [
+                                        {
+                                          "name": "variable",
+                                          "value": {
+                                            "type": "STRING",
+                                            "expression": "$sAspectName$"
+                                          }
+                                        },
+                                        {
+                                          "name": "operator",
+                                          "value": {
+                                            "type": "STRING",
+                                            "string": "EQ"
+                                          }
+                                        },
+                                        {
+                                          "name": "value",
+                                          "value": {
+                                            "type": "STRING",
+                                            "string": "Trim"
+                                          }
+                                        }
+                                      ],
+                                      "value": {
+                                        "type": "CONDITIONAL",
+                                        "conditionalName": "stringVariable",
+                                        "packageName": "String"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "uid": "c07807d8-b8a7-404d-a05d-d36f071e741c",
+                                  "commandName": "if",
+                                  "packageName": "If",
+                                  "children": [
+                                    {
+                                      "uid": "67fa0541-7ce7-4e8c-8e9f-dbf0d87a8814",
+                                      "commandName": "assign",
+                                      "packageName": "String",
+                                      "disabled": false,
+                                      "attributes": [
+                                        {
+                                          "name": "sourceString",
+                                          "value": {
+                                            "type": "STRING",
+                                            "expression": "$sAspectValue$"
+                                          }
+                                        }
+                                      ],
+                                      "returnTo": {
+                                        "type": "VARIABLE",
+                                        "variableName": "sMileage"
+                                      }
+                                    }
+                                  ],
+                                  "branches": [],
+                                  "disabled": false,
+                                  "attributes": [
+                                    {
+                                      "name": "condition",
+                                      "attributes": [
+                                        {
+                                          "name": "variable",
+                                          "value": {
+                                            "type": "STRING",
+                                            "expression": "$sAspectName$"
+                                          }
+                                        },
+                                        {
+                                          "name": "operator",
+                                          "value": {
+                                            "type": "STRING",
+                                            "string": "EQ"
+                                          }
+                                        },
+                                        {
+                                          "name": "value",
+                                          "value": {
+                                            "type": "STRING",
+                                            "string": "Mileage"
+                                          }
+                                        }
+                                      ],
+                                      "value": {
+                                        "type": "CONDITIONAL",
+                                        "conditionalName": "stringVariable",
+                                        "packageName": "String"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "uid": "fc1e4a3b-e55a-44bb-a207-7d02d4fc86c7",
+                                  "commandName": "if",
+                                  "packageName": "If",
+                                  "children": [
+                                    {
+                                      "uid": "bcca1634-9b6a-47df-a757-8f68b8d0355a",
+                                      "commandName": "assign",
+                                      "packageName": "String",
+                                      "disabled": false,
+                                      "attributes": [
+                                        {
+                                          "name": "sourceString",
+                                          "value": {
+                                            "type": "STRING",
+                                            "expression": "$sAspectValue$"
+                                          }
+                                        }
+                                      ],
+                                      "returnTo": {
+                                        "type": "VARIABLE",
+                                        "variableName": "sForSaleBy"
+                                      }
+                                    }
+                                  ],
+                                  "branches": [],
+                                  "disabled": false,
+                                  "attributes": [
+                                    {
+                                      "name": "condition",
+                                      "attributes": [
+                                        {
+                                          "name": "variable",
+                                          "value": {
+                                            "type": "STRING",
+                                            "expression": "$sAspectName$"
+                                          }
+                                        },
+                                        {
+                                          "name": "operator",
+                                          "value": {
+                                            "type": "STRING",
+                                            "string": "EQ"
+                                          }
+                                        },
+                                        {
+                                          "name": "value",
+                                          "value": {
+                                            "type": "STRING",
+                                            "string": "For Sale By"
+                                          }
+                                        }
+                                      ],
+                                      "value": {
+                                        "type": "CONDITIONAL",
+                                        "conditionalName": "stringVariable",
+                                        "packageName": "String"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ],
+                              "branches": [
+                                {
+                                  "uid": "1479bfb9-d2a9-49eb-996c-843ff7bfd5ba",
+                                  "commandName": "catch",
+                                  "packageName": "ErrorHandler",
+                                  "children": [
+                                    {
+                                      "uid": "3b4dc323-5c28-4515-a8e3-319f899bd378",
+                                      "commandName": "EndSession",
+                                      "packageName": "Json",
+                                      "disabled": false,
+                                      "attributes": [
+                                        {
+                                          "name": "session",
+                                          "value": {
+                                            "type": "SESSION",
+                                            "sessionName": {
+                                              "type": "STRING",
+                                              "string": "AspectSession"
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "disabled": false,
+                                  "attributes": [
+                                    {
+                                      "name": "exceptionType",
+                                      "value": {
+                                        "type": "EXCEPTION",
+                                        "exceptionName": "BotException",
+                                        "packageName": "ErrorHandler"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ],
+                              "disabled": false
+                            }
+                          ],
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "loopType",
+                              "value": {
+                                "type": "STRING",
+                                "string": "ITERATOR"
+                              }
+                            },
+                            {
+                              "name": "iterator",
+                              "returnTo": {
+                                "type": "VARIABLE",
+                                "variableName": "sCurrentAspect"
+                              },
+                              "attributes": [
+                                {
+                                  "name": "list",
+                                  "value": {
+                                    "type": "VARIABLE",
+                                    "variableName": "lAspects"
+                                  }
+                                },
+                                {
+                                  "name": "forOptions",
+                                  "value": {
+                                    "type": "STRING",
+                                    "string": "all"
+                                  }
+                                }
+                              ],
+                              "value": {
+                                "type": "ITERATOR",
+                                "iteratorName": "list.iterators.list",
+                                "packageName": "List"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "dad53d72-d1a7-4c88-aa5a-8b738cb91569",
+                          "commandName": "Comment",
+                          "packageName": "Comment",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "comment",
+                              "value": {
+                                "type": "STRING",
+                                "string": "UpsertListings' own normalizer already skips any row with no VIN -- skip building the JSON at all here too, to avoid wasted work."
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "1368256e-5120-44ad-b220-edd92ac0bff1",
+                          "commandName": "if",
+                          "packageName": "If",
+                          "children": [
+                            {
+                              "uid": "f2ec0130-abfe-406e-bb8f-d4596cfb7f43",
+                              "commandName": "loop.commands.continue",
+                              "packageName": "Loop",
+                              "disabled": false,
+                              "attributes": []
+                            }
+                          ],
+                          "branches": [],
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "condition",
+                              "attributes": [
+                                {
+                                  "name": "variable",
+                                  "value": {
+                                    "type": "STRING",
+                                    "expression": "$sVin$"
+                                  }
+                                },
+                                {
+                                  "name": "operator",
+                                  "value": {
+                                    "type": "STRING",
+                                    "string": "EQ"
+                                  }
+                                },
+                                {
+                                  "name": "value",
+                                  "value": {
+                                    "type": "STRING",
+                                    "string": ""
+                                  }
+                                }
+                              ],
+                              "value": {
+                                "type": "CONDITIONAL",
+                                "conditionalName": "stringVariable",
+                                "packageName": "String"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "de68cad8-86de-4b3b-98a3-dff1e6494571",
+                          "commandName": "assign",
+                          "packageName": "String",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceString",
+                              "value": {
+                                "type": "STRING",
+                                "expression": "$sCityRaw$, $sStateAbbrev$"
+                              }
+                            }
+                          ],
+                          "returnTo": {
+                            "type": "VARIABLE",
+                            "variableName": "sLocation"
+                          }
+                        },
+                        {
+                          "uid": "4d488fe4-4241-4a56-9c5e-f9ad94785078",
+                          "commandName": "assign",
+                          "packageName": "String",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceString",
+                              "value": {
+                                "type": "STRING",
+                                "string": "private"
+                              }
+                            }
+                          ],
+                          "returnTo": {
+                            "type": "VARIABLE",
+                            "variableName": "sSellerType"
+                          }
+                        },
+                        {
+                          "uid": "4e2e7b67-5f8a-46a6-831b-99370eeaa520",
+                          "commandName": "assign",
+                          "packageName": "String",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceString",
+                              "value": {
+                                "type": "STRING",
+                                "string": "Private Seller"
+                              }
+                            }
+                          ],
+                          "returnTo": {
+                            "type": "VARIABLE",
+                            "variableName": "sDealerName"
+                          }
+                        },
+                        {
+                          "uid": "1e3427d2-aac0-43c8-965c-f6b7f9a36a7e",
+                          "commandName": "if",
+                          "packageName": "If",
+                          "children": [
+                            {
+                              "uid": "a6b49097-3f31-4793-b824-dd247db4a5ae",
+                              "commandName": "assign",
+                              "packageName": "String",
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "sourceString",
+                                  "value": {
+                                    "type": "STRING",
+                                    "string": "dealer"
+                                  }
+                                }
+                              ],
+                              "returnTo": {
+                                "type": "VARIABLE",
+                                "variableName": "sSellerType"
+                              }
+                            },
+                            {
+                              "uid": "f4770a1a-7a15-4182-9f51-953ccc8eb697",
+                              "commandName": "assign",
+                              "packageName": "String",
+                              "disabled": false,
+                              "attributes": [
+                                {
+                                  "name": "sourceString",
+                                  "value": {
+                                    "type": "STRING",
+                                    "expression": "$sSellerUsernameRaw$"
+                                  }
+                                }
+                              ],
+                              "returnTo": {
+                                "type": "VARIABLE",
+                                "variableName": "sDealerName"
+                              }
+                            }
+                          ],
+                          "branches": [],
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "condition",
+                              "attributes": [
+                                {
+                                  "name": "variable",
+                                  "value": {
+                                    "type": "STRING",
+                                    "expression": "$sForSaleBy$"
+                                  }
+                                },
+                                {
+                                  "name": "operator",
+                                  "value": {
+                                    "type": "STRING",
+                                    "string": "EQ"
+                                  }
+                                },
+                                {
+                                  "name": "value",
+                                  "value": {
+                                    "type": "STRING",
+                                    "string": "Dealer"
+                                  }
+                                }
+                              ],
+                              "value": {
+                                "type": "CONDITIONAL",
+                                "conditionalName": "stringVariable",
+                                "packageName": "String"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "b9cbe49e-78dd-497d-9914-69d77436969e",
+                          "commandName": "assign",
+                          "packageName": "Dictionary",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceDictionary",
+                              "value": {
+                                "type": "DICTIONARY",
+                                "dictionary": []
+                              }
+                            }
+                          ],
+                          "returnTo": {
+                            "type": "VARIABLE",
+                            "variableName": "dCleanListing"
+                          }
+                        },
+                        {
+                          "uid": "931f47a8-7ae0-4e2a-9bec-92b8d1bdd833",
+                          "commandName": "put",
+                          "packageName": "Dictionary",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceMap",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "dCleanListing"
+                              }
+                            },
+                            {
+                              "name": "key",
+                              "value": {
+                                "type": "STRING",
+                                "string": "vin"
+                              }
+                            },
+                            {
+                              "name": "varOrManual",
+                              "value": {
+                                "type": "STRING",
+                                "string": "Variable"
+                              }
+                            },
+                            {
+                              "name": "newValue",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "sVin"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "b49f153d-7f9f-4e37-b4fb-df31a396256a",
+                          "commandName": "put",
+                          "packageName": "Dictionary",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceMap",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "dCleanListing"
+                              }
+                            },
+                            {
+                              "name": "key",
+                              "value": {
+                                "type": "STRING",
+                                "string": "year"
+                              }
+                            },
+                            {
+                              "name": "varOrManual",
+                              "value": {
+                                "type": "STRING",
+                                "string": "Variable"
+                              }
+                            },
+                            {
+                              "name": "newValue",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "sYear"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "e68cea76-d66b-460f-bfc3-3cafeaaf7a5b",
+                          "commandName": "put",
+                          "packageName": "Dictionary",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceMap",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "dCleanListing"
+                              }
+                            },
+                            {
+                              "name": "key",
+                              "value": {
+                                "type": "STRING",
+                                "string": "make"
+                              }
+                            },
+                            {
+                              "name": "varOrManual",
+                              "value": {
+                                "type": "STRING",
+                                "string": "Variable"
+                              }
+                            },
+                            {
+                              "name": "newValue",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "sMake"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "8160dc71-f90b-403a-90a5-c0a3b598a57b",
+                          "commandName": "put",
+                          "packageName": "Dictionary",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceMap",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "dCleanListing"
+                              }
+                            },
+                            {
+                              "name": "key",
+                              "value": {
+                                "type": "STRING",
+                                "string": "model"
+                              }
+                            },
+                            {
+                              "name": "varOrManual",
+                              "value": {
+                                "type": "STRING",
+                                "string": "Variable"
+                              }
+                            },
+                            {
+                              "name": "newValue",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "sModel"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "7a7d6e66-b607-45cf-97db-243602127450",
+                          "commandName": "put",
+                          "packageName": "Dictionary",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceMap",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "dCleanListing"
+                              }
+                            },
+                            {
+                              "name": "key",
+                              "value": {
+                                "type": "STRING",
+                                "string": "trim"
+                              }
+                            },
+                            {
+                              "name": "varOrManual",
+                              "value": {
+                                "type": "STRING",
+                                "string": "Variable"
+                              }
+                            },
+                            {
+                              "name": "newValue",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "sTrim"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "00e7eaea-7ffe-421c-a2d3-faa8cf466a25",
+                          "commandName": "put",
+                          "packageName": "Dictionary",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceMap",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "dCleanListing"
+                              }
+                            },
+                            {
+                              "name": "key",
+                              "value": {
+                                "type": "STRING",
+                                "string": "price"
+                              }
+                            },
+                            {
+                              "name": "varOrManual",
+                              "value": {
+                                "type": "STRING",
+                                "string": "Variable"
+                              }
+                            },
+                            {
+                              "name": "newValue",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "sPriceRaw"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "12932b9a-242e-4d98-bd86-99664dbfc5bd",
+                          "commandName": "put",
+                          "packageName": "Dictionary",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceMap",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "dCleanListing"
+                              }
+                            },
+                            {
+                              "name": "key",
+                              "value": {
+                                "type": "STRING",
+                                "string": "mileage"
+                              }
+                            },
+                            {
+                              "name": "varOrManual",
+                              "value": {
+                                "type": "STRING",
+                                "string": "Variable"
+                              }
+                            },
+                            {
+                              "name": "newValue",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "sMileage"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "88ec36af-8be4-439e-b34a-fe6a8395b152",
+                          "commandName": "put",
+                          "packageName": "Dictionary",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceMap",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "dCleanListing"
+                              }
+                            },
+                            {
+                              "name": "key",
+                              "value": {
+                                "type": "STRING",
+                                "string": "city"
+                              }
+                            },
+                            {
+                              "name": "varOrManual",
+                              "value": {
+                                "type": "STRING",
+                                "string": "Variable"
+                              }
+                            },
+                            {
+                              "name": "newValue",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "sCityRaw"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "d0dea1f3-eaa5-43a1-80ba-ea9f97051fc6",
+                          "commandName": "put",
+                          "packageName": "Dictionary",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceMap",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "dCleanListing"
+                              }
+                            },
+                            {
+                              "name": "key",
+                              "value": {
+                                "type": "STRING",
+                                "string": "state"
+                              }
+                            },
+                            {
+                              "name": "varOrManual",
+                              "value": {
+                                "type": "STRING",
+                                "string": "Variable"
+                              }
+                            },
+                            {
+                              "name": "newValue",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "sStateAbbrev"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "68122e1b-3461-46d2-bc64-407f2c637657",
+                          "commandName": "put",
+                          "packageName": "Dictionary",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceMap",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "dCleanListing"
+                              }
+                            },
+                            {
+                              "name": "key",
+                              "value": {
+                                "type": "STRING",
+                                "string": "location"
+                              }
+                            },
+                            {
+                              "name": "varOrManual",
+                              "value": {
+                                "type": "STRING",
+                                "string": "Variable"
+                              }
+                            },
+                            {
+                              "name": "newValue",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "sLocation"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "025059a5-f1f3-451c-b317-6f37f8e49b1b",
+                          "commandName": "put",
+                          "packageName": "Dictionary",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceMap",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "dCleanListing"
+                              }
+                            },
+                            {
+                              "name": "key",
+                              "value": {
+                                "type": "STRING",
+                                "string": "dealer_name"
+                              }
+                            },
+                            {
+                              "name": "varOrManual",
+                              "value": {
+                                "type": "STRING",
+                                "string": "Variable"
+                              }
+                            },
+                            {
+                              "name": "newValue",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "sDealerName"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "6466a98a-6b07-46b8-a850-6007a274c0e7",
+                          "commandName": "put",
+                          "packageName": "Dictionary",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceMap",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "dCleanListing"
+                              }
+                            },
+                            {
+                              "name": "key",
+                              "value": {
+                                "type": "STRING",
+                                "string": "seller_type"
+                              }
+                            },
+                            {
+                              "name": "varOrManual",
+                              "value": {
+                                "type": "STRING",
+                                "string": "Variable"
+                              }
+                            },
+                            {
+                              "name": "newValue",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "sSellerType"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "25c95a11-7334-4450-9e42-30d0d937fc18",
+                          "commandName": "put",
+                          "packageName": "Dictionary",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceMap",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "dCleanListing"
+                              }
+                            },
+                            {
+                              "name": "key",
+                              "value": {
+                                "type": "STRING",
+                                "string": "listing_url"
+                              }
+                            },
+                            {
+                              "name": "varOrManual",
+                              "value": {
+                                "type": "STRING",
+                                "string": "Variable"
+                              }
+                            },
+                            {
+                              "name": "newValue",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "sListingUrlRaw"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "eee471ae-0e6a-4f17-b6e4-2eaa7049822b",
+                          "commandName": "put",
+                          "packageName": "Dictionary",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceMap",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "dCleanListing"
+                              }
+                            },
+                            {
+                              "name": "key",
+                              "value": {
+                                "type": "STRING",
+                                "string": "source"
+                              }
+                            },
+                            {
+                              "name": "varOrManual",
+                              "value": {
+                                "type": "STRING",
+                                "string": "Manual"
+                              }
+                            },
+                            {
+                              "name": "subtype",
+                              "value": {
+                                "type": "STRING",
+                                "string": "String"
+                              }
+                            },
+                            {
+                              "name": "stringVal",
+                              "value": {
+                                "type": "STRING",
+                                "string": "ebay"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "2c39acdf-d033-4875-9af0-c714816d5875",
+                          "commandName": "put",
+                          "packageName": "Dictionary",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceMap",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "dCleanListing"
+                              }
+                            },
+                            {
+                              "name": "key",
+                              "value": {
+                                "type": "STRING",
+                                "string": "carfax_clean_title"
+                              }
+                            },
+                            {
+                              "name": "varOrManual",
+                              "value": {
+                                "type": "STRING",
+                                "string": "Manual"
+                              }
+                            },
+                            {
+                              "name": "subtype",
+                              "value": {
+                                "type": "STRING",
+                                "string": "String"
+                              }
+                            },
+                            {
+                              "name": "stringVal",
+                              "value": {
+                                "type": "STRING",
+                                "string": "unknown"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "1d6c53df-837d-4ae5-a91a-4635b5f3d2e9",
+                          "commandName": "put",
+                          "packageName": "Dictionary",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceMap",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "dCleanListing"
+                              }
+                            },
+                            {
+                              "name": "key",
+                              "value": {
+                                "type": "STRING",
+                                "string": "carfax_one_owner"
+                              }
+                            },
+                            {
+                              "name": "varOrManual",
+                              "value": {
+                                "type": "STRING",
+                                "string": "Manual"
+                              }
+                            },
+                            {
+                              "name": "subtype",
+                              "value": {
+                                "type": "STRING",
+                                "string": "String"
+                              }
+                            },
+                            {
+                              "name": "stringVal",
+                              "value": {
+                                "type": "STRING",
+                                "string": "unknown"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "200aabad-b75b-4364-98d4-a4968fc75024",
+                          "commandName": "Comment",
+                          "packageName": "Comment",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "comment",
+                              "value": {
+                                "type": "STRING",
+                                "string": "days_on_market/latitude/longitude/retrieved_at deliberately omitted -- eBay doesn't provide them and there's no confirmed AA primitive for \"current timestamp\" (see module docstring). UpsertListings' Python normalizer treats a missing key as SQL NULL for every one of these columns."
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "uid": "8de712e8-9098-438e-97ec-d3e5e905a3a6",
+                          "commandName": "DictionaryToJSON",
+                          "packageName": "Json",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "dictionary",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "dCleanListing"
+                              }
+                            }
+                          ],
+                          "returnTo": {
+                            "type": "VARIABLE",
+                            "variableName": "sCleanListingJSON"
+                          }
+                        },
+                        {
+                          "uid": "ae48e47b-171a-48bf-a1a3-30b2a2f8d72c",
+                          "commandName": "addItem",
+                          "packageName": "List",
+                          "disabled": false,
+                          "attributes": [
+                            {
+                              "name": "sourceList",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "lCleanListings_output"
+                              }
+                            },
+                            {
+                              "name": "listItem",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "sCleanListingJSON"
+                              }
+                            },
+                            {
+                              "name": "itemPosition",
+                              "value": {
+                                "type": "STRING",
+                                "string": "END"
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "disabled": false,
+                      "attributes": [
+                        {
+                          "name": "loopType",
+                          "value": {
+                            "type": "STRING",
+                            "string": "ITERATOR"
+                          }
+                        },
+                        {
+                          "name": "iterator",
+                          "returnTo": {
+                            "type": "VARIABLE",
+                            "variableName": "sCurrentItemSummary"
+                          },
+                          "attributes": [
+                            {
+                              "name": "list",
+                              "value": {
+                                "type": "VARIABLE",
+                                "variableName": "lItemSummaries"
+                              }
+                            },
+                            {
+                              "name": "forOptions",
+                              "value": {
+                                "type": "STRING",
+                                "string": "all"
+                              }
+                            }
+                          ],
+                          "value": {
+                            "type": "ITERATOR",
+                            "iteratorName": "list.iterators.list",
+                            "packageName": "List"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "branches": [],
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "condition",
+                      "attributes": [
+                        {
+                          "name": "variable",
+                          "value": {
+                            "type": "NUMBER",
+                            "expression": "$nItemCount$"
+                          }
+                        },
+                        {
+                          "name": "operator",
+                          "value": {
+                            "type": "STRING",
+                            "string": "GT"
+                          }
+                        },
+                        {
+                          "name": "value",
+                          "value": {
+                            "type": "NUMBER",
+                            "number": "0"
+                          }
+                        }
+                      ],
+                      "value": {
+                        "type": "CONDITIONAL",
+                        "conditionalName": "numberVariable",
+                        "packageName": "Number"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "uid": "7cc0bfbc-f343-4b07-bcf5-78f3c2c569ab",
+                  "commandName": "assignToNumber",
+                  "packageName": "Number",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "input",
+                      "value": {
+                        "type": "NUMBER",
+                        "expression": "$nOffset$ + $nLimitRows$"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "nOffset"
+                  }
+                },
+                {
+                  "uid": "992fa755-7df4-4960-959e-4847cb765b02",
+                  "commandName": "Comment",
+                  "packageName": "Comment",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "comment",
+                      "value": {
+                        "type": "STRING",
+                        "string": "Stop immediately (not just for the next iteration) once we've seen every reported result, or hit the safety cap."
+                      }
+                    }
+                  ]
+                },
+                {
+                  "uid": "92e701b6-a487-4068-bc91-6186dd511564",
+                  "commandName": "if",
+                  "packageName": "If",
+                  "children": [
+                    {
+                      "uid": "e2b7fa84-87fe-4fe7-9edf-8a13741eee24",
+                      "commandName": "loop.commands.break",
+                      "packageName": "Loop",
+                      "disabled": false,
+                      "attributes": []
+                    }
+                  ],
+                  "branches": [],
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "condition",
+                      "attributes": [
+                        {
+                          "name": "variable",
+                          "value": {
+                            "type": "NUMBER",
+                            "expression": "$nOffset$"
+                          }
+                        },
+                        {
+                          "name": "operator",
+                          "value": {
+                            "type": "STRING",
+                            "string": "GTE"
+                          }
+                        },
+                        {
+                          "name": "value",
+                          "value": {
+                            "type": "NUMBER",
+                            "expression": "$nTotalResults$"
+                          }
+                        }
+                      ],
+                      "value": {
+                        "type": "CONDITIONAL",
+                        "conditionalName": "numberVariable",
+                        "packageName": "Number"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "uid": "c91e42b6-f374-4454-8ccc-ddaee7a5325f",
+                  "commandName": "if",
+                  "packageName": "If",
+                  "children": [
+                    {
+                      "uid": "cec8ee02-4d1e-40b9-bf61-3603dd0a9f48",
+                      "commandName": "loop.commands.break",
+                      "packageName": "Loop",
+                      "disabled": false,
+                      "attributes": []
+                    }
+                  ],
+                  "branches": [],
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "condition",
+                      "attributes": [
+                        {
+                          "name": "variable",
+                          "value": {
+                            "type": "NUMBER",
+                            "expression": "$nPageCount$"
+                          }
+                        },
+                        {
+                          "name": "operator",
+                          "value": {
+                            "type": "STRING",
+                            "string": "GTE"
+                          }
+                        },
+                        {
+                          "name": "value",
+                          "value": {
+                            "type": "NUMBER",
+                            "expression": "$nMaxPages$"
+                          }
+                        }
+                      ],
+                      "value": {
+                        "type": "CONDITIONAL",
+                        "conditionalName": "numberVariable",
+                        "packageName": "Number"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "loopType",
+                  "value": {
+                    "type": "STRING",
+                    "string": "WHILE"
+                  }
+                },
+                {
+                  "name": "condition",
+                  "attributes": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "expression": "$LoopActive$"
+                      }
+                    },
+                    {
+                      "name": "operator",
+                      "value": {
+                        "type": "STRING",
+                        "string": "EQ"
+                      }
+                    },
+                    {
+                      "name": "value",
+                      "value": {
+                        "type": "BOOLEAN",
+                        "boolean": true
+                      }
+                    }
+                  ],
+                  "value": {
+                    "type": "CONDITIONAL",
+                    "conditionalName": "booleanVariable",
+                    "packageName": "Boolean"
+                  }
+                },
+                {
+                  "name": "checkConditionAtEnd",
+                  "value": {
+                    "type": "BOOLEAN",
+                    "boolean": false
+                  }
+                }
+              ]
+            },
+            {
+              "uid": "2836849d-4ec9-413b-9865-79c3181b155b",
+              "commandName": "assign",
+              "packageName": "String",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "sourceString",
+                  "value": {
+                    "type": "STRING",
+                    "string": "'ebay'"
+                  }
+                }
+              ],
+              "returnTo": {
+                "type": "VARIABLE",
+                "variableName": "sSource"
+              }
+            },
+            {
+              "uid": "b4f25537-2805-4434-810f-a9b9c2f73511",
+              "commandName": "assign",
+              "packageName": "Boolean",
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "source",
+                  "value": {
+                    "type": "STRING",
+                    "string": "constant"
+                  }
+                },
+                {
+                  "name": "userDefined",
+                  "value": {
+                    "type": "STRING",
+                    "string": "true"
+                  }
+                }
+              ],
+              "returnTo": {
+                "type": "VARIABLE",
+                "variableName": "bSuccess"
+              }
+            }
+          ],
+          "branches": [
+            {
+              "uid": "6c169f97-9b54-4b73-9b6f-fc6497699e8b",
+              "commandName": "catch",
+              "packageName": "ErrorHandler",
+              "children": [
+                {
+                  "uid": "dc23538f-cc74-4613-9805-897b28ae7eb7",
+                  "commandName": "Comment",
+                  "packageName": "Comment",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "comment",
+                      "value": {
+                        "type": "STRING",
+                        "string": "Reached if OAuth, the search call, or an unrecoverable error happened outside the per-item guard above."
+                      }
+                    }
+                  ]
+                },
+                {
+                  "uid": "0d543a3c-6ffd-48e8-90b5-a1ed2137b9a8",
+                  "commandName": "assign",
+                  "packageName": "String",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "sourceString",
+                      "value": {
+                        "type": "STRING",
+                        "string": "Unable to fetch eBay listings -- the OAuth request or search may have failed."
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "sErrorMessage"
+                  }
+                },
+                {
+                  "uid": "d9e92fa5-75e5-49b0-8552-991a942dfff9",
+                  "commandName": "assign",
+                  "packageName": "Boolean",
+                  "disabled": false,
+                  "attributes": [
+                    {
+                      "name": "source",
+                      "value": {
+                        "type": "STRING",
+                        "string": "constant"
+                      }
+                    },
+                    {
+                      "name": "userDefined",
+                      "value": {
+                        "type": "STRING",
+                        "string": "false"
+                      }
+                    }
+                  ],
+                  "returnTo": {
+                    "type": "VARIABLE",
+                    "variableName": "bSuccess"
+                  }
+                }
+              ],
+              "disabled": false,
+              "attributes": [
+                {
+                  "name": "exceptionType",
+                  "value": {
+                    "type": "EXCEPTION",
+                    "exceptionName": "BotException",
+                    "packageName": "ErrorHandler"
+                  }
+                }
+              ]
+            }
+          ],
+          "disabled": false
+        }
+      ],
+      "disabled": false,
+      "attributes": [
+        {
+          "name": "title",
+          "value": {
+            "type": "STRING",
+            "string": "Fetch eBay listings (Try/Catch wraps OAuth + paginated search + per-item detail fetch)"
+          }
+        }
+      ]
+    }
+  ],
+  "variables": [
+    {
+      "name": "sZipCode",
+      "description": "US ZIP code to center the search radius on, as a 5-digit string (e.g. \"28031\"). Required. Not validated against a real USPS ZIP list -- an invalid ZIP will simply return zero or unexpected results from eBay, not an error.",
+      "type": "STRING",
+      "readOnly": false,
+      "input": true,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": "28031"
+      }
+    },
+    {
+      "name": "nRadiusMiles",
+      "description": "Search radius in miles around sZipCode, as a positive whole number (e.g. 200). Only listings offering local pickup within this radius are returned -- eBay listings without a pickup option are excluded entirely regardless of distance. Must be at least 1; the bot throws a clear error otherwise.",
+      "type": "NUMBER",
+      "readOnly": false,
+      "input": true,
+      "output": false,
+      "defaultValue": {
+        "type": "NUMBER",
+        "number": "200"
+      }
+    },
+    {
+      "name": "sSearchQuery",
+      "description": "Free-text keyword search passed to eBay Motors (Cars & Trucks category only), e.g. \"Vehicle Model Y\" or \"Ford F150\". Matches the same way eBay\u2019s own search box does -- broader terms return more but less-targeted results. Spaces are handled automatically (URL-encoded internally); no need to pre-encode.",
+      "type": "STRING",
+      "readOnly": false,
+      "input": true,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": "Vehicle Model Y"
+      }
+    },
+    {
+      "name": "nMaxPages",
+      "description": "Hard safety cap on how many pages of results to fetch (50 listings per page), so a search that somehow never terminates naturally can\u2019t run away. NOT the normal way pagination stops -- the bot stops on its own once it has fetched every result eBay reports (via the search response\u2019s own \"total\" count), so this rarely gets hit for a typical search. Raise it only if you expect more than nMaxPages*50 matching listings and want them all.",
+      "type": "NUMBER",
+      "readOnly": false,
+      "input": true,
+      "output": false,
+      "defaultValue": {
+        "type": "NUMBER",
+        "number": "5"
+      }
+    },
+    {
+      "name": "lCleanListings_output",
+      "description": "One item per matching, VIN-having listing found. Each item is a JSON-encoded STRING (not a nested object) containing exactly these 20 keys, all string-typed unless noted: vin, year, make, model, trim, price, mileage, city, state (2-letter USPS abbreviation), location (\"City, ST\"), dealer_name, seller_type (always \"private\" for this bot -- eBay listings are filtered to private-party pickup only), listing_url, source (always \"ebay\"), carfax_clean_title/carfax_one_owner (\"unknown\" -- eBay has no Carfax data), and days_on_market/latitude/longitude/retrieved_at, which are OMITTED entirely (not present as keys) since eBay doesn\u2019t provide them and there is no reliable substitute -- a consumer should treat a missing key as unknown/NULL, not as an error. Empty list if bSuccess is false. Feed this directly into UpsertListings\u2019 lCleanListings input -- the schemas are designed to match exactly.",
+      "type": "LIST",
+      "subtype": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "LIST",
+        "list": []
+      }
+    },
+    {
+      "name": "sSource",
+      "description": "Feed this directly into UpsertListings\u2019 sSource input unchanged. Always the literal value 'ebay' (including the single quotes -- UpsertListings embeds this value raw into a SQL WHERE clause with no quoting of its own, so the quotes are load-bearing, not a formatting mistake). Always populated, even if bSuccess is false, so a caller can still identify which source failed.",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "bSuccess",
+      "description": "True if the eBay OAuth request, search, and per-page processing all completed without an unrecoverable error. False means lCleanListings_output should be treated as empty/unreliable and sErrorMessage explains why -- check this before consuming lCleanListings_output, don\u2019t assume an empty list always means \"no matching listings\".",
+      "type": "BOOLEAN",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "BOOLEAN",
+        "boolean": false
+      }
+    },
+    {
+      "name": "sErrorMessage",
+      "description": "Human-readable failure reason, populated only when bSuccess is false (empty string otherwise). Describes which stage failed (OAuth token request or search) at a summary level -- not a stack trace or raw API error body.",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": true,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "nOffset",
+      "description": "",
+      "type": "NUMBER",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "NUMBER",
+        "number": "0"
+      }
+    },
+    {
+      "name": "nLimitRows",
+      "description": "",
+      "type": "NUMBER",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "NUMBER",
+        "number": "0"
+      }
+    },
+    {
+      "name": "nPageCount",
+      "description": "",
+      "type": "NUMBER",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "NUMBER",
+        "number": "0"
+      }
+    },
+    {
+      "name": "LoopActive",
+      "description": "",
+      "type": "BOOLEAN",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "BOOLEAN",
+        "boolean": false
+      }
+    },
+    {
+      "name": "sTotalRaw",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "nTotalResults",
+      "description": "",
+      "type": "NUMBER",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "NUMBER",
+        "number": "0"
+      }
+    },
+    {
+      "name": "sSearchQueryEncoded",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sTokenResponseBody",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sEbayAccessToken",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sSearchUrl",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sSearchResponseBody",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "lItemSummaries",
+      "description": "",
+      "type": "LIST",
+      "subtype": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "LIST",
+        "list": []
+      }
+    },
+    {
+      "name": "nItemCount",
+      "description": "",
+      "type": "NUMBER",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "NUMBER",
+        "number": "0"
+      }
+    },
+    {
+      "name": "sCurrentItemSummary",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sCurrentItemDetailUrl",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sItemDetailResponseBody",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sCityRaw",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sStateRaw",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sStateAbbrev",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sStateMapJSON",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "dStateAbbreviations",
+      "description": "",
+      "type": "DICTIONARY",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "DICTIONARY",
+        "dictionary": []
+      }
+    },
+    {
+      "name": "sLocation",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sListingUrlRaw",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sSellerUsernameRaw",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sPriceRaw",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sDealerName",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sSellerType",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "lAspects",
+      "description": "",
+      "type": "LIST",
+      "subtype": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "LIST",
+        "list": []
+      }
+    },
+    {
+      "name": "sCurrentAspect",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sAspectName",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sAspectValue",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sVin",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sYear",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sMake",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sModel",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sTrim",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sMileage",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "sForSaleBy",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    },
+    {
+      "name": "dCleanListing",
+      "description": "",
+      "type": "DICTIONARY",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "DICTIONARY",
+        "dictionary": []
+      }
+    },
+    {
+      "name": "sCleanListingJSON",
+      "description": "",
+      "type": "STRING",
+      "readOnly": false,
+      "input": false,
+      "output": false,
+      "defaultValue": {
+        "type": "STRING",
+        "string": ""
+      }
+    }
+  ],
+  "packages": [
+    {
+      "name": "Boolean",
+      "version": "2.13.3",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Comment",
+      "version": "2.17.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Dictionary",
+      "version": "3.16.2",
+      "settingsAttributes": []
+    },
+    {
+      "name": "ErrorHandler",
+      "version": "2.13.0-20241115-120032",
+      "settingsAttributes": []
+    },
+    {
+      "name": "If",
+      "version": "3.8.0-20241115-115929",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Json",
+      "version": "1.11.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "List",
+      "version": "2.16.2",
+      "settingsAttributes": []
+    },
+    {
+      "name": "LogToFile",
+      "version": "3.11.1",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Loop",
+      "version": "3.10.0-20251030-061555",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Number",
+      "version": "3.11.5",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Rest",
+      "version": "3.26.1",
+      "settingsAttributes": []
+    },
+    {
+      "name": "Step",
+      "version": "2.7.0",
+      "settingsAttributes": []
+    },
+    {
+      "name": "String",
+      "version": "5.12.6",
+      "settingsAttributes": []
+    }
+  ],
+  "properties": {
+    "botCodeVersion": "7",
+    "improvedNumberSupport": true,
+    "timeout": "0s",
+    "automationPriority": "PRIORITY_MEDIUM",
+    "runInChildWindow": false,
+    "runInChildWindowMode": "DESKTOP"
+  },
+  "workItemTemplateName": null
+}
