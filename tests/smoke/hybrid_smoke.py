@@ -43,12 +43,14 @@ class Smoke:
         return ok
 
     # -- building blocks ----------------------------------------------------------------------------------------------
-    def api_task(self, name, nodes, variables, drop_packages=()):
+    def api_task(self, name, nodes, variables, drop_packages=(), control=False):
+        """control=True saves a deliberately broken bot (the "without the fix" half of a check), so it skips the pre-save
+        check that would otherwise refuse it."""
         fid = self.c.create_bot(name, "Smoke test for PR 6 claims; safe to delete.", self.folder_id, "api_task")
         bot = B.compile_bot("api_task", self.catalog, [], variables=variables)
         bot["nodes"] = nodes
         bot["packages"] = [p for p in B.collect_packages_used(nodes, self.catalog) if p["name"] not in drop_packages]
-        self.c.save_bot_content(fid, bot, "api_task")
+        self.c.save_bot_content(fid, bot, "api_task", preflight="off" if control else "errors")
         return fid
 
     def run_api(self, fid, inputs=None):
@@ -65,12 +67,13 @@ class Smoke:
         ok, out = self.run_api(self.api_task("PkgVar_year", inline, variables))
         year = str(out.get("sYear", "")) if ok else ""
         self.step("$System:Year$ in text: deploys and returns the year", ok and year.isdigit() and len(year) == 4, out)
-        ok2, out2 = self.run_api(self.api_task("PkgVar_year_without", inline, variables, drop_packages=("System",)))
+        ok2, out2 = self.run_api(self.api_task("PkgVar_year_without", inline, variables, drop_packages=("System",), control=True))
         self.step("$System:Year$: control without the System package fails (so the fix matters)", not ok2 and "System" in str(out2), out2)
         try:
             node = B.make_node("tostring", "Datetime", [
                 B.make_attribute("source", "DATETIME", "$System:Date$"),
-                B.make_attribute("selectPattern", "TEXT", "PREBUILT")])
+                B.make_attribute("selectPattern", "TEXT", "PREBUILT"),
+                B.make_attribute("preBuiltPattern", "TEXT", "ISO_LOCAL_DATE")])
             node["returnTo"] = {"type": "VARIABLE", "variableName": "sStamp"}
         except Exception as e:                                       # noqa: BLE001
             self.step("$System:Date$ to text: node could not be built", False, e)
@@ -88,7 +91,7 @@ class Smoke:
         self.step("Dollars: Literal text whose $..$ pair looks like a variable comes back exactly", ok1 and out1.get("sText") == "=SUM($C$2:$C$4)", out1)
         raw = H.str_assign("sText", "x")
         raw["attributes"] = [{"name": "sourceString", "value": {"type": "STRING", "expression": text}}]      # unescaped, as the builder used to save it
-        ok2, out2 = self.run_api(self.api_task("Dollar_unescaped", [raw], variables))
+        ok2, out2 = self.run_api(self.api_task("Dollar_unescaped", [raw], variables, control=True))
         self.step("Dollars: control saved as an unescaped expression fails to deploy (so the escape matters)", not ok2, out2 if ok2 else "")
 
     # -- 3. a Process whose If ends a Split branch ----------------------------------------------------------------------------

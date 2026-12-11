@@ -61,6 +61,8 @@ if ((& $Claude plugin list 2>$null | Out-String) -match $OldPlugin) {
 if ((& $Claude plugin list 2>$null | Out-String) -match "aa-code-ce@") {   # the name before 3.0.0
   Write-Host "NOTE: the plugin's previous name (aa-code-ce) is still installed. Remove it so the two do not both run:"
   Write-Host "  claude plugin uninstall aa-code-ce@aa-code-ce-marketplace"
+  Write-Host "  claude plugin marketplace remove aa-code-ce-marketplace"
+  Write-Host "  (then you can delete the old $HOME\aa-code-ce folder; your settings in $HOME\.aa-code-ce are kept)"
   Write-Host ""
 }
 if ((Test-Path "$HOME\.aa-code-ce\config.json") -or (Test-Path "$HOME\.$OldPlugin\config.json")) {

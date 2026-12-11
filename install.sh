@@ -94,6 +94,8 @@ fi
 if "$CLAUDE" plugin list 2>/dev/null | grep -q "aa-code-ce@"; then   # the name before 3.0.0
   echo "NOTE: the plugin's previous name (aa-code-ce) is still installed. Remove it so the two do not both run:"
   echo "  claude plugin uninstall aa-code-ce@aa-code-ce-marketplace"
+  echo "  claude plugin marketplace remove aa-code-ce-marketplace"
+  echo "  (then you can delete the old ~/aa-code-ce folder; your settings in ~/.aa-code-ce are kept)"
   echo
 fi
 if [ -f "$HOME/.aa-code-ce/config.json" ] || [ -f "$HOME/.$OLD_PLUGIN/config.json" ]; then
