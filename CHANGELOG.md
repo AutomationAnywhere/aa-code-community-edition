@@ -10,6 +10,8 @@ capability or behavior, major = something existing users must change.
 - **Hooks run from small shell scripts** in `hooks/` instead of inline commands, the form the plugin directory accepts. Each script uses `python3` when it works and `python` otherwise, as before.
 - The plugin's icon moved to `.claude-plugin/icon.png`, where the directory looks for it.
 - The docs and installers point to Anthropic's Claude Code setup guide instead of showing a download-and-run command.
+- **A `plugin` branch for Anthropic's directory.** Each release now also publishes a branch holding only what the plugin runs (skills, scripts, hooks, capabilities, the package template and the reference fixtures), without the unit tests, installers, CI workflows and contributor docs that the directory flags. Submit that branch. A capability no longer becomes unusable when its unit tests are not installed.
+- The builders smoke test passes again (12 checks): its deliberately broken controls skip the pre-save check, and its date step fills in the required pattern.
 
 ## 2.13.2
 - **Build from an SDD as well as a PDD.** The requirements intake now reads a Solution Design Document (assets, folders, credentials by name, devices, error handling) as well as a Process Design Document. With both, it treats the SDD as the design and the PDD as the rules it must meet, and asks about every place they disagree before building. Saying "SDD" or "solution design document" starts it.
@@ -27,7 +29,7 @@ capability or behavior, major = something existing users must change.
 - When it writes a package, the assistant now reads Automation Anywhere's matching sample first (one per input type, plus sessions, dropdowns, conditionals and triggers) instead of writing the annotations from memory: `new_package.py` prints where the samples are, and `package-development.md` section 1c says which one to open for each kind of input.
 - **Fixed "Zip file contains path more than 12 folders deep"** when uploading the plugin zip to claude.ai: Automation Anywhere's sample actions (13 folders deep in the zip) are no longer bundled. The deepest path is now 11 folders, and the longest path is 113 characters (was 158), which keeps Windows installs well inside the 260-character path limit.
 - The plugin now fits the directory's limits (fewer than 512 files, every non-image file under 256 KiB); `tests/test_directory_rules.py` keeps it that way, along with folder depth, path length and Windows-safe names.
-- The icon moved to `assets/icon.png` (`plugin.json` `icon` updated). It is used by the listing in Anthropic's plugin directory; Claude Code itself does not read it.
+- The icon moved out of the `.claude-plugin` folder (`plugin.json` `icon` updated). It is used by the listing in Anthropic's plugin directory; Claude Code itself does not read it.
 
 ## 2.12.3
 - The plugin icon is now the Automation Anywhere logo on a black background (1024 x 1024 PNG), and `plugin.json` names it with the `icon` field so the directory listing picks it up.

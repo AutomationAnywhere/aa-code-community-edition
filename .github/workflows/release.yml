@@ -37,3 +37,23 @@ jobs:
       - name: Publish
         env: {GH_TOKEN: "${{ github.token }}"}
         run: gh release create "$GITHUB_REF_NAME" "dist/automation-anywhere-${VERSION}.zip" --title "v${VERSION}" --notes-file notes.md
+      - name: Update the plugin branch (what Anthropic's plugin directory reads)
+        # Only the files the plugin runs (package_release.py --plugin-tree): no tests, installers, CI or contributor docs.
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          python scripts/package_release.py --plugin-tree "$RUNNER_TEMP/tree"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$REMOTE" plugin >/dev/null; then
+            git clone --quiet --branch plugin --single-branch "$REMOTE" "$RUNNER_TEMP/branch"
+          else
+            git init --quiet -b plugin "$RUNNER_TEMP/branch"
+            git -C "$RUNNER_TEMP/branch" remote add origin "$REMOTE"
+          fi
+          find "$RUNNER_TEMP/branch" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$RUNNER_TEMP/tree/." "$RUNNER_TEMP/branch/"
+          cd "$RUNNER_TEMP/branch"
+          git add -A
+          git diff --cached --quiet || git commit --quiet -m "automation-anywhere ${VERSION} (from ${GITHUB_SHA})"
+          git push --quiet origin plugin

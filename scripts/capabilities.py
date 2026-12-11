@@ -70,7 +70,10 @@ def validate_manifest(m: dict, folder: Path | None = None, root: Path = ROOT) ->
     if "examples" in m and (not isinstance(m["examples"], list) or not m["examples"]
                             or not all(isinstance(e, str) and e.strip() for e in m["examples"])):
         problems.append("'examples' must be a non-empty list of things a person could say")
-    for rel in list(m.get("docs", [])) + list(m.get("fixtures", [])) + list(m.get("tests", [])):
+    # Test files ship only in a development checkout (pytest.ini marks one); the plugin branch for Anthropic's directory
+    # leaves them out, and a capability must not become unusable because its unit tests are not installed.
+    tests = list(m.get("tests", [])) if (root / "pytest.ini").exists() else []
+    for rel in list(m.get("docs", [])) + list(m.get("fixtures", [])) + tests:
         if not (root / rel).exists():
             problems.append(f"referenced path does not exist: {rel}")
     if "parent" in m and (not isinstance(m["parent"], str) or not re.match(r"^[a-z][a-z0-9-]*$", m["parent"]) or m["parent"] == m["id"]):

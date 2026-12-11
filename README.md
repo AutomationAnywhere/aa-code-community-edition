@@ -183,7 +183,7 @@ your own computer, stores the secret in the operating system's protected store, 
 | **Mac** | **macOS Keychain** (item `aa-code-ce`, one per Control Room and user) | the Keychain: encrypted, tied to your login |
 | **Windows** | **Windows protected store (DPAPI)**: an encrypted file in `%USERPROFILE%\.aa-code-ce\secrets\` | Windows encrypts it to *your* Windows account; another user or another machine cannot decrypt it |
 | **Linux** | the desktop **keyring** (through `secret-tool`) | the keyring |
-| a build server or CI | the `AA_API_KEY` environment variable (for example through 1Password's `op run`) | your secrets manager; it overrides everything else |
+| a build server or CI | the `AA_API_KEY` environment variable, filled by your secrets manager | your secrets manager; it overrides everything else |
 
 * **Never in a plain file.** `config.json` holds the Control Room URL and username only. A machine with no secure store at all falls back
   to an owner-only file, and the plugin **tells you so**.
