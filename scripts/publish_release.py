@@ -38,7 +38,7 @@ def main() -> int:
         print("working tree is dirty: commit first"); return 1
     if _run("gh", "release", "view", tag, check=False).returncode == 0:
         print(f"{tag} is already released"); return 1
-    zip_path = ROOT / "dist" / f"aa-code-ce-{ver}.zip"
+    zip_path = ROOT / "dist" / f"automation-anywhere-{ver}.zip"
     if not zip_path.exists():
         _run(sys.executable, "scripts/package_release.py")
     if _run("git", "rev-parse", tag, check=False).returncode != 0:

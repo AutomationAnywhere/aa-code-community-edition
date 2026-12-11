@@ -1,7 +1,7 @@
 # Automation Anywhere Code
 
-*A community-supported Claude Code plugin from Automation Anywhere. You install it as `aa-code-ce`, which is also the prefix of its
-commands (`/aa-code-ce:build`).*
+*A community-supported Claude Code plugin from Automation Anywhere. You install it as `automation-anywhere`, which is also the prefix of its
+commands (`/automation-anywhere:build`).*
 
 Describe an automation in plain English, or hand Claude your **Process Design Document (PDD)** or **Solution Design Document (SDD)**.
 Claude builds the solution **directly in your Automation Anywhere Control Room**, runs it for real, shows you the actual results, and
@@ -40,7 +40,7 @@ fix what's wrong and run them again. API Tasks are tested in Control Room; TaskB
 | **Custom connector** | wraps an app's REST API (from an OpenAPI file) as a package with logo and API-key or Bearer authentication; no Java, works in API Tasks and TaskBots |
 | **Custom package** | a Java package for work beyond HTTP calls, scaffolded from a working template with the Automation Anywhere package SDK |
 
-**Explain what exists:** `/aa-code-ce:explain` writes a full **Process Design Document** for any Process or bot from its saved code
+**Explain what exists:** `/automation-anywhere:explain` writes a full **Process Design Document** for any Process or bot from its saved code
 alone (the flow, every decision and form, each step's inputs and outputs), ending with recommendations: fixes, where an AI Skill or
 agent would help, and what comes before and after.
 
@@ -75,11 +75,11 @@ finished build against the requirements, not against what the builder says it pr
 * **From GitHub** (simplest):
   ```bash
   claude plugin marketplace add AutomationAnywhere/aa-code-community-edition
-  claude plugin install aa-code-ce@aa-code-ce-marketplace
+  claude plugin install automation-anywhere@automation-anywhere-marketplace
   ```
-* **From the zip (no GitHub needed).** Download `aa-code-ce-<version>.zip` from the
+* **From the zip (no GitHub needed).** Download `automation-anywhere-<version>.zip` from the
   [Releases page](https://github.com/AutomationAnywhere/aa-code-community-edition/releases) and unzip it into your home folder (it
-  creates `~/aa-code-ce` on Mac or `C:\Users\you\aa-code-ce` on Windows; leave it there, Claude Code remembers the location). Then run
+  creates `~/automation-anywhere` on Mac or `C:\Users\you\automation-anywhere` on Windows; leave it there, Claude Code remembers the location). Then run
   the installer from that folder:
   ```bash
   bash install.sh        # macOS / Linux
@@ -92,7 +92,7 @@ finished build against the requirements, not against what the builder says it pr
 **2. Restart Claude Code**, then type:
 
 ```
-/aa-code-ce:onboarding
+/automation-anywhere:onboarding
 ```
 
 It checks your machine, connects to your Control Room through a secure form on your own computer (the key never goes through the chat:
@@ -115,10 +115,10 @@ fails. More ideas: [`skills/build/references/example-prompts.md`](skills/build/r
 
 | Command | Use it to |
 |---|---|
-| `/aa-code-ce:onboarding` | one-time setup per machine (or when your API key or Control Room changes) |
-| `/aa-code-ce:build` | build, edit and test automations; it also starts on its own when you describe what you want or share a PDD or SDD |
-| `/aa-code-ce:explain` | write a full design document (PDD) for a Process or bot from its code alone |
-| `/aa-code-ce:improve` | review what the plugin learned in your session, share it, update the plugin |
+| `/automation-anywhere:onboarding` | one-time setup per machine (or when your API key or Control Room changes) |
+| `/automation-anywhere:build` | build, edit and test automations; it also starts on its own when you describe what you want or share a PDD or SDD |
+| `/automation-anywhere:explain` | write a full design document (PDD) for a Process or bot from its code alone |
+| `/automation-anywhere:improve` | review what the plugin learned in your session, share it, update the plugin |
 
 ---
 
@@ -217,7 +217,7 @@ Every verified discovery (an error and its real cause, an API behavior, a platfo
 `~/.aa-code-ce/learnings.jsonl` and fed back in at the start of every session, so mistakes aren't repeated. When a session that did real
 build work is about to end, Claude is asked once to record what it verified.
 
-Sharing is opt-in. `/aa-code-ce:improve` shows you exactly what would be shared, with your Control Room address, usernames, emails, keys
+Sharing is opt-in. `/automation-anywhere:improve` shows you exactly what would be shared, with your Control Room address, usernames, emails, keys
 and ids removed, and only on your yes opens **one public issue** on this repository (it uses the GitHub CLI; without it you get a prefilled
 link). A maintainer reviews each one, and only learnings they approve go into a release. About every two weeks, once three or more
 learnings are unshared, the plugin asks whether you want to look at them; `python3 scripts/learnings.py share --off` stops the reminder.
@@ -231,21 +231,21 @@ Updating takes about a minute and you do **not** onboard again: your connection,
 
 * **Installed from GitHub:** two commands (`marketplace update` alone does *not* update the plugin), then restart Claude Code:
   ```bash
-  claude plugin marketplace update aa-code-ce-marketplace
-  claude plugin update aa-code-ce@aa-code-ce-marketplace
+  claude plugin marketplace update automation-anywhere-marketplace
+  claude plugin update automation-anywhere@automation-anywhere-marketplace
   ```
 * **Installed from a zip:** download the newest zip from the [Releases page](https://github.com/AutomationAnywhere/aa-code-community-edition/releases),
-  replace the old `aa-code-ce` folder with the new one in the same place, and run the installer again. It ends with "This was an UPDATE ... kept."
+  replace the old `automation-anywhere` folder with the new one in the same place, and run the installer again. It ends with "This was an UPDATE ... kept."
   Exact commands: [`INSTALL.md`](INSTALL.md#update-you-already-have-it-installed).
 
 `claude plugin list` shows your version; the Releases page lists what changed. An update only takes effect after you restart Claude Code.
 
-**Uninstall:** `claude plugin uninstall aa-code-ce@aa-code-ce-marketplace`. Your connection, catalog, profile and learnings stay in
+**Uninstall:** `claude plugin uninstall automation-anywhere@automation-anywhere-marketplace`. Your connection, catalog, profile and learnings stay in
 `~/.aa-code-ce/` until you delete that folder. **Start over** (another Control Room, a new key, a clean slate): see
 [`INSTALL.md`](INSTALL.md#start-over-or-uninstall).
 
-**No `claude` command in your terminal?** The Claude desktop app alone doesn't install it. Windows PowerShell: `irm https://claude.ai/install.ps1 | iex`;
-Mac: `curl -fsSL https://claude.ai/install.sh | bash`; then open a new terminal and check `claude --version`.
+**No `claude` command in your terminal?** The Claude desktop app alone doesn't install it. Install Claude Code with Anthropic's
+[setup guide](https://code.claude.com/docs/en/setup), then open a new terminal and check `claude --version`.
 
 **Python:** the scripts need only `requests`. If your system Python is "externally managed" (common with Homebrew), `scripts/setup.py install-deps`
 creates a private environment under `~/.aa-code-ce/venv`; nothing to activate.

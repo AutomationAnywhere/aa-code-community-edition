@@ -1,4 +1,4 @@
-"""The plugin was renamed from aa-automation-builder to aa-code-ce.
+"""The plugin was renamed from aa-automation-builder to aa-code-ce (and in 3.0.0 to automation-anywhere; data stays in ~/.aa-code-ce).
 
 Saved logins, the catalog and the learnings log must follow the user: the data folder is copied to the new name on first use,
 the Keychain / Secret Service item is found under its old service name and re-saved under the new one, and the old copies
@@ -19,15 +19,16 @@ from scripts.hooks import secret_guard
 
 ROOT = Path(__file__).resolve().parent.parent
 OLD = "aa-automation-builder"
-NEW = "aa-code-ce"
+NEW = "aa-code-ce"          # the data folder and Keychain service keep this name
+PLUGIN = "automation-anywhere"  # the plugin itself was renamed again in 3.0.0 (directory naming rules)
 
 
 # ------------------------------------------------------------------ the names
 def test_the_plugin_and_its_marketplace_use_the_new_name():
     plugin = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text())
     market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text())
-    assert plugin["name"] == NEW
-    assert market["name"] == NEW + "-marketplace" and market["plugins"][0]["name"] == NEW
+    assert plugin["name"] == PLUGIN
+    assert market["name"] == PLUGIN + "-marketplace" and market["plugins"][0]["name"] == PLUGIN
 
 
 def test_the_data_folder_and_keychain_service_use_the_new_name():

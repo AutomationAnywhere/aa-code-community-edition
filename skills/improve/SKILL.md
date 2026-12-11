@@ -1,6 +1,6 @@
 ---
 name: improve
-description: Review, record and share what the AA Code CE has learned from your real work -- the errors it hit and their true causes, API behaviors, node shapes and platform quirks it confirmed -- so the plugin keeps getting better. Use this at the end of a build session, when the user says something worked differently than the skill expected, when they want to send their learnings to the plugin maintainer, when a maintainer wants to merge people's shared learnings into a release, or when the user asks how to update the plugin or give feedback. Invoke as /aa-code-ce:improve.
+description: Review, record and share what the AA Code CE has learned from your real work -- the errors it hit and their true causes, API behaviors, node shapes and platform quirks it confirmed -- so the plugin keeps getting better. Use this at the end of a build session, when the user says something worked differently than the skill expected, when they want to send their learnings to the plugin maintainer, when a maintainer wants to merge people's shared learnings into a release, or when the user asks how to update the plugin or give feedback. Invoke as /automation-anywhere:improve.
 ---
 
 # AA Code CE -- Improve
@@ -100,8 +100,8 @@ Only when the user says they maintain this plugin. Submitted learnings arrive as
    increases), then `python3 scripts/package_release.py` for a shareable zip and/or push to GitHub.
 
 ## 4. Updating and feedback
-* Installed from GitHub: `claude plugin marketplace update aa-code-ce-marketplace` then
-  `claude plugin update aa-code-ce@aa-code-ce-marketplace`, then restart Claude Code.
+* Installed from GitHub: `claude plugin marketplace update automation-anywhere-marketplace` then
+  `claude plugin update automation-anywhere@automation-anywhere-marketplace`, then restart Claude Code.
 * Installed from a zip: get the newest zip from the [Releases page](https://github.com/AutomationAnywhere/aa-code-community-edition/releases) and re-run its `install.sh` / `install.ps1`.
 * `python3 "$PROJECT_ROOT/scripts/setup.py" check` prints the installed version.
 * Bugs and ideas: open an issue on the plugin's GitHub repository (the *Bug* template); include `setup.py check` output and the (scrubbed)

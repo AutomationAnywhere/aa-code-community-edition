@@ -45,7 +45,7 @@ What belongs to one Control Room and one machine (the connection, the command ca
 
 ## Start here, every session
 
-1. `python3 "$PROJECT_ROOT/scripts/setup.py" check`. Anything other than `ready`: run `/aa-code-ce:onboarding` first.
+1. `python3 "$PROJECT_ROOT/scripts/setup.py" check`. Anything other than `ready`: run `/automation-anywhere:onboarding` first.
 2. `python3 "$PROJECT_ROOT/scripts/learnings.py" show`, and skim `references/community-learnings.md`. When you choose a
    capability, read its own `capabilities/<id>/references/community-learnings.md` too. Apply what is there; do not
    rediscover it.
@@ -67,7 +67,7 @@ What belongs to one Control Room and one machine (the connection, the command ca
 5. Follow `references/playbook.md` for the conversation: ask only what is missing, plan out loud, build and test one
    piece at a time, hand off with what ran and what did not.
 6. Before you finish: record what you verified by running it (`scripts/learnings.py add ...`) and mention
-   `/aa-code-ce:improve`.
+   `/automation-anywhere:improve`.
 
 ## Process first: the shape of every solution
 

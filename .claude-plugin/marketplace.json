@@ -1,12 +1,12 @@
 {
-  "name": "aa-code-ce-marketplace",
+  "name": "automation-anywhere-marketplace",
   "owner": {
     "name": "Automation Anywhere"
   },
-  "description": "Marketplace for Automation Anywhere Code (aa-code-ce), a community-supported Claude Code plugin that builds, tests and maintains Automation Anywhere solutions (Processes, TaskBots, API Tasks, AI Skills, AI Agents, Document Automation) directly in Control Room through its API.",
+  "description": "Marketplace for Automation Anywhere Code (automation-anywhere), a community-supported Claude Code plugin that builds, tests and maintains Automation Anywhere solutions (Processes, TaskBots, API Tasks, AI Skills, AI Agents, Document Automation) directly in Control Room through its API.",
   "plugins": [
     {
-      "name": "aa-code-ce",
+      "name": "automation-anywhere",
       "source": "./",
       "description": "Build, run, test and maintain Automation Anywhere solutions from plain-language requests or a design document (PDD or SDD), working directly in your Control Room through its API: Processes (forms, approvals, decisions, AI agent steps) that call API Tasks and TaskBots for Windows/macOS, plus AI Skills, AI Agents, Document Automation and schedules. Every solution is built inside a Process so it can grow. Includes guided onboarding, a build playbook, and a self-improving learnings log."
     }

@@ -204,7 +204,7 @@ Then iterate (tuning-playbook section 8; field-notes for failure modes):
    `python3 "$PROJECT_ROOT/scripts/learnings.py" add --domain da --area <li_format|import|extraction|tuning|truth_data|generated_process|other> --summary "..." --detail "symptom -> cause -> fix" --evidence "..."`.
    Never put document values, file names, customer or patient details in a learning: describe the pattern ("a credit
    shown in parentheses"), not the data. Wiring the generated process into a main Process is a general build learning
-   (no `--domain`). Then suggest `/aa-code-ce:improve`.
+   (no `--domain`). Then suggest `/automation-anywhere:improve`.
 
 ## Rules that cost iterations to learn (full text in field-notes.md)
 

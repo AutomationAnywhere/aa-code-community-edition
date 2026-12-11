@@ -4,6 +4,13 @@ Every release gets an entry here (`scripts/review.py` enforces it). Write for th
 they can now do, what changed, what to watch for. Versions follow semantic versioning: patch = fixes, minor = new
 capability or behavior, major = something existing users must change.
 
+## 3.0.0
+- **The plugin is now called `automation-anywhere`, and its commands start with `/automation-anywhere:`** (for example `/automation-anywhere:build`). Anthropic's plugin directory refuses `aa-code-ce` because it reads as too close to "claude-code". Install it as `automation-anywhere@automation-anywhere-marketplace`; the zip is `automation-anywhere-<version>.zip` and unzips to `~/automation-anywhere`.
+  **If you have `aa-code-ce` installed:** uninstall it (`claude plugin uninstall aa-code-ce@aa-code-ce-marketplace`, and `claude plugin marketplace remove aa-code-ce-marketplace` for a GitHub install), then install `automation-anywhere` as the README describes. You do **not** onboard again: your connection, key, catalog and learnings stay where they were (`~/.aa-code-ce/` and the `aa-code-ce` Keychain item). The installer reminds you if the old name is still installed.
+- **Hooks run from small shell scripts** in `hooks/` instead of inline commands, the form the plugin directory accepts. Each script uses `python3` when it works and `python` otherwise, as before.
+- The plugin's icon moved to `.claude-plugin/icon.png`, where the directory looks for it.
+- The docs and installers point to Anthropic's Claude Code setup guide instead of showing a download-and-run command.
+
 ## 2.13.2
 - **Build from an SDD as well as a PDD.** The requirements intake now reads a Solution Design Document (assets, folders, credentials by name, devices, error handling) as well as a Process Design Document. With both, it treats the SDD as the design and the PDD as the rules it must meet, and asks about every place they disagree before building. Saying "SDD" or "solution design document" starts it.
 - **The README describes everything the plugin does**, in one place: building from plain English, a PDD or an SDD; every asset it builds (Process, API Task, TaskBot, UI automation, AI Skill, AI Agent, Document Automation, schedules, custom connectors and packages); the design document it writes with `/aa-code-ce:explain`; and its known limits. Notes that only applied to earlier internal versions are gone from the README and `INSTALL.md`, and the start-over steps are shorter. The project layout moved to `CONTRIBUTING.md`.

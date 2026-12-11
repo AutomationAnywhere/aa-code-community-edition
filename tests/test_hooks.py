@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -29,7 +30,7 @@ def test_no_nudge_without_aa_work():
 def test_nudges_once_when_work_and_errors_and_nothing_recorded():
     text = WORK + "\n" + result("SelfTestExecutionError: boom")
     reason, state = H.decide_stop({"session_id": "s"}, text, {})
-    assert reason and "learnings.py" in reason and "/aa-code-ce:improve" in reason
+    assert reason and "learnings.py" in reason and "/automation-anywhere:improve" in reason
     assert H.decide_stop({"session_id": "s"}, text, state)[0] is None        # never twice per session
 
 
@@ -70,8 +71,14 @@ def test_hooks_json_is_wired_to_existing_script():
     assert set(cfg["hooks"]) == {"Stop", "SessionStart", "UserPromptSubmit", "PreToolUse"}
     scripts = {"Stop": "session_hooks.py", "SessionStart": "session_hooks.py",
                "UserPromptSubmit": "secret_guard.py", "PreToolUse": "secret_guard.py"}
+    wrappers = {"Stop": "stop.sh", "SessionStart": "session-start.sh",
+                "UserPromptSubmit": "guard-prompt.sh", "PreToolUse": "guard-tool.sh"}
     for name, ev in cfg["hooks"].items():
-        assert scripts[name] in ev[0]["hooks"][0]["command"]
+        command = ev[0]["hooks"][0]["command"]
+        assert command == f'"${{CLAUDE_PLUGIN_ROOT}}/hooks/{wrappers[name]}"'   # a literal path, as the directory requires
+        wrapper = Path(H.PLUGIN_ROOT) / "hooks" / wrappers[name]
+        assert wrapper.read_text().startswith("#!/bin/sh") and scripts[name] in wrapper.read_text()
+        assert os.access(wrapper, os.X_OK)
     for script in set(scripts.values()):
         assert (Path(H.PLUGIN_ROOT) / "scripts" / "hooks" / script).exists()
 
@@ -96,7 +103,7 @@ def test_long_documentation_reads_are_not_counted_as_errors():
 
 def test_onboarding_session_with_expected_errors_is_not_nudged():
     skill = json.dumps({"type": "assistant", "message": {"content": [
-        {"type": "tool_use", "name": "Skill", "input": {"skill": "aa-code-ce:onboarding"}}]}})
+        {"type": "tool_use", "name": "Skill", "input": {"skill": "automation-anywhere:onboarding"}}]}})
     text = skill + "\n" + WORK + "\n" + result("HTTPError: 403 Forbidden") + "\n" + result("Traceback (most recent call last)")
     assert H.decide_stop({"session_id": "s"}, text, {})[0] is None
     many = text + "\n" + "\n".join(result("Traceback (most recent call last)") for _ in range(5))
