@@ -4,6 +4,11 @@ Every release gets an entry here (`scripts/review.py` enforces it). Write for th
 they can now do, what changed, what to watch for. Versions follow semantic versioning: patch = fixes, minor = new
 capability or behavior, major = something existing users must change.
 
+## 2.13.2
+- **Build from an SDD as well as a PDD.** The requirements intake now reads a Solution Design Document (assets, folders, credentials by name, devices, error handling) as well as a Process Design Document. With both, it treats the SDD as the design and the PDD as the rules it must meet, and asks about every place they disagree before building. Saying "SDD" or "solution design document" starts it.
+- **The README describes everything the plugin does**, in one place: building from plain English, a PDD or an SDD; every asset it builds (Process, API Task, TaskBot, UI automation, AI Skill, AI Agent, Document Automation, schedules, custom connectors and packages); the design document it writes with `/aa-code-ce:explain`; and its known limits. Notes that only applied to earlier internal versions are gone from the README and `INSTALL.md`, and the start-over steps are shorter. The project layout moved to `CONTRIBUTING.md`.
+- Maintainer planning notes are no longer published with the plugin, and the demo scripts and a few reference notes no longer mention internal test systems or tools.
+
 ## 2.13.1
 - **Shared learnings are now checked by a person before they reach anyone else.** `learnings.py pull` folds in only `learning` issues a maintainer has labelled `approved`, and lists the ones still waiting. Anyone can open an issue on a public repository, and what is folded in ships to every user, so an unread issue can no longer get there.
 - **Sharing says plainly that the issue is public.** The `submit` preview and the improve skill now tell you that anyone who can see the repository can read it, and to check for customer or project names the scrub does not remove.

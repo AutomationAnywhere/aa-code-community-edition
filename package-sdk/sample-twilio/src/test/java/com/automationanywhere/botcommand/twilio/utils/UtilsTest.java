@@ -67,7 +67,7 @@ public class UtilsTest {
     public void conversationRelayTwiml() {
         Map<String, String> attrs = new LinkedHashMap<>();
         attrs.put("url", "wss://agent.example.com/relay");
-        attrs.put("welcomeGreeting", "Hi, it's \"TeslaScout\" & co");
+        attrs.put("welcomeGreeting", "Hi, it's \"Acme\" & co");
         attrs.put("language", "en-US");
         attrs.put("hints", "");
         attrs.put("dtmfDetection", "true");
@@ -75,7 +75,7 @@ public class UtilsTest {
         params.put("session", "abc<1>");
         String x = TwimlBuilder.conversationRelay("https://x/done", attrs, params);
         assertEquals(x, "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Response><Connect action=\"https://x/done\">"
-                + "<ConversationRelay url=\"wss://agent.example.com/relay\" welcomeGreeting=\"Hi, it&apos;s &quot;TeslaScout&quot; &amp; co\" language=\"en-US\" dtmfDetection=\"true\">"
+                + "<ConversationRelay url=\"wss://agent.example.com/relay\" welcomeGreeting=\"Hi, it&apos;s &quot;Acme&quot; &amp; co\" language=\"en-US\" dtmfDetection=\"true\">"
                 + "<Parameter name=\"session\" value=\"abc&lt;1&gt;\"/></ConversationRelay></Connect></Response>");
     }
 
