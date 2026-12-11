@@ -9,7 +9,7 @@ Setup takes about 10 minutes, once. You do **not** copy files into any Claude fo
 |---|---|---|
 | **New** (never installed this) | Follow **Install** below, then run `/aa-code-ce:onboarding` once | Yes, once |
 | **Updating** (already installed an earlier version) | Follow **Update** at the bottom -- about a minute | **No.** Your Control Room connection, API key, preferences, catalog and learnings are kept |
-| **Starting over** (old version, you want a clean slate and a fresh API key) | Follow **Start over / uninstall** below, then install again | Yes -- that is the point |
+| **Starting over** (a clean slate, another Control Room or a new API key) | Follow **Start over or uninstall** below, then install again | Yes -- that is the point |
 
 Your settings live in `~/.aa-code-ce/` (Windows: `%USERPROFILE%\.aa-code-ce\`), *outside* the plugin, and the
 installer never touches them. Updating replaces only the plugin itself.
@@ -184,12 +184,20 @@ claude plugin install aa-code-ce@aa-code-ce-marketplace
 ```
 Or, inside Claude Code: `/plugin` -> add marketplace -> enter the folder path -> install `aa-code-ce`.
 
-## Start over / uninstall (old version, clean slate, new API key)
+## Start over or uninstall
 
-Updating keeps your old connection and **skips onboarding**, because the plugin sees a saved connection and calls it ready. To go through
-onboarding again -- for example to move an API key that older versions kept in a plain file into your computer's secret store -- remove
-the old install and its saved connection first, then install again. **Quit Claude Code first.** Do the section for your computer; the
-two do the same things. Lines that report something "does not exist" or "not found" are fine -- it just wasn't there.
+Updating keeps your connection and **skips onboarding**. To go through onboarding again (a different Control Room, a new API key,
+or a clean slate), remove the plugin and its saved connection first, then install again. **Quit Claude Code first.** Lines that
+report something "does not exist" or "not found" are fine: it just wasn't there.
+
+**The quick way** (keeps your learnings): this shows what it would remove, then removes it when you add `--yes`.
+
+```bash
+python3 ~/aa-code-ce/scripts/setup.py reset          # Windows: python $HOME\aa-code-ce\scripts\setup.py reset
+python3 ~/aa-code-ce/scripts/setup.py reset --yes
+```
+
+(Installed from GitHub instead of a zip? The script is inside Claude Code's plugin folder, so use the lines below; they work for everyone.)
 
 ### Windows (PowerShell)
 
@@ -199,7 +207,6 @@ Paste the lines one at a time:
 claude plugin uninstall aa-code-ce@aa-code-ce-marketplace
 claude plugin marketplace remove aa-code-ce-marketplace
 Remove-Item -Recurse -Force $HOME\aa-code-ce -ErrorAction SilentlyContinue
-Remove-Item -Recurse -Force $HOME\.claude\skills\build, $HOME\.claude\skills\onboarding, $HOME\.claude\skills\improve -ErrorAction SilentlyContinue
 Remove-Item -Recurse -Force $HOME\.aa-code-ce -ErrorAction SilentlyContinue
 ```
 
@@ -207,16 +214,7 @@ Remove-Item -Recurse -Force $HOME\.aa-code-ce -ErrorAction SilentlyContinue
 |---|---|
 | 1-2 | the plugin and its entry in Claude Code |
 | 3 | the folder you unzipped (zip installs) |
-| 4 | leftovers of very early versions that copied skills into `.claude\skills` |
-| 5 | your saved connection, catalog and local learnings. **On Windows the API key lives in a protected file inside this folder, so it goes with it.** |
-
-Want to keep your learnings? Copy `learnings.jsonl` out of `.aa-code-ce` before line 5 and put it back afterwards.
-Already on **1.23.1 or newer**? This does the connection part for you instead of line 5 (it shows what it would remove, then needs `--yes`; it keeps your learnings):
-
-```powershell
-python $HOME\aa-code-ce\scripts\setup.py reset
-python $HOME\aa-code-ce\scripts\setup.py reset --yes
-```
+| 4 | your saved connection, catalog and local learnings. **On Windows the API key lives in a protected file inside this folder, so it goes with it.** |
 
 ### Mac (Terminal)
 
@@ -226,7 +224,6 @@ Paste the lines one at a time:
 claude plugin uninstall aa-code-ce@aa-code-ce-marketplace
 claude plugin marketplace remove aa-code-ce-marketplace
 rm -rf ~/aa-code-ce
-rm -rf ~/.claude/skills/build ~/.claude/skills/onboarding ~/.claude/skills/improve
 security delete-generic-password -s aa-code-ce
 rm -rf ~/.aa-code-ce
 ```
@@ -235,26 +232,15 @@ rm -rf ~/.aa-code-ce
 |---|---|
 | 1-2 | the plugin and its entry in Claude Code |
 | 3 | the folder you unzipped (zip installs) |
-| 4 | leftovers of very early versions that copied skills into `.claude/skills` |
-| 5 | the API key saved in the macOS Keychain (versions 1.18 and newer). It removes one saved key per run: repeat until it says "not found". |
-| 6 | your saved connection, catalog and local learnings (older versions kept the key in a file in here, so it goes too) |
+| 4 | the API key saved in the macOS Keychain. It removes one saved key per run: repeat until it says "not found". |
+| 5 | your saved connection, catalog and local learnings |
 
-Want to keep your learnings? Copy `learnings.jsonl` out of `.aa-code-ce` before line 6 and put it back afterwards.
-Already on **1.23.1 or newer**? This does lines 5-6 for you instead (it shows what it would remove, then needs `--yes`; it keeps your learnings):
-
-```bash
-python3 ~/aa-code-ce/scripts/setup.py reset
-python3 ~/aa-code-ce/scripts/setup.py reset --yes
-```
-
-(Installed from GitHub instead of a zip? The script is inside Claude Code's plugin folder, so use the manual lines above; they work for everyone.)
+Want to keep your learnings? Copy `learnings.jsonl` out of `.aa-code-ce` before the last line and put it back afterwards.
 
 ### Then, on either system
 
-1. **In Control Room, revoke your old API key and generate a new one** (profile menu -> API key). Versions before 1.18 stored the key in a plain file,
-   and a folder that was ever copied, synced or backed up may still hold it. Deleting the folder doesn't un-leak a key.
-2. Install the newest version (the Windows or Mac section above), restart Claude Code, run `/aa-code-ce:onboarding` and paste the **new** key
-   into the secure form.
+1. **If the key may have been exposed** (a lost laptop, a shared folder), revoke it in Control Room and generate a new one (profile menu -> API key).
+2. Install again (the sections above), restart Claude Code, run `/aa-code-ce:onboarding` and paste the key into the secure form.
 3. Check where the key went: Windows `python $HOME\aa-code-ce\scripts\setup.py check`, Mac `python3 ~/aa-code-ce/scripts/setup.py check`.
    It should say *"API key kept in: Windows protected store"* (Windows) or *"API key kept in: macOS Keychain"* (Mac).
 
@@ -300,7 +286,7 @@ Company-managed Macs sometimes restrict this; if the toggle is greyed out, ask I
 
 ## "claude: command not found" (Claude Code is installed, but the terminal can't find it)
 
-The installer puts `claude` in a folder that your terminal may not search yet. The installer script now looks in the usual places
+The installer puts `claude` in a folder that your terminal may not search yet. The installer looks in the usual places
 itself and tells you what to do, but to fix it for good:
 
 **Mac** -- check it's there, add the folder to your PATH, and reload:
@@ -330,16 +316,3 @@ the GitHub CLI signed in once, `gh auth login`; without it, it saves the text an
 Your first 30 minutes: [`TESTING.md`](TESTING.md).
 
 *Questions, bugs or ideas: open an issue on the [GitHub repository](https://github.com/AutomationAnywhere/aa-code-community-edition/issues) (see [`SUPPORT.md`](SUPPORT.md)).*
-
-## Coming from `aa-automation-builder`? (the plugin was renamed)
-
-The plugin is now **`aa-code-ce`** and its commands start with `/aa-code-ce:` (for example `/aa-code-ce:build`). Install it as
-described below, then remove the old plugin so the two do not both run:
-
-```bash
-claude plugin uninstall aa-automation-builder@aa-automation-builder-marketplace
-```
-
-You do **not** need to onboard again. The first time the new plugin runs it copies your saved connection, profile, catalog and
-learnings from `~/.aa-automation-builder/` to `~/.aa-code-ce/` and finds your Keychain / keyring login under its old name. Nothing
-is deleted from the old places, so you can go back. When you are happy, you can delete `~/.aa-automation-builder/` yourself.

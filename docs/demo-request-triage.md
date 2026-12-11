@@ -1,6 +1,6 @@
 # Demo runbook: customer-request triage (skill + API Task + agent + TaskBot)
 
-Rehearsed end to end on the training Control Room on 2026-10-13. Everything below was built by the plugin's own tooling and run for real,
+Rehearsed end to end on a test Control Room on 2026-10-13. Everything below was built by the plugin's own tooling and run for real,
 except the agent run (see "Agent run").
 
 ## The ask (paste this as the opening prompt)

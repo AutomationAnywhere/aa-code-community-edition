@@ -1,11 +1,11 @@
 {
   "id": "requirements",
   "name": "Requirements specialist",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "min_core": "1.12.5",
   "kind": "specialist",
   "status": "experimental",
-  "summary": "Turns a vague request, or a PDD, into a requirements brief with no hidden assumptions: every needed detail is a fact, an assumption or missing, gaps become numbered action items for the user, and live tests wait until they are resolved.",
+  "summary": "Turns a vague request, or a PDD or SDD, into a requirements brief with no hidden assumptions: every needed detail is a fact, an assumption or missing, gaps become numbered action items for the user, and live tests wait until they are resolved.",
   "triggers": [
     "requirements",
     "what do you need",
@@ -15,6 +15,9 @@
     "pdd",
     "process design document",
     "build from this pdd",
+    "sdd",
+    "solution design document",
+    "build from this sdd",
     "spec",
     "make no assumptions"
   ],
@@ -28,6 +31,7 @@
   ],
   "examples": [
     "I want to cut down the time our team spends on onboarding paperwork. Help me work out what is worth automating before we build.",
-    "Here is our PDD. Build it, but first tell me what the document does not say."
+    "Here is our PDD. Build it, but first tell me what the document does not say.",
+    "Here is the SDD for our invoice solution. Build what it describes in my Control Room."
   ]
 }

@@ -1,7 +1,7 @@
 # Product-team demo: "Release Radar" (API Task + AI Skill + UI Agent TaskBot + TaskBot)
 
 One story, every asset type: *"keep my product team briefed on what competitors and dependencies just shipped."*
-Pre-tested on the training Control Room 2026-10-22. Status of each piece is in the table at the end -- read it before presenting.
+Pre-tested on a test Control Room 2026-10-22. Status of each piece is in the table at the end -- read it before presenting.
 
 ## The opening prompt (paste this)
 
@@ -51,7 +51,7 @@ Public endpoints and a public web page only, fake or public data, nothing is ema
 
 Delete the contents of `Bots\Claude\Demo_Live`, `Bots\Claude\Demo_ReleaseRadar` and `Bots\Claude\Demo_RequestTriage`, and the `Dummy*` assets in `Bots\Claude`. `~/Downloads/release_radar.txt` and `triage_log.txt` are on the device's own user account.
 
-## Pre-test status (2026-10-22, training Control Room)
+## Pre-test status (2026-10-22, test Control Room)
 
 | Piece | Built | Run | Result |
 |---|---|---|---|

@@ -17,3 +17,6 @@ dist/
 evals/models/results/
 .env
 .env.*
+
+# Maintainer planning notes (kept local, not published)
+TODO.md

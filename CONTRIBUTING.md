@@ -64,6 +64,48 @@ A maintainer merges, one PR at a time. After each merge, the other open PRs upda
 merged. Merging uses a merge commit, so the author's commits stay in the history. When a PR is replaced by another (for
 example, two PRs build the same capability), the maintainer says which one wins and closes the other with a note.
 
+## Project layout
+
+```
+.claude-plugin/        plugin.json (name, version) + marketplace.json
+hooks/hooks.json       Claude Code hooks (learnings in at start, capture reminder at end)
+skills/
+  onboarding/SKILL.md  guided one-time setup
+  build/SKILL.md       the main skill: a short router (the rules, the one build path, which capability pack to read)
+  build/references/    playbook, the worker skeleton, troubleshooting, example prompts, confirmed node shapes, Control Room
+                       API index, self-testing, solution design, project layout, live-patching gotchas, community learnings
+  explain/SKILL.md     design document (PDD) written from the saved code alone
+  improve/SKILL.md     record / share learnings, update, maintainers' merge
+scripts/
+  build_flow.py        the one path every build takes: preflight, save, run the cases, build and run the Process around it
+  preflight.py         every check a bot must pass before it is pushed (errors, practice rules, advice), in one registry
+  catalog.py           ask the command catalog: packages, search, actions, show (one action in full, with a step to copy)
+  aa_client.py         Control Room API client (push, run/test, run_cases, devices, run on device, package upload)
+  aa_package_api.py    CLI: list / upload / set-default custom package versions
+  ui_nodes.py          Recorder / Keystrokes / browser open + close nodes for web UI TaskBots (cloned from real captured nodes)
+  uwa_nodes.py         step builders for the Universal Web Automation package (sessions, FSD, close-on-every-path shape)
+  doc_automation.py    Document Automation CLI (build-li, check, validate, import, process, compare, tuning helpers
+                       in da_li.py, API calls in da_api.py, truth comparison in da_compare.py)
+  capabilities.py      finds and routes the capability packs
+  review.py            the pre-release gate (capabilities, credentials, changelog, version bump, tests)
+  new_package.py       scaffold a new custom package project (working template; SDK fetched by package_sdk.py)
+  package_sdk.py       download + checksum-verify the A360 package SDK on demand (nothing bundled)
+  bot_builder.py       declarative steps -> validated automation JSON
+  build_catalog.py     builds the per-tenant command catalog
+  aa_assets.py         AI Skills / AI Agents / agent tools / lints / model-connection discovery
+  aa_node_helpers.py   confirmed hand-built nodes for patching live bots
+  setup.py             workstation "doctor" + dependency install
+  learnings.py         the self-improvement log: add / show / submit (one GitHub issue) / pull / export / merge
+  hooks/session_hooks.py   the session-start + stop hooks that apply and capture learnings (wired by hooks/hooks.json)
+  package_release.py   build a shareable zip (maintainers)
+capabilities/          one folder per capability pack (manifest, ROLE.md with how to build it, references, fixtures); the architecture above
+package-sdk/           the starter template and a full Twilio sample (the SDK jars are downloaded on demand)
+assets/icon.png        the plugin's icon
+install.sh / install.ps1   one-command install from an unzipped folder
+tests/                 offline unit tests + tests/e2e (the live proof suite; see CONTRIBUTING.md)
+~/.aa-code-ce/   (NOT in the repo) config.json, profile.json, catalog/, learnings.jsonl, learnings-da.jsonl, token cache, venv
+```
+
 ## Live smoke tests (maintainers)
 
 Two scripts run the plugin against a real Control Room. They are not part of CI (CI has no tenant) and they create and delete

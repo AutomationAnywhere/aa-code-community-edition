@@ -42,7 +42,7 @@ To change an existing process see "Change an existing process" below. To describ
   The editor also writes the dependencies on every save: `PUT /v2/repository/files/{id}/dependencies` with `{childFileIds: [...]}` (the forms and bots the process calls).
 * To prove two pieces compose without a process, run the first one, build the handoff text yourself, and pass it to the second.
 
-* **Native building (no aacodemcp), 2026-11-01.** `scripts/forms.py` builds forms and `scripts/process_builder.py` builds Processes (Root, Api, Bot, Form, If/Elseif/Else, Split/Join, End) and
+* **Native building, 2026-11-01.** `scripts/forms.py` builds forms and `scripts/process_builder.py` builds Processes (Root, Api, Bot, Form, If/Elseif/Else, Split/Join, End) and
   `save_process` saves them with the editor's own `hasErrors` verdict. Three business processes were built this way, run on the tenant and every path exercised (fixtures in `tests/fixtures/process/`):
   an invoice with an exception form (matched / approved / rejected), employee onboarding (a username conflict form, then mailbox + laptop + badge TaskBot in parallel, then a welcome note) and
   a customer refund (automatic / manager form approve / manager form decline / denied).
@@ -50,7 +50,7 @@ To change an existing process see "Change an existing process" below. To describ
   `POST /aari/v2/tasks/humans/submit {"caseId": null, "stepId": "<FORM step id>", "button": "<button label>", "openedOn": "<now, ISO>", "inputs": {"<element id>": {"string": "..."}}}` (200 "OK"; `inputs` may be `{}`).
   `GET /aari/v1/tasks/<taskUuid>` returns the task with its `formContent` and `inputs`/`outputs`. A form's outputs are its elements; the button is not among them.
 * **Branching on the pressed button:** `$&<FormStep>{meta}{status}$` equals the button label (`process_builder.button(anchor)`). `{output}{status}` fails the run with "No 'output' variable named 'status'", and `$Step.status$`
-  (the older form the hybrid plugin documents) is refused at start. `{meta}` also holds `assignedTo, createdOn, executionCount, id, openedOn, submittedOn, title, type, updatedOn`.
+  (an older form) is refused at start. `{meta}` also holds `assignedTo, createdOn, executionCount, id, openedOn, submittedOn, title, type, updatedOn`.
 * **Deciding on a boolean output (confirmed in the editor, 2026-11-06).** An If on a step's `bSuccess`-style output must be a Boolean condition: `if_(ref("Step", "bSuccess"), "EQ", True, ...)` (conditionalName `Boolean`, source and target typed BOOLEAN, no case flag). A text compare against `"true"` is flagged by the editor; `warnings` points it out.
 * **A step's name, its If label.** An If's `message` is the note shown in the request; leave `requestTitle` empty as the editor does (a value renames the request).
 * **Validation: the editor decides "good standing".** The server accepts any save; the editor computes `hasErrors` from a rule catalog shipped in its JavaScript (condensed in `editor_rules.json`): End status is
