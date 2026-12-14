@@ -81,8 +81,8 @@ class _Runner:
         if args[:3] == ["gh", "issue", "create"]:
             if self.fail_create:
                 return subprocess.CompletedProcess(args, 1, "", "GraphQL: Could not resolve to a Repository")
-            body = open(args[args.index("--body-file") + 1]).read()
-            self.body = body
+            body = open(args[args.index("--body-file") + 1], encoding="utf-8").read()
+            self.body, self.kwargs = body, kw
             return subprocess.CompletedProcess(args, 0, "https://github.com/o/r/issues/7\n", "")
         return subprocess.CompletedProcess(args, 0, "", "")
 
@@ -189,6 +189,37 @@ def test_a_long_submission_gives_a_short_link_that_asks_for_the_saved_file(tmp_p
     result = L.submit(repo="o/r", path=log, submitted_path=done, confirmed=True, runner=_Runner(signed_in=False), fallback_dir=tmp_path)
     assert result["paste_file"] and len(result["link"]) < L.LINK_LIMIT and "aa-learnings.md" in result["link"]
     assert (tmp_path / "aa-learnings.md").read_text().count("REST quirk number") == 40
+
+
+def test_a_learning_with_non_ascii_text_is_written_and_sent_as_utf8(tmp_path):
+    log = tmp_path / "l.jsonl"
+    L.add("rest", "Costs \u2192 \u20ac5 for \u65e5\u672c\u8a9e rows, the quirk is real", "symptom -> cause -> fix", "ran it", path=log)
+    done = tmp_path / "submitted.json"
+    run = _Runner(signed_in=False)
+    result = L.submit(repo="o/r", path=log, submitted_path=done, confirmed=True, runner=run, fallback_dir=tmp_path)
+    assert "\u65e5\u672c\u8a9e" in (tmp_path / "aa-learnings.md").read_bytes().decode("utf-8") and result["file"]
+    signed = _Runner()
+    sent = L.submit(repo="o/r", path=log, submitted_path=done, confirmed=True, runner=signed, fallback_dir=tmp_path)
+    assert sent["sent"] and "\u20ac5" in signed.body
+    assert signed.kwargs.get("encoding") == "utf-8"
+
+
+def test_scrub_removes_the_profile_folder_and_the_onedrive_company():
+    for path in (r"C:\Users\jane.doe\Desktop\aa-learnings.md", "/Users/jane.doe/Desktop/aa-learnings.md", "/home/jane.doe/aa-learnings.md"):
+        assert "jane.doe" not in L.scrub("saved to " + path)
+    out = L.scrub(r"D:\Users\jane.doe\OneDrive - Acme Corp\Documents\x.md")
+    assert "jane.doe" not in out and "Acme" not in out
+
+
+def test_the_short_link_never_carries_the_local_path(tmp_path):
+    import urllib.parse
+    log, done = _log_with_two(tmp_path)
+    for i in range(40):
+        L.add("rest", f"REST quirk number {i} " + "x" * 150, path=log)
+    home = tmp_path / "jane.doe" / "Desktop"
+    result = L.submit(repo="o/r", path=log, submitted_path=done, confirmed=True, runner=_Runner(signed_in=False), fallback_dir=home)
+    link = urllib.parse.unquote_plus(result["link"])
+    assert result["paste_file"] and "jane.doe" not in link and str(tmp_path) not in link and "aa-learnings.md" in link
 
 
 def _pull_with(tmp_path, issues_by_label):
