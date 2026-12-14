@@ -4,6 +4,11 @@ Every release gets an entry here (`scripts/review.py` enforces it). Write for th
 they can now do, what changed, what to watch for. Versions follow semantic versioning: patch = fixes, minor = new
 capability or behavior, major = something existing users must change.
 
+## 3.0.2
+- **Sharing learnings no longer crashes on Windows when a learning has accented, currency or non-Latin characters.** The saved copy, the sent-learnings record and the text handed to the GitHub CLI are read and written as UTF-8, and the preview the command prints is UTF-8 too.
+- **The scrub removes your profile folder.** A path such as `C:\Users\<you>\...`, `/Users/<you>/...`, `/home/<you>/...`, `/c/Users/<you>/...` (Git Bash), `/mnt/c/Users/<you>/...` (WSL) or `\\server\home\<you>\...` becomes `<user-folder>`, and the company in a `OneDrive - <company>` folder name is dropped. It stops at the folder name, so the rest of the sentence stays. A bare `/home/...` or `/Users/...` route in prose is also replaced.
+- **The paste-the-saved-file link no longer contains the saved file's full path.** It names the file and its folder only (for example `aa-learnings.md` in your `Desktop` folder), so the link no longer exposes your username if you post it without editing that line.
+
 ## 3.0.1
 - **Sharing learnings works on the public repository.** Before, every send failed: the plugin asked GitHub for a `learning` label the repository did not have, and GitHub ignores labels from people outside the repository anyway. Now the issue carries a hidden marker and a workflow labels it, so anyone with a free GitHub account can share.
 - **No GitHub CLI needed.** Without `gh`, `/automation-anywhere:improve` gives a link that opens the filled-in issue on github.com: sign in there and click Create. Text too long for a link opens the issue with a line asking you to paste the saved file. Afterwards, `learnings.py submit --posted` remembers those learnings as sent.

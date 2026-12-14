@@ -157,6 +157,18 @@ _norm = store.norm
 entry_id = store.entry_id
 
 
+# One folder name: a single token, or up to three words when a path separator follows (names such as "Jane Doe"), so a path with no
+# trailing separator never swallows the rest of the sentence.
+_NAME = r"""(?:[^\\/\s"'`]+(?: [^\\/\s"'`]+){0,2}(?=[\\/])|[^\\/\s"'`]+)"""
+_PROFILE_PATHS = [re.compile(p) for p in (
+    r"(?i)(?<![\w.])[A-Z]:[\\/]+Users[\\/]+" + _NAME,                      # C:\Users\name, C:/Users/name
+    r"(?i)(?<![\w.])/(?:mnt/)?[a-z]/Users/" + _NAME,                         # Git Bash /c/Users/name, WSL /mnt/c/Users/name
+    r"(?<![\w.])/(?:Users|home)/" + _NAME,                                   # macOS /Users/name, Linux /home/name
+    r"(?i)(?<![\w\\])\\\\[^\\\s]+\\(?:users|home|profiles?)\\" + _NAME,       # UNC \\server\home\name
+)]
+_ONEDRIVE = re.compile(r"""(?i)\bOneDrive - [^\\/\s"'`]+(?: [^\\/\s"'`]+){0,3}(?=[\\/])""")
+
+
 def scrub(text: str, extra_secrets=(), domain: str = "build") -> str:
     """Remove tenant- and person-specific data so a learning is safe to share: the Control Room host, the user's
     username/email, anything email-shaped, API keys/tokens, and long numeric ids (file/user/device ids). For Document
@@ -171,6 +183,10 @@ def scrub(text: str, extra_secrets=(), domain: str = "build") -> str:
         text = text.replace(host, "<control-room-host>")
     text = re.sub(r"https?://[\w.-]+\.automationanywhere\.digital\S*", "<control-room-url>", text)
     text = re.sub(r"[\w.+-]+@[\w-]+\.[\w.-]+", "<email>", text)
+    # The user's profile folder (it holds their name) and the company in a "OneDrive - <company>" folder name.
+    for pattern in _PROFILE_PATHS:
+        text = pattern.sub("<user-folder>", text)
+    text = _ONEDRIVE.sub("OneDrive", text)
     text = re.sub(r"(?i)\b(bearer|token|api[_-]?key|secret|password)\b\s*[:=]\s*\S+", r"\1=<redacted>", text)
     text = re.sub(r"\b\d{8,}\b", "<id>", text)
     if domain == "da":
@@ -183,7 +199,7 @@ def read_log(path: Path = LOG) -> list:
     if not path.exists():
         return []
     out = []
-    for line in path.read_text().splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         try:
             out.append(json.loads(line))
         except json.JSONDecodeError:
@@ -401,7 +417,7 @@ def build_issue_body(rows: list, note: str = "", domain: str = "build") -> str:
     """The text of the issue `submit` opens: an optional field note (scrubbed), the plugin version, then one `## [area] summary` block per learning
     (the same blocks `export` writes, so `merge` and `pull` read them back)."""
     try:
-        version = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text()).get("version", "?")
+        version = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")).get("version", "?")
     except (OSError, ValueError):
         version = "?"
     head = [MARKER, f"Plugin {version}, {sys.platform}, Python {sys.version_info.major}.{sys.version_info.minor}.", ""]
@@ -415,7 +431,7 @@ def build_issue_body(rows: list, note: str = "", domain: str = "build") -> str:
 
 def _read_submitted(path: Path) -> set:
     try:
-        return set(json.loads(path.read_text()))
+        return set(json.loads(path.read_text(encoding="utf-8")))
     except (OSError, ValueError):
         return set()
 
@@ -439,21 +455,21 @@ def submit(repo: str = REPO, path: Path | None = None, submitted_path: Path = SU
     if not confirmed:
         return result
     try:
-        signed_in = runner(["gh", "auth", "status"], capture_output=True, text=True).returncode == 0
+        signed_in = runner(["gh", "auth", "status"], capture_output=True, text=True, encoding="utf-8", errors="replace").returncode == 0
     except OSError:
         signed_in = False
     if signed_in:
         import tempfile
-        with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False) as tmp:
+        with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as tmp:
             tmp.write(body)
         try:
             done = runner(["gh", "issue", "create", "--repo", repo, "--title", title, "--body-file", tmp.name],
-                          capture_output=True, text=True)
+                          capture_output=True, text=True, encoding="utf-8", errors="replace")
         finally:
             Path(tmp.name).unlink(missing_ok=True)
         if done.returncode == 0:
             submitted_path.parent.mkdir(parents=True, exist_ok=True)
-            submitted_path.write_text(json.dumps(sorted(sent_before | {r["id"] for r in rows})))
+            submitted_path.write_text(json.dumps(sorted(sent_before | {r["id"] for r in rows})), encoding="utf-8")
             mark_sent(home=submitted_path.parent)
             return {**result, "sent": True, "url": done.stdout.strip().splitlines()[-1] if done.stdout.strip() else ""}
         result["message"] = "GitHub refused the issue (" + (done.stderr.strip() or done.stdout.strip())[:300] + "). Check `gh auth status`, or post it yourself with the link below."
@@ -463,15 +479,16 @@ def submit(repo: str = REPO, path: Path | None = None, submitted_path: Path = SU
     out = (fallback_dir or Path.home() / "Desktop") / "aa-learnings.md"
     try:
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(body)
+        out.write_text(body, encoding="utf-8")
         result["file"] = str(out)
     except OSError:
         pass
     base = f"https://github.com/{repo}/issues/new?"
     link = base + urllib.parse.urlencode({"title": title, "body": body})
     if len(link) > LINK_LIMIT:
-        short = MARKER + "\n" + ("Paste the contents of the saved file " + result["file"] if result.get("file") else "Paste the learnings")
-        link = base + urllib.parse.urlencode({"title": title, "body": short + " here, replacing this line."})
+        # Name the file, never its full path: the path holds the user's profile folder, and this text is posted publicly.
+        short = MARKER + "\n" + (f"Paste the contents of the saved file {out.name} (in your {out.parent.name} folder) " if result.get("file") else "Paste the learnings ")
+        link = base + urllib.parse.urlencode({"title": title, "body": short + "here, replacing this line."})
         result["paste_file"] = True
     result["link"] = link
     return result
@@ -483,7 +500,7 @@ def mark_posted(path: Path | None = None, submitted_path: Path = SUBMITTED, doma
     new = {r["id"] for r in read_log(path or _domain(domain)["log"])} - sent_before
     if new:
         submitted_path.parent.mkdir(parents=True, exist_ok=True)
-        submitted_path.write_text(json.dumps(sorted(sent_before | new)))
+        submitted_path.write_text(json.dumps(sorted(sent_before | new)), encoding="utf-8")
         mark_sent(home=submitted_path.parent)
     return len(new)
 
@@ -497,7 +514,7 @@ def pull(repo: str = REPO, community: Path | None = None, close: bool = False, r
     every, seen = [], set()
     for label in ("learning", APPROVED_LABEL):   # approved issues are found even if the labelling workflow missed them
         listed = runner(["gh", "issue", "list", "--repo", repo, "--label", label, "--state", "open", "--limit", "200",
-                         "--json", "number,title,body,labels"], capture_output=True, text=True)
+                         "--json", "number,title,body,labels"], capture_output=True, text=True, encoding="utf-8", errors="replace")
         if listed.returncode != 0:
             raise RuntimeError("could not list issues: " + listed.stderr.strip()[:300])
         for i in json.loads(listed.stdout or "[]"):
@@ -509,7 +526,7 @@ def pull(repo: str = REPO, community: Path | None = None, close: bool = False, r
     waiting = [i["number"] for i in every if i not in issues]
     added = 0
     for issue in issues:
-        with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False) as tmp:
+        with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as tmp:
             tmp.write(issue.get("body") or "")
         try:
             added += merge([tmp.name], community)
@@ -520,7 +537,7 @@ def pull(repo: str = REPO, community: Path | None = None, close: bool = False, r
             rows = [{"area": e["area"]} for e in parse_export(body)]
             where = ", ".join(destinations(rows, export_domain(body))) or "the community-learnings files"
             runner(["gh", "issue", "close", str(issue["number"]), "--repo", repo, "--comment",
-                    f"Folded into {where} for the next release. Thank you."], capture_output=True, text=True)
+                    f"Folded into {where} for the next release. Thank you."], capture_output=True, text=True, encoding="utf-8", errors="replace")
     return {"issues": len(issues), "added": added, "waiting": waiting}
 
 
@@ -638,7 +655,7 @@ def github_status(repo: str = REPO, runner=subprocess.run, which=shutil.which, p
                 "steps": [f"Install it: {install}", "Open a NEW terminal and check: gh --version",
                           "Then sign in: gh auth login (GitHub.com, HTTPS, log in with the browser)"]}
     try:
-        signed_in = runner(["gh", "auth", "status"], capture_output=True, text=True).returncode == 0
+        signed_in = runner(["gh", "auth", "status"], capture_output=True, text=True, encoding="utf-8", errors="replace").returncode == 0
     except OSError:
         signed_in = False
     if not signed_in:
@@ -647,7 +664,7 @@ def github_status(repo: str = REPO, runner=subprocess.run, which=shutil.which, p
                           "Choose GitHub.com, then HTTPS, then 'Login with a web browser', and approve in the browser. You need a free GitHub account.",
                           "Check it worked: gh auth status"]}
     try:
-        access = runner(["gh", "repo", "view", repo, "--json", "viewerPermission"], capture_output=True, text=True).returncode == 0
+        access = runner(["gh", "repo", "view", repo, "--json", "viewerPermission"], capture_output=True, text=True, encoding="utf-8", errors="replace").returncode == 0
     except OSError:
         access = False
     if not access:
@@ -659,6 +676,11 @@ def github_status(repo: str = REPO, runner=subprocess.run, which=shutil.which, p
 
 
 def main(argv=None):
+    for stream in (sys.stdout, sys.stderr):   # a Windows pipe defaults to cp1252; a learning can hold any character
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError, OSError):
+            pass
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     dom = dict(choices=tuple(DOMAINS), default="build", help="build (default) or da (Document Automation)")
