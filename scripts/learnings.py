@@ -64,6 +64,11 @@ REPO = "AutomationAnywhere/aa-code-community-edition"
 #: A maintainer adds this label to a `learning` issue after reading it. `pull` folds in only issues that carry it: anyone can open
 #: a learning issue on a public repository, and what is folded in ships to every user and is read by the model.
 APPROVED_LABEL = "approved"
+#: First line of every issue `submit` writes. GitHub drops labels that people outside the repository ask for, so this marker is how a learning
+#: issue is recognised: the `learning-label` workflow labels it `learning` when it is opened, and `pull` accepts it with or without that label.
+MARKER = "<!-- automation-anywhere:learning -->"
+#: GitHub refuses new-issue links much longer than about 8,000 characters; past this the link asks the user to paste the saved file instead.
+LINK_LIMIT = 7500
 PUBLIC_NOTICE = ("Treat the issue as PUBLIC: anyone who can see the plugin's GitHub repository can read it. It has been scrubbed of your Control Room address, usernames, "
                  "emails, keys and long ids, but read it for anything else you would not post publicly (customer or project names, "
                  "internal URLs) before you say yes.")
@@ -286,7 +291,26 @@ def parse_export(text: str) -> list:
         fields = {k: v for k, v in (re.match(r"- (\w+): (.*)", l).groups() for l in rest if re.match(r"- (\w+): ", l))}
         entries.append({"area": m.group(1), "summary": m.group(2), "detail": fields.get("detail", ""),
                         "evidence": fields.get("evidence", "")})
-    return entries
+    return entries or _parse_form(text)
+
+
+#: Headings GitHub writes for the "Learning from real use" issue form (.github/ISSUE_TEMPLATE/learning.yml), by field.
+FORM_FIELDS = {"Area": "area", "What is true (one standalone sentence)": "summary", "Symptom, real cause, fix": "detail",
+               "Evidence: the run or response that proved it (scrubbed)": "evidence"}
+
+
+def _parse_form(text: str) -> list:
+    """One learning from an issue opened with the GitHub issue form, for people who posted by hand instead of with `submit`."""
+    fields = {}
+    for block in re.split(r"(?m)^### ", text)[1:]:
+        head, _, rest = block.partition("\n")
+        key = FORM_FIELDS.get(head.strip())
+        if key:
+            value = " ".join(rest.split())
+            fields[key] = "" if value == "_No response_" else value
+    if not fields.get("summary") or fields.get("area") not in AREAS + DA_AREAS:
+        return []
+    return [{"area": fields["area"], "summary": fields["summary"], "detail": fields.get("detail", ""), "evidence": fields.get("evidence", "")}]
 
 
 def _merge(files: list, community: Path | None = None) -> tuple:
@@ -380,7 +404,7 @@ def build_issue_body(rows: list, note: str = "", domain: str = "build") -> str:
         version = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text()).get("version", "?")
     except (OSError, ValueError):
         version = "?"
-    head = [f"Plugin {version}, {sys.platform}, Python {sys.version_info.major}.{sys.version_info.minor}.", ""]
+    head = [MARKER, f"Plugin {version}, {sys.platform}, Python {sys.version_info.major}.{sys.version_info.minor}.", ""]
     if domain != "build":
         head += [f"- domain: {domain}", ""]
     if note.strip():
@@ -400,7 +424,9 @@ def submit(repo: str = REPO, path: Path | None = None, submitted_path: Path = SU
            runner=subprocess.run, fallback_dir: Path | None = None, domain: str = "build") -> dict:
     """Send this machine's not-yet-sent learnings to the plugin's GitHub repo as ONE issue labelled `learning`, so nobody has to pass files around.
     Without `confirmed` it only returns the preview. With the GitHub CLI signed in (`gh auth login`) it opens the issue; without it, it saves the
-    scrubbed text to a file and returns a prefilled new-issue link to paste into a browser. Learnings already sent are never sent twice."""
+    scrubbed text to a file and returns a prefilled new-issue link: anyone signed in to github.com can post it, no CLI needed. Learnings already
+    sent are never sent twice. No `--label` is asked for: GitHub refuses or drops labels from people outside the repository, so the issue
+    carries MARKER instead and a workflow labels it."""
     sent_before = _read_submitted(submitted_path)
     rows = [r for r in read_log(path or _domain(domain)["log"]) if r["id"] not in sent_before]
     if not rows:
@@ -421,7 +447,7 @@ def submit(repo: str = REPO, path: Path | None = None, submitted_path: Path = SU
         with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False) as tmp:
             tmp.write(body)
         try:
-            done = runner(["gh", "issue", "create", "--repo", repo, "--title", title, "--label", "learning", "--body-file", tmp.name],
+            done = runner(["gh", "issue", "create", "--repo", repo, "--title", title, "--body-file", tmp.name],
                           capture_output=True, text=True)
         finally:
             Path(tmp.name).unlink(missing_ok=True)
@@ -432,7 +458,8 @@ def submit(repo: str = REPO, path: Path | None = None, submitted_path: Path = SU
             return {**result, "sent": True, "url": done.stdout.strip().splitlines()[-1] if done.stdout.strip() else ""}
         result["message"] = "GitHub refused the issue (" + (done.stderr.strip() or done.stdout.strip())[:300] + "). Check `gh auth status`, or post it yourself with the link below."
     else:
-        result["message"] = "the GitHub CLI is not signed in (run `gh auth login`), so nothing was sent"
+        result["message"] = ("the GitHub CLI is not set up, so nothing was sent automatically. Post it yourself with the link below "
+                             "(sign in to github.com in the browser; a free account is enough)")
     out = (fallback_dir or Path.home() / "Desktop") / "aa-learnings.md"
     try:
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -440,8 +467,25 @@ def submit(repo: str = REPO, path: Path | None = None, submitted_path: Path = SU
         result["file"] = str(out)
     except OSError:
         pass
-    result["link"] = f"https://github.com/{repo}/issues/new?" + urllib.parse.urlencode({"title": title, "labels": "learning", "body": body[:3000]})
+    base = f"https://github.com/{repo}/issues/new?"
+    link = base + urllib.parse.urlencode({"title": title, "body": body})
+    if len(link) > LINK_LIMIT:
+        short = MARKER + "\n" + ("Paste the contents of the saved file " + result["file"] if result.get("file") else "Paste the learnings")
+        link = base + urllib.parse.urlencode({"title": title, "body": short + " here, replacing this line."})
+        result["paste_file"] = True
+    result["link"] = link
     return result
+
+
+def mark_posted(path: Path | None = None, submitted_path: Path = SUBMITTED, domain: str = "build") -> int:
+    """After the user posted the text themselves with the browser link: remember those learnings as sent, as a CLI submit would have."""
+    sent_before = _read_submitted(submitted_path)
+    new = {r["id"] for r in read_log(path or _domain(domain)["log"])} - sent_before
+    if new:
+        submitted_path.parent.mkdir(parents=True, exist_ok=True)
+        submitted_path.write_text(json.dumps(sorted(sent_before | new)))
+        mark_sent(home=submitted_path.parent)
+    return len(new)
 
 
 def pull(repo: str = REPO, community: Path | None = None, close: bool = False, runner=subprocess.run) -> dict:
@@ -450,11 +494,17 @@ def pull(repo: str = REPO, community: Path | None = None, close: bool = False, r
     label are left alone and counted in `waiting`: anyone can open a learning issue, so a person reads each one before it can reach other users.
     Review the diff before releasing too: these are other people's claims."""
     import tempfile
-    listed = runner(["gh", "issue", "list", "--repo", repo, "--label", "learning", "--state", "open", "--limit", "100",
-                     "--json", "number,title,body,labels"], capture_output=True, text=True)
-    if listed.returncode != 0:
-        raise RuntimeError("could not list issues: " + listed.stderr.strip()[:300])
-    every = json.loads(listed.stdout or "[]")
+    every, seen = [], set()
+    for label in ("learning", APPROVED_LABEL):   # approved issues are found even if the labelling workflow missed them
+        listed = runner(["gh", "issue", "list", "--repo", repo, "--label", label, "--state", "open", "--limit", "200",
+                         "--json", "number,title,body,labels"], capture_output=True, text=True)
+        if listed.returncode != 0:
+            raise RuntimeError("could not list issues: " + listed.stderr.strip()[:300])
+        for i in json.loads(listed.stdout or "[]"):
+            names = {lb.get("name") for lb in i.get("labels") or []}
+            if i["number"] not in seen and ("learning" in names or MARKER in (i.get("body") or "")):
+                seen.add(i["number"])
+                every.append(i)
     issues = [i for i in every if APPROVED_LABEL in {lb.get("name") for lb in i.get("labels") or []}]
     waiting = [i["number"] for i in every if i not in issues]
     added = 0
@@ -583,7 +633,8 @@ def github_status(repo: str = REPO, runner=subprocess.run, which=shutil.which, p
         install = ("brew install gh   (or download it from https://cli.github.com)" if plat == "darwin"
                    else "winget install --id GitHub.cli   (or download it from https://cli.github.com)" if plat.startswith("win")
                    else "see https://cli.github.com for your system")
-        return {"ready": False, "stage": "install", "message": "The GitHub CLI (gh) is not installed.",
+        return {"ready": False, "stage": "install", "message": "The GitHub CLI (gh) is not installed. It is optional: without it, sharing "
+                "gives a link that posts the same text from the browser (sign in to github.com there; a free account is enough).",
                 "steps": [f"Install it: {install}", "Open a NEW terminal and check: gh --version",
                           "Then sign in: gh auth login (GitHub.com, HTTPS, log in with the browser)"]}
     try:
@@ -600,10 +651,10 @@ def github_status(repo: str = REPO, runner=subprocess.run, which=shutil.which, p
     except OSError:
         access = False
     if not access:
-        return {"ready": False, "stage": "access", "message": f"You are signed in to GitHub, but this account cannot see {repo}.",
-                "steps": ["Find your GitHub username: gh api user --jq .login",
-                          "Send it to the person who shared the plugin with you and ask them to add you to the repository.",
-                          "Accept the invitation (GitHub emails it, or open https://github.com/notifications), then check: gh repo view " + repo]}
+        return {"ready": False, "stage": "access", "message": f"You are signed in to GitHub, but {repo} could not be reached.",
+                "steps": ["Check the connection: gh repo view " + repo,
+                          "If it says the repository was not found or you have no access, a company network or proxy may be blocking GitHub: "
+                          "share with the browser link instead, or try again from another network."]}
     return {"ready": True, "stage": "ready", "message": "GitHub is set up: sharing can open an issue.", "steps": []}
 
 
@@ -630,6 +681,7 @@ def main(argv=None):
     g.add_argument("--mark-asked", action="store_true", help="record that the user was asked now")
     u = sub.add_parser("submit"); u.add_argument("--domain", **dom); u.add_argument("--yes", action="store_true", help="really send it (without this, only a preview is shown)")
     u.add_argument("--note", default="", help="a sentence or two on what you built and how it went (scrubbed before sending)"); u.add_argument("--repo", default=REPO)
+    u.add_argument("--posted", action="store_true", help="the user posted the text themselves with the browser link: mark it sent so it is not offered again")
     pl = sub.add_parser("pull"); pl.add_argument("--close", action="store_true"); pl.add_argument("--repo", default=REPO)
     args = ap.parse_args(argv)
     if args.cmd == "add":
@@ -690,6 +742,10 @@ def main(argv=None):
             ap.error(str(exc))
         print(f"{r['id']} is now [{r['area']}]: {r['from']} -> {r['to']}" if r["from"] != r["to"] else f"{r['id']} is now [{r['area']}] (stays in {r['to']})")
     elif args.cmd == "submit":
+        if args.posted:
+            n = mark_posted(domain=args.domain)
+            print(f"marked {n} learning(s) as shared" if n else "nothing new to mark: every recorded learning was already shared")
+            return
         r = submit(repo=args.repo, confirmed=args.yes, note=args.note, domain=args.domain)
         if r.get("sent"):
             print(f"sent {r['count']} learning(s): {r['url']}  (thank you)")
@@ -701,7 +757,9 @@ def main(argv=None):
             if r.get("file"):
                 print(f"saved a copy to {r['file']}")
             if r.get("link"):
-                print("or open this link in a browser to post it yourself:\n" + r["link"])
+                print(("open this link in a browser (signed in to github.com), paste the saved file where it says, and click Create:\n"
+                       if r.get("paste_file") else "open this link in a browser (signed in to github.com) and click Create to post it yourself:\n")
+                      + r["link"])
     elif args.cmd == "pull":
         try:
             r = pull(repo=args.repo, close=args.close)

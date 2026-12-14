@@ -110,7 +110,8 @@ def test_submit_opens_one_issue_with_the_scrubbed_learnings_and_remembers_what_i
     result = L.submit(repo="o/r", path=log, submitted_path=done, confirmed=True, note="Built a three-step process; the form was easy.", runner=run)
     assert result["sent"] and result["url"].endswith("/issues/7") and result["count"] == 3
     create = next(c for c in run.calls if c[:3] == ["gh", "issue", "create"])
-    assert "--repo" in create and "o/r" in create and "learning" in create
+    assert "--repo" in create and "o/r" in create and "--label" not in create   # outsiders cannot set labels; the marker + workflow do it
+    assert run.body.startswith(L.MARKER)
     assert "example.cloud.automationanywhere.digital" not in run.body and "jdoe_api" not in run.body and "REST PUT" in run.body and "three-step process" in run.body
     again = L.submit(repo="o/r", path=log, submitted_path=done, confirmed=True, runner=_Runner())
     assert again["sent"] is False and "nothing new" in again["message"]
@@ -122,7 +123,8 @@ def test_submit_opens_one_issue_with_the_scrubbed_learnings_and_remembers_what_i
 def test_submit_without_a_signed_in_gh_gives_a_prefilled_link_and_a_saved_file_instead_of_failing(tmp_path):
     log, done = _log_with_two(tmp_path)
     result = L.submit(repo="o/r", path=log, submitted_path=done, confirmed=True, runner=_Runner(signed_in=False), fallback_dir=tmp_path)
-    assert result["sent"] is False and result["link"].startswith("https://github.com/o/r/issues/new") and "labels=learning" in result["link"]
+    assert result["sent"] is False and result["link"].startswith("https://github.com/o/r/issues/new") and "labels=" not in result["link"]
+    assert "REST+PUT" in result["link"] and "automation-anywhere%3Alearning" in result["link"] and not result.get("paste_file")
     assert (tmp_path / "aa-learnings.md").read_text().count("REST PUT") == 1 and not done.exists()
 
 
@@ -178,3 +180,53 @@ def test_submit_preview_warns_that_the_issue_is_public(tmp_path, capsys, monkeyp
     monkeypatch.setattr(L, "submit", lambda **kw: {"sent": False, "count": 1, "preview": "body", "title": "t"})
     L.main(["submit"])
     assert "PUBLIC" in capsys.readouterr().out
+
+
+def test_a_long_submission_gives_a_short_link_that_asks_for_the_saved_file(tmp_path):
+    log, done = _log_with_two(tmp_path)
+    for i in range(40):
+        L.add("rest", f"REST quirk number {i} " + "x" * 150, path=log)
+    result = L.submit(repo="o/r", path=log, submitted_path=done, confirmed=True, runner=_Runner(signed_in=False), fallback_dir=tmp_path)
+    assert result["paste_file"] and len(result["link"]) < L.LINK_LIMIT and "aa-learnings.md" in result["link"]
+    assert (tmp_path / "aa-learnings.md").read_text().count("REST quirk number") == 40
+
+
+def _pull_with(tmp_path, issues_by_label):
+    import json as _json, subprocess
+    community = tmp_path / "community.md"
+    community.write_text("# Community learnings\n\n")
+
+    def run(args, **kw):
+        if args[:3] == ["gh", "issue", "list"]:
+            label = args[args.index("--label") + 1]
+            return subprocess.CompletedProcess(args, 0, _json.dumps(issues_by_label.get(label, [])), "")
+        return subprocess.CompletedProcess(args, 0, "", "")
+    return L.pull(repo="o/r", community=community, runner=run), community
+
+
+def test_pull_takes_an_approved_issue_the_labelling_workflow_missed(tmp_path):
+    log, _ = _log_with_two(tmp_path)
+    issue = {"number": 5, "title": "t", "body": L.build_issue_body(L.read_log(log)), "labels": [{"name": "approved"}]}
+    got, community = _pull_with(tmp_path, {"approved": [issue]})
+    assert got == {"issues": 1, "added": 2, "waiting": []} and community.read_text().count("### [") == 2
+
+
+def test_pull_ignores_approved_issues_that_are_not_learnings(tmp_path):
+    issue = {"number": 6, "title": "bug", "body": "## [rest] not a learning issue", "labels": [{"name": "approved"}]}
+    got, _ = _pull_with(tmp_path, {"approved": [issue]})
+    assert got == {"issues": 0, "added": 0, "waiting": []}
+
+
+def test_pull_reads_an_issue_opened_with_the_github_issue_form(tmp_path):
+    body = ("### Area\n\nrest\n\n### What is true (one standalone sentence)\n\nREST PUT needs the JSON content type\n\n"
+            "### Symptom, real cause, fix\n\n415 until the header was set\n\n### Evidence: the run or response that proved it (scrubbed)\n\n_No response_\n")
+    issue = {"number": 8, "title": "t", "body": body, "labels": [{"name": "learning"}, {"name": "approved"}]}
+    got, community = _pull_with(tmp_path, {"learning": [issue], "approved": [issue]})
+    assert got == {"issues": 1, "added": 1, "waiting": []} and "REST PUT needs the JSON content type" in community.read_text()
+
+
+def test_posted_by_hand_marks_the_learnings_sent_so_they_are_not_offered_again(tmp_path):
+    log, done = _log_with_two(tmp_path)
+    assert L.mark_posted(path=log, submitted_path=done) == 2 and L.mark_posted(path=log, submitted_path=done) == 0
+    again = L.submit(repo="o/r", path=log, submitted_path=done, confirmed=False, runner=_Runner())
+    assert again["count"] == 0 and "nothing new" in again["message"]
