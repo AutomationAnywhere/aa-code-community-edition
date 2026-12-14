@@ -304,8 +304,9 @@ claude --version                                                   # should now 
 ## Help it get better
 
 After a build session, run `/automation-anywhere:improve`. It lists what Claude learned (errors and their real causes), strips
-anything tenant- or person-specific, shows you exactly what would be sent, and on your yes opens one **public** issue on the plugin's GitHub repo (it needs
-the GitHub CLI signed in once, `gh auth login`; without it, it saves the text and gives you a link instead). Nothing is sent automatically: about every two weeks the plugin only *asks* whether you want to look at what it learned, and Claude helps you set up `gh` if it is missing. Turn the reminder off with `python3 scripts/learnings.py share --off`.
+anything tenant- or person-specific, shows you exactly what would be sent, and on your yes opens one **public** issue on the plugin's GitHub repo (you need a free
+GitHub account: with the GitHub CLI signed in, `gh auth login`, it posts the issue for you; without it, it saves the text and gives you a link
+that opens the filled-in issue in your browser). Nothing is sent automatically: about every two weeks the plugin only *asks* whether you want to look at what it learned, and Claude helps you set up `gh` if it is missing. Turn the reminder off with `python3 scripts/learnings.py share --off`.
 Your first 30 minutes: [`TESTING.md`](TESTING.md).
 
 *Questions, bugs or ideas: open an issue on the [GitHub repository](https://github.com/AutomationAnywhere/aa-code-community-edition/issues) (see [`SUPPORT.md`](SUPPORT.md)).*

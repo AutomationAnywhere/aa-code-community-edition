@@ -4,6 +4,12 @@ Every release gets an entry here (`scripts/review.py` enforces it). Write for th
 they can now do, what changed, what to watch for. Versions follow semantic versioning: patch = fixes, minor = new
 capability or behavior, major = something existing users must change.
 
+## 3.0.1
+- **Sharing learnings works on the public repository.** Before, every send failed: the plugin asked GitHub for a `learning` label the repository did not have, and GitHub ignores labels from people outside the repository anyway. Now the issue carries a hidden marker and a workflow labels it, so anyone with a free GitHub account can share.
+- **No GitHub CLI needed.** Without `gh`, `/automation-anywhere:improve` gives a link that opens the filled-in issue on github.com: sign in there and click Create. Text too long for a link opens the issue with a line asking you to paste the saved file. Afterwards, `learnings.py submit --posted` remembers those learnings as sent.
+- The GitHub check no longer tells people to ask to be added to the repository, and the improve skill asks first whether you have a GitHub account. Without one, it doesn't share; your learnings keep working on your machine.
+- Maintainers: `learnings.py pull` also finds approved learnings the labelling workflow missed, and reads issues opened by hand with the *Learning from real use* form.
+
 ## 3.0.0
 - **The plugin is now called `automation-anywhere`, and its commands start with `/automation-anywhere:`** (for example `/automation-anywhere:build`). Anthropic's plugin directory refuses `aa-code-ce` because it reads as too close to "claude-code". Install it as `automation-anywhere@automation-anywhere-marketplace`; the zip is `automation-anywhere-<version>.zip` and unzips to `~/automation-anywhere`.
   **If you have `aa-code-ce` installed:** uninstall it (`claude plugin uninstall aa-code-ce@aa-code-ce-marketplace`, and `claude plugin marketplace remove aa-code-ce-marketplace` for a GitHub install), then install `automation-anywhere` as the README describes. You do **not** onboard again: your connection, key, catalog and learnings stay where they were (`~/.aa-code-ce/` and the `aa-code-ce` Keychain item). The installer reminds you if the old name is still installed.

@@ -1,0 +1,19 @@
+# Labels learning issues opened by `learnings.py submit` (or its browser link) as `learning`.
+# GitHub drops labels asked for by people outside the repository, so the plugin marks the issue body instead.
+# This only adds a label: a maintainer still reads each issue and adds `approved` before `learnings.py pull` uses it.
+name: Label learning issues
+on:
+  issues:
+    types: [opened, edited]
+permissions:
+  issues: write
+jobs:
+  label:
+    if: contains(github.event.issue.body, '<!-- automation-anywhere:learning -->')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Add the learning label
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --add-label learning

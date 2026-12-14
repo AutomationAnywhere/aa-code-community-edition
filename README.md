@@ -218,8 +218,9 @@ Every verified discovery (an error and its real cause, an API behavior, a platfo
 build work is about to end, Claude is asked once to record what it verified.
 
 Sharing is opt-in. `/automation-anywhere:improve` shows you exactly what would be shared, with your Control Room address, usernames, emails, keys
-and ids removed, and only on your yes opens **one public issue** on this repository (it uses the GitHub CLI; without it you get a prefilled
-link). A maintainer reviews each one, and only learnings they approve go into a release. About every two weeks, once three or more
+and ids removed, and only on your yes opens **one public issue** on this repository. You need a free GitHub account: with the GitHub CLI
+signed in it posts the issue for you; without it you get a link that opens the filled-in issue in your browser. No account? Skip sharing;
+your learnings keep helping you on your machine either way. A maintainer reviews each one, and only learnings they approve go into a release. About every two weeks, once three or more
 learnings are unshared, the plugin asks whether you want to look at them; `python3 scripts/learnings.py share --off` stops the reminder.
 
 ---

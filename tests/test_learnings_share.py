@@ -126,6 +126,7 @@ def test_github_not_installed_says_how_to_install_per_platform():
     win = L.github_status(which=lambda _: None, platform="win32")
     assert mac["stage"] == win["stage"] == "install" and not mac["ready"]
     assert "brew install gh" in mac["steps"][0] and "winget install" in win["steps"][0]
+    assert "optional" in mac["message"] and "link" in mac["message"]
 
 
 def test_github_installed_but_not_signed_in():
@@ -133,9 +134,10 @@ def test_github_installed_but_not_signed_in():
     assert r["stage"] == "login" and "gh auth login" in r["steps"][0]
 
 
-def test_signed_in_without_access_to_the_repository():
+def test_signed_in_but_the_public_repository_cannot_be_reached():
     r = L.github_status(repo="o/r", runner=_Runner(view=1), which=lambda _: "/usr/bin/gh")
-    assert r["stage"] == "access" and not r["ready"] and any("add you to the repository" in s for s in r["steps"])
+    assert r["stage"] == "access" and not r["ready"] and any("browser link" in s for s in r["steps"])
+    assert not any("add you to the repository" in s for s in r["steps"])   # the repository is public: nobody needs adding
 
 
 def test_github_ready():
