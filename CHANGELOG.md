@@ -5,8 +5,8 @@ they can now do, what changed, what to watch for. Versions follow semantic versi
 capability or behavior, major = something existing users must change.
 
 ## 3.0.2
-- **Sharing learnings no longer crashes on Windows when a learning has accented, currency or non-Latin characters.** The saved copy, the sent-learnings record and the text handed to the GitHub CLI are now all read and written as UTF-8.
-- **The scrub removes your profile folder.** A path such as `C:\Users\<you>\...` or `/Users/<you>/...` becomes `<user-folder>`, and the company in a `OneDrive - <company>` folder name is dropped.
+- **Sharing learnings no longer crashes on Windows when a learning has accented, currency or non-Latin characters.** The saved copy, the sent-learnings record and the text handed to the GitHub CLI are read and written as UTF-8, and the preview the command prints is UTF-8 too.
+- **The scrub removes your profile folder.** A path such as `C:\Users\<you>\...`, `/Users/<you>/...`, `/home/<you>/...`, `/c/Users/<you>/...` (Git Bash), `/mnt/c/Users/<you>/...` (WSL) or `\\server\home\<you>\...` becomes `<user-folder>`, and the company in a `OneDrive - <company>` folder name is dropped. It stops at the folder name, so the rest of the sentence stays. A bare `/home/...` or `/Users/...` route in prose is also replaced.
 - **The paste-the-saved-file link no longer contains the saved file's full path.** It names the file and its folder only (for example `aa-learnings.md` in your `Desktop` folder), so the link no longer exposes your username if you post it without editing that line.
 
 ## 3.0.1

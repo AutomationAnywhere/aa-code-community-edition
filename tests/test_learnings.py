@@ -211,6 +211,29 @@ def test_scrub_removes_the_profile_folder_and_the_onedrive_company():
     assert "jane.doe" not in out and "Acme" not in out
 
 
+def test_scrub_covers_git_bash_wsl_and_unc_paths():
+    for path in ("/c/Users/jane.doe/Desktop/x", "/mnt/c/Users/jane.doe/x", r"\\fileserver\home\jane.doe\x", "C:/Users/jane.doe/x", r"c:\users\jane.doe\x",
+                 r"C:\Users\Jane Doe\Desktop\x"):
+        out = L.scrub("saved to " + path)
+        assert "jane" not in out.lower() and "doe" not in out.lower() and "<user-folder>" in out, (path, out)
+
+
+def test_scrub_keeps_the_rest_of_the_sentence():
+    assert L.scrub(r"C:\Users\jane.doe saved the file and then it failed with error 5") == "<user-folder> saved the file and then it failed with error 5"
+    assert L.scrub("OneDrive - Acme Corp is slow so uploads time out, fix: retry") == "OneDrive - Acme Corp is slow so uploads time out, fix: retry"
+    assert L.scrub("it failed at 5 o'clock") == "it failed at 5 o'clock"
+
+
+def test_printing_a_learning_works_on_a_cp1252_stdout(monkeypatch):
+    import io, sys
+    raw = io.BytesIO()
+    monkeypatch.setattr(sys, "stdout", io.TextIOWrapper(raw, encoding="cp1252", write_through=True))
+    monkeypatch.setattr(L, "submit", lambda **kw: {"sent": False, "count": 1, "preview": "arrow \u2192 and \u65e5\u672c\u8a9e", "title": "t"})
+    L.main(["submit"])
+    sys.stdout.flush()
+    assert "\u65e5\u672c\u8a9e" in raw.getvalue().decode("utf-8")
+
+
 def test_the_short_link_never_carries_the_local_path(tmp_path):
     import urllib.parse
     log, done = _log_with_two(tmp_path)

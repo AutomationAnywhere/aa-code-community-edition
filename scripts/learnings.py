@@ -157,6 +157,18 @@ _norm = store.norm
 entry_id = store.entry_id
 
 
+# One folder name: a single token, or up to three words when a path separator follows (names such as "Jane Doe"), so a path with no
+# trailing separator never swallows the rest of the sentence.
+_NAME = r"""(?:[^\\/\s"'`]+(?: [^\\/\s"'`]+){0,2}(?=[\\/])|[^\\/\s"'`]+)"""
+_PROFILE_PATHS = [re.compile(p) for p in (
+    r"(?i)(?<![\w.])[A-Z]:[\\/]+Users[\\/]+" + _NAME,                      # C:\Users\name, C:/Users/name
+    r"(?i)(?<![\w.])/(?:mnt/)?[a-z]/Users/" + _NAME,                         # Git Bash /c/Users/name, WSL /mnt/c/Users/name
+    r"(?<![\w.])/(?:Users|home)/" + _NAME,                                   # macOS /Users/name, Linux /home/name
+    r"(?i)(?<![\w\\])\\\\[^\\\s]+\\(?:users|home|profiles?)\\" + _NAME,       # UNC \\server\home\name
+)]
+_ONEDRIVE = re.compile(r"""(?i)\bOneDrive - [^\\/\s"'`]+(?: [^\\/\s"'`]+){0,3}(?=[\\/])""")
+
+
 def scrub(text: str, extra_secrets=(), domain: str = "build") -> str:
     """Remove tenant- and person-specific data so a learning is safe to share: the Control Room host, the user's
     username/email, anything email-shaped, API keys/tokens, and long numeric ids (file/user/device ids). For Document
@@ -172,9 +184,9 @@ def scrub(text: str, extra_secrets=(), domain: str = "build") -> str:
     text = re.sub(r"https?://[\w.-]+\.automationanywhere\.digital\S*", "<control-room-url>", text)
     text = re.sub(r"[\w.+-]+@[\w-]+\.[\w.-]+", "<email>", text)
     # The user's profile folder (it holds their name) and the company in a "OneDrive - <company>" folder name.
-    text = re.sub(r"(?i)[A-Z]:[\\/]+Users[\\/]+[^\\/\n\"'`]+", "<user-folder>", text)
-    text = re.sub(r"(?<![\w.])/(?:Users|home)/[^/\s\"'`]+", "<user-folder>", text)
-    text = re.sub(r"(?i)\bOneDrive - [^\\/\n\"'`]+", "OneDrive", text)
+    for pattern in _PROFILE_PATHS:
+        text = pattern.sub("<user-folder>", text)
+    text = _ONEDRIVE.sub("OneDrive", text)
     text = re.sub(r"(?i)\b(bearer|token|api[_-]?key|secret|password)\b\s*[:=]\s*\S+", r"\1=<redacted>", text)
     text = re.sub(r"\b\d{8,}\b", "<id>", text)
     if domain == "da":
@@ -664,6 +676,11 @@ def github_status(repo: str = REPO, runner=subprocess.run, which=shutil.which, p
 
 
 def main(argv=None):
+    for stream in (sys.stdout, sys.stderr):   # a Windows pipe defaults to cp1252; a learning can hold any character
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError, OSError):
+            pass
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     dom = dict(choices=tuple(DOMAINS), default="build", help="build (default) or da (Document Automation)")
