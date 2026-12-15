@@ -8,7 +8,7 @@
 What it does, so nothing is hidden: it downloads Automation Anywhere's own SDK zip from the link on
 https://docs.automationanywhere.com/r/automation-360/cloud-create-package-overview, refuses it unless its SHA-256 equals the
 value pinned below, and unpacks it into ~/.aa-code-ce/package-sdk/<version>/. Nothing is executed. The zip holds the
-compile-time and runtime SDK jars, the Gradle 7.6.2 wrapper jar and Automation Anywhere's sample actions. Only
+compile-time and runtime SDK jars, the Gradle 7.6.2 wrapper (jar and start scripts) and Automation Anywhere's sample actions. Only
 scripts/new_package.py calls this, when the user asks for a custom package.
 
 To move to a newer SDK: change SDK_VERSION, the two URLs and the pinned hashes (shasum -a 256 on the new zips), and the jar
@@ -39,6 +39,11 @@ JARS = {
 }
 #: The standard Gradle 7.6.2 wrapper; equals https://services.gradle.org/distributions/gradle-7.6.2-wrapper.jar.sha256
 WRAPPER_JAR = ("gradle/wrapper/gradle-wrapper.jar", "14dfa961b6704bb3decdea06502781edaa796a82e6da41cd2e1962b14fbe21a3")
+#: The wrapper's start scripts (`./gradlew`), from the same zip; the plugin ships no copy of its own.
+WRAPPER_SCRIPTS = {
+    "gradlew": "929621eb733dd908f10a8b4c145b61e987f191199b3b32dfbb9b14fcf8c16894",
+    "gradlew.bat": "a76c938190faab954e0d925472baf98b45bf942ea514e265ddf8455ae485aa73",
+}
 
 #: Automation Anywhere's sample actions inside the unpacked SDK: one *TypeDemo.java per input type, plus sessions,
 #: hierarchy, conditionals, iterators, triggers and variables. Read the matching one before writing an action.
@@ -98,7 +103,7 @@ def _install(zip_path: Path, expected: str, dest: Path, label: str) -> Path:
 
 
 def _sdk_ok(sdk: Path) -> bool:
-    return all((sdk / rel).is_file() and _sha256(sdk / rel) == digest for rel, digest in [*JARS.items(), WRAPPER_JAR])
+    return all((sdk / rel).is_file() and _sha256(sdk / rel) == digest for rel, digest in [*JARS.items(), WRAPPER_JAR, *WRAPPER_SCRIPTS.items()])
 
 
 def ensure_sdk(cache: Path | None = None, zip_path: Path | None = None, javadoc: bool = False,
@@ -114,7 +119,7 @@ def ensure_sdk(cache: Path | None = None, zip_path: Path | None = None, javadoc:
                 _download(SDK_ZIP_URL, z, opener)
             _install(z, SDK_ZIP_SHA256, sdk, "package SDK")
         if not _sdk_ok(sdk):
-            raise SdkError(f"the package SDK in {sdk} is missing a jar or a jar's checksum is wrong")
+            raise SdkError(f"the package SDK in {sdk} is missing a file or a file's checksum is wrong")
     if javadoc and not (base / "javadoc" / "index.html").is_file():
         with tempfile.TemporaryDirectory(dir=base) as td:
             z = Path(td) / "javadoc.zip"

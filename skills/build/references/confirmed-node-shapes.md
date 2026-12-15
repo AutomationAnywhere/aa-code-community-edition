@@ -124,7 +124,7 @@ and `bot_builder.compile_steps` compiles the catalog commands between them.)
 Wrap a block that can fail — an external call, a parse, a conversion — so
 one failure doesn't crash the whole automation. Confirmed node shape (two
 real fixtures, `tests/fixtures/real_bots/UpsertListings.json` and
-`tests/fixtures/real_bots/MarketcheckListingsFetch.json`, both use this
+`https://github.com/AutomationAnywhere/aa-code-community-edition/blob/main/tests/fixtures/real_bots/MarketcheckListingsFetch.json`, both use this
 exact structure to catch a REST call failing inside a loop):
 ```python
 catch_node = make_node("catch", "ErrorHandler", [make_attribute("exceptionType", "EXCEPTION", "BotException")], children=catch_children)

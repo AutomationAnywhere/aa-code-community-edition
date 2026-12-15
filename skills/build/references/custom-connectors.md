@@ -141,7 +141,7 @@ What running them taught (all in tests):
 ### eBay, the worked example
 `tests/fixtures/connectors/ebay.openapi.json` is eBay's published Browse and Taxonomy definitions cut down to eight application-token actions (search, get item,
 get item by legacy id, get items in a group, default category tree, category suggestions, subtree, item aspects) with trimmed responses.
-`tests/fixtures/live_runs/EbayConnector_APITask.json` ran COMPLETED against the real eBay API (token from the user's Credential Vault credentials through the REST
+`https://github.com/AutomationAnywhere/aa-code-community-edition/blob/main/tests/fixtures/live_runs/EbayConnector_APITask.json` ran COMPLETED against the real eBay API (token from the user's Credential Vault credentials through the REST
 package, as their EbayListingsFetch task does; then the connector). Things eBay (not the connector) needs:
 
 * **The token request wants `Authorization: Basic base64(app id:cert id)`.** No bot command computes base64, and the vault holds the two ids separately, so the generated `CUSTOM`
