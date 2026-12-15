@@ -4,7 +4,7 @@
   python3 scripts/new_package.py Acme --out ~/GitHub/Acme-Package [--author "Your Name"]
 
 Creates a project that builds with JDK 11 (`./gradlew clean build`), with the SDK jars in libs/ and a tested example
-action. The SDK jars and the Gradle wrapper jar are not shipped with the plugin: the first run downloads Automation
+action. The SDK jars and the Gradle wrapper are not shipped with the plugin: the first run downloads Automation
 Anywhere's SDK zip and checks its SHA-256 (scripts/package_sdk.py), then reuses it from ~/.aa-code-ce/package-sdk/.
 Pass --sdk-zip to use a copy you downloaded yourself. Only build one when the user asked for it, or when no out-of-the-box package exists and the app will be
 used again and again -- see skills/build/references/package-development.md.
@@ -54,6 +54,9 @@ def scaffold(name: str, out: Path, author: str = "", sdk: Path | None = None) ->
     wrapper = out / package_sdk.WRAPPER_JAR[0]
     wrapper.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(sdk / package_sdk.WRAPPER_JAR[0], wrapper)
+    for rel in package_sdk.WRAPPER_SCRIPTS:
+        shutil.copy2(sdk / rel, out / rel)
+        (out / rel).chmod(0o755)          # the SDK zip does not keep the executable bit
     (out / "libs").mkdir(exist_ok=True)
     for rel in package_sdk.JARS:
         shutil.copy2(sdk / rel, out / "libs" / Path(rel).name)

@@ -37,6 +37,12 @@ PLUGIN_TREE = [".claude-plugin/plugin.json", ".claude-plugin/icon.png", "hooks",
                "package-sdk", "tests/fixtures", "requirements.txt", "requirements.lock", "README.md", "LICENSE", "NOTICE",
                "SUPPORT.md", "SECURITY.md"]
 PLUGIN_TREE_SKIP = {"scripts/package_release.py", "scripts/publish_release.py", "scripts/review.py"}
+#: Recorded example bots that sign in to a third-party site. Nothing loads them when the plugin runs, and the directory reads their token and
+#: password variables as the user's own credentials, so they stay on main; the plugin branch's docs link to them there.
+PLUGIN_TREE_EXAMPLES_ON_MAIN = {
+    "tests/fixtures/live_runs/EbayConnector_APITask.json", "tests/fixtures/real_bots/EbayListingsFetch.json",
+    "tests/fixtures/real_bots/MarketcheckListingsFetch.json", "tests/fixtures/ui_bots/UWA_SauceDemo_Deterministic.json",
+    "tests/fixtures/ui_bots/UWA_SauceDemo_FSD_SinglePrompt.json"}
 REPO_URL = "https://github.com/AutomationAnywhere/aa-code-community-edition/blob/main/"
 
 PLACEHOLDER_HOSTS = {"example", "your-org", "yourcompany", "yourorg", "your-company", "mycompany", "acme", "customer"}
@@ -73,7 +79,7 @@ def audit(paths) -> list:
 def plugin_tree(out: Path) -> int:
     """Write the plugin-only tree to `out` (emptied first). Links in the README to files left on main point at GitHub."""
     import shutil
-    paths = [p for p in files(PLUGIN_TREE) if p.relative_to(ROOT).as_posix() not in PLUGIN_TREE_SKIP]
+    paths = [p for p in files(PLUGIN_TREE) if p.relative_to(ROOT).as_posix() not in PLUGIN_TREE_SKIP | PLUGIN_TREE_EXAMPLES_ON_MAIN]
     problems = audit(paths)
     if problems:
         print("Refusing to build the plugin tree -- remove these first:\n  " + "\n  ".join(problems[:30]))
@@ -93,6 +99,11 @@ def plugin_tree(out: Path) -> int:
                     return m.group(0)
                 return f"{m.group(1)}({REPO_URL}{target})"
             text = re.sub(r"(\]\s*)\(([^)\s]+)\)", relink, p.read_text(encoding="utf-8"))
+            dest.write_text(text, encoding="utf-8")
+        elif p.suffix == ".md":
+            text = p.read_text(encoding="utf-8")
+            for moved in PLUGIN_TREE_EXAMPLES_ON_MAIN:
+                text = text.replace(moved, REPO_URL + moved)
             dest.write_text(text, encoding="utf-8")
         else:
             shutil.copy2(p, dest)

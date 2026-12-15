@@ -129,7 +129,7 @@ def destinations(rows: list, domain: str = "build") -> dict:
 def all_community_files(routes: dict | None = None) -> list:
     routes = area_routes() if routes is None else routes
     files = {DOMAINS[d]["community"] for d in DOMAINS} | {capability_file(c) for c in routes.values()}
-    files |= set(CAPS_DIR.glob(f"*/references/{COMMUNITY_NAME}"))
+    files.update(CAPS_DIR.glob(f"*/references/{COMMUNITY_NAME}"))
     return sorted(files)
 
 

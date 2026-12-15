@@ -12,7 +12,7 @@ Task). OAuth client-credentials authentication is generated and accepted by the 
 * Spec to document (no Control Room needed): `scripts/connector_builder.py` (`connector_from_openapi`, `review_connector`, `spec_notes`)
 * Calling an action from a bot: `aa_node_helpers.connector_call`
 * Evidence: `tests/fixtures/connectors/` (specs incl. a trimmed eBay one, what the editor's import and authentication dialogs produced, the published packages' catalog entries) and
-  `tests/fixtures/live_runs/ConnectorCall_APITask.json`, `EbayConnector_APITask.json` (the API Tasks that ran)
+  `tests/fixtures/live_runs/ConnectorCall_APITask.json`, `tests/fixtures/live_runs/EbayConnector_APITask.json` (the API Tasks that ran)
 
 The router lists an existing custom connector ahead of REST/Python (after an out-of-the-box package and any saved user choice): `scripts/capabilities.py integration`.
 

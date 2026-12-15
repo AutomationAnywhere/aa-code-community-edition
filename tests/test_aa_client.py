@@ -702,7 +702,7 @@ def test_new_package_scaffold_substitutes_names_and_copies_sdk(tmp_path):
     from scripts import package_sdk
     from scripts.new_package import scaffold
     sdk = tmp_path / "sdk"                                   # stands in for the downloaded SDK (see test_package_sdk.py)
-    for rel in [*package_sdk.JARS, package_sdk.WRAPPER_JAR[0]]:
+    for rel in [*package_sdk.JARS, package_sdk.WRAPPER_JAR[0], *package_sdk.WRAPPER_SCRIPTS]:
         (sdk / rel).parent.mkdir(parents=True, exist_ok=True)
         (sdk / rel).write_bytes(b"PK" + rel.encode())
     out = scaffold("Acme", tmp_path / "Acme-Package", "Tester", sdk)

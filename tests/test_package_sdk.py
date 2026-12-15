@@ -25,11 +25,12 @@ def _pin(monkeypatch, files: dict) -> bytes:
     monkeypatch.setattr(package_sdk, "JARS", {rel: hashlib.sha256(files[rel]).hexdigest() for rel in files if rel.startswith("libs/")})
     w = package_sdk.WRAPPER_JAR[0]
     monkeypatch.setattr(package_sdk, "WRAPPER_JAR", (w, hashlib.sha256(files[w]).hexdigest()))
+    monkeypatch.setattr(package_sdk, "WRAPPER_SCRIPTS", {rel: hashlib.sha256(files[rel]).hexdigest() for rel in package_sdk.WRAPPER_SCRIPTS})
     return data
 
 
 GOOD = {"libs/package-compileonly-sdk-1.7.0.jar": b"compile", "libs/package-runtime-sdk-1.0.0.jar": b"runtime",
-        "gradle/wrapper/gradle-wrapper.jar": b"wrapper", "src/main/java/Sample.java": b"class Sample {}"}
+        "gradle/wrapper/gradle-wrapper.jar": b"wrapper", "gradlew": b"sh", "gradlew.bat": b"bat", "src/main/java/Sample.java": b"class Sample {}"}
 
 
 class _Opener:
