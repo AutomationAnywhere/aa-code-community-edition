@@ -20,6 +20,13 @@ def test_plugin_tree_has_the_plugin_and_none_of_the_development_files(tmp_path):
                      ".claude-plugin/marketplace.json"]:
         assert not (out / left_out).exists(), left_out
     assert not list((out / "tests").glob("*.py")), "unit tests stay on main"
+    assert not list(out.rglob("gradlew*")), "the Gradle wrapper comes from the verified SDK download"
+    sys.path.insert(0, str(ROOT))
+    from scripts.package_release import PLUGIN_TREE_EXAMPLES_ON_MAIN, REPO_URL
+    docs = "".join(p.read_text(encoding="utf-8") for p in out.rglob("*.md"))
+    for moved in PLUGIN_TREE_EXAMPLES_ON_MAIN:
+        assert (ROOT / moved).is_file() and not (out / moved).exists(), moved
+        assert docs.count(moved) == docs.count(REPO_URL + moved), f"a doc still points at {moved} inside the plugin"
     assert "](INSTALL.md" not in (out / "README.md").read_text(), "links to files left on main point at GitHub"
 
 

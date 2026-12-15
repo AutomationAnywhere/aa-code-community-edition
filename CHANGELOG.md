@@ -4,6 +4,10 @@ Every release gets an entry here (`scripts/review.py` enforces it). Write for th
 they can now do, what changed, what to watch for. Versions follow semantic versioning: patch = fixes, minor = new
 capability or behavior, major = something existing users must change.
 
+## 3.0.2
+- **Custom packages take the Gradle wrapper from Automation Anywhere's SDK download** (`gradlew` and `gradlew.bat`, each checked against a pinned SHA-256) instead of copies shipped in the plugin. New projects from `scripts/new_package.py` look and build the same. To build the Twilio sample, copy the wrapper from the SDK folder as its README says.
+- The `plugin` branch no longer carries five recorded example bots that sign in to eBay, Marketcheck and a demo shop. Nothing loads them when the plugin runs, and the directory's check took their token variables for the user's own credentials. They stay on `main`, and the docs link to them.
+
 ## 3.0.1
 - **Sharing learnings works on the public repository.** Before, every send failed: the plugin asked GitHub for a `learning` label the repository did not have, and GitHub ignores labels from people outside the repository anyway. Now the issue carries a hidden marker and a workflow labels it, so anyone with a free GitHub account can share.
 - **No GitHub CLI needed.** Without `gh`, `/automation-anywhere:improve` gives a link that opens the filled-in issue on github.com: sign in there and click Create. Text too long for a link opens the issue with a line asking you to paste the saved file. Afterwards, `learnings.py submit --posted` remembers those learnings as sent.
