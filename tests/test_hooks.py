@@ -108,3 +108,41 @@ def test_onboarding_session_with_expected_errors_is_not_nudged():
     assert H.decide_stop({"session_id": "s"}, text, {})[0] is None
     many = text + "\n" + "\n".join(result("Traceback (most recent call last)") for _ in range(5))
     assert H.decide_stop({"session_id": "s2"}, many, {})[0]                 # a genuinely rough onboarding still gets the nudge
+
+
+def _chat_only_transcript():
+    """A real-format transcript with no tool calls whose text (injected learnings, skill wording) names every marker."""
+    noisy = "RUN_FAILED HTTPError Traceback (most recent call last) save_bot_content run_cases create_bot run_and_capture_output"
+    return transcript(
+        json.dumps({"type": "user", "message": {"content": "what are the defaults for X?"}}),
+        json.dumps({"type": "attachment", "attachment": {"type": "hook_additional_context", "content": noisy}}),
+        json.dumps({"type": "assistant", "message": {"content": [{"type": "text", "text": noisy}]}}))
+
+
+def test_conversation_with_no_tool_calls_is_never_nudged():
+    """Regression: with no tool calls the old code scanned the raw transcript, so injected learnings counted as work and errors."""
+    t = _chat_only_transcript()
+    a = H.analyze(t)
+    assert a["work"] == 0 and a["errors"] == 0
+    assert H.decide_stop({"session_id": "s"}, t, {})[0] is None
+
+
+def test_a_command_that_only_names_the_markers_is_not_work():
+    """Regression: a test string, grep or comment naming save_bot_content / run_cases / create_bot is not a Control Room operation."""
+    cmd = call("python - <<'EOF'\nprint('save_bot_content run_cases create_bot run_and_capture_output')\nEOF") \
+        + "\n" + call("grep -rn save_bot_content scripts")
+    assert H.analyze(cmd)["work"] == 0
+    assert H.decide_stop({"session_id": "s"}, cmd + "\n" + result("RUN_FAILED"), {})[0] is None
+
+
+def test_real_calls_in_a_script_still_count():
+    cmd = call("python - <<'EOF'\nc.create_bot(n)\nc.save_bot_content(i, x)\nc.run_and_capture_output(i, {})\nEOF")
+    assert H.analyze(cmd)["work"] == 3
+
+
+def test_plain_text_that_is_not_a_transcript_is_still_scanned():
+    """The raw-text fallback stays for input that is not JSONL at all (it is how the hook was first tested)."""
+    plain = "c.run_cases(1) c.save_bot_content(2) RUN_FAILED"
+    assert not H._is_transcript(plain)
+    a = H.analyze(plain)
+    assert a["work"] == 2 and a["errors"] == 1
