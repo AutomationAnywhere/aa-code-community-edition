@@ -29,6 +29,8 @@ WORK_MARKERS = ("save_bot_content", "run_and_capture_output", "run_cases", "run_
 ERROR_MARKERS = ("Traceback (most recent call last)", "SelfTestExecutionError", "RUN_FAILED", "DEPLOY_FAILED",
                  "HTTPError", "FileCloneReadOnlyError", "UnsupportedForTargetError", "UnknownFieldError",
                  "MissingRequiredFieldError", "repository.exception", "restricted.tags")
+#: Work counts only where a marker is CALLED (`client.run_cases(`), so a command that names it (a grep, a test string, a comment) does not.
+WORK_CALL = re.compile(r"\b(?:" + "|".join(WORK_MARKERS) + r")\s*\(")
 RECORDED = re.compile(r"learnings\.py\"?\s+add\b")
 #: Document Automation work (scripts/doc_automation.py commands); its learnings go to the separate "da" domain.
 DA_COMMAND = re.compile(r'doc_automation\.py"?\s+(?:import|build-li|create|update|extractor-bot|process|compare)')
@@ -50,6 +52,17 @@ def _blocks(transcript_text: str):
             for b in content:
                 if isinstance(b, dict):
                     yield e.get("type"), b
+
+
+def _is_transcript(text: str) -> bool:
+    """True when the text is a Claude Code JSONL transcript (some line is a JSON object), as opposed to plain text."""
+    for line in text.splitlines():
+        try:
+            if isinstance(json.loads(line), dict):
+                return True
+        except Exception:
+            continue
+    return False
 
 
 def _result_text(block: dict) -> str:
@@ -75,11 +88,13 @@ def analyze(transcript_text: str) -> dict:
             text = _result_text(b)
             if len(text) < MAX_ERROR_RESULT_CHARS:     # long results are file reads (docs full of error keywords), not failures
                 results.append(text)
-    if not calls and not results:                      # not a parseable transcript: fall back to raw text
-        calls, results = [transcript_text], [transcript_text]
+    if not calls and not results and not _is_transcript(transcript_text):
+        calls, results = [transcript_text], [transcript_text]   # plain text, not a transcript: scan it as is
+    # A real transcript with no tool calls is a conversation: its text (skill instructions, injected learnings) names every
+    # marker and must not be scanned.
     call_text = "\n".join(calls)
     da = len(DA_COMMAND.findall(call_text))
-    return {"work": sum(call_text.count(m) for m in WORK_MARKERS) + da, "da_work": da,
+    return {"work": len(WORK_CALL.findall(call_text)) + da, "da_work": da,
             "errors": sum("\n".join(results).count(m) for m in ERROR_MARKERS),
             "recorded": bool(RECORDED.search(call_text)), "onboarding": onboarding}
 
