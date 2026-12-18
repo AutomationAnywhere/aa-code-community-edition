@@ -1,13 +1,15 @@
 {
   "name": "automation-anywhere",
   "description": "Build, run, test and maintain Automation Anywhere solutions from plain-language requests or a design document (PDD or SDD), working directly in your Control Room through its API: Processes (forms, approvals, decisions, AI agent steps) that call API Tasks and TaskBots for Windows/macOS, plus AI Skills, AI Agents, Document Automation and schedules. Every solution is built inside a Process so it can grow. Includes guided onboarding, a build playbook, and a self-improving learnings log.",
-  "version": "3.0.2",
+  "version": "3.0.3",
   "icon": "./.claude-plugin/icon.png",
   "author": {
-    "name": "Micah Smith"
+    "name": "Automation Anywhere",
+    "url": "https://www.automationanywhere.com"
   },
   "homepage": "https://github.com/AutomationAnywhere/aa-code-community-edition",
   "repository": "https://github.com/AutomationAnywhere/aa-code-community-edition",
+  "privacyPolicyUrl": "https://www.automationanywhere.com/legal/privacy",
   "license": "Apache-2.0",
   "displayName": "Automation Anywhere Code",
   "keywords": [
