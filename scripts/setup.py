@@ -195,7 +195,7 @@ def main(argv=None) -> int:
         return 1
     r = check()
     mark = lambda ok: "OK  " if ok else ("--  " if ok is None else "FAIL")
-    print(f"AA Code CE v{r['plugin_version']}")
+    print(f"Automation Anywhere Code v{r['plugin_version']}")
     print(f"  {mark(r['python_ok'])} Python {r['python']} (need {MIN_PY[0]}.{MIN_PY[1]}+)  [{r['python_executable']}]")
     print(f"  {mark(r['requests_installed'])} 'requests' installed")
     print(f"  {mark(r['config_present'])} Control Room connection saved ({r['control_room'] or 'none'})")

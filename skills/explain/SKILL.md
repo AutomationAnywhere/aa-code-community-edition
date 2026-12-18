@@ -3,7 +3,7 @@ name: explain
 description: Explain an Automation Anywhere Process (and everything it calls) as a full Process Design Document in markdown, written from the saved code alone -- the process flow, every decision with its exact condition, every form and button, and what each API Task, TaskBot and form does, step by step -- and ends with recommendations (fixes, sturdier error handling, where an AI Skill or AI Agent would help, and what likely comes before and after the process). Use when the user asks to explain, document, describe or write a PDD for a Process, TaskBot, API Task or solution, to hand an automation to someone who did not build it, or to check that what was built is what was intended. Invoke as /automation-anywhere:explain.
 ---
 
-# AA Code CE -- Explain
+# Automation Anywhere Code -- Explain
 
 Write the Process Design Document (PDD) for an automation **from its code and nothing else**: not from memory of building it, not from the request that led to it, not from what such a process usually does. If the code does not say it, the document does not say it. This makes the document a faithful description of what will actually run, and any gap between it and what the owner intended becomes visible.
 

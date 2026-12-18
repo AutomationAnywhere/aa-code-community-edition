@@ -3,7 +3,7 @@ name: build
 description: Build Automation Anywhere solutions from a plain-language description or a design document (PDD or SDD), directly in Control Room through its API -- a Process (start form, steps, approvals and forms for people, decisions, parallel branches, AI agent steps) that calls the API Tasks and TaskBots (Windows or macOS) doing the work, plus AI Skills (prompts), AI Agents with their tools, Document Automation for reading documents, schedules, custom connectors and packages. By default every solution is built inside a Process, even one bot, so it can grow; a master TaskBot that calls the others is built instead when the user prefers one. Also edits, tests and fixes existing automations (patch a live bot, add a step or a form to a process, update a skill's prompt, add a tool to an agent). Use this whenever the user wants to build, create, change, test, schedule or generate an Automation Anywhere process, workflow, approval, form, bot, automation, API Task, TaskBot, AI Skill, AI Agent or agent tool, or mentions Automation Anywhere, Control Room, Co-Pilot, or AA package/command names (e.g. Database, Rest, Excel, SAP) in the context of wanting something automated -- even if they do not say "automation". Reading or extracting data from PDFs, invoices, scanned or paper forms defaults to Document Automation (a capability of this skill). Requires onboarding once per machine if ~/.aa-code-ce/ is missing or incomplete.
 ---
 
-# AA Code CE: build
+# Automation Anywhere Code: build
 
 This file is the router: the rules that always hold, the one path every build takes, and which capability pack to read
 for the asset in front of you. The detail lives in the packs (`capabilities/<id>/ROLE.md`), not here. Read the pack for
