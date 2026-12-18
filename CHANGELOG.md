@@ -4,6 +4,9 @@ Every release gets an entry here (`scripts/review.py` enforces it). Write for th
 they can now do, what changed, what to watch for. Versions follow semantic versioning: patch = fixes, minor = new
 capability or behavior, major = something existing users must change.
 
+## 3.0.3
+- The plugin's listing names Automation Anywhere as its author and links to Automation Anywhere's privacy policy.
+
 ## 3.0.2
 - **Custom packages take the Gradle wrapper from Automation Anywhere's SDK download** (`gradlew` and `gradlew.bat`, each checked against a pinned SHA-256) instead of copies shipped in the plugin. New projects from `scripts/new_package.py` look and build the same. To build the Twilio sample, copy the wrapper from the SDK folder as its README says.
 - The `plugin` branch no longer carries five recorded example bots that sign in to eBay, Marketcheck and a demo shop. Nothing loads them when the plugin runs, and the directory's check took their token variables for the user's own credentials. They stay on `main`, and the docs link to them.
