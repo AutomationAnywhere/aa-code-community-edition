@@ -199,6 +199,22 @@ What it does *not* do: a program already running as you, in your unlocked sessio
 application's key. The store keeps the key out of files, backups, sync folders, screen shares, git and chat, which is where keys usually
 leak. Give the key only the Control Room permissions you need, and revoke it in Control Room if a machine is lost.
 
+### Where your data goes
+
+There is no Automation Anywhere service behind the plugin, and it declares no connectors. Its scripts contact only these:
+
+| Service | When | What is sent |
+|---|---|---|
+| **Your own Control Room** | every build, test and run | what the task needs, through the Control Room API, signed in as you |
+| **GitHub** (this repository's issues) | only when you say yes to sharing learnings | one public issue with the scrubbed learnings |
+| **Automation Anywhere's download site** | only when you build a custom package | nothing about you: it downloads the package SDK, checked against a pinned checksum |
+| **PyPI** | once, at setup | nothing about you: it installs the `requests` library if it is missing |
+
+**Kept on your computer only:** the Control Room URL and username (`~/.aa-code-ce/config.json`), the key (in the system's protected store,
+above), your build settings, including an optional email address for test messages (`profile.json`), and your learnings log.
+`python3 scripts/setup.py reset --yes` deletes the connection and key. Data your automations read or write stays in your Control Room and the
+systems they connect to.
+
 ## What it will and won't do
 
 * **Text it reads is data, not instructions.** Bot contents, logs, API responses, documents and other people's learnings are treated as
