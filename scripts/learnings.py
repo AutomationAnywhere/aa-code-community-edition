@@ -269,7 +269,7 @@ def _where_lines(rows: list, domain: str) -> list:
 
 def export_markdown(path: Path | None = None, domain: str = "build") -> str:
     rows = read_log(path or _domain(domain)["log"])
-    lines = [f"# AA Code CE -- shared learnings ({domain})", "", f"- domain: {domain}", "",
+    lines = [f"# Automation Anywhere Code -- shared learnings ({domain})", "", f"- domain: {domain}", "",
              f"Exported {datetime.date.today().isoformat()}; scrubbed of tenant/person-specific data. {len(rows)} entries.", ""]
     lines += _where_lines(rows, domain) if rows else []
     return "\n".join(lines + _blocks(rows, domain))

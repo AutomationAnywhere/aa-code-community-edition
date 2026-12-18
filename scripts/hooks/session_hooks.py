@@ -155,7 +155,7 @@ def share_prompt() -> str:
         return ""
     L.mark_asked()
     cli = f'python3 "{PLUGIN_ROOT}/scripts/learnings.py"'
-    return (f"AA Code CE sharing reminder: this machine has {due['unsent']} learnings from earlier work that have not been shared. Sharing is optional "
+    return (f"Automation Anywhere Code sharing reminder: this machine has {due['unsent']} learnings from earlier work that have not been shared. Sharing is optional "
             "and NOTHING is sent without the user's yes. Do not interrupt what the user asked for. After you have answered their first request, "
             "say ONCE, in a sentence or two: the plugin learned some things from their work, and you can show them exactly what would be shared "
             "(already scrubbed of their tenant and personal details) so it improves for everyone; do they want to look (yes / not now / never)? "
@@ -170,7 +170,7 @@ def session_start() -> None:
     rows = L.read_log(L.DOMAINS["build"]["log"])  # general build learnings only; DA ones are read by the document-automation capability
     if rows:
         lines = [f"- [{r['area']}] {r['summary']}" + (f" ({r['detail']})" if r.get("detail") else "") for r in rows[-25:]]
-        parts.append(("AA Code CE: this machine has recorded learnings from earlier sessions -- apply them when building "
+        parts.append(("Automation Anywhere Code: this machine has recorded learnings from earlier sessions -- apply them when building "
                       "Automation Anywhere assets (details: scripts/learnings.py show; Document Automation learnings: "
                       "scripts/learnings.py show --domain da):\n" + "\n".join(lines))[:6000])
     try:

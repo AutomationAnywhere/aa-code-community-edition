@@ -1,9 +1,9 @@
 ---
 name: improve
-description: Review, record and share what the AA Code CE has learned from your real work -- the errors it hit and their true causes, API behaviors, node shapes and platform quirks it confirmed -- so the plugin keeps getting better. Use this at the end of a build session, when the user says something worked differently than the skill expected, when they want to send their learnings to the plugin maintainer, when a maintainer wants to merge people's shared learnings into a release, or when the user asks how to update the plugin or give feedback. Invoke as /automation-anywhere:improve.
+description: Review, record and share what Automation Anywhere Code has learned from your real work -- the errors it hit and their true causes, API behaviors, node shapes and platform quirks it confirmed -- so the plugin keeps getting better. Use this at the end of a build session, when the user says something worked differently than the skill expected, when they want to send their learnings to the plugin maintainer, when a maintainer wants to merge people's shared learnings into a release, or when the user asks how to update the plugin or give feedback. Invoke as /automation-anywhere:improve.
 ---
 
-# AA Code CE -- Improve
+# Automation Anywhere Code -- Improve
 
 This plugin learns from use. Every confirmed discovery is written to a per-machine log
 (`~/.aa-code-ce/learnings.jsonl`) that the build skill reads at the start of every session, so the same

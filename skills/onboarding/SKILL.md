@@ -3,7 +3,7 @@ name: onboarding
 description: Guided, one-time-per-machine setup that connects this plugin's "build" skill to a real Automation Anywhere Control Room tenant -- collects the Control Room URL/username/API key, validates them by actually authenticating, and builds the package catalog from a live API call (no browser needed). Everything it saves lives in one fixed, per-machine location (~/.aa-code-ce/), not inside any particular project -- so this only needs to run once per machine (or again if you switch Control Room tenants), not once per project. Use this whenever the user first tries to build an AA automation and that location doesn't exist or is incomplete yet, whenever they mention connecting to Control Room / setting up their API key / getting started with AA automation, or whenever they say setup seems broken or stale (new credentials, packages changed in the tenant). Invoke as /automation-anywhere:onboarding.
 ---
 
-# AA Code CE — Onboarding
+# Automation Anywhere Code — Onboarding
 
 Run this before using this plugin's "build" skill for the first time on a
 given machine, or whenever setup needs redoing (new credentials or

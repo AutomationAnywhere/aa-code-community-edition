@@ -60,7 +60,7 @@ class MacKeychain:
             raise SecretStoreError("a key cannot contain a line break")
         # `security -i` reads its commands from stdin, which keeps the secret out of the argument list.
         line = (f"add-generic-password -U -s {self._quote(SERVICE)} -a {self._quote(account)} "
-                f"-l {self._quote('AA Code CE sign-in')} -w {self._quote(secret)}\n")
+                f"-l {self._quote('Automation Anywhere Code sign-in')} -w {self._quote(secret)}\n")
         rc, _ = self._run(["security", "-i"], input=line)
         if rc != 0:
             raise SecretStoreError(f"the macOS Keychain refused the item (security exit {rc})")
@@ -87,7 +87,7 @@ class SecretTool:
         self._run = run
 
     def set(self, account: str, secret: str) -> None:
-        rc, _ = self._run(["secret-tool", "store", "--label", "AA Code CE sign-in",
+        rc, _ = self._run(["secret-tool", "store", "--label", "Automation Anywhere Code sign-in",
                            "service", SERVICE, "account", account], input=secret)
         if rc != 0:
             raise SecretStoreError(f"the Secret Service refused the item (secret-tool exit {rc})")
