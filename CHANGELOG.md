@@ -4,6 +4,9 @@ Every release gets an entry here (`scripts/review.py` enforces it). Write for th
 they can now do, what changed, what to watch for. Versions follow semantic versioning: patch = fixes, minor = new
 capability or behavior, major = something existing users must change.
 
+## 3.0.4
+- The README lists every outside service the plugin contacts, what each is sent, and what stays on your computer (*Where your data goes*).
+
 ## 3.0.3
 - The plugin's listing names Automation Anywhere as its author and links to Automation Anywhere's privacy policy.
 
